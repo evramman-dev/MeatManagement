@@ -38,6 +38,19 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
   await chooseReaderOption(page, section);
 }
 
+test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  for (const view of ['home', 'copticReadings', 'read', 'search', 'translations', 'journeys', 'verses', 'bookmarks', 'me']) {
+    const button = page.locator(`.nav button[data-view="${view}"]`);
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
+    await expect(button).toHaveClass(/active/);
+  }
+});
+
 test('long translation labels stay inside the two mobile reader picker columns', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
@@ -430,8 +443,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   const parallelFirstVerse = page.locator('#parallelTranslations .parallel-verse-card').first();
-  await expect(parallelFirstVerse).toContainText('فان دايك 1865');
-  await expect(parallelFirstVerse).toContainText('World English Bible');
+  await expect(parallelFirstVerse).toContainText('عربي (فانديك)');
+  await expect(parallelFirstVerse).toContainText('English (Standard • WEB)');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
