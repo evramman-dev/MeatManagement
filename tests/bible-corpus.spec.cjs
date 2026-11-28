@@ -458,3 +458,13 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — العهد القديم');
 });
+
+test('six complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const registered = await page.evaluate(() =>
+    ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'].map(book =>
+      translationHasBook('COP-BOHAIRIC-OT', book)
+    )
+  );
+  expect(registered).toEqual([true, true, true, true, true, true]);
+});
