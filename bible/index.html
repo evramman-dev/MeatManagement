@@ -130,7 +130,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v30 · القطمارس</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v31 · القطمارس</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -929,7 +929,7 @@ const LOCAL_BOOK_CORPUS_PATHS={
 };
 async function loadTranslationCorpus(id){if(corpusCache[id])return corpusCache[id];const path=CORPUS_PATHS[id];if(!path)throw new Error("Translation corpus is not available");if(typeof DecompressionStream==="undefined")throw new Error("Gzip decompression is not supported by this browser");const response=await fetch(path);if(!response.ok)throw new Error("Corpus download failed");const stream=response.body.pipeThrough(new DecompressionStream("gzip"));const text=await new Response(stream).text();const rows=text.trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));corpusCache[id]=rows;return rows}
 async function loadLocalBookCorpus(id,bookId){const key=id+"|"+bookId;if(corpusCache[key])return corpusCache[key];const paths=LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId];if(!paths)throw new Error("Local translation book is not available");const list=Array.isArray(paths)?paths:[paths];const chunks=[];for(const path of list){const response=await fetch(path);if(!response.ok)throw new Error("Local translation file failed");chunks.push(await response.text())}const rows=chunks.join("\n").trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));corpusCache[key]=rows;return rows}
-async async function loadTranslationChapter(id,bookId,chapter){const key=id+"|"+bookId+"|"+chapter;if(chapterCache[key])return chapterCache[key];let verses=[];if(LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId]){const rows=await loadLocalBookCorpus(id,bookId);verses=rows.filter(row=>row.chapter===Number(chapter))}else{const rows=await loadTranslationCorpus(id);verses=rows.filter(row=>row.book_id===bookId&&row.chapter===Number(chapter))}chapterCache[key]=verses;return verses}
+async function loadTranslationChapter(id,bookId,chapter){const key=id+"|"+bookId+"|"+chapter;if(chapterCache[key])return chapterCache[key];let verses=[];if(LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId]){const rows=await loadLocalBookCorpus(id,bookId);verses=rows.filter(row=>row.chapter===Number(chapter))}else{const rows=await loadTranslationCorpus(id);verses=rows.filter(row=>row.book_id===bookId&&row.chapter===Number(chapter))}chapterCache[key]=verses;return verses}
 function readerVerseKey(v){return [readerSelection.translation,readerSelection.book,readerSelection.chapter,v.verse].join("|")}
 async function refreshReaderSectionHeadings(bookCode,chapter){
  if(readerSelection.mode!=="paragraphs"){currentReaderSectionHeadings=[];return}
