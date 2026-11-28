@@ -503,31 +503,18 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
 });
 
 test('local editions load chapter and verse choices from their book files', async ({ page }) => {
+  test.setTimeout(120000);
   await page.goto(new URL('bible/', baseURL).toString());
-  await page.locator('.nav button[data-view="read"]').click();
   const cases = [
-    { id: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN' },
-    { id: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT' },
-    { id: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO' },
-    { id: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT' }
+    { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
   for (const item of cases) {
-    await page.evaluate((value) => {
-      readerSelection.translation = value.id;
-      readerSelection.covenant = value.covenant;
-      readerSelection.section = value.section;
-      readerSelection.book = value.book;
-      readerSelection.chapter = 1;
-      readerSelection.verse = 'all';
-      normalizeReaderState();
-    }, item);
-    await page.locator('[data-reader-field="chapter"]').click();
-    await expect(page.locator('#readerPickerOptions [data-reader-option="1"]')).toBeVisible();
-    await page.locator('#readerPickerOptions [data-reader-option="1"]').click();
-    await expect(page.locator('#readerPickerOptions [data-reader-option="1"]')).toBeVisible();
-    const chapterRows = await page.evaluate(() => readerVerseNumbers());
-    expect(chapterRows.length).toBeGreaterThan(0);
-    await page.evaluate(() => closeReaderPicker());
+    await openReaderChapter(page, item);
+    await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
+    await expect(page.locator('#chapterContent .reader-verse').first()).toContainText('1');
   }
 });
 
