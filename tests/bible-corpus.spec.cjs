@@ -458,3 +458,51 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — العهد القديم');
 });
+
+test('six complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const registered = await page.evaluate(() =>
+    ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'].map(book =>
+      translationHasBook('COP-BOHAIRIC-OT', book)
+    )
+  );
+  expect(registered).toEqual([true, true, true, true, true, true]);
+});
+ 
+test('published SCRIPTORIUM v6 Bohairic books load their actual local chapter text', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const ready = await page.evaluate(async () => {
+    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
+    for (const book of books) {
+      const response = await fetch(`./data/cop-bohairic-ot/${book}.jsonl`);
+      if (!response.ok) return false;
+      const firstLine = (await response.text()).split(/\r?\n/).find(Boolean);
+      if (!firstLine || JSON.parse(firstLine).source_version !== '6.0.0') return false;
+    }
+    return true;
+  });
+  test.skip(!ready, 'The publisher workflow has not generated the SCRIPTORIUM v6 corpus yet');
+
+  const loaded = await page.evaluate(async () => {
+    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
+    const result = {};
+    for (const book of books) {
+      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-OT', book);
+      const chapterOne = rows.filter(row => row.chapter === 1);
+      result[book] = {
+        rows: rows.length,
+        chapterOneRows: chapterOne.length,
+        allTextPresent: rows.every(row => typeof row.text === 'string' && row.text.trim()),
+        versions: [...new Set(rows.map(row => row.source_version))]
+      };
+    }
+    return result;
+  });
+  const expected = { AMO:147, HOS:197, MIC:104, ZEC:211, ZEP:53, MAL:55 };
+  for (const [book, count] of Object.entries(expected)) {
+    expect(loaded[book].rows).toBe(count);
+    expect(loaded[book].chapterOneRows).toBeGreaterThan(0);
+    expect(loaded[book].allTextPresent).toBe(true);
+    expect(loaded[book].versions).toEqual(['6.0.0']);
+  }
+});
