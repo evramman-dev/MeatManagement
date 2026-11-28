@@ -505,6 +505,7 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
 test('local editions load chapter and verse choices from their book files', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
