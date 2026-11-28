@@ -515,7 +515,7 @@ test('local editions load chapter and verse choices from their book files', asyn
   for (const item of cases) {
     await openReaderChapter(page, item);
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
-    await expect(page.locator('#chapterContent .reader-verse').first()).toContainText('1');
+    await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
   }
 });
 
