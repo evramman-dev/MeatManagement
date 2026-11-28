@@ -108,7 +108,7 @@ jobs:
                       "source_version": r["source_version"],
                       "source_version_date": r["source_version_date"],
                   })
-              payload = "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\\n" for item in converted)
+              payload = "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n" for item in converted)
               destination.write_text(payload, encoding="utf-8")
               chapter_counts = {str(ch): len(values) for ch, values in sorted(chapters.items())}
               book_docs = [d for d in docs if d["book_id"] == source_id]
@@ -122,7 +122,7 @@ jobs:
               }
 
           audit_path = output_dir / "SCRIPTORIUM_V6_SOURCE_AUDIT.json"
-          audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(audit, ensure_ascii=False, indent=2))
           PY
 
