@@ -444,7 +444,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   const parallelFirstVerse = page.locator('#parallelTranslations .parallel-verse-card').first();
   await expect(parallelFirstVerse).toContainText('عربي (فانديك)');
-  await expect(parallelFirstVerse).toContainText('World English Bible');
+  await expect(parallelFirstVerse).toContainText('English (Standard • WEB)');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
