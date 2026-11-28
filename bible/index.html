@@ -424,7 +424,7 @@ const translationCatalog=[
  {id:"COP-BOHAIRIC-DEIR-ANBA-BISHOI",name:"القبطي — نسخة دير الأنبا بيشوي",tradition:"Coptic New Testament · Deir Anba Bishoi source",year:"نسخة رقمية",canon:"27 سفرًا من العهد الجديد"},
  {id:"COP-BOHAIRIC-LOCAL",name:"القبطي البحيري — مجموعة النصوص المحلية",tradition:"Coptic.io · Coptic SCRIPTORIUM v6 · مصادر محلية متعددة",year:"إصدارات موثقة",canon:"36 سفرًا متاحًا · 27 للعهد الجديد و9 للعهد القديم، وتغطية العهد القديم جزئية"}
 ];
-const selectedTranslations=(()=>{const defaults=["AR-SVD-1865","HE-DELITZSCH-1885","COP-BOHAIRIC-LOCAL","EN-WEB","GRC-KOINE-RP-2018"];try{const saved=JSON.parse(localStorage.getItem("rh_parallel_translations_v2")||"null");if(!Array.isArray(saved))return defaults;const migrated=saved.map(id=>id==="COP-BOHAIRIC-OT"||id==="GRC-LXX-SWETE-1907-ECC"?"COP-BOHAIRIC-LOCAL":id).filter((id,index,list)=>translationCatalog.some(t=>t.id===id)&&list.indexOf(id)===index);return migrated}catch(e){return defaults}})();
+const selectedTranslations=(()=>{const defaults=["AR-SVD-1865","HE-DELITZSCH-1885","COP-BOHAIRIC-LOCAL","EN-WEB","GRC-KOINE-RP-2018"];try{const saved=JSON.parse(localStorage.getItem("rh_parallel_translations_v2")||"null");if(!Array.isArray(saved))return defaults;const migrated=saved.map(id=>id==="COP-BOHAIRIC-OT"?"COP-BOHAIRIC-LOCAL":id==="GRC-LXX-SWETE-1907-ECC"?"GRC-LXX-BRENTON-1851":id).filter((id,index,list)=>translationCatalog.some(t=>t.id===id)&&list.indexOf(id)===index);return migrated}catch(e){return defaults}})();
 const copticMonths=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسيء"];
 const COPTIC_READINGS_API="https://api.coptic.io/api/readings";
 const COPTIC_CALENDAR_API="https://api.coptic.io/api/calendar";
