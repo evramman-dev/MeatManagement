@@ -76,6 +76,13 @@ jobs:
               chapters = collections.defaultdict(list)
               for r in selected:
                   chapters[int(r["chapter"])].append(r)
+              chapter_numbers = sorted(chapters)
+              if chapter_numbers != list(range(1, expected_chapters + 1)):
+                  raise SystemExit(f"{source_id}: chapter sequence is incomplete or unexpected: {chapter_numbers}")
+              for chapter_number, chapter_rows in chapters.items():
+                  labels = sorted(int(r["source_verse_label"]) for r in chapter_rows if str(r["source_verse_label"]).isdigit())
+                  if not labels or labels != list(range(1, labels[-1] + 1)):
+                      raise SystemExit(f"{source_id} {chapter_number}: verse labels are not continuous from 1")
               if len(selected) != expected_rows or len(chapters) != expected_chapters:
                   raise SystemExit(f"{source_id}: unexpected corpus size {len(selected)} rows / {len(chapters)} chapters")
               keys = [(int(r["chapter"]), str(r["source_verse_label"])) for r in selected]
@@ -85,6 +92,8 @@ jobs:
                   raise SystemExit(f"{source_id}: non-numeric verse labels require separate review")
               if any(not str(r["display_candidate_text"] or "").strip() for r in selected):
                   raise SystemExit(f"{source_id}: empty verse text")
+              if any(not str(r.get("source_document_urn") or "").strip() or not str(r.get("source_file") or "").strip() for r in selected):
+                  raise SystemExit(f"{source_id}: missing source document provenance")
               if any(r.get("source_version") != "6.0.0" for r in selected):
                   raise SystemExit(f"{source_id}: mixed source versions")
               if any("CC-BY-SA" not in str(r.get("source_license", "")).upper() for r in selected):
