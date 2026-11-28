@@ -537,7 +537,7 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
       'COP-BOHAIRIC-LOCAL',
       'GRC-LXX-SWETE-1907-ECC'
     ]));
-    localStorage.setItem('rehla.readerSelection.v1', JSON.stringify({
+    localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
       translation: 'GRC-LXX-SWETE-1907-ECC',
       covenant: 'OT',
       section: 'الشعرية والحكمية',
@@ -554,6 +554,11 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
   const selected = await page.evaluate(() => selectedTranslations);
   expect(selected).toEqual(['COP-BOHAIRIC-LOCAL', 'GRC-LXX-BRENTON-1851']);
+  const copticCoverage = await page.evaluate(() => {
+    const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-LOCAL']);
+    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)) };
+  });
+  expect(copticCoverage).toEqual({ count: 36, unique: 36, oldTestament: true, newTestament: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
 });
