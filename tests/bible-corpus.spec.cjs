@@ -469,40 +469,35 @@ test('six complete Bohairic SCRIPTORIUM OT books are registered in the reader', 
   expect(registered).toEqual([true, true, true, true, true, true]);
 });
  
-test('published SCRIPTORIUM v6 Bohairic books load their actual local chapter text', async ({ page }) => {
+test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through the reader loader', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  const ready = await page.evaluate(async () => {
-    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
-    for (const book of books) {
-      const response = await fetch(`./data/cop-bohairic-ot/${book}.jsonl`);
-      if (!response.ok) return false;
-      const firstLine = (await response.text()).split(/\r?\n/).find(Boolean);
-      if (!firstLine || JSON.parse(firstLine).source_version !== '6.0.0') return false;
-    }
-    return true;
-  });
-  test.skip(!ready, 'The publisher workflow has not generated the SCRIPTORIUM v6 corpus yet');
-
   const loaded = await page.evaluate(async () => {
     const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
     const result = {};
     for (const book of books) {
+      const verses = await loadTranslationChapter('COP-BOHAIRIC-OT', book, 1);
       const rows = await loadLocalBookCorpus('COP-BOHAIRIC-OT', book);
-      const chapterOne = rows.filter(row => row.chapter === 1);
       result[book] = {
         rows: rows.length,
-        chapterOneRows: chapterOne.length,
-        allTextPresent: rows.every(row => typeof row.text === 'string' && row.text.trim()),
+        chapterOneRows: verses.length,
+        firstVerse: verses[0]?.text || '',
         versions: [...new Set(rows.map(row => row.source_version))]
       };
     }
     return result;
   });
-  const expected = { AMO:147, HOS:197, MIC:104, ZEC:211, ZEP:53, MAL:55 };
-  for (const [book, count] of Object.entries(expected)) {
-    expect(loaded[book].rows).toBe(count);
-    expect(loaded[book].chapterOneRows).toBeGreaterThan(0);
-    expect(loaded[book].allTextPresent).toBe(true);
+  const expected = {
+    AMO: { rows:147, chapterOneRows:15 },
+    HOS: { rows:197, chapterOneRows:11 },
+    MIC: { rows:104, chapterOneRows:16 },
+    ZEC: { rows:211, chapterOneRows:21 },
+    ZEP: { rows:53, chapterOneRows:18 },
+    MAL: { rows:55, chapterOneRows:14 }
+  };
+  for (const [book, counts] of Object.entries(expected)) {
+    expect(loaded[book].rows).toBe(counts.rows);
+    expect(loaded[book].chapterOneRows).toBe(counts.chapterOneRows);
+    expect(loaded[book].firstVerse.trim().length).toBeGreaterThan(0);
     expect(loaded[book].versions).toEqual(['6.0.0']);
   }
 });
