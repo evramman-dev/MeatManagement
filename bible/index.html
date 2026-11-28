@@ -1478,9 +1478,9 @@ async function loadArabicLexiconGloss(strongs){
   return result;
  }catch(e){return null}
 }
-const READER_STUDY_API_BASE="https://bible.helloao.org/api/d/open-cross-ref";
+const READER_STUDY_LOCAL_CROSSREF_PATH="./data/cross-references.json";
 const READER_STUDY_BOOK_NAMES=Object.fromEntries(EBIBLE_BOOK_CODES.map((code,i)=>[code,readerBookNames[code]||""]));
-const READER_STUDY_ATTRIBUTION="الشواهد: OpenBible.info عبر Free Use Bible API، بترخيص CC BY 4.0.";
+const READER_STUDY_ATTRIBUTION="الشواهد المختارة: Midvash Bible Cross References، بترخيص CC BY 4.0. تم تضمين البيانات داخل التطبيق.";
 function getVerseStudyData(key){const item=READER_STUDY_DATA[key];return item&&typeof item==="object"?item:{}}
 function readerStudyLabel(type){return type==="crossReferences"?"الشواهد":type==="wordMeanings"?"معاني الكلمات":"تفسير"}
 function readerStudyTargetLabel(ref){
@@ -1491,25 +1491,34 @@ function readerStudyTargetLabel(ref){
 }
 async function loadVerseCrossReferences(key){
  const parts=String(key).split("|"),bookCode=parts[1],chapter=Number(parts[2]),verse=Number(parts[3]);
- if(!bookCode||!chapter||!verse||!EBIBLE_BOOK_CODES.includes(bookCode))return [];
- const cacheName="rehla-study-crossrefs-v1";
- const cacheKey=READER_STUDY_API_BASE+"/"+bookCode+"/"+chapter+".json";
+ const bookId=EBIBLE_BOOK_CODES.indexOf(bookCode)+1;
+ if(!bookId||!chapter||!verse)return [];
  const pendingKey=bookCode+"|"+chapter;
- if(READER_STUDY_PENDING[pendingKey]){const rows=await READER_STUDY_PENDING[pendingKey];return rows.filter(v=>Number(v.verse)===verse)[0]?.references||[]}
+ if(READER_STUDY_PENDING[pendingKey]){
+  const rows=await READER_STUDY_PENDING[pendingKey];
+  return rows.filter(v=>Number(v.verse)===verse)[0]?.references||[];
+ }
  READER_STUDY_PENDING[pendingKey]=(async()=>{
-   const cache=await caches.open(cacheName);
-   let response=await cache.match(cacheKey);
-   if(!response){
-     response=await fetch(cacheKey,{mode:"cors"});
-     if(!response.ok)throw new Error("cross-reference fetch failed");
-     try{await cache.put(cacheKey,response.clone())}catch(e){}
-   }
-   const data=await response.json();
-   return Array.isArray(data?.chapter?.content)?data.chapter.content:[];
+  if(!window.REHLA_LOCAL_CROSSREF_DATA){
+   const response=await fetch(READER_STUDY_LOCAL_CROSSREF_PATH,{cache:"force-cache"});
+   if(!response.ok)throw new Error("LOCAL_CROSSREF_FILE_MISSING");
+   window.REHLA_LOCAL_CROSSREF_DATA=await response.json();
+  }
+  const data=window.REHLA_LOCAL_CROSSREF_DATA;
+  const ids=data?.indexed?.bySource?.[bookId+":"+chapter+":"+verse]||[];
+  const records=ids.map(id=>data.references.find(item=>Number(item.id)===Number(id))).filter(Boolean);
+  return records.flatMap(record=>(record.targets||[]).map(target=>({
+   book:EBIBLE_BOOK_CODES[Number(target.bookId)-1]||"",
+   chapter:Number(target.chapter),
+   verse:Number(target.verse),
+   endVerse:target.verseEnd==null?null:Number(target.verseEnd),
+   score:1,
+   note:record.description?.en||""
+  }))).filter(ref=>ref.book&&ref.chapter&&ref.verse);
  })().finally(()=>delete READER_STUDY_PENDING[pendingKey]);
  try{
-   const rows=await READER_STUDY_PENDING[pendingKey];
-   return rows.filter(v=>Number(v.verse)===verse)[0]?.references||[];
+  const rows=await READER_STUDY_PENDING[pendingKey];
+  return rows;
  }catch(e){return []}
 }
 async function ensureVerseCrossReferences(key){
@@ -1548,9 +1557,11 @@ function parallelCommentarySources(code,chapter,verse){
  ];
 }
 function parallelCommentaryHtml(key){
- const parts=String(key||"").split("|"),code=parts[1]||parallelSelection.book,chapter=Number(parts[2]||parallelSelection.chapter),verse=Number(parts[3]||1),ref=parallelCommentaryBookName(code)+" "+chapter+":"+verse;
- const sources=parallelCommentarySources(code,chapter,verse);
- return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(readerVerseNumberText(verse))+" · "+escapeHtml(ref)+"</div><p class='verse-study-empty'>مصادر التفسير التي طلبتها. يفتح المصدر على صفحة الإصحاح ويمكنك اختيار الآية داخله.</p>"+sources.map(s=>"<div class='parallel-commentary-source'><strong>"+escapeHtml(s.name)+"</strong><p>"+escapeHtml(s.desc)+"</p><a href='"+escapeHtml(s.url)+"' target='_blank' rel='noopener'>فتح التفسير</a></div>").join("")+"</div>";
+ const parts=String(key||"").split("|"),code=parts[1]||parallelSelection.book,chapter=Number(parts[2]||parallelSelection.chapter),verse=Number(parts[3]||1);
+ const ref=parallelCommentaryBookName(code)+" "+chapter+":"+verse;
+ const data=getVerseStudyData(key),items=Array.isArray(data.commentary)?data.commentary:[];
+ if(!items.length)return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(readerVerseNumberText(verse))+" · "+escapeHtml(ref)+"</div><p class='verse-study-empty'>لا يتوفر تفسير محلي موثق لهذه الآية حتى الآن. لن نفتح مواقع خارجية.</p></div>";
+ return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(readerVerseNumberText(verse))+" · "+escapeHtml(ref)+"</div><div class='verse-study-list'>"+items.map(item=>"<div class='verse-study-item'>"+escapeHtml(typeof item==="string"?item:(item.text||item.meaning||""))+"</div>").join("")+"</div></div>";
 }
 async function openVerseStudy(type){
  if(!activeVerseActionKey)return;
