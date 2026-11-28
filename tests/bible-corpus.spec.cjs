@@ -38,6 +38,19 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
   await chooseReaderOption(page, section);
 }
 
+test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  for (const view of ['home', 'copticReadings', 'read', 'search', 'translations', 'journeys', 'verses', 'bookmarks', 'me']) {
+    const button = page.locator(`.nav button[data-view="${view}"]`);
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
+    await expect(button).toHaveClass(/active/);
+  }
+});
+
 test('long translation labels stay inside the two mobile reader picker columns', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
