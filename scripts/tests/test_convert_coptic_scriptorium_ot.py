@@ -34,12 +34,12 @@ class CopticOtParserTests(unittest.TestCase):
     def test_source_verse_labels_and_document_license_are_preserved(self):
         xml='''<meta corpus="bohairic.ot" chapter="01" license="CC-BY 4.0" document_cts_urn="urn:cts:copticLit:ot.amos.bohairic_ed:01"><verse_n vname="Amos 1:3a"><norm>ⲁ</norm></verse_n><verse_n vname="Amos 1:4"><norm>ⲃ</norm></verse_n></meta>'''
         rows,docs,issues=c.parse_archive(self.make_zip(xml),"coptic_bohairic_ot_scriptorium_research")
-        self.assertEqual([x["source_verse_label"] for x in rows],["Amos 1:3a","4"])
+        self.assertEqual([x["source_verse_label"] for x in rows],["3a","4"])
         self.assertEqual(docs[0]["license"],"CC-BY 4.0")
         audit=c.summarize(rows,docs,set())
         self.assertEqual(audit["document_license_counts"],{"CC-BY 4.0":1})
         chapter=audit["books"]["amo"]["chapter_verse_audit"][0]
-        self.assertEqual(chapter["non_numeric_source_verse_labels"],["Amos 1:3a"])
+        self.assertEqual(chapter["non_numeric_source_verse_labels"],["3a"])
         self.assertEqual(chapter["numeric_label_min"],4)
         self.assertEqual(chapter["numeric_label_max"],4)
 
