@@ -156,10 +156,16 @@ def render_report(audit):
             if v["non_numeric_chapter_labels"]: chapters += " / "+", ".join(v["non_numeric_chapter_labels"])
             gaps=", ".join(str(x) for x in v["missing_internal_chapter_numbers"]) or "لا يوجد"
             lines.append(f"| {book} | {chapters} | {v['verse_records']} | {'نعم' if v['has_chapter_zero'] else 'لا'} | {gaps} |")
+            for chapter in v["chapter_verse_audit"]:
+                verse_gaps=", ".join(map(str,chapter["numeric_label_gaps_between_observed_endpoints"])) or "لا توجد فجوة رقمية مرصودة"
+                duplicates=", ".join(chapter["duplicate_source_verse_labels"]) or "لا يوجد"
+                nonnumeric=", ".join(chapter["non_numeric_source_verse_labels"]) or "لا يوجد"
+                lines.append(f"  - تسمية الإصحاح {chapter['source_chapter_label']}: {chapter['record_count']} سجلًا، تسميات غير رقمية: {nonnumeric}، فجوات رقمية بين التسميات المرصودة: {verse_gaps}، تسميات مكررة: {duplicates}.")
         lines.append("")
     lines += ["## ضوابط الاستخدام","- display_candidate_text نص معياري مقسم إلى كلمات، وoriginal_text يحفظ القراءة الأصلية المتاحة.",
         "- النص الإنجليزي المرفق محاذاة Brenton مرشحة وقد تكون غير متطابقة أو ناقصة، ولا يستخدم كمرجع.",
         "- أعداد الإصحاحات والأعداد تصف ملفات المصدر فقط، ولا تثبت اكتمال السفر أو الترقيم القانوني.",
+        "- تسميات الأعداد غير الرقمية والفجوات الرقمية بين التسميات المرصودة مؤشرات مراجعة، ولا تثبت وحدها سقوط نص أو اختلافًا خاطئًا في الترقيم.",
         "- استعادة XML حافظت على أعداد علامات verse_n وnorm وorig في هذه الدفعة، لكنها لا تعني إعادة بناء كل علاقات التحليل والوسوم المتداخلة.",
         "- لا يتم دمج الصعيدي والبحيري، ولا دمج الإضافات داخل نص السفر الأم."]
     return "\n".join(lines)+"\n"
@@ -186,7 +192,7 @@ def main():
     result={"schema_version":1,"status":"research_only_not_canonical_complete_bible_or_app_text",
         "source_repository":"CopticScriptorium/corpora","source_commit":"6fb51458e7156dd5387c2b2dca207aac1692e4d0",
         "license_policy":"Preserve and review the license declared by each source document; do not apply one blanket license to the whole corpus.",
-        "policy":"Keep dialects, manuscript witnesses, source chapter labels and versification separate. Do not publish as a complete Coptic Bible.",
+        "policy":"Keep dialects, manuscript witnesses, source chapter labels, source verse labels and versification separate. Numeric label gaps are diagnostics, not proof of missing text. Do not publish as a complete Coptic Bible.",
         "editions":summaries}
     (out/"coptic-ot-research-audit.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (out/"coptic-ot-research-audit.md").write_text(render_report(result),encoding="utf-8")
