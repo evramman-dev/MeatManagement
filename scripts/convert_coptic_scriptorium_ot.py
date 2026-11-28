@@ -87,13 +87,15 @@ def parse_archive(path,edition_id):
     return records,documents,issues
 
 def summarize(records,documents,expected_books):
-    by_book=collections.defaultdict(lambda:{"chapters":set(),"chapter_labels":set(),"records":0,"empty":0})
+    by_book=collections.defaultdict(lambda:{"chapters":set(),"chapter_labels":set(),"records":0,"empty":0,"verses":collections.defaultdict(list)})
     duplicate=collections.Counter()
     for r in records:
         key=r.get("textual_unit_id") or r.get("book_id") or f"unmapped:{r.get('source_book_id')}"
-        item=by_book[key]; item["chapters"].add(r.get("chapter")); item["chapter_labels"].add(r.get("source_chapter_label"))
+        item=by_book[key]; chapter_key=str(r.get("source_chapter_label",""))
+        item["chapters"].add(r.get("chapter")); item["chapter_labels"].add(chapter_key)
         item["records"]+=1; item["empty"]+=not bool(r.get("display_candidate_text","").strip())
-        duplicate[(r.get("source_book_id"),key,r.get("source_chapter_label"),r.get("source_verse_label"))]+=1
+        item["verses"][chapter_key].append(str(r.get("source_verse_label","")))
+        duplicate[(r.get("source_book_id"),key,chapter_key,str(r.get("source_verse_label","")))]+=1
     present={r.get("book_id") for r in records if r.get("book_id") and not r.get("textual_unit_id")}
     parent_by_unit={}
     for r in records:
@@ -102,14 +104,26 @@ def summarize(records,documents,expected_books):
     books={}
     for book,stats in sorted(by_book.items()):
         chapters=sorted(x for x in stats["chapters"] if isinstance(x,int))
+        chapter_verse_audit=[]
+        for chapter_label,labels in sorted(stats["verses"].items()):
+            numeric=sorted({int(x) for x in labels if re.fullmatch(r"\d+",x)})
+            counts=collections.Counter(labels)
+            chapter_verse_audit.append({"source_chapter_label":chapter_label,"record_count":len(labels),
+                "distinct_source_verse_labels":len(set(labels)),
+                "duplicate_source_verse_labels":sorted(x for x,n in counts.items() if n>1),
+                "non_numeric_source_verse_labels":sorted(x for x in set(labels) if not re.fullmatch(r"\d+",x)),
+                "numeric_label_gaps_between_observed_endpoints":[n for n in range(numeric[0],numeric[-1]+1) if n not in numeric] if numeric else [],
+                "numeric_label_min":numeric[0] if numeric else None,"numeric_label_max":numeric[-1] if numeric else None})
         books[book]={"parent_book_id":parent_by_unit.get(book),"chapter_count":len(stats["chapters"]),
             "chapter_numbers":chapters,
             "missing_internal_chapter_numbers":[n for n in range(chapters[0],chapters[-1]+1) if n not in chapters] if chapters else [],
             "non_numeric_chapter_labels":sorted(x for x in stats["chapter_labels"] if not str(x).isdigit()),
             "has_chapter_zero":0 in stats["chapters"],"verse_records":stats["records"],
-            "empty_display_candidate_records":stats["empty"]}
+            "empty_display_candidate_records":stats["empty"],"chapter_verse_audit":chapter_verse_audit}
+    license_counts=collections.Counter((d.get("license") or "not_declared") for d in documents)
     return {"document_count":len(documents),"chapter_document_count":sum(d["chapter"] is not None for d in documents),
         "nonchapter_document_count":sum(d["chapter"] is None for d in documents),"verse_record_count":len(records),
+        "document_license_counts":dict(sorted(license_counts.items())),
         "book_id_count":len(present),"canonical_books_present":len(present & expected_books),
         "missing_canonical_book_ids":sorted(expected_books-present),
         "unmapped_source_book_ids":sorted({d.get("source_book_id") for d in documents if d.get("source_book_id") and d.get("source_book_id") not in BOOK_MAP and d.get("source_book_id") not in TEXTUAL_UNITS}),
@@ -134,6 +148,7 @@ def render_report(audit):
             f"- معرفات الأسفار غير الموجودة: {', '.join(e['missing_canonical_book_ids'])}.",
             f"- الوحدات النصية الإضافية: {', '.join(e['extra_textual_unit_ids']) if e['extra_textual_unit_ids'] else 'لا يوجد'}.",
             f"- مجموعات المراجع المكررة: {e['duplicate_reference_groups']}، سجلات نصها فارغ: {e['empty_display_candidate_records']}.",
+            f"- تراخيص الوثائق كما وردت في بيانات المصدر: {json.dumps(e['document_license_counts'], ensure_ascii=False)}.",
             f"- ملفات احتاجت استعادة XML: {e['documents_with_xml_recovery']} من {e['document_count']}، مع اختلاف في أعداد علامات verse/norm/orig: {e['marker_count_mismatch_documents']}.",
             "","| السفر أو الوحدة | الإصحاحات الموجودة | علامات الأعداد | إصحاح 0 | فجوات داخلية |","|---|---|---:|---|---|"]
         for book,v in e["books"].items():
@@ -170,7 +185,7 @@ def main():
         summaries[edition]=summarize(records,documents,expected)
     result={"schema_version":1,"status":"research_only_not_canonical_complete_bible_or_app_text",
         "source_repository":"CopticScriptorium/corpora","source_commit":"6fb51458e7156dd5387c2b2dca207aac1692e4d0",
-        "license":"CC BY-SA 4.0; verify each document attribution and license metadata",
+        "license_policy":"Preserve and review the license declared by each source document; do not apply one blanket license to the whole corpus.",
         "policy":"Keep dialects, manuscript witnesses, source chapter labels and versification separate. Do not publish as a complete Coptic Bible.",
         "editions":summaries}
     (out/"coptic-ot-research-audit.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
