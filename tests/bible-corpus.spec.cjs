@@ -246,7 +246,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
 
   await openReaderChapter(page, {
-    translation: 'GRC-LXX-SWETE-1907-ECC',
+    translation: 'GRC-LXX-BRENTON-1851',
     covenant: 'OT',
     section: 'الشعرية والحكمية',
     book: 'ECC',
@@ -504,6 +504,7 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
 
 test('local editions load chapter and verse choices from their book files', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
   const cases = [
     { id: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN' },
     { id: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT' },
