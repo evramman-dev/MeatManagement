@@ -476,7 +476,7 @@ test('published SCRIPTORIUM v6 Bohairic books load their actual local chapter te
     for (const book of books) {
       const response = await fetch(`./data/cop-bohairic-ot/${book}.jsonl`);
       if (!response.ok) return false;
-      const firstLine = (await response.text()).split(/\\r?\\n/).find(Boolean);
+      const firstLine = (await response.text()).split(/\r?\n/).find(Boolean);
       if (!firstLine || JSON.parse(firstLine).source_version !== '6.0.0') return false;
     }
     return true;
