@@ -448,7 +448,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
-  await page.locator('[data-translation-toggle="COP-BOHAIRIC-OT"]').check();
+  await page.locator('[data-translation-toggle="COP-BOHAIRIC-LOCAL"]').check();
   await page.locator('#parallelCovenant').selectOption('OT');
   await page.locator('#parallelSection').selectOption('الشريعة');
   await page.locator('#parallelBook').selectOption('GEN');
@@ -456,14 +456,14 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — العهد القديم');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — مجموعة النصوص المحلية');
 });
 
 test('six complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const registered = await page.evaluate(() =>
     ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'].map(book =>
-      translationHasBook('COP-BOHAIRIC-OT', book)
+      translationHasBook('COP-BOHAIRIC-LOCAL', book)
     )
   );
   expect(registered).toEqual([true, true, true, true, true, true]);
@@ -475,8 +475,8 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
     const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
     const result = {};
     for (const book of books) {
-      const verses = await loadTranslationChapter('COP-BOHAIRIC-OT', book, 1);
-      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-OT', book);
+      const verses = await loadTranslationChapter('COP-BOHAIRIC-LOCAL', book, 1);
+      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-LOCAL', book);
       result[book] = {
         rows: rows.length,
         chapterOneRows: verses.length,
@@ -500,4 +500,100 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
     expect(loaded[book].firstVerse.trim().length).toBeGreaterThan(0);
     expect(loaded[book].versions).toEqual(['6.0.0']);
   }
+});
+
+test('local editions load chapter and verse choices from their book files', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const cases = [
+    { id: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN' },
+    { id: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT' },
+    { id: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO' },
+    { id: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT' }
+  ];
+  for (const item of cases) {
+    await page.evaluate((value) => {
+      readerSelection.translation = value.id;
+      readerSelection.covenant = value.covenant;
+      readerSelection.section = value.section;
+      readerSelection.book = value.book;
+      readerSelection.chapter = 1;
+      readerSelection.verse = 'all';
+      normalizeReaderState();
+    }, item);
+    await page.locator('[data-reader-field="chapter"]').click();
+    await expect(page.locator('#readerPickerOptions [data-reader-option="1"]')).toBeVisible();
+    await page.locator('#readerPickerOptions [data-reader-option="1"]').click();
+    await expect(page.locator('#readerPickerOptions [data-reader-option="1"]')).toBeVisible();
+    const chapterRows = await page.evaluate(() => readerVerseNumbers());
+    expect(chapterRows.length).toBeGreaterThan(0);
+    await page.evaluate(() => closeReaderPicker());
+  }
+});
+
+test('legacy Swete and Bohairic selections migrate into their combined entries', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('rh_parallel_translations_v2', JSON.stringify([
+      'COP-BOHAIRIC-OT',
+      'COP-BOHAIRIC-LOCAL',
+      'GRC-LXX-SWETE-1907-ECC'
+    ]));
+    localStorage.setItem('rehla.readerSelection.v1', JSON.stringify({
+      translation: 'GRC-LXX-SWETE-1907-ECC',
+      covenant: 'OT',
+      section: 'الشعرية والحكمية',
+      book: 'ECC',
+      chapter: 1,
+      verse: 'all'
+    }));
+  });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('[data-view="translations"]').click();
+  await expect(page.locator('[data-translation-toggle="COP-BOHAIRIC-LOCAL"]')).toBeChecked();
+  await expect(page.locator('[data-translation-toggle="GRC-LXX-BRENTON-1851"]')).toBeChecked();
+  await expect(page.locator('[data-translation-toggle="COP-BOHAIRIC-OT"]')).toHaveCount(0);
+  await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
+  const selected = await page.evaluate(() => selectedTranslations);
+  expect(selected).toEqual(['COP-BOHAIRIC-LOCAL', 'GRC-LXX-BRENTON-1851']);
+  const savedReader = await page.evaluate(() => readerSelection.translation);
+  expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
+});
+
+test('all translation checkboxes remain selectable without an eight-item limit', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('[data-view="translations"]').click();
+  const ids = await page.locator('#translationChoices [data-translation-toggle]').evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute('data-translation-toggle'))
+  );
+  for (const id of ids) {
+    await page.locator(`#translationChoices [data-translation-toggle="${id}"]`).check();
+  }
+  for (const id of ids) {
+    await expect(page.locator(`#translationChoices [data-translation-toggle="${id}"]`)).toBeChecked();
+  }
+  const selected = await page.evaluate(() => selectedTranslations.length);
+  expect(selected).toBe(ids.length);
+});
+
+test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate checkbox', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const rows = await loadTranslationCorpus('GRC-LXX-BRENTON-1851');
+    const ecclesiastes = rows.filter(row => String(row.book_id).toLowerCase() === 'ecc');
+    return {
+      total: ecclesiastes.length,
+      editions: [...new Set(ecclesiastes.map(row => row.edition))],
+      sourceIds: [...new Set(ecclesiastes.map(row => row.translation_id))],
+      chapterOne: ecclesiastes.filter(row => Number(row.chapter) === 1).length,
+      hasGenesis: rows.some(row => String(row.book_id).toLowerCase() === 'gen')
+    };
+  });
+  expect(result.total).toBe(224);
+  expect(result.editions).toEqual(['Swete Septuagint Volume II third edition 1907']);
+  expect(result.sourceIds).toEqual(['GRC-LXX-SWETE-1907']);
+  expect(result.chapterOne).toBe(18);
+  expect(result.hasGenesis).toBe(true);
+  await page.locator('[data-view="translations"]').click();
+  await expect(page.locator('#translationChoices')).toContainText('السبعينية اليونانية');
+  await expect(page.locator('[data-translation-toggle="GRC-LXX-BRENTON-1851"]')).toHaveCount(1);
+  await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
 });
