@@ -12,6 +12,7 @@ SOURCES = {
     "EN-GNV-1599": {"edition":"Geneva Bible 1599","abbreviation":"GNV","url":"https://ebible.org/Scriptures/enggnv_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
     "EN-YLT-1898": {"edition":"Young's Literal Translation 1898","abbreviation":"YLT","url":"https://ebible.org/Scriptures/engylt_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
     "EN-BSB-2020": {"edition":"Berean Standard Bible","abbreviation":"BSB","url":"https://ebible.org/Scriptures/engbsb_usfm.zip","license":"Public Domain dedication by BSB Publishing (2023)","scope":"66 books","minimum_books":66},
+    "EN-MSB-2024": {"edition":"Majority Standard Bible (2024)","abbreviation":"MSB","url":"https://ebible.org/Scriptures/engmsb_usfm.zip","license":"Public Domain dedication by the Berean Bible Translation Committee","scope":"66 books","minimum_books":66},
     "EN-KJVD-1769": {"edition":"King James Version 1769 with Apocrypha","abbreviation":"KJVD","url":"https://ebible.org/Scriptures/eng-kjv_usfm.zip","license":"Public Domain outside the United Kingdom; UK printing/import restrictions noted by eBible.org","scope":"66 books plus Apocrypha/Deuterocanon and additional books","minimum_books":70},
     "EN-WEBBE-2025": {"edition":"World English Bible British Edition with Deuterocanon","abbreviation":"WEBBE","url":"https://ebible.org/Scriptures/eng-webbe_usfm.zip","license":"Public Domain; World English Bible is a trademark","scope":"Bible with Deuterocanon and additional books","minimum_books":73},
 }

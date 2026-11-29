@@ -519,6 +519,8 @@ test('local editions load chapter and verse choices from their book files', asyn
   await page.locator('.nav button[data-view="read"]').click();
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
@@ -618,8 +620,8 @@ test('translation editions are grouped under concise language headings on both s
   const englishGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'English' });
   await expect(englishGroup).toBeVisible();
   await englishGroup.locator('summary').click();
-  await expect(englishGroup.locator('[data-translation-toggle]')).toHaveCount(9);
-  for (const id of ['EN-WEB', 'EN-ASV-1901', 'EN-DBY-1884', 'EN-DRA-1899', 'EN-GNV-1599', 'EN-YLT-1898', 'EN-BSB-2020', 'EN-KJVD-1769', 'EN-WEBBE-2025']) {
+  await expect(englishGroup.locator('[data-translation-toggle]')).toHaveCount(10);
+  for (const id of ['EN-WEB', 'EN-ASV-1901', 'EN-DBY-1884', 'EN-DRA-1899', 'EN-GNV-1599', 'EN-YLT-1898', 'EN-BSB-2020', 'EN-MSB-2024', 'EN-KJVD-1769', 'EN-WEBBE-2025']) {
     await expect(englishGroup.locator(`[data-translation-toggle="${id}"]`)).toHaveCount(1);
   }
 
@@ -670,12 +672,13 @@ test('English editions load locally and expose only their source Deuterocanonica
 });
 
 
-test('all eight English compressed editions match their complete coverage audits', async ({ page }) => {
+test('all nine English compressed editions match their complete coverage audits', async ({ page }) => {
   test.setTimeout(180000);
   await page.goto(new URL('bible/', baseURL).toString());
   const editions = [
     { id: 'EN-ASV-1901', books: 66, chapters: 1189, verses: 31086, extra: [] },
     { id: 'EN-BSB-2020', books: 66, chapters: 1189, verses: 31086, extra: [] },
+    { id: 'EN-MSB-2024', books: 66, chapters: 1189, verses: 31098, extra: [] },
     { id: 'EN-DBY-1884', books: 66, chapters: 1189, verses: 31099, extra: [] },
     { id: 'EN-DRA-1899', books: 73, chapters: 1334, verses: 35811, extra: ['1MA','2MA','BAR','JDT','SIR','TOB','WIS'] },
     { id: 'EN-GNV-1599', books: 66, chapters: 1189, verses: 31090, extra: [] },
@@ -756,7 +759,7 @@ test('remaining English editions open representative local text in the reader', 
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="read"]').click();
   // Full-corpus audits above cover every English edition. Exercise the reader UI
-  // with the standalone WEB corpus and a large Apocrypha-bearing KJV corpus.
+  // with WEB, MSB, and a large Apocrypha-bearing KJV corpus.
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-KJVD-1769', covenant: 'OT', section: 'إضافات الطبعة', book: '2ES', chapter: 1 }
