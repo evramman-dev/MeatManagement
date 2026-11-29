@@ -139,7 +139,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   <div class="card home-study-entry"><div class="eyebrow">مكتبة ودراسة الكتاب</div><h2>مركز الدراسة</h2><p>مقدمات الأسفار، القاموس، البحث الموضوعي، الخرائط، وإحصائيات قراءتك.</p><button id="homeStudyButton" class="primary" type="button">افتح مركز الدراسة</button></div>
   <div class="card home-intro"><div class="eyebrow" style="color:#d5e3da">مساحتك مع كلمة الله</div><h2>ابدأ من هنا، وخذ خطوة واحدة اليوم</h2><p>اختَر ما يشغلك، اقرأ، اكتب، وتابع رحلتك يومًا بيوم.</p><button id="homeStartJourney" class="primary" type="button" style="background:#fff;color:var(--accent)">افتح رحلتي</button></div>
   <div class="home-grid"><div class="mini-card"><strong>رحلة 30 يومًا</strong><span id="homeJourneyStatus">لم تبدأ بعد</span><div class="progress-track"><i></i></div></div><div class="mini-card"><strong>مذكراتي</strong><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div></div>
-  <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeReadingsSummary" class="reading-summary">جاري تحميل مراجع اليوم...</div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><p id="homeReadingsStatus" class="note"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
+  <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div><div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><button id="openHomeSynaxariumButton" class="secondary" type="button" style="width:100%;margin-top:8px">فتح السنكسار</button><p id="homeReadingsStatus" class="note"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
     <h2>اختر ما يشغلك الآن</h2>
     <p>هذه النسخة تبني تجربة قصيرة حول اختيارك. النصوص الكاملة ستضاف بعد حسم حقوق الترجمة المستخدمة.</p>
     <div id="moodChoices" class="choices"></div>
@@ -200,6 +200,37 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   <h2 class="coptic-reading-heading">نص قراءات اليوم</h2>
   <div id="copticReadingTextSections"><div class="coptic-reading-loading">جاري تحميل نصوص القراءات...</div></div>
  </div>
+</section>
+
+<section id="synaxarium" class="view">
+  <div id="synaxariumContent"><div class="card"><div class="coptic-reading-loading">جاري تحميل السنكسار المحلي...</div></div></div>
+  <div class="card synax-date-controls">
+    <button id="synPrev" class="secondary" type="button">اليوم السابق</button>
+    <input id="synaxDate" type="date" aria-label="اختيار يوم السنكسار">
+    <button id="synNext" class="secondary" type="button">اليوم التالي</button>
+  </div>
+</section>
+
+<section id="agpeya" class="view">
+  <div class="card">
+    <div class="eyebrow">كتاب الصلوات القبطي</div>
+    <h2>الأجبية</h2>
+    <p class="note">السبع سواعي وصلاة الستار، والنصوص محفوظة داخل البرنامج.</p>
+    <div id="agpeyaHoursList" class="agpeya-hours-list"><div class="study-empty">جاري تحميل مكتبة الأجبية المحلية...</div></div>
+  </div>
+  <div id="agpeyaReaderScreen" class="reader-screen">
+    <div class="reader-screen-actions">
+      <button id="agpeyaPrev" class="reader-screen-button" type="button"><strong>السابق</strong><span>القسم السابق</span></button>
+      <button id="agpeyaViewButton" class="reader-screen-button" type="button"><strong>ملء الشاشة</strong><span>نمط الكتاب</span></button>
+      <button id="agpeyaNext" class="reader-screen-button" type="button"><strong>التالي</strong><span>القسم التالي</span></button>
+    </div>
+    <div class="reader-screen-status"><span id="agpeyaCurrentHourTitle">الأجبية</span> · <span id="agpeyaPageCounter">1 / 1</span></div>
+    <div class="card agpeya-reader-info"><div class="eyebrow">تذكار هذه الساعة</div><h2 id="agpeyaHourRemembrance"></h2><p id="agpeyaHourTime" class="note"></p></div>
+    <label class="agpeya-quick-label" for="agpeyaQuickSelect">انتقال سريع إلى المزامير والإنجيل والقطع</label>
+    <select id="agpeyaQuickSelect" class="agpeya-quick-select"><option value="0">اختر القسم</option></select>
+    <div id="agpeyaBookPages" class="reader-book-pages agpeya-book-pages"></div>
+    <button id="agpeyaExitFullscreen" class="reader-exit-view-button hidden" type="button">×</button>
+  </div>
 </section>
 
 <section id="search" class="view">
@@ -328,7 +359,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <button data-view="journeys" onclick="showView('journeys',this)">الرحلات</button>
 <button data-view="verses" onclick="showView('verses',this)">آياتي</button>
 <button data-view="bookmarks" onclick="showView('bookmarks',this)">علاماتي</button>
-<button data-view="me" onclick="showView('me',this)">مذكراتي</button>
+<button data-view="me" onclick="showView('me',this)">مذكراتي</button><button data-view="synaxarium" onclick="openRehlaSynaxarium()">السنكسار</button><button data-view="agpeya" onclick="openRehlaAgpeya()">الأجبية</button>
 </div></nav>
 </div>
 
