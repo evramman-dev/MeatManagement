@@ -42,7 +42,7 @@ class EnglishUsfmParserTests(unittest.TestCase):
         _, rows = parse_usfm(sample, "EN-KJVD-1769", "KJVD")
         self.assertEqual([row["verse"] for row in rows], ["1a", "1b"])
 
-    def test_has_eight_independent_english_editions(self):
+    def test_has_nine_independent_english_editions(self):
         self.assertEqual(len(SOURCES), 9)
         self.assertNotEqual(SOURCES["EN-ASV-1901"]["url"], SOURCES["EN-DRA-1899"]["url"])
         self.assertIn("Public Domain", SOURCES["EN-WEBBE-2025"]["license"])
