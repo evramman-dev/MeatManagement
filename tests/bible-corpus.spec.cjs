@@ -8,6 +8,17 @@ const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
 
 async function chooseReaderOption(page, value) {
   const option = page.locator(`#readerPickerOptions [data-reader-option="${value}"]`);
+  if (!(await option.isVisible().catch(() => false))) {
+    const language = value.startsWith('AR-') ? 'ar'
+      : value.startsWith('HE-') ? 'he'
+      : value.startsWith('GRC-') ? 'grc'
+      : value.startsWith('COP-') ? 'cop'
+      : value.startsWith('EN-') ? 'en' : null;
+    if (language) {
+      const heading = page.locator(`#readerPickerOptions [data-language-group="${language}"]`);
+      if (await heading.count()) await heading.click();
+    }
+  }
   await expect(option).toBeVisible();
   await option.click();
 }
@@ -559,7 +570,10 @@ test('all translation checkboxes remain selectable without an eight-item limit',
     nodes.map(node => node.getAttribute('data-translation-toggle'))
   );
   for (const id of ids) {
-    await page.locator(`#translationChoices [data-translation-toggle="${id}"]`).check();
+    const checkbox = page.locator(`#translationChoices [data-translation-toggle="${id}"]`);
+    const group = checkbox.locator('xpath=ancestor::details');
+    if (await group.count()) await group.evaluate(el => { el.open = true; });
+    await checkbox.check();
   }
   for (const id of ids) {
     await expect(page.locator(`#translationChoices [data-translation-toggle="${id}"]`)).toBeChecked();
