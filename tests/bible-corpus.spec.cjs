@@ -640,6 +640,20 @@ test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate c
 });
 
 
+test('selected Arabic translations show their source links without pretending to be local corpora', async ({ page }) => {
+  await page.goto('/bible/');
+  await page.locator('.nav button[data-view="translations"]').click();
+  await expect(page.locator('#translationChoices')).toContainText('المشتركة 2025');
+  const sources = page.locator('#translationChoices .translation-pending-list');
+  await expect(sources).toContainText('الترجمة اليسوعية');
+  await expect(sources).toContainText('الترجمة البولسية');
+  await expect(sources).toContainText('الترجمة العربية المبسطة');
+  await expect(sources).toContainText('النسخة الأرثوذكسية / القدس');
+  await expect(sources.locator('a')).toHaveCount(4);
+  await expect(page.locator('[data-translation-toggle="AR-GNA-2025"]')).toHaveCount(1);
+  await expect(page.locator('[data-translation-toggle="AR-JESUIT-FULL"]')).toHaveCount(0);
+});
+
 test('translation editions are grouped under concise language headings on both screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
