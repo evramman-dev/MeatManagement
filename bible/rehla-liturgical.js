@@ -26,6 +26,63 @@ async function loadAgpeyaData(){
  agpeyaData=await r.json();
  return agpeyaData;
 }
+let rehlaLocalSynaxarium=null;
+async function ensureRehlaLocalSynaxarium(){
+ if(rehlaLocalSynaxarium)return rehlaLocalSynaxarium;
+ const response=await fetch("./data/liturgical/synaxarium.ar.json",{headers:{Accept:"application/json"}});
+ if(!response.ok)throw new Error("local_synaxarium_"+response.status);
+ rehlaLocalSynaxarium=await response.json();
+ return rehlaLocalSynaxarium;
+}
+const rehlaSynaxMonthKeys=["Tout","Baba","Hator","Kiahk","Toba","Amshir","Baramhat","Baramouda","Bashans","Paona","Epep","Mesra","Nasie"];
+function rehlaSynaxCopticMonthNumber(coptic){
+ const raw=Number(coptic?.month);
+ if(Number.isFinite(raw)&&raw>=1&&raw<=13)return raw;
+ const name=String(coptic?.month||"");
+ const idx=Array.isArray(copticMonths)?copticMonths.indexOf(name):-1;
+ return idx>=0?idx+1:13;
+}
+function rehlaSynaxCopticKey(coptic){
+ const monthNumber=rehlaSynaxCopticMonthNumber(coptic);
+ return String(coptic.day)+" "+rehlaSynaxMonthKeys[monthNumber-1];
+}
+function rehlaSynaxText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
+function rehlaSynaxPreamble(coptic){
+ const monthNumber=rehlaSynaxCopticMonthNumber(coptic);
+ const month=Array.isArray(copticMonths)?(copticMonths[monthNumber-1]||coptic.month):coptic.month;
+ const ending=(monthNumber===13||Number(coptic.day)>=16)?"انقضاءه":"استقباله";
+ return "بسم الآب والابن والروح القدس الإله الواحد آمين. اليوم "+readerVerseNumberText(coptic.day)+" من شهر "+month+" المبارك، أحسن الله "+ending+"، وأعاده علينا وعليكم، ونحن في هدوء واطمئنان، مغفوري الخطايا والآثام، من قِبَل مراحم الرب، يا آبائي وإخوتي. آمين.";
+}
+async function rehlaGetLocalSynaxarium(date){
+ const data=await ensureRehlaLocalSynaxarium();
+ const coptic=copticDateFallback(date);
+ const key=rehlaSynaxCopticKey(coptic);
+ return {date,coptic,key,entries:Array.isArray(data[key])?data[key]:[]};
+}
+function synaxNamesHtml(entries){
+ return entries.length?entries.map(e=>"<span>"+esc(e.name||"تذكار")+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>";
+}
+async function renderLocalSynaxariumHome(dateKey,coptic){
+ const host=document.getElementById("homeSynaxariumNames");
+ if(!host)return;
+ try{
+  const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
+  const names=(syn.entries||[]).map(e=>e.name||"تذكار");
+  host.innerHTML="<div class='reading-heading'>التذكارات</div>"+(names.length?names.map(n=>"<span>"+esc(n)+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>");
+ }catch(e){host.innerHTML="<div class='reading-heading'>التذكارات</div><span>تعذر تحميل التذكارات المحلية.</span>"}
+}
+async function renderLocalSynaxariumInline(dateKey){
+ try{
+  const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
+  const dateLine="الموافق "+readerVerseNumberText(syn.coptic.day)+" "+(copticMonths[rehlaSynaxCopticMonthNumber(syn.coptic)-1]||"النسيء")+" "+readerVerseNumberText(syn.coptic.year)+" للشهداء";
+  const entries=syn.entries||[];
+  return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+esc(rehlaSynaxText(e.text||"")).replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
+ }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
+}
+window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
+window.rehlaSynaxPreamble=rehlaSynaxPreamble;
+window.renderLocalSynaxariumHome=renderLocalSynaxariumHome;
+window.renderLocalSynaxariumInline=renderLocalSynaxariumInline;
 function copticDisplay(c){
  const month=copticMonths?.[Number(c.month)-1]||c.month||"النسيء";
  return "الموافق "+(typeof readerVerseNumberText==="function"?readerVerseNumberText(c.day):c.day)+" "+month+" "+(typeof readerVerseNumberText==="function"?readerVerseNumberText(c.year):c.year)+" للشهداء";
