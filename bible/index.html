@@ -416,7 +416,7 @@ const translationCatalog=[
  {id:"AR-SVD-1865",name:"عربي (فانديك)",tradition:"Smith-Van Dyck",year:"1865",canon:"66 سفرًا"},
  {id:"AR-KEH-2012",name:"عربي (كتاب الحياة)",tradition:"Biblica Open New Arabic Version",year:"2012",canon:"66 سفرًا"},
  {id:"AR-DEUTERO-1877",name:"عربي الأسفار القانونية الثانية",tradition:"الترجمة اليسوعية القديمة",year:"1877",canon:"7 أسفار قانونية ثانية"},
- {id:"AR-COMPLETE-2026",name:"عربي شامل",tradition:"فانديك + اليسوعية + الإضافات العربية",year:"1865 / 1877",canon:"39 + 7 + نصوص إضافية"}
+ {id:"AR-COMPLETE-2026",name:"عربي شامل",tradition:"فانديك + اليسوعية + الإضافات العربية",year:"1865 / 1877",canon:"39 + 7 + نصوص إضافية"},
  {id:"HE-WLC-2017",name:"עברית • عبري (الأصلية)",tradition:"Westminster Leningrad Codex",year:"النص العبري",canon:"39 سفرًا من العهد القديم"},
  {id:"HE-DELITZSCH-1885",name:"עברית — דליץ׳",tradition:"Franz Delitzsch Hebrew New Testament · ملف محلي",year:"1885",canon:"27 سفرًا من العهد الجديد"},
  {id:"EN-WEB",name:"WEB",tradition:"World English Bible",year:"2020",canon:"66 سفرًا"},
@@ -760,7 +760,7 @@ const readerSections={
  ]
 };
 const readerBookNames={};readerSections.OT.concat(readerSections.NT).forEach(s=>s.books.forEach(([id,name])=>readerBookNames[id]=name));
-readerBookNames["1ES"]="عزرا الأول";readerBookNames["3MA"]="المكابيين الثالث";readerBookNames["LJE"]="رسالة إرميا";readerBookNames["MAN"]="صلاة منسى";readerBookNames["SUS"]="سوسنة";readerBookNames["BEL"]="بل والتنين";readerBookNames["DAG"]="إضافات دانيال";readerBookNames["ESG"]="إضافات أستير";readerBookNames["4MA"]="المكابيين الرابع";readerBookNames["PSA151"]="مزمور 151";readerBookNames["2ES"]="عزرا الثاني";readerBookNames["PS2"]="المزمور 151";
+readerBookNames["TOB"]="طوبيا";readerBookNames["JDT"]="يهوديت";readerBookNames["WIS"]="الحكمة";readerBookNames["SIR"]="يشوع بن سيراخ";readerBookNames["BAR"]="باروخ";readerBookNames["1MA"]="المكابيين الأول";readerBookNames["2MA"]="المكابيين الثاني";readerBookNames["1ES"]="عزرا الأول";readerBookNames["3MA"]="المكابيين الثالث";readerBookNames["LJE"]="رسالة إرميا";readerBookNames["MAN"]="صلاة منسى";readerBookNames["SUS"]="سوسنة";readerBookNames["BEL"]="بل والتنين";readerBookNames["DAG"]="إضافات دانيال";readerBookNames["ESG"]="إضافات أستير";readerBookNames["4MA"]="المكابيين الرابع";readerBookNames["PSA151"]="مزمور 151";readerBookNames["2ES"]="عزرا الثاني";readerBookNames["PS2"]="المزمور 151";
 const ENGLISH_EXTRA_BOOK_IDS={"EN-DRA-1899":["1MA","2MA","BAR","JDT","SIR","TOB","WIS"],"EN-KJVD-1769":["1ES","1MA","2ES","2MA","BAR","BEL","ESG","JDT","MAN","SIR","SUS","TOB","WIS"],"EN-WEBBE-2025":["1ES","1MA","2ES","2MA","3MA","4MA","BAR","DAG","ESG","JDT","MAN","PS2","SIR","TOB","WIS"]};
 const AR_DEUTERO_BOOK_IDS=["TOB","JDT","WIS","SIR","BAR","1MA","2MA"];
 function englishAvailableBookIds(id){return new Set([...EBIBLE_BOOK_CODES,...(ENGLISH_EXTRA_BOOK_IDS[id]||[])])}
