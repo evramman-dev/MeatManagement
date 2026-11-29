@@ -5,7 +5,7 @@ on:
     branches:
       - "feature/rehla-gna-2025-source-audit-*"
     paths:
-      - "bible/tools/audit_gna_2025_source.py"
+      - "bible/tools/audit_gna_2025_source.py"\n      - "bible/tools/test_audit_gna_2025_source.py"
       - ".github/workflows/audit-gna-2025-source.yml"
 
 permissions:
