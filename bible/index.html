@@ -638,7 +638,7 @@ async function loadCopticSynaxariumHtml(dateKey){
   if(response.ok){const data=await response.json();entries=Array.isArray(data)?data:(data.entries||data.synaxarium||[]);localStorage.setItem(cacheKey,JSON.stringify(entries))}
  }catch(e){}
  if(!Array.isArray(entries)||!entries.length)return "<section class='liturgical-reading synaxarium-in-liturgy'><h3>السنكسار</h3><p class='note'>لا يتوفر نص السنكسار لهذا اليوم في المصدر المتصل.</p></section>";
- return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3><span class='study-chip'>بعد الإبركسيس</span></div>"+entries.map((entry,index)=>"<article class='study-card'><h4>"+escapeHtml(entry.name||entry.title||("تذكار "+(index+1)))+"</h4>"+(entry.text||entry.description?"<p>"+escapeHtml(entry.text||entry.description).replace(/\\n/g,"<br>")+"</p>":"<p class='note'>لا يتوفر نص تفصيلي لهذا التذكار.</p>")+"</article>").join("")+"<p class='note'>المصدر: Coptic.io · السنكسار القبطي</p></section>";
+ return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3><span class='study-chip'>بعد الإبركسيس</span></div>"+entries.map((entry,index)=>"<article class='study-card'><h4>"+escapeHtml(entry.name||entry.title||("تذكار "+(index+1)))+"</h4>"+(entry.text||entry.description?"<p>"+escapeHtml(entry.text||entry.description).replace(/\n/g,"<br>")+"</p>":"<p class='note'>لا يتوفر نص تفصيلي لهذا التذكار.</p>")+"</article>").join("")+"<p class='note'>المصدر: Coptic.io · السنكسار القبطي</p></section>";
 }
 async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
  const host=document.getElementById("copticReadingTextSections");
