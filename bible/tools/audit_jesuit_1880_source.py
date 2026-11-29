@@ -124,10 +124,10 @@ def main():
         futures=[pool.submit(inspect_book,item) for item in books.items()]
         for future in concurrent.futures.as_completed(futures):
             try:
-            slug,meta=future.result()
-            results[slug]=meta
-        except Exception as exc:
-            results[f"FAILED_{len(results)+1}"]={"error":str(exc)}
+                slug,meta=future.result()
+                results[slug]=meta
+            except Exception as exc:
+                results[f"FAILED_{len(results)+1}"]={"error":str(exc)}
     successful_books={k:v for k,v in results.items() if "chapter_count" in v}
     failed_books={k:v for k,v in results.items() if "error" in v}
     chapter_total=sum(v["chapter_count"] for v in successful_books.values())
