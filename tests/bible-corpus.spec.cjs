@@ -741,6 +741,7 @@ test('remaining English editions open representative local text in the reader', 
   test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
   // Full-corpus audits above cover every English edition. Exercise the reader UI
   // with the standalone WEB corpus and a large Apocrypha-bearing KJV corpus.
   const cases = [
