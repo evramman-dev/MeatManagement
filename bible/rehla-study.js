@@ -185,7 +185,7 @@ function showBooks(){const p=document.getElementById('studyPanel');p.innerHTML='
 function bookDetail(id){const p=document.getElementById('bookDetail'),b=books.find(x=>x.id===id);if(!b)return;const m=meta(b),n=travelNotes[id]||[m.theme,'وحدات السفر بحسب ترتيب الإصحاحات','اقرأ السفر على مراحل، وارجع إلى بطاقة السفر أثناء القراءة.'];p.innerHTML='<div class="study-card"><span class="study-chip">'+esc(b.group)+'</span><h3>'+esc(b.name)+'</h3><p><b>الكاتب:</b> '+esc(m.author)+'</p><p><b>الفترة:</b> '+esc(m.period)+'</p><p><b>الغرض:</b> '+esc(m.purpose)+'</p><p><b>الموضوع:</b> '+esc(m.theme)+'</p><p><b>تقسيم إرشادي:</b> '+esc(n[1])+'</p><div class="study-meta"><div><b>'+m.chapters+'</b><br>إصحاح</div><div><b>'+esc(b.testament)+'</b><br>النطاق</div></div><div class="study-card" style="margin-top:10px"><h3>ملاحظة دراسية</h3><p>'+esc(n[2])+'</p></div><button id="startBook" class="primary">ابدأ القراءة</button></div>';document.getElementById('startBook').onclick=()=>openBook(id,1)}
 function showDict(){
  const p=document.getElementById('studyPanel');
- p.innerHTML='<div class="card"><div class="eyebrow">معاجم وفهارس</div><h2>قاموس رِحلة</h2><p class="note">تعريفات مختصرة مع شواهد كتابية ومداخل من معجم اللغة الأصلية عند توافرها محليًا.</p><div class="study-search"><input id="dictQ" type="search" placeholder="ابحث عن كلمة أو مفهوم"><button id="dictGo" class="primary">بحث</button></div><div id="dictRows" class="study-list" style="margin-top:12px"></div></div>';
+ p.innerHTML='<div class="card"><div class="eyebrow">معاجم وفهارس</div><h2>قاموس رِحلة</h2><p class="note">تعريفات مختصرة مع شواهد كتابية. المدخل العبري أو اليوناني يوضح لفظًا مرتبطًا بموضع الشاهد، ولا يعني أن كل مواضع المفهوم تستخدم اللفظ نفسه.</p><div class="study-search"><input id="dictQ" type="search" placeholder="ابحث عن كلمة أو مفهوم"><button id="dictGo" class="primary">بحث</button></div><div id="dictRows" class="study-list" style="margin-top:12px"></div></div>';
  const originalLinks={
   'نعمة':[{id:'G5485',ref:'أف 2:8'}],
   'إيمان':[{id:'G4102',ref:'عب 11:1'}],
@@ -194,9 +194,9 @@ function showDict(){
   'إنجيل':[{id:'G2098',ref:'مر 1:1'}],
   'تلميذ':[{id:'G3101',ref:'لو 9:23'}],
   'روح القدس':[{id:'G4151',ref:'أع 2:1'}],
-  'خلاص':[{id:'G4991',ref:'يو 3:16'}],
+  'خلاص':[{id:'G4991',ref:'يو 4:22'}],
   'بر':[{id:'G1343',ref:'مت 5:6'}],
-  'خطية':[{id:'G0266',ref:'رو 3:23'}],
+  'خطية':[{id:'G0266',ref:'رو 5:12'}],
   'كنيسة':[{id:'G1577',ref:'أع 2:42'}],
   'حكمة':[{id:'G4678',ref:'يع 1:5'}],
   'رجاء':[{id:'G1680',ref:'رو 15:13'}],
