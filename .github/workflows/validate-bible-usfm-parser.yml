@@ -1,0 +1,29 @@
+name: Validate Bible USFM source parser
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - bible/tools/prepare_ebible_usfm.py
+      - bible/tools/test_prepare_ebible_usfm.py
+      - .github/workflows/validate-bible-usfm-parser.yml
+  push:
+    branches: [main]
+    paths:
+      - bible/tools/prepare_ebible_usfm.py
+      - bible/tools/test_prepare_ebible_usfm.py
+      - .github/workflows/validate-bible-usfm-parser.yml
+
+permissions:
+  contents: read
+
+jobs:
+  parser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run USFM parser unit tests
+        run: python -m unittest discover -s bible/tools -p "test_*.py" -v
