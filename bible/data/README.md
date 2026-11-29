@@ -2,6 +2,16 @@
 
 Each translation is stored as an independent gzip-compressed JSONL file. Records retain translation_id, edition, book_id, chapter, verse, and text.
 
+## AR-DEUTERO-1877 — الترجمة اليسوعية القديمة 1877
+
+Source snapshot: `https://github.com/menoskar42-boop/Ads/blob/591605bc1a8e695dec46a75d5cae9b243c52ddc1/.migration-backup/mybible/data/deutero/sttakla-1877.json`
+
+The snapshot identifies the text as the old Jesuit Arabic translation (1877) via St-Takla. Local files: `ar-deutero-1877/{TOB,JDT,WIS,SIR,BAR,1MA,2MA}.jsonl`.
+
+Coverage: 7 books, 137 chapters, 4,370 verse records. Exact comparison against the pinned source snapshot passed for every chapter, verse label, and text: zero missing, extra, or mismatched records. Sirach chapter 29 preserves the source's verse-number gap; no missing verse numbers were invented. See `ar-deutero-1877_audit.json`.
+
+The application exposes this as a separate Arabic translation layer and does not fill missing books in Van Dyck or New Arabic Version with Jesuit text.
+
 ## AR-SVD-1865 — Smith-Van Dyck 1865
 Source: https://ebible.org/arb-vd/
 License status: Public Domain.
