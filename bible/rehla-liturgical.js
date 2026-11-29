@@ -154,10 +154,11 @@ function renderAgpeyaHome(){
  host.querySelectorAll("[data-agpeya-hour]").forEach(b=>b.onclick=()=>openAgpeyaHourView(b.dataset.agpeyaHour));
 }
 function openAgpeyaHourView(id){
+ const list=document.getElementById("agpeyaHoursList"),reader=document.getElementById("agpeyaReaderScreen");if(list)list.classList.add("hidden");if(reader)reader.classList.remove("hidden");
  const btn=document.querySelector('.nav button[data-view="agpeya"]');window.showView("agpeya",btn);
  ensureData().then(()=>{renderAgpeyaHome();openAgpeyaHour(id)}).catch(()=>{const h=document.getElementById("agpeyaHoursList");if(h)h.innerHTML="<p class='note'>تعذر تحميل مكتبة الأجبية المحلية.</p>"});
 }
-function openAgpeya(){window.showView("agpeya",document.querySelector('.nav button[data-view="agpeya"]'));ensureData().then(renderAgpeyaHome)}
+function openAgpeya(){window.showView("agpeya",document.querySelector('.nav button[data-view="agpeya"]'));const list=document.getElementById("agpeyaHoursList"),reader=document.getElementById("agpeyaReaderScreen");if(list)list.classList.remove("hidden");if(reader)reader.classList.add("hidden");ensureData().then(renderAgpeyaHome)}
 function bind(){
  document.getElementById("synPrev")?.addEventListener("click",()=>moveSynax(-1));
  document.getElementById("synNext")?.addEventListener("click",()=>moveSynax(1));
@@ -166,6 +167,7 @@ function bind(){
  document.getElementById("agpeyaNext")?.addEventListener("click",()=>goAgpeya(1));
  document.getElementById("agpeyaQuickSelect")?.addEventListener("change",e=>{agpeyaState.index=Number(e.target.value)||0;updateAgpeyaPage()});
  document.getElementById("agpeyaViewButton")?.addEventListener("click",toggleAgpeyaFullscreen);
+ document.getElementById("agpeyaBackToHours")?.addEventListener("click",()=>openAgpeya());
  document.getElementById("agpeyaExitFullscreen")?.addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setAgpeyaFullscreen(false)});
  const page=document.getElementById("agpeyaBookPages");
  if(page){page.addEventListener("touchstart",e=>{agpeyaState.touchX=e.touches[0]?.clientX||0},{passive:true});page.addEventListener("touchend",e=>{const x=e.changedTouches[0]?.clientX||0,d=x-agpeyaState.touchX;if(Math.abs(d)>45)goAgpeya(d<0?1:-1)},{passive:true})}
