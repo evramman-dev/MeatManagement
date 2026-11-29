@@ -704,8 +704,42 @@ test('all eight English compressed editions match their complete coverage audits
   }
 });
 
+test('seven Arabic Deuterocanonical books load their complete local reader corpora', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const expected = {
+    TOB: { chapters: 14, verses: 297 },
+    JDT: { chapters: 16, verses: 346 },
+    WIS: { chapters: 19, verses: 439 },
+    SIR: { chapters: 51, verses: 1588 },
+    BAR: { chapters: 6, verses: 213 },
+    '1MA': { chapters: 16, verses: 929 },
+    '2MA': { chapters: 15, verses: 558 }
+  };
+  const actual = await page.evaluate(async expectedBooks => {
+    const result = {};
+    for (const [book, counts] of Object.entries(expectedBooks)) {
+      const rows = await loadLocalBookCorpus('AR-DEUTERO-1877', book);
+      const chapters = new Set(rows.map(row => Number(row.chapter)));
+      result[book] = {
+        chapters: chapters.size,
+        verses: rows.length,
+        firstVerse: rows.find(row => Number(row.chapter) === 1 && Number(row.verse) === 1)?.text || '',
+        registered: translationHasBook('AR-DEUTERO-1877', book)
+      };
+    }
+    return result;
+  }, expected);
+  for (const [book, counts] of Object.entries(expected)) {
+    expect(actual[book].chapters, book + ' chapter count').toBe(counts.chapters);
+    expect(actual[book].verses, book + ' verse count').toBe(counts.verses);
+    expect(actual[book].firstVerse, book + ' first verse').not.toBe('');
+    expect(actual[book].registered, book + ' reader registration').toBe(true);
+  }
+});
+
 test('remaining English editions open their own local text in the reader', async ({ page }) => {
-  test.setTimeout(180000);
+  // Seven full editions are opened through the UI; allow the complete local corpus loads to finish.
+  test.setTimeout(360000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   const cases = [
