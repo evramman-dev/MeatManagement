@@ -605,3 +605,40 @@ test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate c
   await expect(page.locator('[data-translation-toggle="GRC-LXX-BRENTON-1851"]')).toHaveCount(1);
   await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
 });
+
+
+test('English editions load locally and expose only their source Deuterocanonical coverage', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  await openReaderChapter(page, {
+    translation: 'EN-ASV-1901',
+    covenant: 'OT',
+    section: 'الشريعة',
+    book: 'GEN',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toContainText('In the beginning');
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
+
+  await openReaderChapter(page, {
+    translation: 'EN-DRA-1899',
+    covenant: 'OT',
+    section: 'التاريخية',
+    book: 'TOB',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
+
+  await openReaderChapter(page, {
+    translation: 'EN-WEBBE-2025',
+    covenant: 'OT',
+    section: 'إضافات الطبعة',
+    book: '1ES',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
+});
