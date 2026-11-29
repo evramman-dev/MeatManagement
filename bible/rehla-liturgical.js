@@ -178,37 +178,100 @@ function closeAgpeyaReader(){
 }
 async function toggleAgpeyaFullscreen(){
  const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;
- const active=shell.classList.toggle("agpeya-fullscreen");
+ const active=!shell.classList.contains("agpeya-fullscreen");
+ shell.classList.toggle("agpeya-fullscreen",active);
  try{
   if(active&&!document.fullscreenElement&&shell.requestFullscreen)await shell.requestFullscreen();
   if(!active&&document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
  }catch(e){}
+ if(active)document.body.classList.add("agpeya-reader-active");else document.body.classList.remove("agpeya-reader-active");
+}
+function applyAgpeyaReaderDisplay(){
+ const shell=document.querySelector(".agpeya-reader-shell");
+ const pages=Array.from(document.querySelectorAll("#agpeyaPageFlip .reader-book-page"));
+ const lineMap={normal:2.2,wide:2.65,extra:3.05};
+ const wordMap={normal:"0px",wide:"3px",extra:"6px"};
+ const sizeMap={normal:"20px",large:"23px",xl:"26px"};
+ const font=typeof readerSelection!=="undefined"?readerSelection.font:"naskh";
+ const display=typeof readerDisplay!=="undefined"?readerDisplay:{lineSpacing:"normal",wordSpacing:"normal",fontSize:"normal",paper:"cream"};
+ if(shell){
+  shell.className="agpeya-reader-shell reader-page reader-font-"+font+" paper-"+(display.paper||"cream");
+  shell.style.setProperty("--reader-line",lineMap[display.lineSpacing]||2.2);
+  shell.style.setProperty("--reader-word",wordMap[display.wordSpacing]||"0px");
+  shell.style.setProperty("--reader-size",sizeMap[display.fontSize]||"20px");
+ }
+ pages.forEach(p=>{
+  p.classList.remove("paper-cream","paper-white","paper-old","paper-ivory");
+  p.classList.add("paper-"+(display.paper||"cream"),"reader-font-"+font);
+  p.style.setProperty("--reader-line",lineMap[display.lineSpacing]||2.2);
+  p.style.setProperty("--reader-word",wordMap[display.wordSpacing]||"0px");
+  p.style.setProperty("--reader-size",sizeMap[display.fontSize]||"20px");
+ });
+}
+function agpeyaSetPage(index){
+ if(!agpeyaPages.length)return;
+ agpeyaPageIndex=Math.max(0,Math.min(Number(index)||0,agpeyaPages.length-1));
+ const root=document.getElementById("agpeyaPageFlip");
+ Array.from(root?.children||[]).forEach((p,i)=>{
+  p.classList.toggle("is-current",i===agpeyaPageIndex);
+  p.classList.toggle("is-hidden",i!==agpeyaPageIndex);
+  p.style.visibility=i===agpeyaPageIndex?"visible":"hidden";
+  p.style.zIndex=i===agpeyaPageIndex?"3":"1";
+ });
+ const q=document.getElementById("agpeyaQuickJump");
+ if(q)q.value=String(agpeyaPageIndex);
+ const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
+ if(prev)prev.disabled=agpeyaPageIndex<=0;
+ if(next)next.disabled=agpeyaPageIndex>=agpeyaPages.length-1;
+}
+function agpeyaInitSwipe(root){
+ let startX=0,startY=0;
+ root.addEventListener("touchstart",e=>{
+  if(!e.touches?.length)return;
+  startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+ },{passive:true});
+ root.addEventListener("touchend",e=>{
+  if(!e.changedTouches?.length)return;
+  const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy))return;
+  if(dx<0)agpeyaSetPage(agpeyaPageIndex+1);
+  else agpeyaSetPage(agpeyaPageIndex-1);
+ },{passive:true});
 }
 async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
  document.getElementById("agpeyaHours")?.classList.add("hidden");
  host.classList.remove("hidden");
- host.innerHTML="<div class='agpeya-reader-shell'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>ملء الشاشة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
+ host.innerHTML="<div class='agpeya-reader-shell reader-page reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>ملء الشاشة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
  try{await loadAgpeyaData()}catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";return}
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
  let sections=resolveHourSections(hourId,watch);
  const pageHtmls=[];
- for(let i=0;i<sections.length;i++){const section=sections[i];let groupName="";if(hourId==="midnight"){const match=String(section.id||"").match(/^midnight-(1|2|3)-/);groupName=match?hour.groups?.["midnight-"+match[1]]?.name||"":""}else if(watch)groupName=hour.groups?.["midnight-"+watch]?.name||"";pageHtmls.push(await sectionPageHtml(section,i,sections.length,hour.name,groupName));}
+ for(let i=0;i<sections.length;i++){
+  const section=sections[i];
+  let groupName="";
+  if(hourId==="midnight"){
+   const match=String(section.id||"").match(/^midnight-(1|2|3)-/);
+   groupName=match?hour.groups?.["midnight-"+match[1]]?.name||"":"";
+  }else if(watch)groupName=hour.groups?.["midnight-"+watch]?.name||"";
+  pageHtmls.push(await sectionPageHtml(section,i,sections.length,hour.name,groupName));
+ }
  const root=document.getElementById("agpeyaPageFlip");
  agpeyaPages=pageHtmls;
  root.innerHTML=pageHtmls.join("");
- const pages=Array.from(root.children);
- agpeyaPageIndex=0;
- if(window.St?.PageFlip&&pages.length){
-  agpeyaFlip=new St.PageFlip(root,{width:Math.max(280,root.clientWidth||window.innerWidth||360),height:Math.max(450,root.clientHeight||window.innerHeight||640),size:"stretch",minWidth:240,maxWidth:4096,minHeight:360,maxHeight:4096,usePortrait:true,autoSize:false,startPage:0,drawShadow:true,maxShadowOpacity:.58,flippingTime:560,showCover:false,mobileScrollSupport:false,swipeDistance:16,clickEventForward:true,useMouseEvents:true,showPageCorners:false,disableFlipByClick:true});
-  agpeyaFlip.on("flip",e=>{agpeyaPageIndex=Number(e.data)||0;const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex)});
-  agpeyaFlip.loadFromHTML(pages);agpeyaFlip.update();
- }
+ applyAgpeyaReaderDisplay();
+ agpeyaSetPage(0);
+ agpeyaInitSwipe(root);
  const q=document.getElementById("agpeyaQuickJump");
- if(q){q.innerHTML=sections.map((s,i)=>"<option value='"+i+"'>"+esc(sectionLabel(s))+"</option>").join("");q.onchange=()=>{agpeyaPageIndex=Number(q.value)||0;agpeyaFlip?.turnToPage(agpeyaPageIndex)}}
- document.getElementById("agpeyaPrev").onclick=()=>{if(agpeyaFlip)agpeyaFlip.flipPrev("bottom")};
- document.getElementById("agpeyaNext").onclick=()=>{if(agpeyaFlip)agpeyaFlip.flipNext("bottom")};
+ if(q){
+  q.innerHTML=sections.map((s,i)=>"<option value='"+i+"'>"+esc(sectionLabel(s))+"</option>").join("");
+  q.value="0";
+  q.addEventListener("change",()=>agpeyaSetPage(q.value));
+  q.addEventListener("input",()=>agpeyaSetPage(q.value));
+ }
+ document.getElementById("agpeyaPrev").onclick=()=>agpeyaSetPage(agpeyaPageIndex-1);
+ document.getElementById("agpeyaNext").onclick=()=>agpeyaSetPage(agpeyaPageIndex+1);
  document.getElementById("agpeyaFullBtn").onclick=toggleAgpeyaFullscreen;
  document.getElementById("agpeyaCloseBtn").onclick=closeAgpeyaReader;
 }
