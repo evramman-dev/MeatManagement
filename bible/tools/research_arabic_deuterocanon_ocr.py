@@ -9,6 +9,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import time
 import urllib.request
 from pathlib import Path
 
@@ -18,11 +19,36 @@ DJVU_TEXT_URL = f"https://archive.org/download/{IDENTIFIER}/{IDENTIFIER}_djvu.tx
 REVIEW_PAGES = [1, 2, 3, 4, 5, 10, 20, 50, 100, 150, 200, 250, 268]
 
 
-def download(url: str, path: Path) -> bool:
+def download(url: str, path: Path, max_bytes: int = 60 * 1024 * 1024) -> bool:
+    """Download in bounded chunks and report progress instead of hanging silently."""
     request = urllib.request.Request(url, headers={"User-Agent": "RehlaBibleResearch/1.0"})
+    started = time.monotonic()
+    received = 0
     try:
-        with urllib.request.urlopen(request, timeout=90) as response, path.open("wb") as output:
-            shutil.copyfileobj(response, output)
+        with urllib.request.urlopen(request, timeout=30) as response, path.open("wb") as output:
+            expected = response.headers.get("Content-Length")
+            expected_bytes = int(expected) if expected and expected.isdigit() else None
+            if expected_bytes and expected_bytes > max_bytes:
+                raise RuntimeError(f"Source exceeds size limit: {expected_bytes} bytes")
+            print(
+                f"Downloading {url} (expected {expected_bytes or 'unknown'} bytes)",
+                flush=True,
+            )
+            while True:
+                chunk = response.read(256 * 1024)
+                if not chunk:
+                    break
+                received += len(chunk)
+                if received > max_bytes:
+                    raise RuntimeError(f"Download exceeded size limit: {max_bytes} bytes")
+                output.write(chunk)
+                if received % (1024 * 1024) < len(chunk):
+                    print(
+                        f"Download progress: {received:,} bytes in {time.monotonic() - started:.1f}s",
+                        flush=True,
+                    )
+        elapsed = time.monotonic() - started
+        print(f"Download complete: {received:,} bytes in {elapsed:.1f}s", flush=True)
         return path.exists() and path.stat().st_size > 1000
     except Exception as exc:
         print(f"Optional download unavailable: {url}: {exc}", flush=True)
