@@ -93,11 +93,12 @@ def main():
     if len(books)!=66:raise RuntimeError(f"Expected the visible 66-book reader, found {len(books)}")
     def inspect_book(item):
         slug,meta=item
-        html=fetch(urljoin(BASE,f"{slug}/1"))
+        chapter_url=urljoin(BASE,f"{slug}/1")
+        html=fetch(chapter_url)
         page=parse_page(html)
         chapters=set()
         for href,_ in page.links:
-            path=urlparse(urljoin(BASE,href)).path
+            path=urlparse(urljoin(chapter_url,href)).path
             match=CHAPTER_LINK.match(path)
             if match and match.group(1)==slug:chapters.add(int(match.group(2)))
         verses=sorted(set(page.items))
@@ -110,6 +111,8 @@ def main():
         for future in concurrent.futures.as_completed(futures):
             slug,meta=future.result();results[slug]=meta
     chapter_total=sum(v["chapter_count"] for v in results.values())
+    if chapter_total < 1000:
+        raise RuntimeError(f"Chapter link audit incomplete: only {chapter_total} chapters discovered")
     report={
         "translation_id":"AR-JESUIT-1880",
         "title":"Revised Catholic · الترجمة الكاثوليكية المجددة",
