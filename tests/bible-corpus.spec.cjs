@@ -752,6 +752,6 @@ test('remaining English editions open representative local text in the reader', 
     const verse = page.locator('#chapterContent .reader-verse-text').first();
     await expect(verse).toBeVisible();
     await expect(verse).toHaveAttribute('lang', 'en');
-    await expect(verse).not.toHaveText(/^\\s*$/);
+    await expect(verse).not.toHaveText(/^\s*$/);
   }
 });
