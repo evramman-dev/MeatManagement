@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate importer syntax
+        run: python -m py_compile bible/tools/audit_jesuit_1880_source.py bible/tools/import_jesuit_1880.py
       - name: Import and validate the 66-book corpus
         run: python bible/tools/import_jesuit_1880.py --data-dir bible/data/ar-jesuit-1880
       - name: Commit the validated local corpus
