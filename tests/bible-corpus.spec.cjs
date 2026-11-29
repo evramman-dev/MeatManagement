@@ -455,7 +455,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   const parallelFirstVerse = page.locator('#parallelTranslations .parallel-verse-card').first();
   await expect(parallelFirstVerse).toContainText('عربي (فانديك)');
-  await expect(parallelFirstVerse).toContainText('English (Standard • WEB)');
+  await expect(parallelFirstVerse).toContainText('World English Bible');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
@@ -561,6 +561,19 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   expect(copticCoverage).toEqual({ count: 36, unique: 36, oldTestament: true, newTestament: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
+});
+
+test('English translation editions are grouped under one English language choice', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('[data-view="translations"]').click();
+  const english = page.locator('#translationChoices .translation-language-group').filter({ has: page.locator('summary') }).filter({ hasText: 'English' });
+  await expect(english).toContainText('World English Bible');
+  await expect(english).toContainText('KJV (King James Version 1769)');
+  await expect(english).toContainText('ASV (American Standard Version 1901)');
+  await expect(english).toContainText('YLT (Young’s Literal Translation 1898)');
+  await expect(english).toContainText('Darby (1884)');
+  const ids = await english.locator('[data-translation-toggle]').evaluateAll(nodes => nodes.map(node => node.dataset.translationToggle));
+  expect(ids).toEqual(['EN-WEB', 'EN-KJV-1769', 'EN-ASV-1901', 'EN-YLT-1898', 'EN-DBY-1884']);
 });
 
 test('all translation checkboxes remain selectable without an eight-item limit', async ({ page }) => {
