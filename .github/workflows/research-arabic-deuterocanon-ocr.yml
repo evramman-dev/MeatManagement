@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: rehla-arabic-deuterocanon-ocr
+  cancel-in-progress: true
+
 jobs:
   ocr-research:
     runs-on: ubuntu-24.04
