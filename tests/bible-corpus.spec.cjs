@@ -215,6 +215,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     section: 'التاريخية'
   });
   await expect(page.locator('#readerPickerOptions [data-reader-option="TOB"]')).toHaveCount(0);
+  await page.locator('#readerPickerClose').click();
+  await expect(page.locator('#readerPickerModal')).toBeHidden();
 
   await page.locator('.nav button[data-view="search"]').click();
   // Search the original local USX source after runtime parsing, not an external Bible API.
