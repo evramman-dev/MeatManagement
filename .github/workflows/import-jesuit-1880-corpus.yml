@@ -1,0 +1,43 @@
+name: Import Jesuit Arabic 1880 public-domain corpus
+
+on:
+  push:
+    branches:
+      - "feature/rehla-jesuit-1880-corpus-*"
+    paths:
+      - "bible/tools/import_jesuit_1880.py"
+      - ".github/workflows/import-jesuit-1880-corpus.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rehla-jesuit-1880-corpus-import
+  cancel-in-progress: true
+
+jobs:
+  import-corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import and validate the 66-book corpus
+        run: python bible/tools/import_jesuit_1880.py --data-dir bible/data/ar-jesuit-1880
+      - name: Commit the validated local corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/ar-jesuit-1880
+          git diff --cached --quiet && exit 0
+          git commit -m "Bible: add public-domain Jesuit Arabic 1880 corpus"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Upload corpus audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: jesuit-1880-corpus-audit
+          path: bible/data/ar-jesuit-1880/source-audit.json
+          if-no-files-found: error
+          retention-days: 14
