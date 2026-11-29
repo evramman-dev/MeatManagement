@@ -780,7 +780,7 @@ async function openReaderPicker(field){
   if(field==="chapter"||field==="verse")await ensureReaderCorpus();
   const options=readerOptionsFor(field),current=currentReaderFieldValue(field);
   searchWrap.classList.toggle("hidden",options.length<=12);
-  const translationGroupOpen={ar:true,he:true,grc:true,cop:true,en:true};
+  const translationGroupOpen={ar:true,he:false,grc:false,cop:false,en:false};
   const paint=query=>{
    const q=String(query||"").trim().toLowerCase();
    const filtered=options.filter(o=>!q||o.label.toLowerCase().includes(q)||String(o.sub||"").toLowerCase().includes(q)||(o.group&&translationLanguageMeta(o.group).title.toLowerCase().includes(q)));
