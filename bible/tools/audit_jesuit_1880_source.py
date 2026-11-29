@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Metadata-only audit of the public-domain Jesuit Arabic Bible linked by DBS."""
+from __future__ import annotations
+import argparse, concurrent.futures, json, re, time
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+BASE = "https://arabchurch.com/ArabicBible/jab/"
+HOME = BASE
+DBS_RECORD = "https://arc.dbs.org/data/scripture/ARBRCV/index.html"
+BOOK_LINK = re.compile(r"^/ArabicBible/jab/([^/]+)/1/?$")
+CHAPTER_LINK = re.compile(r"^/ArabicBible/jab/([^/]+)/(\d+)/?$")
+VERSE_LINE = re.compile(r"^\s*(\d+)\s*\.\s*(.+)$")
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links=[]
+        self.items=[]
+        self._li_depth=0
+        self._li_text=[]
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag.lower()=="a" and attrs.get("href"):
+            self.links.append((attrs["href"], ""))
+        if tag.lower()=="li":
+            if self._li_depth==0:self._li_text=[]
+            self._li_depth+=1
+    def handle_data(self, data):
+        if self.links and self.links[-1][1]=="":
+            self.links[-1]=(self.links[-1][0],data.strip())
+        if self._li_depth:self._li_text.append(data)
+    def handle_endtag(self, tag):
+        if tag.lower()=="li" and self._li_depth:
+            self._li_depth-=1
+            if self._li_depth==0:
+                text=" ".join(" ".join(self._li_text).split())
+                match=VERSE_LINE.match(text)
+                if match and match.group(2).strip():
+                    self.items.append(int(match.group(1)))
+                self._li_text=[]
+
+def fetch(url: str) -> str:
+    request=Request(url,headers={"User-Agent":"RehlaBibleSourceAudit/1.0 (+non-commercial personal Bible reader)","Accept":"text/html"})
+    with urlopen(request,timeout=35) as response:
+        if response.status!=200:raise RuntimeError(f"HTTP {response.status}: {url}")
+        body=response.read()
+    time.sleep(0.12)
+    return body.decode("utf-8","replace")
+
+def parse_page(html: str) -> PageParser:
+    parser=PageParser();parser.feed(html);return parser
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--output",type=Path,required=True)
+    args=ap.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
+    home_html=fetch(HOME)
+    home=parse_page(home_html)
+    books={}
+    for href,label in home.links:
+        path=urlparse(urljoin(HOME,href)).path
+        match=BOOK_LINK.match(path)
+        if match:
+            slug=match.group(1)
+            books.setdefault(slug,{"slug":slug,"name":label or slug})
+    if not books:raise RuntimeError("No book links found on Jesuit Bible home page")
+    if len(books)!=66:raise RuntimeError(f"Expected the visible 66-book reader, found {len(books)}")
+    def inspect_book(item):
+        slug,meta=item
+        html=fetch(urljoin(BASE,f"{slug}/1"))
+        page=parse_page(html)
+        chapters=set()
+        for href,_ in page.links:
+            path=urlparse(urljoin(BASE,href)).path
+            match=CHAPTER_LINK.match(path)
+            if match and match.group(1)==slug:chapters.add(int(match.group(2)))
+        verses=sorted(set(page.items))
+        if not chapters:chapters={1}
+        if not verses:raise RuntimeError(f"No verse items found for {slug} chapter 1")
+        return slug,{"name":meta["name"],"chapter_count":len(chapters),"first_chapter_verse_count":len(verses),"chapter_ids":sorted(chapters)}
+    results={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        futures=[pool.submit(inspect_book,item) for item in books.items()]
+        for future in concurrent.futures.as_completed(futures):
+            slug,meta=future.result();results[slug]=meta
+    chapter_total=sum(v["chapter_count"] for v in results.values())
+    report={
+        "translation_id":"AR-JESUIT-1880",
+        "title":"Revised Catholic · الترجمة الكاثوليكية المجددة",
+        "translation":"Jesuit Catholic Arabic Bible completed at Beirut in 1880; edited by Augustin Rodet with Ibrahim al-Yaziji; revision listed as 1988",
+        "publisher_source":"Arab Church reader linked from Digital Bible Society",
+        "dbs_record":DBS_RECORD,
+        "reader_source":HOME,
+        "copyright_status":"Public Domain (DBS record)",
+        "visible_book_count":len(results),
+        "chapter_count":chapter_total,
+        "books":dict(sorted(results.items())),
+        "deuterocanonical_status":"The linked Arab Church reader visibly exposes 66 books only; do not assume the Deuterocanonical books are present in this digital reader.",
+        "status":"METADATA_AUDIT_ONLY_NO_SCRIPTURE_TEXT_EXPORTED",
+    }
+    out=args.output/"jesuit-1880-source-audit.json"
+    out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({k:report[k] for k in ("translation_id","visible_book_count","chapter_count","deuterocanonical_status","status")},ensure_ascii=False))
+
+if __name__=="__main__":main()
