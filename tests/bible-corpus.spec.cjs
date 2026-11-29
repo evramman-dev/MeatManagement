@@ -524,6 +524,9 @@ test('local editions load chapter and verse choices from their book files', asyn
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
   for (const item of cases) {
+    // Opening a chapter may return the app to its home view; re-enter the reader
+    // before opening the next translation.
+    await page.locator('.nav button[data-view="read"]').click();
     await openReaderChapter(page, item);
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
     await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
@@ -704,18 +707,59 @@ test('all eight English compressed editions match their complete coverage audits
   }
 });
 
-test('remaining English editions open their own local text in the reader', async ({ page }) => {
+test('seven Arabic Deuterocanonical books load their complete local reader corpora', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const expected = {
+    TOB: { chapters: 14, verses: 297 },
+    JDT: { chapters: 16, verses: 346 },
+    WIS: { chapters: 19, verses: 439 },
+    SIR: { chapters: 51, verses: 1588 },
+    BAR: { chapters: 6, verses: 213 },
+    '1MA': { chapters: 16, verses: 929 },
+    '2MA': { chapters: 15, verses: 558 }
+  };
+  const actual = await page.evaluate(async expectedBooks => {
+    const result = {};
+    for (const [book, counts] of Object.entries(expectedBooks)) {
+      const rows = await loadLocalBookCorpus('AR-DEUTERO-1877', book);
+      const chapters = new Set(rows.map(row => Number(row.chapter)));
+      result[book] = {
+        chapters: chapters.size,
+        verses: rows.length,
+        firstVerse: rows.find(row => Number(row.chapter) === 1 && Number(row.verse) === 1)?.text || '',
+        registered: translationHasBook('AR-DEUTERO-1877', book)
+      };
+    }
+    return result;
+  }, expected);
+  for (const [book, counts] of Object.entries(expected)) {
+    expect(actual[book].chapters, book + ' chapter count').toBe(counts.chapters);
+    expect(actual[book].verses, book + ' verse count').toBe(counts.verses);
+    expect(actual[book].firstVerse, book + ' first verse').not.toBe('');
+    expect(actual[book].registered, book + ' reader registration').toBe(true);
+  }
+  await page.locator('.nav button[data-view="read"]').click();
+  await openReaderChapter(page, {
+    translation: 'AR-DEUTERO-1877',
+    covenant: 'OT',
+    section: 'إضافات عربية قانونية',
+    book: 'TOB',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).not.toHaveText(/^\s*$/);
+});
+
+test('remaining English editions open representative local text in the reader', async ({ page }) => {
   test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+  // Full-corpus audits above cover every English edition. Exercise the reader UI
+  // with the standalone WEB corpus and a large Apocrypha-bearing KJV corpus.
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
-    { translation: 'EN-DBY-1884', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
-    { translation: 'EN-GNV-1599', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
-    { translation: 'EN-YLT-1898', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
-    { translation: 'EN-BSB-2020', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
-    { translation: 'EN-KJVD-1769', covenant: 'OT', section: 'إضافات الطبعة', book: '2ES', chapter: 1 },
-    { translation: 'EN-WEBBE-2025', covenant: 'OT', section: 'إضافات الطبعة', book: '4MA', chapter: 18 }
+    { translation: 'EN-KJVD-1769', covenant: 'OT', section: 'إضافات الطبعة', book: '2ES', chapter: 1 }
   ];
   for (const item of cases) {
     await openReaderChapter(page, item);
