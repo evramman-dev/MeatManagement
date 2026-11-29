@@ -99,18 +99,16 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 #standaloneSynaxContent .synaxarium-entry h3{font-size:18px;color:var(--accent);margin:0 0 10px;text-align:right}
 .synaxarium-in-liturgy .synaxarium-entry p,
 #standaloneSynaxContent .synaxarium-entry p{
- font-family:"Noto Naskh Arabic","Amiri",serif;
- font-size:18px;
- line-height:2.15;
+ font-size:var(--reader-size,20px);
+ line-height:var(--reader-line,2.2);
  word-spacing:normal;
  margin:0;
  text-align:justify;
 }
 .synaxarium-in-liturgy .reading-preamble,
 #standaloneSynaxContent .synaxarium-preamble{
- font-family:"Noto Naskh Arabic","Amiri",serif;
- font-size:18px;
- line-height:2.15;
+ font-size:var(--reader-size,20px);
+ line-height:var(--reader-line,2.2);
  text-align:justify;
  margin:12px 0 16px;
 }
@@ -120,15 +118,17 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .agpeya-reader-shell{
  position:relative;
  width:100%;
- height:min(72dvh,680px);
- min-height:500px;
+ height:min(76dvh,720px);
+ min-height:520px;
  margin-top:10px;
  display:flex;
  flex-direction:column;
- gap:8px;
+ gap:10px;
  overflow:hidden;
 }
 .agpeya-reader-toolbar{
+ position:relative;
+ z-index:20;
  display:grid;
  grid-template-columns:minmax(0,1fr) auto auto;
  gap:7px;
@@ -138,11 +138,12 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .agpeya-reader-toolbar select{
  min-width:0;
  width:100%;
- padding:10px;
- border:1px solid var(--line);
+ padding:10px 12px;
+ border:1px solid #d8d0c2;
  border-radius:12px;
- background:#fff;
+ background:#fffdf8;
  color:var(--ink);
+ font:inherit;
 }
 .agpeya-reader-pageflip{
  position:relative;
@@ -150,64 +151,66 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
  min-height:0;
  width:100%;
  overflow:hidden;
- background:#fffdf7;
- border:1px solid var(--line);
- border-radius:18px;
+ background:#fffdf8;
+ border:1px solid #e2dacc;
+ box-shadow:0 2px 14px #263b3508;
 }
 .agpeya-reader-pageflip .reader-book-page{
- position:absolute;
- inset:0;
- display:block;
+ box-sizing:border-box;
+ width:100%;
+ height:100%;
+ min-height:100%;
  overflow:auto;
- padding:22px 20px 30px;
- background:#fffdf7;
+ padding:28px 22px 50px;
+ background:#fffdf8;
  color:var(--ink);
+ font-family:"Amiri","Noto Naskh Arabic",serif;
 }
-.agpeya-reader-pageflip .reader-book-page:not(:first-child){display:none}
-.agpeya-reader-pageflip .reader-book-page.is-current{display:block}
 .agpeya-reader-pageflip .reader-running-head{
  display:flex;
  justify-content:space-between;
  gap:8px;
  color:var(--muted);
  font-size:10px;
- margin-bottom:14px;
+ margin-bottom:16px;
 }
 .agpeya-reader-pageflip .lit-page-title{
- font-family:"Noto Naskh Arabic","Amiri",serif;
- font-size:20px;
- line-height:1.8;
+ font-size:var(--reader-size,20px);
+ line-height:1.5;
  color:var(--accent);
  text-align:center;
- margin:0 0 12px;
+ margin:0 0 22px;
 }
 .agpeya-reader-pageflip .lit-page-subtitle,
 .agpeya-reader-pageflip .lit-page-rubric{
- font-family:"Noto Naskh Arabic","Amiri",serif;
  font-size:14px;
  line-height:2.1;
  color:var(--muted);
  text-align:center;
- margin:8px 0 14px;
+ margin:8px 0 16px;
 }
 .agpeya-reader-pageflip .lit-page-text,
 .agpeya-reader-pageflip .lit-page-verse{
- font-family:"Noto Naskh Arabic","Amiri",serif;
- font-size:18px;
- line-height:2.15;
- word-spacing:normal;
+ font-size:var(--reader-size,20px);
+ line-height:var(--reader-line,2.2);
+ word-spacing:var(--reader-word,0px);
  text-align:justify;
- margin:0 0 10px;
+ margin:0 0 12px;
 }
 .agpeya-reader-pageflip .lit-page-verse b{
  color:#8a6b35;
- font-size:12px;
+ font-size:.7em;
  margin-inline-end:5px;
 }
+.agpeya-reader-pageflip .reader-book-page.paper-old{background:#f1e4c9}
+.agpeya-reader-pageflip .reader-book-page.paper-white{background:#fff}
+.agpeya-reader-pageflip .reader-book-page.paper-ivory{background:#f7f1df}
 .agpeya-reader-controls{
+ position:relative;
+ z-index:20;
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:8px;
+ gap:10px;
  flex:none;
 }
 .agpeya-reader-shell.agpeya-fullscreen{
@@ -218,27 +221,30 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
  height:100dvh;
  min-height:100dvh;
  margin:0;
- padding:12px 12px max(12px,env(safe-area-inset-bottom));
- background:#f7f1df;
+ padding:0;
+ background:#fffdf8;
  box-sizing:border-box;
+}
+.agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-toolbar{
+ padding:8px 10px 0;
 }
 .agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip{
  border:0;
- border-radius:0;
- height:auto;
+ box-shadow:none;
 }
 .agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip .reader-book-page{
- padding:70px 20px 45px;
+ height:100dvh;
+ min-height:100dvh;
+ padding:28px 22px 50px;
 }
 @media(max-width:520px){
- .agpeya-reader-shell{height:calc(100dvh - 220px);min-height:430px}
+ .agpeya-reader-shell{height:calc(100dvh - 200px);min-height:460px}
  .agpeya-reader-toolbar{grid-template-columns:1fr 1fr}
  .agpeya-reader-toolbar select{grid-column:1/-1}
- .agpeya-reader-pageflip .reader-book-page{padding:20px 16px 28px}
- .agpeya-reader-shell.agpeya-fullscreen{padding:8px 8px max(8px,env(safe-area-inset-bottom))}
- .agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip .reader-book-page{padding:60px 16px 38px}
+ .agpeya-reader-pageflip .reader-book-page{padding:28px 16px 44px}
+ .agpeya-reader-shell.agpeya-fullscreen{padding:0}
+ .agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip .reader-book-page{padding:62px 16px 42px}
 }
-
 
 .reader-font-naskh,.reader-font-naskh .verse-text,.reader-font-naskh .reader-verse-text,.reader-font-naskh .reader-paragraph{font-family:"Noto Naskh Arabic","Amiri",serif;font-weight:500}\n.reader-font-amiri,.reader-font-amiri .verse-text,.reader-font-amiri .reader-verse-text,.reader-font-amiri .reader-paragraph{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:400}\n.reader-font-scheherazade,.reader-font-scheherazade .verse-text,.reader-font-scheherazade .reader-verse-text,.reader-font-scheherazade .reader-paragraph{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-weight:500}\n.reader-font-markazi,.reader-font-markazi .verse-text,.reader-font-markazi .reader-verse-text,.reader-font-markazi .reader-paragraph{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500}\n.reader-font-lateef,.reader-font-lateef .verse-text,.reader-font-lateef .reader-verse-text,.reader-font-lateef .reader-paragraph{font-family:"Lateef","Noto Naskh Arabic",serif;font-weight:500}
 .reader-font-ruqaa,.reader-font-ruqaa .verse-text,.reader-font-ruqaa .reader-verse-text,.reader-font-ruqaa .reader-paragraph{font-family:"Aref Ruqaa","Amiri",serif;font-weight:400}
@@ -289,7 +295,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v39 · السنكسار والأجبية محليًا</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v40 · القراءات والأجبية</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -355,7 +361,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   <div class="reading-source"><strong id="copticReadingsStatus">جاري تحميل مراجع اليوم...</strong></div>
   <h2 class="coptic-reading-heading">قراءات اليوم</h2>
   <div id="copticReadingRows"><div class="coptic-reading-loading">جاري تجهيز شواهد القراءات...</div></div>
-  <div class="reading-source"><span>المراجع تأتي من Coptic.IO، والنصوص تُقرأ من Corpus المحلي.</span></div>
+  
   <h2 class="coptic-reading-heading">نص قراءات اليوم</h2>
   <div id="copticReadingTextSections"><div class="coptic-reading-loading">جاري تحميل نصوص القراءات...</div></div>
  </div>
@@ -718,8 +724,19 @@ function getReadingReferences(readings){
 function readingRowsHtml(readings){
  const refs=getReadingReferences(readings);
  return readingGroups.map(group=>{
-  const items=refs.filter(x=>x.group===group.title);
-  if(!items.length)return "";  return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+
+  let items=refs.filter(x=>x.group===group.title);
+  if(group.title==="القداس الإلهي"){
+   const synax="<button class='coptic-reference-link' type='button' data-reading-target='lit-Synaxarium'><strong>السنكسار:</strong> التذكارات المحلية لهذا اليوم</button>";
+   const ordered=[];
+   items.forEach(x=>{
+    if(x.key==="LPsalm")ordered.push(synax);
+    ordered.push("<button class='coptic-reference-link' type='button' data-reading-target='lit-"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(x.text)+"</button>");
+   });
+   if(!items.some(x=>x.key==="LPsalm"))ordered.push(synax);
+   return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+ordered.join("")+"</div>";
+  }
+  if(!items.length)return "";
+  return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+
    items.map(x=>"<button class='coptic-reference-link' type='button' data-reading-target='lit-"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(x.text)+"</button>").join("")+
    "</div>";
  }).join("")||"<p class='note'>لا توجد مراجع متاحة لهذا اليوم.</p>";
@@ -821,7 +838,11 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
  const host=document.getElementById("copticReadingTextSections");
  const refs=getReadingReferences(readings);
  const ordered=[];
- readingGroups.forEach(group=>group.keys.forEach(([key,label])=>{const item=refs.find(x=>x.key===key);if(item)ordered.push({group:group.title,...item})}));
+ readingGroups.forEach(group=>group.keys.forEach(([key,label])=>{
+  const item=refs.find(x=>x.key===key);
+  if(item)ordered.push({group:group.title,...item});
+  else if(group.title==="القداس الإلهي"&&key==="Synaxarium")ordered.push({group:group.title,key,label,raw:"",text:""});
+ }));
  if(!ordered.length){host.innerHTML="<p class='note'>لا توجد نصوص قراءات متاحة.</p>";return}
  host.innerHTML="<div class='coptic-reading-loading'>جاري تحميل نصوص القراءات...</div>";
  const edition=readerSelection.translation,editionInfo=translationCatalog.find(t=>t.id===edition);
@@ -839,8 +860,11 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
   const groupPreamble=hasGospel?"<div class='reading-preamble reading-preamble-top'>"+escapeHtml(copticReadingIntro(gospelItem?.key,gospelPart))+"</div>":"";
   if(group.title==="عشية"||group.title==="باكر")sections.push(groupPreamble);
   for(const item of groupItems){
-   if(group.title==="القداس الإلهي"&&item.key==="LPsalm"){
+   if(group.title==="القداس الإلهي"&&item.key==="Synaxarium"){
     if(window.renderLocalSynaxariumInline)sections.push(await window.renderLocalSynaxariumInline(dateKey));
+    continue;
+   }
+   if(group.title==="القداس الإلهي"&&item.key==="LPsalm"){
     sections.push("<div class='coptic-reading-group-heading'>"+escapeHtml(groupTitle)+"</div>");
     if(groupPreamble)sections.push(groupPreamble);
    }
@@ -2174,6 +2198,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=1"></script>
+<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=2"></script>
 </body>
 </html>
