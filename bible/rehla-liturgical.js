@@ -13,7 +13,7 @@ const HOURS=[
  {id:"vespers",name:"الغروب",time:"6:00 مساءً",memory:"تذكار إنزال المسيح من على الصليب ودفنه"},
  {id:"compline",name:"النوم",time:"9:00 مساءً",memory:"تذكار الموت والرجاء في القيامة"},
  {id:"midnight",name:"نصف الليل",time:"12:00 منتصف الليل",memory:"تذكار السهر والاستعداد للمجيء الثاني"},
- {id:"veil",name:"الستار",time:"خدمة خاصة",memory:"صلاة الستار"}
+ {id:"veil",name:"الستائر",time:"خدمة خاصة",memory:"صلاة الستار"}
 ];
 const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
 const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
@@ -119,13 +119,7 @@ function closeAgpeyaReader(){
  const host=document.getElementById("agpeyaReaderHost");if(host)host.classList.add("hidden");
  document.getElementById("agpeyaHours")?.classList.remove("hidden");
 }
-function toggleAgpeyaFullscreen(){
- const shell=document.querySelector(".agpeya-reader-shell");
- if(!shell)return;
- if(!document.fullscreenElement){if(shell.requestFullscreen){shell.requestFullscreen().catch(()=>shell.classList.add("agpeya-fullscreen"))}else shell.classList.add("agpeya-fullscreen")}
- else document.exitFullscreen?.();
- shell.classList.toggle("agpeya-fullscreen",!document.fullscreenElement);
-}
+function toggleAgpeyaFullscreen(){const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;shell.classList.toggle("agpeya-fullscreen");}
 async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
  document.getElementById("agpeyaHours")?.classList.add("hidden");
@@ -136,7 +130,7 @@ async function openAgpeyaHour(hourId,watch){
  if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
  let sections=resolveHourSections(hourId,watch);
  const pageHtmls=[];
- for(let i=0;i<sections.length;i++)pageHtmls.push(await sectionPageHtml(sections[i],i,sections.length,hour.name,watch?hour.groups?.["midnight-"+watch]?.name:""));
+ for(let i=0;i<sections.length;i++){const section=sections[i];let groupName="";if(hourId==="midnight"){const match=String(section.id||"").match(/^midnight-(1|2|3)-/);groupName=match?hour.groups?.["midnight-"+match[1]]?.name||"":""}else if(watch)groupName=hour.groups?.["midnight-"+watch]?.name||"";pageHtmls.push(await sectionPageHtml(section,i,sections.length,hour.name,groupName));}
  const root=document.getElementById("agpeyaPageFlip");
  agpeyaPages=pageHtmls;
  root.innerHTML=pageHtmls.join("");
@@ -159,7 +153,7 @@ function renderAgpeyaHome(){
  closeAgpeyaReader();
  grid.classList.remove("hidden");
  grid.innerHTML=HOURS.map(h=>"<button class='agpeya-hour-card' type='button' data-agpeya-hour='"+h.id+"'><h3>"+h.name+"</h3><div class='agpeya-hour-time'>"+h.time+"</div><div class='agpeya-hour-memory'>"+h.memory+"</div></button>").join("");
- grid.querySelectorAll("[data-agpeya-hour]").forEach(b=>b.onclick=async()=>{const id=b.dataset.agpeyaHour;if(id==="midnight"){await openAgpeyaHour(id,"1")}else await openAgpeyaHour(id)});
+ grid.querySelectorAll("[data-agpeya-hour]").forEach(b=>b.onclick=async()=>{const id=b.dataset.agpeyaHour;if(id==="midnight"){await openAgpeyaHour(id)}else await openAgpeyaHour(id)});
  loadAgpeyaData().catch(()=>{});
 }
 window.renderAgpeyaHome=renderAgpeyaHome;
