@@ -50,6 +50,7 @@ function renderStandaloneSynaxarium(){
  })();
 }
 window.renderStandaloneSynaxarium=renderStandaloneSynaxarium;
+function litText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
 function contentToHtml(value){
  if(value==null)return "";
  if(Array.isArray(value))return value.map(contentToHtml).join("");
