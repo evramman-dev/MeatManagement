@@ -442,7 +442,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
 
   // Multilingual comparison groups each available translation under the same verse number.
   await page.locator('[data-view="translations"]').click();
-  await expect(page.locator('#translationChoices')).toContainText('World English Bible');
+  await expect(page.locator('#translationChoices')).toContainText('WEB');
   await expect(page.locator('#translationChoices')).toContainText('דליץ');
   await page.locator('[data-translation-toggle="EN-WEB"]').check();
   await page.locator('[data-translation-toggle="HE-DELITZSCH-1885"]').check();
@@ -611,6 +611,7 @@ test('English editions load locally and expose only their source Deuterocanonica
   test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
 
   await openReaderChapter(page, {
     translation: 'EN-ASV-1901',
