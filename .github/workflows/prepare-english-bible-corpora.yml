@@ -1,0 +1,111 @@
+name: Prepare and publish English Bible translations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - bible/index.html
+      - bible/tools/prepare_ebible_usfm.py
+      - bible/tools/test_prepare_ebible_usfm.py
+      - .github/workflows/prepare-english-bible-corpora.yml
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Test USFM parser
+        run: python -m unittest discover -s bible/tools -p "test_*.py"
+
+      - name: Download and parse English source editions
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/english-bible-corpus
+          for translation in EN-KJV-1769 EN-ASV-1901 EN-YLT-1898 EN-DBY-1884; do
+            python bible/tools/prepare_ebible_usfm.py \
+              --translation "$translation" \
+              --output-dir /tmp/english-bible-corpus
+          done
+
+      - name: Validate and compress complete corpora
+        run: |
+          python - <<'PY'
+          import gzip
+          import json
+          from pathlib import Path
+
+          source = Path("/tmp/english-bible-corpus")
+          target = Path("bible/data")
+          expected_books = 66
+          stems = {
+              "EN-KJV-1769": "en-kjv-1769",
+              "EN-ASV-1901": "en-asv-1901",
+              "EN-YLT-1898": "en-ylt-1898",
+              "EN-DBY-1884": "en-dby-1884",
+          }
+          target.mkdir(parents=True, exist_ok=True)
+          for translation_id, stem in stems.items():
+              jsonl = source / f"{translation_id.lower()}.jsonl"
+              audit_path = source / f"{translation_id.lower()}_audit.json"
+              audit = json.loads(audit_path.read_text(encoding="utf-8"))
+              rows = [json.loads(line) for line in jsonl.read_text(encoding="utf-8").splitlines()]
+              keys = [(r["book_id"], r["chapter"], r["verse"]) for r in rows]
+              assert len(rows) == audit["record_count"], f"{translation_id}: record count mismatch"
+              assert len(rows) == len(set(keys)), f"{translation_id}: duplicate verse key"
+              assert audit["book_count"] == expected_books, f"{translation_id}: expected 66 books"
+              assert not audit["books_missing_from_66_book_source"], f"{translation_id}: missing books"
+              assert all(str(r["text"]).strip() for r in rows), f"{translation_id}: empty verse text"
+              assert all(r["chapter"] > 0 and str(r["verse"]).strip() for r in rows), f"{translation_id}: invalid reference"
+              with jsonl.open("rb") as src, (target / f"{stem}.jsonl.gz").open("wb") as raw:
+                  with gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as dst:
+                      dst.write(src.read())
+              audit["status"] = "PUBLISHED_AFTER_66_BOOK_CORPUS_QA"
+              audit["application_asset"] = f"{stem}.jsonl.gz"
+              (target / f"{stem}_audit.json").write_text(
+                  json.dumps(audit, ensure_ascii=False, indent=2) + "\\n",
+                  encoding="utf-8"
+              )
+              print(translation_id, "validated", len(rows), "verses across 66 books")
+          PY
+
+      - name: Record English source and license attribution
+        run: |
+          cat > bible/data/ENGLISH_TRANSLATIONS.md <<'EOF'
+          # English Bible editions
+
+          The app stores each translation separately. The source USFM is converted to verse-level JSONL and gzip without merging editions. USFM formatting markers, footnotes, and cross-reference notes are omitted; verse wording is retained.
+
+          | App ID | Edition | Source | License |
+          |---|---|---|---|
+          | EN-KJV-1769 | King James Version, standardized 1769 text | https://ebible.org/eng-kjv2006/ | Public domain outside the United Kingdom; UK printing rights are reserved |
+          | EN-ASV-1901 | American Standard Version 1901 | https://ebible.org/eng-asv/ | Public Domain |
+          | EN-YLT-1898 | Young's Literal Translation | https://ebible.org/engylt/ | Public Domain |
+          | EN-DBY-1884 | Darby Translation | https://ebible.org/engDBY/ | Public Domain |
+          | EN-WEB | World English Bible 2020 | https://ebible.org/eng-web/ | Public Domain |
+
+          The four imported source archives are available from the corresponding eBible.org USFM downloads. Their SHA-256 values and book/chapter/verse counts are retained in the adjacent audit JSON files.
+          EOF
+
+      - name: Commit verified English translation assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/en-kjv-1769.jsonl.gz bible/data/en-kjv-1769_audit.json \
+            bible/data/en-asv-1901.jsonl.gz bible/data/en-asv-1901_audit.json \
+            bible/data/en-ylt-1898.jsonl.gz bible/data/en-ylt-1898_audit.json \
+            bible/data/en-dby-1884.jsonl.gz bible/data/en-dby-1884_audit.json \
+            bible/data/ENGLISH_TRANSLATIONS.md
+          git commit -m "Bible: publish verified English translation editions"
+          git push origin HEAD:main
