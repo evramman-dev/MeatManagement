@@ -26,6 +26,8 @@ def local(tag: str) -> str:
 def audit_archive(archive_path: Path, extract_dir: Path | None = None) -> dict:
     books = {}
     file_hashes = {}
+    internal_titles = set()
+    copyright_notices = set()
     if extract_dir:
         extract_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive_path) as archive:
@@ -40,12 +42,19 @@ def audit_archive(archive_path: Path, extract_dir: Path | None = None) -> dict:
             file_hashes[file_name] = hashlib.sha256(raw_bytes).hexdigest()
             root = ET.fromstring(raw_bytes)
             book_code = None
+            book_title = ""
+            copyrights = []
             chapter = None
             chapter_verses = defaultdict(set)
             for node in root.iter():
                 tag = local(node.tag)
                 if tag == "book":
                     book_code = node.attrib.get("code") or book_code
+                    book_title = " ".join("".join(node.itertext()).split())
+                elif tag == "para" and node.attrib.get("style") == "rem":
+                    notice = " ".join("".join(node.itertext()).split())
+                    if "©" in notice or "Copyright" in notice:
+                        copyrights.append(notice)
                 elif tag == "chapter":
                     raw = node.attrib.get("number", "")
                     try:
@@ -62,8 +71,12 @@ def audit_archive(archive_path: Path, extract_dir: Path | None = None) -> dict:
                 raise RuntimeError(f"Duplicate USX book code: {book_code}")
             if extract_dir:
                 (extract_dir / file_name).write_bytes(raw_bytes)
+            internal_titles.add(book_title)
+            copyright_notices.update(copyrights)
             books[book_code] = {
                 "source_file": file_name,
+                "internal_title": book_title,
+                "copyright_notices": copyrights,
                 "chapter_count": len(chapter_verses),
                 "verse_marker_count": sum(len(v) for v in chapter_verses.values()),
                 "chapters": {str(k): len(v) for k, v in sorted(chapter_verses.items())},
@@ -79,6 +92,8 @@ def audit_archive(archive_path: Path, extract_dir: Path | None = None) -> dict:
         "usx_file_count": len(file_hashes),
         "book_count": len(books),
         "book_ids": sorted(books),
+        "internal_titles": sorted(internal_titles),
+        "copyright_notices": sorted(copyright_notices),
         "books": books,
         "file_sha256": dict(sorted(file_hashes.items())),
         "chapter_marker_count": sum(v["chapter_count"] for v in books.values()),
