@@ -209,6 +209,13 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
   await expect(page.locator('#chapterContent')).toContainText('خلَقَ اللهُ');
 
+  await page.locator('.nav button[data-view="search"]').click();
+  await page.locator('#bibleSearchTranslation').selectOption('AR-GNA-2025');
+  await page.locator('#bibleSearchInput').fill('السماوات');
+  await page.locator('#bibleSearchButton').click();
+  await expect(page.locator('#bibleSearchStatus')).toContainText('عُثر على');
+  await expect(page.locator('#bibleSearchResults')).toContainText('السماوات');
+
   await openReaderBookOptions(page, {
     translation: 'AR-GNA-2025',
     covenant: 'OT',
