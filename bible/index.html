@@ -28,8 +28,9 @@ p{line-height:1.8}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .search{display:flex;gap:8px}.search input{flex:1;border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px;outline:none}
 .result{padding:13px 0;border-bottom:1px solid var(--line)}.result:last-child{border-bottom:0}.journey-progress{height:9px;background:#e4e9e4;border-radius:20px;overflow:hidden;margin:12px 0}.journey-progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}.journey-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}.journey-meta div{background:#f5f3ed;border-radius:14px;padding:11px}.journey-meta strong{display:block;font-size:13px}.journey-meta small{color:var(--muted)}.day-block{padding:13px 0;border-bottom:1px solid var(--line)}.day-block:last-child{border-bottom:0}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fffdf9;border-top:1px solid var(--line);z-index:5}
-.nav-inner{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr)}
-.nav button{background:transparent;padding:11px 4px;color:var(--muted);font-size:12px}.nav button.active{color:var(--accent);font-weight:700}
+.nav-inner{max-width:620px;margin:auto;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav button{background:transparent;padding:11px 7px;color:var(--muted);font-size:12px;flex:0 0 78px;white-space:nowrap}.nav button.active{color:var(--accent);font-weight:700}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff;resize:vertical}input[type=text]{width:100%;border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff;outline:none}.verse-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}.verse-actions button{font-size:12px;padding:10px 6px}.verse-card{position:relative;padding:14px 0;border-bottom:1px solid var(--line)}.verse-card:last-child{border-bottom:0}.verse-text{white-space:pre-wrap;line-height:1.9}.reader-verse{position:relative;padding:12px 8px 14px;margin:3px 0;border-radius:10px}.reader-verse + .reader-verse{margin-top:4px}.reader-verse-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.reader-verse-actions button{border:1px solid var(--line);background:#fffdf9;color:var(--accent);border-radius:10px;padding:6px 9px;font-size:11px;line-height:1.4}.reader-verse-actions button:active{background:#f1eee6}.reader-bookmark-on{font-weight:700}.reader-highlight-palette{display:flex;gap:6px;align-items:center;margin-top:7px}.reader-highlight-color{width:24px;height:24px;min-width:24px;padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important}.reader-highlight-color.yellow{background:#f4dc5c}.reader-highlight-color.green{background:#7db882}.reader-highlight-color.blue{background:#6f9bc4}.reader-highlight-color.burgundy{background:#8a4a55}.reader-verse-number{display:inline;color:#557b98;font-size:.72em;font-weight:700;vertical-align:baseline;min-width:0;height:auto;margin-inline-end:.42em;margin-inline-start:0;border:0;background:transparent;border-radius:0;line-height:1}.reader-verse-text{position:relative}.reader-verse-text.reader-highlight-yellow,.reader-verse-text.reader-highlight-green,.reader-verse-text.reader-highlight-blue,.reader-verse-text.reader-highlight-burgundy{animation:readerMarkerIn .28s ease-out}@keyframes readerMarkerIn{from{filter:brightness(1.22);transform:translateY(1px)}to{filter:none;transform:none}}.reader-verse-text{display:inline;line-height:2.05;max-width:100%;overflow-wrap:anywhere}.reader-chapter-title{font-size:20px;font-weight:800;color:var(--accent);margin:18px 4px 12px;text-align:center}.reader-paragraph-title{font-size:16px;font-weight:800;color:var(--accent);margin:18px 4px 8px;padding:0 2px}.reader-paragraph{padding:0 8px 12px;margin:0;line-height:2.18;text-align:justify;text-justify:inter-word;text-indent:1.25em;cursor:pointer}.reader-verse-unit{display:inline;cursor:pointer;border-radius:5px;padding:1px 0}.reader-verse-unit:focus{outline:2px solid #b8c8c0;outline-offset:2px}.reader-verse-unit:active{background:#f1eee6}.reading-chapter-label{font-size:13px;font-weight:800;color:var(--muted);margin:16px 0 5px;padding-top:5px;border-top:1px solid var(--line)}.reader-paragraph-block{margin:0 0 18px}.reader-paragraph-title{margin:0 8px 7px;font-size:14px;font-weight:700}.reader-paragraph:last-child{border-bottom:0}.reader-paragraph:active{background:#f4f0e7}.reader-paragraph .reader-verse-number{margin-inline-end:.42em}.reader-paragraph .reader-verse-number{vertical-align:top;margin-top:2px}.reader-highlight-yellow{background:linear-gradient(176deg,transparent 20%,rgba(244,220,92,.46) 23%,rgba(244,220,92,.66) 76%,transparent 81%);box-decoration-break:clone;-webkit-box-decoration-break:clone}.reader-highlight-green{background:linear-gradient(176deg,transparent 20%,rgba(125,184,130,.38) 23%,rgba(125,184,130,.58) 76%,transparent 81%);box-decoration-break:clone;-webkit-box-decoration-break:clone}.reader-highlight-blue{background:linear-gradient(176deg,transparent 20%,rgba(116,173,215,.36) 23%,rgba(116,173,215,.54) 76%,transparent 81%);box-decoration-break:clone;-webkit-box-decoration-break:clone}.reader-highlight-burgundy{background:linear-gradient(176deg,transparent 20%,rgba(142,67,84,.23) 23%,rgba(142,67,84,.39) 76%,transparent 81%);box-decoration-break:clone;-webkit-box-decoration-break:clone}.reader-verse-actions.reader-verse-actions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;font-size:11px;color:var(--muted)}.reader-bookmark-on{color:#173c2c!important;border-color:#6c8f80!important;background:#edf4f0!important}.reader-highlight-palette{display:flex;gap:6px;margin-top:7px}.reader-highlight-color{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}.reader-highlight-color.yellow{background:#ead45b}.reader-highlight-color.green{background:#8dbf91}.reader-highlight-color.blue{background:#8ab8d9}.reader-highlight-color.burgundy{background:#9a5968}.bookmark-empty{padding:18px 0;text-align:center;color:var(--muted)}.filter-active{background:var(--accent);color:#fff}
 .note{font-size:12px;color:var(--muted)}.reading-date-compact{font-size:13px;color:var(--ink);font-weight:700;margin:6px 0}.reading-summary{font-size:12px;color:var(--muted);line-height:1.8}.reading-top{display:flex;gap:13px;align-items:center;background:#24332e;color:#fff;border-radius:20px;padding:16px;margin:14px 0}.reading-top .eyebrow{color:#c8d9d2}.reading-top h2{margin:4px 0;color:#fff}.reading-date-main{font-size:14px;font-weight:700}.reading-date-sub{font-size:12px;color:#b8cac2;margin-top:5px}.reading-date-icon{width:45px;height:45px;border-radius:15px;background:#35464b;display:flex;align-items:center;justify-content:center;color:#d9b777;font-size:20px;flex:none}.reading-season{background:#e6eee9;color:#52665f;border-radius:13px;padding:9px 12px;margin:10px 0;font-size:12px}.reading-heading{font-weight:700;margin-top:18px}.reading-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;margin:10px 0}.reading-icon{width:44px;height:44px;border-radius:15px;background:#e6eee9;color:#31584b;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}.reading-body{flex:1}.reading-title{font-weight:700;margin-bottom:4px}.reading-ref{display:block;width:100%;text-align:right;background:transparent;color:#31584b;padding:3px 0;font-size:12px}.reading-source{margin-top:12px;background:#f2e8df;border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:5px;color:#6e6257;font-size:11px;line-height:1.8}.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
 .hidden{display:none!important}
@@ -205,33 +206,31 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 </section>
 
 <section id="synaxarium" class="view">
-  <div id="synaxariumContent"><div class="card"><div class="coptic-reading-loading">جاري تحميل السنكسار المحلي...</div></div></div>
-  <div class="card synax-date-controls">
-    <button id="synPrev" class="secondary" type="button">اليوم السابق</button>
-    <input id="synaxDate" type="date" aria-label="اختيار يوم السنكسار">
-    <button id="synNext" class="secondary" type="button">اليوم التالي</button>
+  <div class="card coptic-reading-page">
+    <div class="reading-top" style="margin-top:14px"><div class="reading-date-icon">✦</div><div>
+      <div class="eyebrow">السنكسار القبطي</div>
+      <h2 style="font-size:30px;margin:2px 0">السنكسار القبطي</h2>
+      <div id="standaloneSynaxDate" class="reading-date-main">جاري تحميل التاريخ...</div>
+      <div id="standaloneSynaxDateSub" class="reading-date-sub"></div>
+    </div></div>
+    <div class="liturgical-day-picker">
+      <button id="synaxPrevDay" class="secondary" type="button">اليوم السابق</button>
+      <input id="synaxDateInput" type="date" aria-label="اختيار يوم السنكسار">
+      <button id="synaxNextDay" class="secondary" type="button">اليوم التالي</button>
+    </div>
+    <div id="standaloneSynaxContent"><div class="coptic-reading-loading">جاري تحميل السنكسار المحلي...</div></div>
   </div>
 </section>
 
 <section id="agpeya" class="view">
-  <div class="card">
-    <div class="eyebrow">كتاب الصلوات القبطي</div>
-    <h2>الأجبية</h2>
-    <p class="note">السبع سواعي وصلاة الستار، والنصوص محفوظة داخل البرنامج.</p>
-    <div id="agpeyaHoursList" class="agpeya-hours-list"><div class="study-empty">جاري تحميل مكتبة الأجبية المحلية...</div></div>
-  </div>
-  <div id="agpeyaReaderScreen" class="reader-screen hidden"><button id="agpeyaBackToHours" class="secondary" type="button" style="width:100%;margin-bottom:8px">العودة إلى السواعي</button>
-    <div class="reader-screen-actions">
-      <button id="agpeyaPrev" class="reader-screen-button" type="button"><strong>السابق</strong><span>القسم السابق</span></button>
-      <button id="agpeyaViewButton" class="reader-screen-button" type="button"><strong>ملء الشاشة</strong><span>نمط الكتاب</span></button>
-      <button id="agpeyaNext" class="reader-screen-button" type="button"><strong>التالي</strong><span>القسم التالي</span></button>
-    </div>
-    <div class="reader-screen-status"><span id="agpeyaCurrentHourTitle">الأجبية</span> · <span id="agpeyaPageCounter">1 / 1</span></div>
-    <div class="card agpeya-reader-info"><div class="eyebrow">تذكار هذه الساعة</div><h2 id="agpeyaHourRemembrance"></h2><p id="agpeyaHourTime" class="note"></p></div>
-    <label class="agpeya-quick-label" for="agpeyaQuickSelect">انتقال سريع إلى المزامير والإنجيل والقطع</label>
-    <select id="agpeyaQuickSelect" class="agpeya-quick-select"><option value="0">اختر القسم</option></select>
-    <div id="agpeyaBookPages" class="reader-book-pages agpeya-book-pages"></div>
-    <button id="agpeyaExitFullscreen" class="reader-exit-view-button hidden" type="button">×</button>
+  <div class="card coptic-reading-page">
+    <div class="reading-top" style="margin-top:14px"><div class="reading-date-icon">✦</div><div>
+      <div class="eyebrow">صلوات السواعي</div>
+      <h2 style="font-size:30px;margin:2px 0">الأجبية</h2>
+      <div class="reading-date-sub">صلوات السواعي القبطية الأرثوذكسية</div>
+    </div></div>
+    <div id="agpeyaHours" class="agpeya-hours-grid"></div>
+    <div id="agpeyaReaderHost" class="hidden"></div>
   </div>
 </section>
 
@@ -354,14 +353,14 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <div id="verseActionModal" class="reader-modal hidden" aria-hidden="true"><div class="reader-sheet verse-action-sheet"><div class="reader-sheet-head"><h2 id="verseActionTitle">الآية</h2><button id="verseActionClose" class="reader-close" type="button" aria-label="إغلاق">×</button></div><div id="verseActionText" class="verse-action-text"></div><div id="verseActionMeta" class="reading-meta"></div><div id="verseActionButtons" class="reader-actions"></div><div id="verseStudyPanel" class="verse-study-panel hidden" aria-live="polite"></div><div class="verse-share-title">مشاركة الآية</div><div id="verseShareButtons" class="reader-actions"><button id="verseCopyButton" class="secondary" type="button">نسخ</button><button id="verseShareWhatsApp" class="secondary" type="button">واتساب</button><button id="verseShareFacebook" class="secondary" type="button">فيسبوك</button><button id="verseShareMessenger" class="secondary" type="button">ماسنجر</button></div><div id="verseCopyStatus" class="note" style="text-align:center;min-height:18px;margin-top:5px"></div><div id="verseActionPalette" class="reader-highlight-palette verse-action-palette hidden"><button class="reader-highlight-color yellow" title="أصفر" data-modal-highlight="yellow"></button><button class="reader-highlight-color green" title="أخضر" data-modal-highlight="green"></button><button class="reader-highlight-color blue" title="أزرق" data-modal-highlight="blue"></button><button class="reader-highlight-color burgundy" title="نبيتي" data-modal-highlight="burgundy"></button></div><button id="verseActionCancelHighlight" class="secondary hidden" type="button" style="width:100%;margin-top:8px">إلغاء التلوين</button><button id="verseActionDone" class="primary" type="button">موافق</button></div></div>
 <nav class="nav"><div class="nav-inner">
 <button data-view="home" class="active" onclick="showView('home',this)">اليوم</button>
-<button data-view="copticReadings" onclick="showView('copticReadings',this);loadCopticReadings()">القراءات</button>
+<button data-view="copticReadings" onclick="showView('copticReadings',this);loadCopticReadings()">القراءات</button><button data-view="synaxarium" onclick="showView('synaxarium',this);renderStandaloneSynaxarium()">السنكسار</button><button data-view="agpeya" onclick="showView('agpeya',this);renderAgpeyaHome()">الأجبية</button>
 <button data-view="read" onclick="showView('read',this)">الكتاب</button>
   <button data-view="search" onclick="showView('search',this)">بحث</button>
 <button data-view="translations" onclick="showView('translations',this)">الترجمات</button>
 <button data-view="journeys" onclick="showView('journeys',this)">الرحلات</button>
 <button data-view="verses" onclick="showView('verses',this)">آياتي</button>
 <button data-view="bookmarks" onclick="showView('bookmarks',this)">علاماتي</button>
-<button data-view="me" onclick="showView('me',this)">مذكراتي</button><button data-view="synaxarium" onclick="openRehlaSynaxarium()">السنكسار</button><button data-view="agpeya" onclick="openRehlaAgpeya()">الأجبية</button>
+<button data-view="me" onclick="showView('me',this)">مذكراتي</button>
 </div></nav>
 </div>
 
@@ -387,7 +386,7 @@ const references={
 };
 const choiceBox=document.getElementById("moodChoices");
 moods.forEach(m=>{const b=document.createElement("button");b.className="choice";b.innerHTML="<strong>"+m.title+"</strong><small>"+m.sub+"</small>";b.onclick=()=>chooseMood(m);choiceBox.appendChild(b)});
-function showView(id,btn){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");const headings={home:["أنت داخل التطبيق النهارده ليه؟","ابدأ من حالتك، ثم اترك للكلمة مساحة."],read:["الكتاب المقدس","اقرأ نص الكتاب المقدس واختر السفر والإصحاح."],search:["البحث","ابحث في نصوص الترجمات المتاحة وافتح نتيجة البحث في موضعها."],translations:["الترجمات","اختر ترجمة أو اعرض أكثر من ترجمة في القراءة المتوازية."],journeys:["الرحلات","اختر مسارًا يساعدك على القراءة والتأمل يومًا بيوم."],myJourney:["رحلتي","تابع يومك الحالي وتأملاتك وتقدمك في برنامج الثلاثين يومًا."],verses:["آياتي المحفوظة","احفظ آياتك وراجعها في مواعيد تساعدك على تذكرها."],bookmarks:["علاماتي","علاماتك المرجعية وتحديداتك المحفوظة."],me:["مذكراتي","احتفظ بأفكارك وصلواتك وما تريد الرجوع إليه."]};const heading=headings[id]||headings.home;document.getElementById("title").textContent=heading[0];document.getElementById("subtitle").textContent=heading[1];document.querySelectorAll(".home-title").forEach(el=>el.classList.toggle("hidden",id!=="home"));if(id==="me")renderNotes();if(id==="verses")renderVerses();if(id==="bookmarks")renderBookmarks();if(id==="journeys"||id==="myJourney")renderJourney();if(id==="translations"){renderTranslationChoices();renderParallel()}scrollTo({top:0,behavior:"smooth"})}
+function showView(id,btn){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=document.getElementById(id);if(!target)return;target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");const headings={home:["أنت داخل التطبيق النهارده ليه؟","ابدأ من حالتك، ثم اترك للكلمة مساحة."],copticReadings:["القراءات","القطمارس اليومي وترتيب قراءات الكنيسة."],synaxarium:["السنكسار","تذكارات اليوم في السنكسار القبطي."],agpeya:["الأجبية","صلوات السواعي القبطية الأرثوذكسية."],read:["الكتاب المقدس","اقرأ نص الكتاب المقدس واختر السفر والإصحاح."],search:["البحث","ابحث في نصوص الترجمات المتاحة وافتح نتيجة البحث في موضعها."],translations:["الترجمات","اختر ترجمة أو اعرض أكثر من ترجمة في القراءة المتوازية."],journeys:["الرحلات","اختر مسارًا يساعدك على القراءة والتأمل يومًا بيوم."],myJourney:["رحلتي","تابع يومك الحالي وتأملاتك وتقدمك في برنامج الثلاثين يومًا."],verses:["آياتي المحفوظة","احفظ آياتك وراجعها في مواعيد تساعدك على تذكرها."],bookmarks:["علاماتي","علاماتك المرجعية وتحديداتك المحفوظة."],me:["مذكراتي","احتفظ بأفكارك وصلواتك وما تريد الرجوع إليه."]};const heading=headings[id]||headings.home;document.getElementById("title").textContent=heading[0];document.getElementById("subtitle").textContent=heading[1];document.querySelectorAll(".home-title").forEach(el=>el.classList.toggle("hidden",id!=="home"));if(id==="me")renderNotes();if(id==="verses")renderVerses();if(id==="bookmarks")renderBookmarks();if(id==="journeys"||id==="myJourney")renderJourney();if(id==="translations"){renderTranslationChoices();renderParallel()}if(id==="synaxarium"&&typeof renderStandaloneSynaxarium==="function")renderStandaloneSynaxarium();if(id==="agpeya"&&typeof renderAgpeyaHome==="function")renderAgpeyaHome();scrollTo({top:0,behavior:"smooth"})}
 function chooseMood(m){const refs=references[m.id]||[];const card=document.getElementById("journeyCard");card.classList.remove("hidden");card.innerHTML="<div class='eyebrow'>رحلتك المقترحة</div><h2>"+m.title+"</h2><p>سنبدأ بثلاث محطات قصيرة. كل محطة لها قراءة وتأمل وسؤال وصلاة.</p><div>"+refs.map(r=>"<span class='pill'>"+r+"</span>").join("")+"</div><button id='startSelectedJourney' class='primary' type='button'>احفظ اختياري وابدأ</button>";document.getElementById("startSelectedJourney").addEventListener("click",()=>saveMood(m.id));localStorage.setItem("rh_last_mood",m.id)}
 const journeyDays=[
 {title:"ابدأ من مكانك",refs:["مزمور 139","مرقس 1"],question:"ما الأمر الذي يشغل قلبك اليوم؟",prayer:"قل لله ببساطة ما بداخلك دون ترتيب أو تجميل.",step:"خصص خمس دقائق هادئة للقراءة."},
@@ -685,7 +684,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
   if(group.title==="عشية"||group.title==="باكر")sections.push(groupPreamble);
   for(const item of groupItems){
    if(group.title==="القداس الإلهي"&&item.key==="LPsalm"){
-    if(window.renderLocalSynaxariumInline)sections.push(window.renderLocalSynaxariumInline(dateKey));
+    if(window.renderLocalSynaxariumInline)sections.push(await window.renderLocalSynaxariumInline(dateKey));
     sections.push("<div class='coptic-reading-group-heading'>"+escapeHtml(groupTitle)+"</div>");
     if(groupPreamble)sections.push(groupPreamble);
    }
@@ -1934,7 +1933,7 @@ async function openBibleSearchResult(index,translation){
 }
 document.getElementById("bibleSearchButton").addEventListener("click",runBibleSearch);
 document.getElementById("bibleSearchInput").addEventListener("keydown",event=>{if(event.key==="Enter")runBibleSearch()});
-document.getElementById("openReadingsButton").addEventListener("click",()=>{showView("copticReadings",document.querySelector('[data-view="copticReadings"]'));loadCopticReadings()});document.getElementById("openHomeSynaxariumButton")?.addEventListener("click",()=>window.openRehlaSynaxarium?.());
+document.getElementById("openReadingsButton").addEventListener("click",()=>{showView("copticReadings",document.querySelector('[data-view="copticReadings"]'));loadCopticReadings()});document.getElementById("openHomeSynaxariumButton")?.addEventListener("click",()=>{const b=document.querySelector('[data-view="synaxarium"]');showView("synaxarium",b);renderStandaloneSynaxarium()});
 document.getElementById("readerChooseButton").addEventListener("click",()=>openReaderPicker("book"));
 document.getElementById("readerOptionsButton").addEventListener("click",()=>{document.getElementById("readerOptionsModal").classList.remove("hidden");document.getElementById("readerOptionsModal").setAttribute("aria-hidden","false")});
 function setReaderViewMode(active){
