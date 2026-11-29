@@ -1969,7 +1969,7 @@ bindParallelPickers();
 document.getElementById("parallelLoadButton").addEventListener("click",renderParallel);
 document.getElementById("backToJourneys").addEventListener("click",()=>showView("journeys",document.querySelector('[data-view="journeys"]')));
 document.getElementById("saveJournalButton").addEventListener("click",saveJournal);
-document.getElementById("notesSaveButton").addEventListener("click",()=>{const el=document.getElementById("notesJournal");const v=el.value.trim();if(!v){document.getElementById("notesSaveStatus").textContent="اكتب شيئًا أولًا.";return}saveNote(v);el.value="";document.getElementById("notesSaveStatus").textContent="تم الحفظ على جهازك.";});
+
 document.getElementById('homeStartJourney').addEventListener('click',startJourney);
 
 document.getElementById("saveVerseButton").addEventListener("click",saveNewVerse);
