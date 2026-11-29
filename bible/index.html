@@ -709,7 +709,7 @@ async function loadCopticReadings(){
  }
 }
 const readerStateKey="rehla.readerSelection.v13";
-const readerSelectionDefaults={translation:"AR-SVD-1865",covenant:"OT",section:"الشريعة",book:"GEN",chapter:1,verse:"all",mode:"verses",font:"naskh",fontByScript:{ar:"naskh",cop:"coptic-noto",grc:"greek-sbl",he:"hebrew-sbl"}};
+const readerSelectionDefaults={translation:"AR-SVD-1865",covenant:"OT",section:"الشريعة",book:"GEN",chapter:1,verse:"all",mode:"verses",font:"naskh",fontByScript:{ar:"naskh",cop:"coptic-noto",grc:"greek-sbl",he:"hebrew-sbl",en:"english-system"}};
 const readerDisplayKey="rehla.readerDisplay.v1";
 const readerDisplayDefaults={lineSpacing:"normal",wordSpacing:"normal",fontSize:"normal",paper:"cream",numerals:"arabic"};
 let readerDisplay=loadReaderDisplay();
@@ -734,7 +734,7 @@ document.addEventListener("copy",event=>{const selection=window.getSelection();i
 
 if(!COPTIC_LEGACY_FONT_CONFIG[readerSelection.fontByScript.cop]&&readerSelection.fontByScript.cop!=="coptic-noto")readerSelection.fontByScript.cop="coptic-noto";
 let currentReaderVerses=[];let currentReaderLanguage="ar";
-function readerFontScriptForLanguage(lang){return lang==="cop"?"cop":lang==="grc"?"grc":lang==="he"?"he":"ar"}
+function readerFontScriptForLanguage(lang){return lang==="en"?"en":lang==="cop"?"cop":lang==="grc"?"grc":lang==="he"?"he":"ar"}
 function applyReaderFontForLanguage(lang){const script=readerFontScriptForLanguage(lang);readerSelection.font=readerSelection.fontByScript[script]||readerSelectionDefaults.fontByScript[script];saveReaderSelection();updateReaderFontGroups(script);updateReaderOptionState()}
 function updateReaderFontGroups(script){document.querySelectorAll(".reader-font-script-group").forEach(el=>el.classList.toggle("hidden",el.dataset.fontScript!==script));document.querySelectorAll("[id^=readerFont]").forEach(el=>{if(el.tagName==="BUTTON"&&el.id!=="readerFontResetDefaults"){el.classList.toggle("filter-active",el.dataset.fontValue===readerSelection.font)}})}
 function setReaderFont(font){const script=readerFontScriptForLanguage(currentReaderLanguage);readerSelection.fontByScript[script]=font;readerSelection.font=font;saveReaderSelection();updateReaderFontGroups(script);renderReaderPath();renderCurrentReader();updateReaderDisplayPreview()}
@@ -957,7 +957,7 @@ function toggleReaderBookmark(key){const marks=getReaderMarks(),item=marks[key]|
 function setReaderHighlight(key,color){const marks=getReaderMarks(),item=marks[key]||{};item.highlight=color||null;if(!item.bookmark&&!item.highlight)delete marks[key];else marks[key]=item;saveReaderMarks(marks);renderCurrentReader();renderBookmarks()}
 function readerVerseControls(v){const key=readerVerseKey(v),mark=getVerseMark(key);return "<div class='reader-verse-actions'><button type='button' class='"+(mark.bookmark?"reader-bookmark-on":"")+"' data-reader-bookmark='"+escapeHtml(key)+"'>"+(mark.bookmark?"★ علامة محفوظة":"☆ علامة مرجعية")+"</button><button type='button' data-reader-highlight-toggle='"+escapeHtml(key)+"'>"+(mark.highlight?"تغيير التحديد":"تحديد لون")+"</button></div><div class='reader-highlight-palette' style='display:"+(mark.highlight?"flex":"none")+"'><button class='reader-highlight-color yellow' title='أصفر' data-reader-highlight='"+escapeHtml(key)+"' data-color='yellow'></button><button class='reader-highlight-color green' title='أخضر' data-reader-highlight='"+escapeHtml(key)+"' data-color='green'></button><button class='reader-highlight-color blue' title='أزرق' data-reader-highlight='"+escapeHtml(key)+"' data-color='blue'></button><button class='reader-highlight-color burgundy' title='نبيتي' data-reader-highlight='"+escapeHtml(key)+"' data-color='burgundy'></button></div>"+(mark.highlight?"<button type='button' class='secondary' style='margin-top:7px;width:100%;font-size:11px;padding:6px' data-reader-highlight-clear='"+escapeHtml(key)+"'>إلغاء التلوين</button>":"")}
 function renderVerseMarkup(verses,language,mode){
- const lang=language==="he"?"he":language==="grc"?"grc":language==="cop"?"cop":"ar",dir=(language==="grc"||language==="en"||language==="cop")?"ltr":"rtl",scriptClass=language==="cop"?" coptic-script":"";
+ const lang=language==="en"?"en":language==="he"?"he":language==="grc"?"grc":language==="cop"?"cop":"ar",dir=(language==="grc"||language==="en"||language==="cop")?"ltr":"rtl",scriptClass=language==="cop"?" coptic-script":"";
  if(mode==="paragraphs"){
   const paragraphs=[],heads=currentReaderSectionHeadings||[];
   const chapterTitle=VERIFIED_SVD_CHAPTER_TITLES[readerSelection.book]?.[Number(readerSelection.chapter)]||"";
