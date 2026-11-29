@@ -66,6 +66,7 @@ def main() -> None:
             ocr_pdf = output / "ocr-searchable.pdf"
             run("ocrmypdf", "--force-ocr", "--deskew", "--language", "ara+eng", str(pdf), str(ocr_pdf))
             run("pdftotext", "-layout", str(ocr_pdf), str(text_path))
+            ocr_pdf.unlink(missing_ok=True)
             method = "Tesseract Arabic OCR via OCRmyPDF"
         else:
             method = "Embedded PDF text layer"
