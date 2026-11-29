@@ -19,7 +19,7 @@ const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
 const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
 function todayLiturgicalDate(){const now=new Date();return new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=17?1:0),12,0,0)}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function loadAgpeyaData(){
+async function loadAgpeyaData(){
  if(agpeyaData)return agpeyaData;
  const r=await fetch("./data/liturgical/agpeya.ar.json",{headers:{Accept:"application/json"}});
  if(!r.ok)throw new Error("local_agpeya_"+r.status);
@@ -181,6 +181,10 @@ function resolveHourSections(hourId,watch){
 }
 function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
+ document.body.classList.remove("agpeya-reader-active");
+ const fs=document.getElementById("agpeyaCloseReaderFullscreen");if(fs)fs.remove();
+ if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen()}catch(e){}}
+
  const host=document.getElementById("agpeyaReaderHost");if(host)host.classList.add("hidden");
  document.getElementById("agpeyaHours")?.classList.remove("hidden");
 }
@@ -247,10 +251,22 @@ async function openAgpeyaHour(hourId,watch){
  document.getElementById("agpeyaHours")?.classList.add("hidden");
  host.classList.remove("hidden");
  host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
- try{await loadAgpeyaData()}catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";return}
+ try{await loadAgpeyaData()}catch(e){
+  host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";
+  document.getElementById("agpeyaHours")?.classList.remove("hidden");
+  host.classList.add("hidden");
+  console.error("Rehla Agpeya load failed",e);
+  return;
+ }
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
  let sections=resolveHourSections(hourId,watch);
+ if(!sections.length){
+  host.innerHTML="<div class='study-empty'>لا توجد صفحات مسجلة لهذه الصلاة.</div>";
+  document.getElementById("agpeyaHours")?.classList.remove("hidden");
+  host.classList.add("hidden");
+  return;
+ }
  const pageHtmls=[];
  for(let i=0;i<sections.length;i++){
   const section=sections[i];
