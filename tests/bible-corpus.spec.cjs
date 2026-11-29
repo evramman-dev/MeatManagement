@@ -442,7 +442,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
 
   // Multilingual comparison groups each available translation under the same verse number.
   await page.locator('[data-view="translations"]').click();
-  await expect(page.locator('#translationChoices')).toContainText('World English Bible');
+  await expect(page.locator('#translationChoices')).toContainText('WEB');
   await expect(page.locator('#translationChoices')).toContainText('דליץ');
   await page.locator('[data-translation-toggle="EN-WEB"]').check();
   await page.locator('[data-translation-toggle="HE-DELITZSCH-1885"]').check();
@@ -455,7 +455,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   const parallelFirstVerse = page.locator('#parallelTranslations .parallel-verse-card').first();
   await expect(parallelFirstVerse).toContainText('عربي (فانديك)');
-  await expect(parallelFirstVerse).toContainText('English (Standard • WEB)');
+  await expect(parallelFirstVerse).toContainText('WEB');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
@@ -604,4 +604,64 @@ test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate c
   await expect(page.locator('#translationChoices')).toContainText('السبعينية اليونانية');
   await expect(page.locator('[data-translation-toggle="GRC-LXX-BRENTON-1851"]')).toHaveCount(1);
   await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
+});
+
+
+test('translation editions are grouped under concise language headings on both screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  await page.locator('.nav button[data-view="translations"]').click();
+  const englishGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'English' });
+  await expect(englishGroup).toBeVisible();
+  await englishGroup.locator('summary').click();
+  await expect(englishGroup.locator('[data-translation-toggle]')).toHaveCount(9);
+  for (const id of ['EN-WEB', 'EN-ASV-1901', 'EN-DBY-1884', 'EN-DRA-1899', 'EN-GNV-1599', 'EN-YLT-1898', 'EN-BSB-2020', 'EN-KJVD-1769', 'EN-WEBBE-2025']) {
+    await expect(englishGroup.locator(`[data-translation-toggle="${id}"]`)).toHaveCount(1);
+  }
+
+  await page.locator('.nav button[data-view="read"]').click();
+  await page.locator('#readerChooseButton').click();
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+  const readerEnglish = page.locator('#readerPickerOptions [data-language-group="en"]');
+  await expect(readerEnglish).toBeVisible();
+  await readerEnglish.click();
+  await expect(page.locator('#readerPickerOptions [data-reader-option="EN-DRA-1899"]')).toBeVisible();
+});
+
+test('English editions load locally and expose only their source Deuterocanonical coverage', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+
+  await openReaderChapter(page, {
+    translation: 'EN-ASV-1901',
+    covenant: 'OT',
+    section: 'الشريعة',
+    book: 'GEN',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toContainText('In the beginning');
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
+
+  await openReaderChapter(page, {
+    translation: 'EN-DRA-1899',
+    covenant: 'OT',
+    section: 'التاريخية',
+    book: 'TOB',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
+
+  await openReaderChapter(page, {
+    translation: 'EN-WEBBE-2025',
+    covenant: 'OT',
+    section: 'إضافات الطبعة',
+    book: '1ES',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
 });
