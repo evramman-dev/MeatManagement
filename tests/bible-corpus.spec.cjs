@@ -705,7 +705,8 @@ test('all eight English compressed editions match their complete coverage audits
 });
 
 test('remaining English editions open their own local text in the reader', async ({ page }) => {
-  test.setTimeout(180000);
+  // Seven full editions are opened through the UI; allow the complete local corpus loads to finish.
+  test.setTimeout(360000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   const cases = [
