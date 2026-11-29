@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 BASE = "https://arabchurch.com/ArabicBible/jab/"
 HOME = BASE
@@ -50,6 +51,23 @@ def fetch(url: str) -> str:
     time.sleep(0.12)
     return body.decode("utf-8","replace")
 
+def check_robots():
+    try:
+        robots=fetch("https://arabchurch.com/robots.txt")
+    except HTTPError as exc:
+        if exc.code==404:
+            return
+        raise
+    active=False
+    for raw in robots.splitlines():
+        line=raw.strip()
+        if line.lower().startswith("user-agent:"):
+            active=line.split(":",1)[1].strip() in ("*","RehlaBibleSourceAudit")
+        elif active and line.lower().startswith("disallow:"):
+            path=line.split(":",1)[1].strip()
+            if path and (path=="/ArabicBible/" or path.startswith("/ArabicBible/jab")):
+                raise RuntimeError(f"robots.txt disallows the Bible reader path: {path}")
+
 def parse_page(html: str) -> PageParser:
     parser=PageParser();parser.feed(html);return parser
 
@@ -58,6 +76,7 @@ def main():
     ap.add_argument("--output",type=Path,required=True)
     args=ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
+    check_robots()
     home_html=fetch(HOME)
     home=parse_page(home_html)
     books={}
