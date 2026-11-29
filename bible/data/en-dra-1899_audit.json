@@ -4,7 +4,7 @@
   "abbreviation": "DRA",
   "source_url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
   "license": "Public Domain",
-  "source_scope": "66 books in this source archive",
+  "source_scope": "73 books including the seven Deuterocanonical books",
   "source_zip_sha256": "28147740343e44cede8c86cffb91973f934ddd892a887f621f4df816ffc86834",
   "record_count": 35811,
   "book_count": 73,
@@ -313,5 +313,17 @@
     }
   },
   "output_file": "en-dra-1899.jsonl.gz",
-  "status": "SOURCE_PARSED_QA_PASSED"
+  "status": "SOURCE_PARSED_QA_PASSED",
+  "minimum_book_count": 73,
+  "deuterocanonical_coverage": [
+    "TOB",
+    "JDT",
+    "WIS",
+    "SIR",
+    "BAR",
+    "1MA",
+    "2MA"
+  ],
+  "esther_chapters": 16,
+  "daniel_chapters": 14
 }
