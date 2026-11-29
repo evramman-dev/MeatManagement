@@ -209,6 +209,13 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
   await expect(page.locator('#chapterContent')).toContainText('خلَقَ اللهُ');
 
+  await openReaderBookOptions(page, {
+    translation: 'AR-GNA-2025',
+    covenant: 'OT',
+    section: 'التاريخية'
+  });
+  await expect(page.locator('#readerPickerOptions [data-reader-option="TOB"]')).toHaveCount(0);
+
   await page.locator('.nav button[data-view="search"]').click();
   // Search the original local USX source after runtime parsing, not an external Bible API.
   await page.locator('#bibleSearchTranslation').selectOption('AR-GNA-2025');
@@ -216,14 +223,6 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#bibleSearchButton').click();
   await expect(page.locator('#bibleSearchStatus')).toContainText('عُثر على');
   await expect(page.locator('#bibleSearchResults')).toContainText('التكوين 1:1');
-
-  await page.locator('.nav button[data-view="read"]').click();
-  await openReaderBookOptions(page, {
-    translation: 'AR-GNA-2025',
-    covenant: 'OT',
-    section: 'التاريخية'
-  });
-  await expect(page.locator('#readerPickerOptions [data-reader-option="TOB"]')).toHaveCount(0);
 
   await openReaderBookOptions(page, {
     translation: 'AR-SVD-1865',
