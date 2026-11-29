@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Audit the unchanged Open.Bible Good News Arabic 2025 USX archive.
-
-Only aggregate metadata is written. Scripture text is never emitted or retained.
-"""
+"""Audit and optionally extract unchanged Open.Bible Good News Arabic 2025 USX files.\n\nExtracted USX payloads are copied byte-for-byte from the original archive.\n"""
 from __future__ import annotations
 import argparse, hashlib, json, urllib.request, zipfile
 from collections import defaultdict
@@ -26,22 +23,38 @@ def download(path: Path) -> str:
 def local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
-def audit_archive(archive_path: Path) -> dict:
+def audit_archive(archive_path: Path, extract_dir: Path | None = None) -> dict:
     books = {}
-    usx_files = []
+    file_hashes = {}
+    internal_titles = set()
+    copyright_notices = set()
+    if extract_dir:
+        extract_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive_path) as archive:
         names = sorted(n for n in archive.namelist() if n.lower().endswith(".usx"))
         if not names:
             raise RuntimeError("No USX files found in source package")
         for name in names:
-            root = ET.fromstring(archive.read(name))
+            raw_bytes = archive.read(name)
+            file_name = Path(name).name
+            if file_name in file_hashes:
+                raise RuntimeError(f"Duplicate USX filename: {file_name}")
+            file_hashes[file_name] = hashlib.sha256(raw_bytes).hexdigest()
+            root = ET.fromstring(raw_bytes)
             book_code = None
+            book_title = ""
+            copyrights = []
             chapter = None
             chapter_verses = defaultdict(set)
             for node in root.iter():
                 tag = local(node.tag)
                 if tag == "book":
                     book_code = node.attrib.get("code") or book_code
+                    book_title = " ".join("".join(node.itertext()).split())
+                elif tag == "para" and node.attrib.get("style") == "rem":
+                    notice = " ".join("".join(node.itertext()).split())
+                    if "©" in notice or "Copyright" in notice:
+                        copyrights.append(notice)
                 elif tag == "chapter":
                     raw = node.attrib.get("number", "")
                     try:
@@ -56,14 +69,18 @@ def audit_archive(archive_path: Path) -> dict:
                 raise RuntimeError(f"USX book code missing in {name}")
             if book_code in books:
                 raise RuntimeError(f"Duplicate USX book code: {book_code}")
-            verse_total = sum(len(v) for v in chapter_verses.values())
+            if extract_dir:
+                (extract_dir / file_name).write_bytes(raw_bytes)
+            internal_titles.add(book_title)
+            copyright_notices.update(copyrights)
             books[book_code] = {
-                "source_file": Path(name).name,
+                "source_file": file_name,
+                "internal_title": book_title,
+                "copyright_notices": copyrights,
                 "chapter_count": len(chapter_verses),
-                "verse_marker_count": verse_total,
+                "verse_marker_count": sum(len(v) for v in chapter_verses.values()),
                 "chapters": {str(k): len(v) for k, v in sorted(chapter_verses.items())},
             }
-            usx_files.append(Path(name).name)
     return {
         "translation_id": "AR-GNA-2025",
         "edition": "Good News Arabic 2025 (GNADC 25)",
@@ -71,24 +88,29 @@ def audit_archive(archive_path: Path) -> dict:
         "source": SOURCE,
         "license": "CC BY-NC-ND",
         "archive_sha256": hashlib.sha256(archive_path.read_bytes()).hexdigest(),
-        "usx_file_count": len(usx_files),
+        "archive_bytes": archive_path.stat().st_size,
+        "usx_file_count": len(file_hashes),
         "book_count": len(books),
         "book_ids": sorted(books),
+        "internal_titles": sorted(internal_titles),
+        "copyright_notices": sorted(copyright_notices),
         "books": books,
-        "verse_marker_count": sum(v["verse_marker_count"] for v in books.values()),
+        "file_sha256": dict(sorted(file_hashes.items())),
         "chapter_marker_count": sum(v["chapter_count"] for v in books.values()),
-        "status": "METADATA_AUDIT_ONLY_NO_SCRIPTURE_TEXT_EXPORTED",
+        "verse_marker_count": sum(v["verse_marker_count"] for v in books.values()),
+        "status": "UNCHANGED_USX_SOURCE_FILES_METADATA_AUDITED",
     }
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--extract-dir", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     archive = args.output / "gna-2025-original-source.zip"
-    sha = download(archive)
-    result = audit_archive(archive)
-    result["download_sha256"] = sha
+    download_sha = download(archive)
+    result = audit_archive(archive, args.extract_dir)
+    result["download_sha256"] = download_sha
     report = args.output / "gna-2025-source-audit.json"
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     archive.unlink()
