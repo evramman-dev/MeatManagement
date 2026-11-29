@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Import the 66-book public-domain Jesuit Arabic reader as local JSONL gzip files."""
+"""Import the 66-book public-domain Jesuit Arabic reader as local JSONL gzip files.
+
+Only validated complete chapter data is written into the local corpus.
+"""
 from __future__ import annotations
 import argparse, concurrent.futures, gzip, hashlib, io, json, re
 from html.parser import HTMLParser
