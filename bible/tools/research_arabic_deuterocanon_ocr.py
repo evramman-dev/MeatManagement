@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -120,8 +121,15 @@ def main() -> None:
             method = "Tesseract Arabic OCR via OCRmyPDF"
         else:
             method = "Embedded PDF text layer"
-    elif not download(PDF_URL, pdf):
-        print("Source PDF unavailable; OCR candidate remains text-only.", flush=True)
+    elif os.environ.get("REHLA_FETCH_SOURCE_PDF") == "1":
+        if not download(PDF_URL, pdf):
+            print("Source PDF unavailable; OCR candidate remains text-only.", flush=True)
+    else:
+        print(
+            "Skipping the large source PDF in the text-first pass; "
+            "set REHLA_FETCH_SOURCE_PDF=1 for the separate image-evidence pass.",
+            flush=True,
+        )
 
     text = text_path.read_text(encoding="utf-8", errors="replace")
     info = run("pdfinfo", str(pdf)) if pdf.exists() else ""
