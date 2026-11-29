@@ -30,7 +30,11 @@ def download(url: str, path: Path) -> bool:
 
 
 def run(*args: str) -> str:
-    return subprocess.check_output(args, text=True, stderr=subprocess.STDOUT)
+    try:
+        return subprocess.check_output(args, text=True, stderr=subprocess.STDOUT)
+    except subprocess.CalledProcessError as exc:
+        print(exc.output or f"Command failed: {args}")
+        raise
 
 
 def main() -> None:
