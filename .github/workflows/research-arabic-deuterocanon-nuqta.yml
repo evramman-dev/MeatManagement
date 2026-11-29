@@ -1,0 +1,39 @@
+name: Compare Nuqta Arabic OCR on Deuterocanon scan
+
+on:
+  push:
+    branches:
+      - "feature/rehla-english-translations-*"
+    paths:
+      - bible/tools/research_arabic_deuterocanon_nuqta.py
+      - .github/workflows/research-arabic-deuterocanon-nuqta.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rehla-arabic-nuqta-ocr
+  cancel-in-progress: true
+
+jobs:
+  compare-ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF renderer
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Nuqta OCR
+        run: python -m pip install --upgrade pip nuqta-ocr
+      - name: OCR sample pages
+        run: python bible/tools/research_arabic_deuterocanon_nuqta.py
+      - name: Upload Nuqta sample for comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-deuterocanon-nuqta-sample
+          path: arabic-deuterocanon-nuqta-sample/
+          if-no-files-found: error
+          retention-days: 14
