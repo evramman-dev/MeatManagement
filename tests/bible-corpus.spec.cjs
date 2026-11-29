@@ -734,7 +734,16 @@ test('seven Arabic Deuterocanonical books load their complete local reader corpo
     expect(actual[book].verses, book + ' verse count').toBe(counts.verses);
     expect(actual[book].firstVerse, book + ' first verse').not.toBe('');
     expect(actual[book].registered, book + ' reader registration').toBe(true);
-  }
+  }  await page.locator('.nav button[data-view="read"]').click();
+  await openReaderChapter(page, {
+    translation: 'AR-DEUTERO-1877',
+    covenant: 'OT',
+    section: 'إضافات عربية قانونية',
+    book: 'TOB',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).not.toHaveText(/^\\s*$/);
 });
 
 test('remaining English editions open representative local text in the reader', async ({ page }) => {
