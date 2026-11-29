@@ -3,7 +3,7 @@ name: Audit Good News Arabic 2025 source package
 on:
   push:
     branches:
-      - "feature/rehla-gna-2025-source-audit-*"
+      - "feature/rehla-gna-2025-source-audit-*"\n      - "feature/rehla-gna-2025-local-usx-*"
     paths:
       - "bible/tools/audit_gna_2025_source.py"
       - "bible/tools/test_audit_gna_2025_source.py"
