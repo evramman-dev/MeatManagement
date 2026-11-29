@@ -130,12 +130,13 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v34 · القطمارس</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v35 · مركز الدراسة</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
 
 <section id="home" class="view active">
+  <div class="card home-study-entry"><div class="eyebrow">مكتبة ودراسة الكتاب</div><h2>مركز الدراسة</h2><p>مقدمات الأسفار، القاموس، البحث الموضوعي، الخرائط، وإحصائيات قراءتك.</p><button id="homeStudyButton" class="primary" type="button">افتح مركز الدراسة</button></div>
   <div class="card home-intro"><div class="eyebrow" style="color:#d5e3da">مساحتك مع كلمة الله</div><h2>ابدأ من هنا، وخذ خطوة واحدة اليوم</h2><p>اختَر ما يشغلك، اقرأ، اكتب، وتابع رحلتك يومًا بيوم.</p><button id="homeStartJourney" class="primary" type="button" style="background:#fff;color:var(--accent)">افتح رحلتي</button></div>
   <div class="home-grid"><div class="mini-card"><strong>رحلة 30 يومًا</strong><span id="homeJourneyStatus">لم تبدأ بعد</span><div class="progress-track"><i></i></div></div><div class="mini-card"><strong>مذكراتي</strong><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div></div>
   <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeReadingsSummary" class="reading-summary">جاري تحميل مراجع اليوم...</div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><p id="homeReadingsStatus" class="note"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
@@ -1984,6 +1985,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js"></script>
+<script src="./rehla-study.js?v=521"></script>
 </body>
 </html>
