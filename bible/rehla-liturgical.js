@@ -19,27 +19,11 @@ const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
 const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
 function todayLiturgicalDate(){const now=new Date();return new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=17?1:0),12,0,0)}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-async function normalizeLiturgicalReference(value){
- const raw=String(value??"").trim();
- if(!raw)return raw;
- const s=raw.replace(/\\s+/g," ").trim();
- const repeated=/^(.+?\\s+\\d+:[^:]+):\\s*\\1\\s+(.+)$/i.exec(s);
- if(repeated)return repeated[1]+": "+repeated[2];
- const repeatedBook=/^(Psalms|Psalm)\\s+(\\d+:[^:]+):\\s*(?:Psalms|Psalm)\\s+\\2\\s+(.+)$/i.exec(s);
- if(repeatedBook)return "Psalms "+repeatedBook[2]+": "+repeatedBook[3];
- return s;
-}
-function normalizeLiturgicalReferenceDeep(value){
- if(typeof value==="string")return normalizeLiturgicalReference(value);
- if(Array.isArray(value))return value.map(normalizeLiturgicalReferenceDeep);
- if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,normalizeLiturgicalReferenceDeep(v)]));
- return value;
-}
 function loadAgpeyaData(){
  if(agpeyaData)return agpeyaData;
  const r=await fetch("./data/liturgical/agpeya.ar.json",{headers:{Accept:"application/json"}});
  if(!r.ok)throw new Error("local_agpeya_"+r.status);
- agpeyaData=normalizeLiturgicalReferenceDeep(await r.json());
+ agpeyaData=await r.json();
  return agpeyaData;
 }
 let rehlaLocalSynaxarium=null;
@@ -178,12 +162,20 @@ function resolveHourSections(hourId,watch){
  if(!hour)return [];
  const common=data.common?.sections||{};
  const own=Array.isArray(hour.sections)?hour.sections:[];
- const ownMap=new Map(own.map(x=>[x.id,x]));
- const order=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
- const ids=order.length?order:[...own.map(x=>x.id)];
- let list=ids.map(id=>ownMap.get(id)||common[id]).filter(Boolean);
- if(hourId==="midnight"&&watch){
-  list=list.filter(s=>String(s.id||"").startsWith("midnight-"+watch+"-")||String(s.id||"")==="midnight-opening");
+ const ownMap=new Map(own.map(x=>[String(x.id),x]));
+ const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
+ const ids=[];
+ configured.forEach(item=>{
+  if(typeof item==="string")ids.push(item);
+  else if(item&&typeof item==="object"&&item.group){
+   if(!watch||String(item.group)==="midnight-"+watch) (item.order||[]).forEach(id=>ids.push(id));
+  }
+ });
+ if(!ids.length)own.forEach(x=>ids.push(x.id));
+ let list=ids.map(id=>ownMap.get(String(id))||common[String(id)]).filter(Boolean);
+ if(hourId==="midnight"){
+  const target=watch?String(watch):"1";
+  list=list.filter(s=>String(s.id||"")==="midnight-opening"||String(s.id||"").startsWith("midnight-"+target+"-")||["thanksgiving-prayer","psalm-50"].includes(String(s.id||"")));
  }
  return list;
 }
