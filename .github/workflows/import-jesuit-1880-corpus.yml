@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   import-corpus:
+    if: false # Hold until the linked reader's identity as the 1880 Jesuit text is independently verified.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
