@@ -210,7 +210,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#chapterContent')).toContainText('خلَقَ اللهُ');
 
   await page.locator('.nav button[data-view="search"]').click();
-  await page.locator('#bibleSearchTranslation').selectOption('AR-GNA-2025');
+  // Search the original local USX source after runtime parsing, not an external Bible API.\n  await page.locator('#bibleSearchTranslation').selectOption('AR-GNA-2025');
   await page.locator('#bibleSearchInput').fill('السماوات');
   await page.locator('#bibleSearchButton').click();
   await expect(page.locator('#bibleSearchStatus')).toContainText('عُثر على');
