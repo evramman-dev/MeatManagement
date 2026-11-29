@@ -64,15 +64,36 @@ def main() -> None:
         candidate = text_path.read_text(encoding="utf-8", errors="replace") if text_path.exists() else extracted
         if len(candidate.strip()) < 5000:
             ocr_pdf = output / "ocr-searchable.pdf"
-            run("ocrmypdf", "--jobs", "2", "--force-ocr", "--deskew", "--language", "ara", "--tesseract-pagesegmode", "6", str(pdf), str(ocr_pdf))
+            run("ocrmypdf", "--jobs", "2", "--force-ocr", "--deskew", "--language", "ara", "--tesseract-pagesegmode", "4", str(pdf), str(ocr_pdf))
             run("pdftotext", "-layout", str(ocr_pdf), str(text_path))
             ocr_pdf.unlink(missing_ok=True)
-            method = "Tesseract Arabic OCR via OCRmyPDF"
+            method = "Tesseract Arabic-only OCR via OCRmyPDF, page segmentation mode 4"
         else:
             method = "Embedded PDF text layer"
 
     text = text_path.read_text(encoding="utf-8", errors="replace")
-    titles = ["طوبيا", "يهوديت", "أستير", "الحكمة", "يشوع بن سيراخ", "باروخ", "إرميا", "المكابيين"]
+    title_variants = {
+        "Tobit": ["طوبيا", "طوبيت"],
+        "Judith": ["يهوديت", "يهوديث"],
+        "Esther": ["أستير", "استير"],
+        "Wisdom of Solomon": ["حكمة سليمان", "الحكمة"],
+        "Sirach": ["ابن سيراخ", "بن سيراخ", "سيراخ"],
+        "Baruch": ["باروخ"],
+        "Letter of Jeremiah": ["رسالة إرميا", "رسالة ارميا"],
+        "Daniel": ["دانيال"],
+        "Maccabees": ["مكابيين", "المكابيين", "مكابيين أول", "مكابيين ثاني"],
+        "Song of the Three Youths": ["الثلاثة فتية", "الثلاثة فتيان"],
+        "Prayer of Azariah": ["صلاة عزريا", "صلاة عزريا"],
+    }
+    pages_text = text.split("\f")
+    title_pages = {
+        title: [
+            page_number
+            for page_number, page_text in enumerate(pages_text, start=1)
+            if any(variant in page_text for variant in variants)
+        ]
+        for title, variants in title_variants.items()
+    }
     report = {
         "source_identifier": IDENTIFIER,
         "source_title": "تكملة الكتب المقدسة القانونية المقبولة من الكنيستين الشرقية والغربية",
@@ -86,7 +107,7 @@ def main() -> None:
         "ocr_method": method,
         "ocr_characters": len(text),
         "ocr_lines": len(text.splitlines()),
-        "title_terms_found": {title: title in text for title in titles},
+        "title_pages_in_ocr_candidate": title_pages,
         "status": "RESEARCH_OCR_ONLY_NOT_APPROVED_FOR_READER",
     }
     (output / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
