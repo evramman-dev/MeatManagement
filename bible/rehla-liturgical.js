@@ -184,7 +184,8 @@ async function toggleAgpeyaFullscreen(){
   if(active&&!document.fullscreenElement&&shell.requestFullscreen)await shell.requestFullscreen();
   if(!active&&document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
  }catch(e){}
- if(active)document.body.classList.add("agpeya-reader-active");else document.body.classList.remove("agpeya-reader-active");
+ const closeFs=document.getElementById("agpeyaCloseReaderFullscreen");if(closeFs)closeFs.hidden=!active;
+if(active){document.body.classList.add("agpeya-reader-active");document.getElementById("agpeyaPrev")?.setAttribute("hidden","");document.getElementById("agpeyaNext")?.setAttribute("hidden","");}else{document.body.classList.remove("agpeya-reader-active");document.getElementById("agpeyaPrev")?.removeAttribute("hidden");document.getElementById("agpeyaNext")?.removeAttribute("hidden");}
 }
 function applyAgpeyaReaderDisplay(){
  const shell=document.querySelector(".agpeya-reader-shell");
@@ -216,33 +217,28 @@ function agpeyaSetPage(index){
   p.classList.toggle("is-current",i===agpeyaPageIndex);
   p.classList.toggle("is-hidden",i!==agpeyaPageIndex);
   p.style.visibility=i===agpeyaPageIndex?"visible":"hidden";
-  p.style.zIndex=i===agpeyaPageIndex?"3":"1";
+  p.style.display=i===agpeyaPageIndex?"block":"none";
  });
- const q=document.getElementById("agpeyaQuickJump");
- if(q)q.value=String(agpeyaPageIndex);
+ const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
- if(prev)prev.disabled=agpeyaPageIndex<=0;
- if(next)next.disabled=agpeyaPageIndex>=agpeyaPages.length-1;
+ if(prev)prev.disabled=agpeyaPageIndex<=0;if(next)next.disabled=agpeyaPageIndex>=agpeyaPages.length-1;
 }
 function agpeyaInitSwipe(root){
  let startX=0,startY=0;
- root.addEventListener("touchstart",e=>{
-  if(!e.touches?.length)return;
-  startX=e.touches[0].clientX;startY=e.touches[0].clientY;
- },{passive:true});
+ root.addEventListener("touchstart",e=>{if(e.touches?.length){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
  root.addEventListener("touchend",e=>{
   if(!e.changedTouches?.length)return;
   const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
   if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy))return;
-  if(dx<0)agpeyaSetPage(agpeyaPageIndex+1);
-  else agpeyaSetPage(agpeyaPageIndex-1);
+  if(dx<0)agpeyaSetPage(agpeyaPageIndex-1);
+  else agpeyaSetPage(agpeyaPageIndex+1);
  },{passive:true});
 }
 async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
  document.getElementById("agpeyaHours")?.classList.add("hidden");
  host.classList.remove("hidden");
- host.innerHTML="<div class='agpeya-reader-shell reader-page reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>ملء الشاشة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
+ host.innerHTML="<div class='agpeya-reader-shell reader-page reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
  try{await loadAgpeyaData()}catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";return}
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
@@ -273,6 +269,7 @@ async function openAgpeyaHour(hourId,watch){
  document.getElementById("agpeyaPrev").onclick=()=>agpeyaSetPage(agpeyaPageIndex-1);
  document.getElementById("agpeyaNext").onclick=()=>agpeyaSetPage(agpeyaPageIndex+1);
  document.getElementById("agpeyaFullBtn").onclick=toggleAgpeyaFullscreen;
+ const closeFs=document.createElement("button");closeFs.id="agpeyaCloseReaderFullscreen";closeFs.className="secondary agpeya-reader-fullscreen-close";closeFs.type="button";closeFs.textContent="إغلاق";closeFs.hidden=true;root.parentElement.appendChild(closeFs);closeFs.onclick=toggleAgpeyaFullscreen;
  document.getElementById("agpeyaCloseBtn").onclick=closeAgpeyaReader;
 }
 function renderAgpeyaHome(){
