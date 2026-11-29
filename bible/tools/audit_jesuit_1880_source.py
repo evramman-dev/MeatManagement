@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 BASE = "https://arabchurch.com/ArabicBible/jab/"
 HOME = BASE
@@ -47,12 +47,23 @@ class PageParser(HTMLParser):
                 self._li_text=[]
 
 def fetch(url: str) -> str:
-    request=Request(url,headers={"User-Agent":"RehlaBibleSourceAudit/1.0 (+non-commercial personal Bible reader)","Accept":"text/html"})
-    with urlopen(request,timeout=35) as response:
-        if response.status!=200:raise RuntimeError(f"HTTP {response.status}: {url}")
-        body=response.read()
-    time.sleep(0.12)
-    return body.decode("utf-8","replace")
+    request=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; RehlaBibleSourceAudit/1.0; +non-commercial personal Bible reader)","Accept":"text/html"})
+    last_error=None
+    for attempt in range(4):
+        try:
+            with urlopen(request,timeout=60) as response:
+                if response.status!=200:raise RuntimeError(f"HTTP {response.status}: {url}")
+                body=response.read()
+            time.sleep(0.35)
+            return body.decode("utf-8","replace")
+        except HTTPError as exc:
+            last_error=exc
+            if exc.code not in (429,500,502,503,504) or attempt==3:raise
+        except (URLError,TimeoutError,ConnectionError) as exc:
+            last_error=exc
+            if attempt==3:raise
+        time.sleep(1.5*(attempt+1))
+    raise RuntimeError(f"Failed to fetch {url}: {last_error}")
 
 def check_robots():
     try:
@@ -94,7 +105,10 @@ def main():
     def inspect_book(item):
         slug,meta=item
         chapter_url=urljoin(BASE,f"{slug}/1")
-        html=fetch(chapter_url)
+        try:
+            html=fetch(chapter_url)
+        except Exception as exc:
+            raise RuntimeError(f"Failed to inspect {slug}/1: {exc}") from exc
         page=parse_page(html)
         chapters=set()
         for href,_ in page.links:
@@ -106,7 +120,7 @@ def main():
         if not verses:raise RuntimeError(f"No verse items found for {slug} chapter 1")
         return slug,{"name":meta["name"],"chapter_count":len(chapters),"first_chapter_verse_count":len(verses),"chapter_ids":sorted(chapters)}
     results={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         futures=[pool.submit(inspect_book,item) for item in books.items()]
         for future in concurrent.futures.as_completed(futures):
             slug,meta=future.result();results[slug]=meta
