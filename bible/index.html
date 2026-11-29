@@ -671,6 +671,7 @@ function rehlaSynaxCopticKey(coptic){
  const monthIndex=Math.max(0,Math.min(12,Number(coptic.month)-1));
  return String(coptic.day)+" "+rehlaSynaxMonthKeys[monthIndex];
 }
+function rehlaSynaxText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
 function rehlaSynaxPreamble(coptic){
  const month=coptic.month==="النسيء"?"النسيء":(copticMonths[Number(coptic.month)-1]||coptic.month);
  const ending=(Number(coptic.month)===13||Number(coptic.day)>=16)?"انقضاءه":"استقباله";
@@ -690,7 +691,7 @@ async function loadCopticSynaxariumHtml(dateKey){
  try{
   const syn=await rehlaGetLocalSynaxarium(date);
   if(!syn.entries.length)return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div><div class='reading-preamble'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div><p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p></section>";
-  return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+escapeHtml(syn.coptic.day+" · "+(copticMonths[syn.coptic.month-1]||"النسيء")+" · "+syn.coptic.year+" للشهداء")+"</div><div class='reading-preamble'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div>"+syn.entries.map(entry=>"<article class='synaxarium-entry'><h3>"+escapeHtml(entry.name||"تذكار")+"</h3><p>"+escapeHtml(entry.text||"").replace(/\n/g,"<br>")+"</p></article>").join("")+"</section>";
+  return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+escapeHtml(syn.coptic.day+" · "+(copticMonths[syn.coptic.month-1]||"النسيء")+" · "+syn.coptic.year+" للشهداء")+"</div><div class='reading-preamble'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div>"+syn.entries.map(entry=>"<article class='synaxarium-entry'><h3>"+escapeHtml(entry.name||"تذكار")+"</h3><p>"+escapeHtml(rehlaSynaxText(entry.text||"")).replace(/\n/g,"<br>")+"</p></article>").join("")+"</section>";
  }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
 }
 
