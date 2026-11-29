@@ -199,6 +199,23 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
 
+  await openReaderChapter(page, {
+    translation: 'AR-GNA-2025',
+    covenant: 'OT',
+    section: 'الشريعة',
+    book: 'GEN',
+    chapter: 1
+  });
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('#chapterContent')).toContainText('خلَقَ اللهُ');
+
+  await openReaderBookOptions(page, {
+    translation: 'AR-GNA-2025',
+    covenant: 'OT',
+    section: 'التاريخية'
+  });
+  await expect(page.locator('#readerPickerOptions [data-reader-option="TOB"]')).toHaveCount(0);
+
   await openReaderBookOptions(page, {
     translation: 'AR-SVD-1865',
     covenant: 'OT',
