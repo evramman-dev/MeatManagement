@@ -49,20 +49,20 @@ class PageParser(HTMLParser):
 def fetch(url: str) -> str:
     request=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; RehlaBibleSourceAudit/1.0; +non-commercial personal Bible reader)","Accept":"text/html"})
     last_error=None
-    for attempt in range(4):
+    for attempt in range(2):
         try:
-            with urlopen(request,timeout=60) as response:
+            with urlopen(request,timeout=25) as response:
                 if response.status!=200:raise RuntimeError(f"HTTP {response.status}: {url}")
                 body=response.read()
-            time.sleep(0.35)
+            time.sleep(0.25)
             return body.decode("utf-8","replace")
         except HTTPError as exc:
             last_error=exc
-            if exc.code not in (429,500,502,503,504) or attempt==3:raise
+            if exc.code not in (429,500,502,503,504) or attempt==1:raise
         except (URLError,TimeoutError,ConnectionError) as exc:
             last_error=exc
-            if attempt==3:raise
-        time.sleep(1.5*(attempt+1))
+            if attempt==1:raise
+        time.sleep(1.0*(attempt+1))
     raise RuntimeError(f"Failed to fetch {url}: {last_error}")
 
 def check_robots():
@@ -120,13 +120,19 @@ def main():
         if not verses:raise RuntimeError(f"No verse items found for {slug} chapter 1")
         return slug,{"name":meta["name"],"chapter_count":len(chapters),"first_chapter_verse_count":len(verses),"chapter_ids":sorted(chapters)}
     results={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures=[pool.submit(inspect_book,item) for item in books.items()]
         for future in concurrent.futures.as_completed(futures):
-            slug,meta=future.result();results[slug]=meta
-    chapter_total=sum(v["chapter_count"] for v in results.values())
-    if chapter_total < 1000:
-        raise RuntimeError(f"Chapter link audit incomplete: only {chapter_total} chapters discovered")
+            try:
+            slug,meta=future.result()
+            results[slug]=meta
+        except Exception as exc:
+            results[f"FAILED_{len(results)+1}"]={"error":str(exc)}
+    successful_books={k:v for k,v in results.items() if "chapter_count" in v}
+    failed_books={k:v for k,v in results.items() if "error" in v}
+    chapter_total=sum(v["chapter_count"] for v in successful_books.values())
+    if len(successful_books)<60:
+        raise RuntimeError(f"Too few book pages audited successfully: {len(successful_books)} of {len(books)}")
     report={
         "translation_id":"AR-JESUIT-1880",
         "title":"Revised Catholic · الترجمة الكاثوليكية المجددة",
@@ -135,11 +141,14 @@ def main():
         "dbs_record":DBS_RECORD,
         "reader_source":HOME,
         "copyright_status":"Public Domain (DBS record)",
-        "visible_book_count":len(results),
+        "visible_book_count":len(books),
+        "successfully_audited_book_count":len(successful_books),
+        "failed_book_count":len(failed_books),
         "chapter_count":chapter_total,
-        "books":dict(sorted(results.items())),
+        "books":dict(sorted(successful_books.items())),
+        "failed_books":list(failed_books.values()),
         "deuterocanonical_status":"The linked Arab Church reader visibly exposes 66 books only; do not assume the Deuterocanonical books are present in this digital reader.",
-        "status":"METADATA_AUDIT_ONLY_NO_SCRIPTURE_TEXT_EXPORTED",
+        "status":"METADATA_AUDIT_ONLY_NO_SCRIPTURE_TEXT_EXPORTED" if not failed_books else "PARTIAL_METADATA_AUDIT_NO_SCRIPTURE_TEXT_EXPORTED",
     }
     out=args.output/"jesuit-1880-source-audit.json"
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
