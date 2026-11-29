@@ -1,0 +1,37 @@
+name: Audit Good News Arabic 2025 source package
+
+on:
+  push:
+    branches:
+      - "feature/rehla-gna-2025-source-audit-*"
+    paths:
+      - "bible/tools/audit_gna_2025_source.py"
+      - ".github/workflows/audit-gna-2025-source.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rehla-gna-2025-source-audit
+  cancel-in-progress: true
+
+jobs:
+  audit-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download original USX package and audit structure only
+        run: python bible/tools/audit_gna_2025_source.py --output /tmp/gna-2025-audit
+      - name: Upload metadata audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: gna-2025-source-metadata-audit
+          path: /tmp/gna-2025-audit/gna-2025-source-audit.json
+          if-no-files-found: error
+          retention-days: 14
