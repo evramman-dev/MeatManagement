@@ -176,7 +176,14 @@ function closeAgpeyaReader(){
  const host=document.getElementById("agpeyaReaderHost");if(host)host.classList.add("hidden");
  document.getElementById("agpeyaHours")?.classList.remove("hidden");
 }
-function toggleAgpeyaFullscreen(){const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;shell.classList.toggle("agpeya-fullscreen");}
+async function toggleAgpeyaFullscreen(){
+ const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;
+ const active=shell.classList.toggle("agpeya-fullscreen");
+ try{
+  if(active&&!document.fullscreenElement&&shell.requestFullscreen)await shell.requestFullscreen();
+  if(!active&&document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
+ }catch(e){}
+}
 async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
  document.getElementById("agpeyaHours")?.classList.add("hidden");
