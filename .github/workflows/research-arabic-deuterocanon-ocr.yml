@@ -19,7 +19,7 @@ concurrency:
 jobs:
   ocr-research:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - name: Install PDF and Arabic OCR tools
