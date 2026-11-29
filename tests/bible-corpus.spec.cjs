@@ -665,3 +665,63 @@ test('English editions load locally and expose only their source Deuterocanonica
   await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'en');
 });
+
+
+test('all eight English compressed editions match their complete coverage audits', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.goto(new URL('bible/', baseURL).toString());
+  const editions = [
+    { id: 'EN-ASV-1901', books: 66, chapters: 1189, verses: 31086, extra: [] },
+    { id: 'EN-BSB-2020', books: 66, chapters: 1189, verses: 31086, extra: [] },
+    { id: 'EN-DBY-1884', books: 66, chapters: 1189, verses: 31099, extra: [] },
+    { id: 'EN-DRA-1899', books: 73, chapters: 1334, verses: 35811, extra: ['1MA','2MA','BAR','JDT','SIR','TOB','WIS'] },
+    { id: 'EN-GNV-1599', books: 66, chapters: 1189, verses: 31090, extra: [] },
+    { id: 'EN-YLT-1898', books: 66, chapters: 1189, verses: 31102, extra: [] },
+    { id: 'EN-KJVD-1769', books: 79, chapters: 1361, verses: 36754, extra: ['1ES','1MA','2ES','2MA','BAR','BEL','ESG','JDT','MAN','SIR','SUS','TOB','WIS'] },
+    { id: 'EN-WEBBE-2025', books: 81, chapters: 1402, verses: 38029, extra: ['1ES','1MA','2ES','2MA','3MA','4MA','BAR','DAG','ESG','JDT','MAN','PS2','SIR','TOB','WIS'] }
+  ];
+  for (const edition of editions) {
+    const actual = await page.evaluate(async id => {
+      const rows = await loadTranslationCorpus(id);
+      const keys = rows.map(row => [row.book_id, row.chapter, row.verse].join('|'));
+      const bookIds = [...new Set(rows.map(row => row.book_id))].sort();
+      const extra = bookIds.filter(book => !PROTESTANT_BOOK_CODES.includes(book));
+      return {
+        books: bookIds.length,
+        chapters: new Set(rows.map(row => row.book_id + '|' + row.chapter)).size,
+        verses: rows.length,
+        duplicates: keys.length - new Set(keys).size,
+        empty: rows.filter(row => !String(row.text || '').trim()).length,
+        extra
+      };
+    }, edition.id);
+    expect(actual.books, edition.id + ' book count').toBe(edition.books);
+    expect(actual.chapters, edition.id + ' chapter count').toBe(edition.chapters);
+    expect(actual.verses, edition.id + ' verse count').toBe(edition.verses);
+    expect(actual.duplicates, edition.id + ' duplicate references').toBe(0);
+    expect(actual.empty, edition.id + ' empty verse texts').toBe(0);
+    expect(actual.extra, edition.id + ' additional source books').toEqual(edition.extra);
+  }
+});
+
+test('remaining English editions open their own local text in the reader', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  const cases = [
+    { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-DBY-1884', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-GNV-1599', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-YLT-1898', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-BSB-2020', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-KJVD-1769', covenant: 'OT', section: 'إضافات الطبعة', book: '2ES', chapter: 1 },
+    { translation: 'EN-WEBBE-2025', covenant: 'OT', section: 'إضافات الطبعة', book: '4MA', chapter: 18 }
+  ];
+  for (const item of cases) {
+    await openReaderChapter(page, item);
+    const verse = page.locator('#chapterContent .reader-verse-text').first();
+    await expect(verse).toBeVisible();
+    await expect(verse).toHaveAttribute('lang', 'en');
+    await expect(verse).not.toHaveText(/^\s*$/);
+  }
+});
