@@ -290,8 +290,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#readerChooseButton').click();
   await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
   await chooseReaderOption(page, 'GRC-KOINE-RP-2018');
-  await chooseReaderOption(page, 'OT');
-  await expect(page.locator('#readerPickerOptions [data-reader-option="GEN"]')).toHaveCount(0);
+  await expect(page.locator('#readerPickerOptions [data-reader-option="NT"]')).toBeVisible();
+  await expect(page.locator('#readerPickerOptions [data-reader-option="OT"]')).toHaveCount(0);
 
 
   await page.locator('#readerPickerClose').click();
@@ -606,6 +606,22 @@ test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate c
   await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
 });
 
+
+test('reader covenant choices only show books covered by the selected edition', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+  await page.locator('#readerChooseButton').click();
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+
+  await chooseReaderOption(page, 'HE-WLC-2017');
+  await expect(page.locator('#readerPickerOptions [data-reader-option="OT"]')).toBeVisible();
+  await expect(page.locator('#readerPickerOptions [data-reader-option="NT"]')).toHaveCount(0);
+
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+  await chooseReaderOption(page, 'HE-DELITZSCH-1885');
+  await expect(page.locator('#readerPickerOptions [data-reader-option="NT"]')).toBeVisible();
+  await expect(page.locator('#readerPickerOptions [data-reader-option="OT"]')).toHaveCount(0);
+});
 
 test('translation editions are grouped under concise language headings on both screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
