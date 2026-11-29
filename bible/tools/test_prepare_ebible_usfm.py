@@ -25,6 +25,24 @@ class UsfmParserTests(unittest.TestCase):
         self.assertNotIn("footnote", rows[0]["text"])
         self.assertEqual(rows[2]["chapter"], 2)
 
+    def test_english_editions_keep_distinct_translation_ids(self):
+        sample = r"""\\id GEN
+\\c 1
+\\v 1 In the beginning God created the heavens and the earth."""
+        editions = {
+            "EN-KJV-1769": "King James Version",
+            "EN-ASV-1901": "American Standard Version",
+            "EN-YLT-1898": "Young’s Literal Translation",
+            "EN-DBY-1884": "Darby Translation",
+        }
+        for translation_id, edition in editions.items():
+            with self.subTest(translation_id=translation_id):
+                _, rows = parse_usfm(sample, translation_id, edition)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["translation_id"], translation_id)
+                self.assertEqual(rows[0]["edition"], edition)
+                self.assertEqual(rows[0]["book_id"], "GEN")
+
     def test_translation_layers_stay_separate(self):
         sample = r"""\id GEN
 \c 1
