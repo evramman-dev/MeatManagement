@@ -238,7 +238,7 @@ async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
  document.getElementById("agpeyaHours")?.classList.add("hidden");
  host.classList.remove("hidden");
- host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
+ host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
  try{await loadAgpeyaData()}catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";return}
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
@@ -268,6 +268,7 @@ async function openAgpeyaHour(hourId,watch){
  }
  document.getElementById("agpeyaPrev").onclick=()=>agpeyaSetPage(agpeyaPageIndex-1);
  document.getElementById("agpeyaNext").onclick=()=>agpeyaSetPage(agpeyaPageIndex+1);
+ document.getElementById("agpeyaGospelBtn").onclick=()=>{const index=sections.findIndex(s=>s.kind==="gospel");if(index>=0)agpeyaSetPage(index);};
  document.getElementById("agpeyaFullBtn").onclick=toggleAgpeyaFullscreen;
  const closeFs=document.createElement("button");closeFs.id="agpeyaCloseReaderFullscreen";closeFs.className="secondary agpeya-reader-fullscreen-close";closeFs.type="button";closeFs.textContent="إغلاق";closeFs.hidden=true;root.parentElement.appendChild(closeFs);closeFs.onclick=toggleAgpeyaFullscreen;
  document.getElementById("agpeyaCloseBtn").onclick=closeAgpeyaReader;
