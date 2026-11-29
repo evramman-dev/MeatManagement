@@ -524,6 +524,9 @@ test('local editions load chapter and verse choices from their book files', asyn
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
   for (const item of cases) {
+    // Opening a chapter may return the app to its home view; re-enter the reader
+    // before opening the next translation.
+    await page.locator('.nav button[data-view="read"]').click();
     await openReaderChapter(page, item);
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
     await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
