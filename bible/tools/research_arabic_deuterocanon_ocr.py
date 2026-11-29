@@ -64,7 +64,7 @@ def main() -> None:
         candidate = text_path.read_text(encoding="utf-8", errors="replace") if text_path.exists() else extracted
         if len(candidate.strip()) < 5000:
             ocr_pdf = output / "ocr-searchable.pdf"
-            run("ocrmypdf", "--force-ocr", "--deskew", "--clean", "--language", "ara+eng", str(pdf), str(ocr_pdf))
+            run("ocrmypdf", "--force-ocr", "--deskew", "--language", "ara+eng", str(pdf), str(ocr_pdf))
             run("pdftotext", "-layout", str(ocr_pdf), str(text_path))
             method = "Tesseract Arabic OCR via OCRmyPDF"
         else:
