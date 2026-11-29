@@ -658,17 +658,42 @@ function copticReadingHeading(group,key,label){
  if(key.endsWith("Gospel"))return "إنجيل "+group;
  return label;
 }
-async function loadCopticSynaxariumHtml(dateKey){
- const cacheKey=COPTIC_CACHE_PREFIX+"synaxarium."+dateKey;
- let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||"null")}catch(e){}
- let entries=cached;
- try{
-  const response=await fetch("https://api.coptic.io/api/synaxarium/"+encodeURIComponent(dateKey)+"?lang=ar&detailed=true",{headers:{Accept:"application/json"}});
-  if(response.ok){const data=await response.json();entries=Array.isArray(data)?data:(data.entries||data.synaxarium||[]);localStorage.setItem(cacheKey,JSON.stringify(entries))}
- }catch(e){}
- if(!Array.isArray(entries)||!entries.length)return "<section class='liturgical-reading synaxarium-in-liturgy'><h3>السنكسار</h3><p class='note'>لا يتوفر نص السنكسار لهذا اليوم في المصدر المتصل.</p></section>";
- return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3><span class='study-chip'>بعد الإبركسيس</span></div>"+entries.map((entry,index)=>"<article class='study-card'><h4>"+escapeHtml(entry.name||entry.title||("تذكار "+(index+1)))+"</h4>"+(entry.text||entry.description?"<p>"+escapeHtml(entry.text||entry.description).replace(/\n/g,"<br>")+"</p>":"<p class='note'>لا يتوفر نص تفصيلي لهذا التذكار.</p>")+"</article>").join("")+"<p class='note'>المصدر: Coptic.io · السنكسار القبطي</p></section>";
+let rehlaLocalSynaxarium=null;
+async function ensureRehlaLocalSynaxarium(){
+ if(rehlaLocalSynaxarium)return rehlaLocalSynaxarium;
+ const response=await fetch("./data/liturgical/synaxarium.ar.json",{headers:{Accept:"application/json"}});
+ if(!response.ok)throw new Error("local_synaxarium_"+response.status);
+ rehlaLocalSynaxarium=await response.json();
+ return rehlaLocalSynaxarium;
 }
+const rehlaSynaxMonthKeys=["Tout","Baba","Hator","Kiahk","Toba","Amshir","Baramhat","Baramouda","Bashans","Paona","Epep","Mesra","Nasie"];
+function rehlaSynaxCopticKey(coptic){
+ const monthIndex=Math.max(0,Math.min(12,Number(coptic.month)-1));
+ return String(coptic.day)+" "+rehlaSynaxMonthKeys[monthIndex];
+}
+function rehlaSynaxPreamble(coptic){
+ const month=coptic.month==="النسيء"?"النسيء":(copticMonths[Number(coptic.month)-1]||coptic.month);
+ const ending=(Number(coptic.month)===13||Number(coptic.day)>=16)?"انقضاءه":"استقباله";
+ return "بسم الآب والابن والروح القدس الإله الواحد آمين. اليوم "+readerVerseNumberText(coptic.day)+" من شهر "+month+" المبارك، أحسن الله "+ending+"، وأعاده علينا وعليكم، ونحن في هدوء واطمئنان، مغفوري الخطايا والآثام، من قِبَل مراحم الرب، يا آبائي وإخوتي. آمين.";
+}
+async function rehlaGetLocalSynaxarium(date){
+ const data=await ensureRehlaLocalSynaxarium();
+ const coptic=copticDateFallback(date);
+ const key=rehlaSynaxCopticKey(coptic);
+ return {date,coptic,key,entries:Array.isArray(data[key])?data[key]:[]};
+}
+window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
+window.rehlaSynaxPreamble=rehlaSynaxPreamble;
+window.rehlaSynaxMonthKeys=rehlaSynaxMonthKeys;
+async function loadCopticSynaxariumHtml(dateKey){
+ const date=new Date(dateKey+"T12:00:00");
+ try{
+  const syn=await rehlaGetLocalSynaxarium(date);
+  if(!syn.entries.length)return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div><div class='reading-preamble'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div><p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p></section>";
+  return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+escapeHtml(syn.coptic.day+" · "+(copticMonths[syn.coptic.month-1]||"النسيء")+" · "+syn.coptic.year+" للشهداء")+"</div><div class='reading-preamble'>"+escapeHtml(rehlaSynaxPreamble(syn.coptic))+"</div>"+syn.entries.map(entry=>"<article class='synaxarium-entry'><h3>"+escapeHtml(entry.name||"تذكار")+"</h3><p>"+escapeHtml(entry.text||"").replace(/\n/g,"<br>")+"</p></article>").join("")+"</section>";
+ }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
+}
+
 async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
  const host=document.getElementById("copticReadingTextSections");
  const refs=getReadingReferences(readings);
@@ -731,14 +756,14 @@ async function loadCopticReadings(){
   document.getElementById("homeReadingsCard").classList.remove("hidden");
   const c=calendar&&calendar.coptic?calendar.coptic:copticDateFallback(targetDate);
   document.getElementById("copticGregorianDate").textContent=dateText;
-  document.getElementById("copticDateText").textContent=(c.month||"")+" "+(c.day||"")+" · السنة القبطية "+(c.year||"");  const season=readings&&readings.season?readings.season:"",seasonEl=document.getElementById("copticSeason");
+  document.getElementById("copticDateText").textContent="الموافق "+readerVerseNumberText(c.day)+" "+(c.month||"")+" "+readerVerseNumberText(c.year)+" للشهداء";  const season=readings&&readings.season?readings.season:"",seasonEl=document.getElementById("copticSeason");
   if(season){seasonEl.textContent="الموسم: "+formatCopticSeason(season);seasonEl.classList.remove("hidden")}else seasonEl.classList.add("hidden");
   document.getElementById("copticReadingRows").innerHTML=readingRowsHtml(readings);
   const readingsView=document.getElementById("copticReadings");
   if(readingsView&&readingsView.classList.contains("active")) renderCopticReadingText(readings,dateKey);
   else document.getElementById("copticReadingTextSections").innerHTML="<p class=\"note\">افتح صفحة القراءات لعرض نصوص القراءات كاملة.</p>";
   document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
-  document.getElementById("homeReadingsSummary").textContent=readings?getReadingReferences(readings).slice(0,2).map(x=>x.label+": "+x.text).join(" · "):"تعذر تحميل المراجع الآن";
+  (async()=>{try{const syn=await rehlaGetLocalSynaxarium(targetDate);const names=syn.entries.map(x=>x.name).filter(Boolean);document.getElementById("homeReadingsSummary").innerHTML="<div class=\"home-memorial-label\">التذكارات</div><div class=\"home-memorial-names\">"+(names.length?names.map(escapeHtml).join(" · "):"لا توجد تذكارات مسجلة لهذا اليوم.")+"</div>"}catch(e){document.getElementById("homeReadingsSummary").innerHTML="<div class=\"home-memorial-label\">التذكارات</div><div class=\"home-memorial-names\">تعذر قراءة السجل المحلي.</div>"}})();
   document.querySelectorAll("[data-reading-ref]").forEach(b=>b.addEventListener("click",()=>openReadingReference(b.dataset.readingRef,b.querySelector(".reading-item-title")?.textContent||"القراءة")));
  };
  if(readings){paint();document.getElementById("copticReadingsStatus").textContent="المراجع محفوظة على هذا الجهاز."}
@@ -749,7 +774,7 @@ async function loadCopticReadings(){
   try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
   localStorage.setItem(readingCacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarCacheKey,JSON.stringify(calendar));
   paint();document.getElementById("copticReadingsStatus").textContent="تم تحديث مراجع "+(isNextLiturgicalDay?"الغد":"اليوم")+".";
-  document.getElementById("homeReadingsStatus").textContent="تم تحديث المراجع من Coptic.IO.";
+  document.getElementById("homeReadingsStatus").textContent="المراجع من Coptic.IO · السنكسار محفوظ محليًا داخل رِحلة.";
  }catch(e){
   document.getElementById("copticReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن. حاول مرة أخرى عند توفر الاتصال.";
   document.getElementById("homeReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن.";
