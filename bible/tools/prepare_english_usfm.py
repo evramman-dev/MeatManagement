@@ -8,7 +8,7 @@ from pathlib import Path
 SOURCES = {
     "EN-ASV-1901": {"edition":"American Standard Version 1901","abbreviation":"ASV","url":"https://ebible.org/Scriptures/eng-asv_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
     "EN-DBY-1884": {"edition":"Darby Translation 1884","abbreviation":"DBY","url":"https://ebible.org/Scriptures/engDBY_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
-    "EN-DRA-1899": {"edition":"Douay-Rheims American Edition 1899","abbreviation":"DRA","url":"https://ebible.org/Scriptures/engDRA_usfm.zip","license":"Public Domain","scope":"66 books in this source archive","minimum_books":66},
+    "EN-DRA-1899": {"edition":"Douay-Rheims American Edition 1899","abbreviation":"DRA","url":"https://ebible.org/Scriptures/engDRA_usfm.zip","license":"Public Domain","scope":"73 books including the seven Deuterocanonical books","minimum_books":73},
     "EN-GNV-1599": {"edition":"Geneva Bible 1599","abbreviation":"GNV","url":"https://ebible.org/Scriptures/enggnv_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
     "EN-YLT-1898": {"edition":"Young's Literal Translation 1898","abbreviation":"YLT","url":"https://ebible.org/Scriptures/engylt_usfm.zip","license":"Public Domain","scope":"66 books","minimum_books":66},
     "EN-BSB-2020": {"edition":"Berean Standard Bible","abbreviation":"BSB","url":"https://ebible.org/Scriptures/engbsb_usfm.zip","license":"Public Domain dedication by BSB Publishing (2023)","scope":"66 books","minimum_books":66},
