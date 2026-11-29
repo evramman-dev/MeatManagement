@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rehla-english-translations-\${{ github.ref_name }}
+  group: rehla-english-translations-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -24,8 +24,6 @@ jobs:
     steps:
       - name: Check out the selected branch
         uses: actions/checkout@v4
-        with:
-          ref: \${{ github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -91,4 +89,4 @@ jobs:
           git add bible/data/en-*_audit.json bible/data/en-*.jsonl.gz bible/data/ENGLISH_TRANSLATION_SOURCES.md
           git diff --cached --quiet && exit 0
           git commit -m "Bible: add verified English translation corpora"
-          git push origin "HEAD:\${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
