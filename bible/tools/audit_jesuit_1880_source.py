@@ -100,7 +100,7 @@ def main():
         for href,_ in page.links:
             path=urlparse(urljoin(chapter_url,href)).path
             match=CHAPTER_LINK.match(path)
-            if match and match.group(1)==slug:chapters.add(int(match.group(2)))
+            if match and match.group(1)==slug and int(match.group(2))>0:chapters.add(int(match.group(2)))
         verses=sorted(set(page.items))
         if not chapters:chapters={1}
         if not verses:raise RuntimeError(f"No verse items found for {slug} chapter 1")
