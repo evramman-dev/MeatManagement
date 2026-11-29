@@ -685,7 +685,7 @@ test('all eight English compressed editions match their complete coverage audits
       const rows = await loadTranslationCorpus(id);
       const keys = rows.map(row => [row.book_id, row.chapter, row.verse].join('|'));
       const bookIds = [...new Set(rows.map(row => row.book_id))].sort();
-      const extra = bookIds.filter(book => !PROTESTANT_BOOK_CODES.includes(book));
+      const extra = bookIds.filter(book => !EBIBLE_BOOK_CODES.includes(book));
       return {
         books: bookIds.length,
         chapters: new Set(rows.map(row => row.book_id + '|' + row.chapter)).size,
