@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Metadata-only audit of the public-domain Jesuit Arabic Bible linked by DBS."""
+"""Metadata-only audit of the public-domain Jesuit Arabic Bible linked by DBS.
+
+The audit never saves or prints scripture verse text.
+"""
 from __future__ import annotations
 import argparse, concurrent.futures, json, re, time
 from html.parser import HTMLParser
