@@ -27,6 +27,26 @@ SOURCES = {
         "url": "https://ebible.org/Scriptures/arbnav_usfm.zip",
         "license": "CC BY-SA 4.0",
     },
+    "EN-KJV-1769": {
+        "edition": "King James Version, standardized 1769 text",
+        "url": "https://ebible.org/Scriptures/eng-kjv2006_usfm.zip",
+        "license": "Public Domain outside the United Kingdom; UK printing rights are reserved",
+    },
+    "EN-ASV-1901": {
+        "edition": "American Standard Version 1901",
+        "url": "https://ebible.org/Scriptures/eng-asv_usfm.zip",
+        "license": "Public Domain",
+    },
+    "EN-YLT-1898": {
+        "edition": "Young’s Literal Translation",
+        "url": "https://ebible.org/Scriptures/engylt_usfm.zip",
+        "license": "Public Domain",
+    },
+    "EN-DBY-1884": {
+        "edition": "Darby Translation",
+        "url": "https://ebible.org/Scriptures/engDBY_usfm.zip",
+        "license": "Public Domain",
+    },
 }
 
 # Standard USFM book identifiers for the 66-book source editions.
@@ -167,7 +187,7 @@ def prepare(translation_id: str, output_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--translation", choices=["AR-SVD-1865", "AR-KEH-2012", "all"], default="all")
+    parser.add_argument("--translation", choices=sorted([*SOURCES, "all"]), default="all")
     parser.add_argument("--output-dir", type=Path, default=Path("bible-import-output"))
     args = parser.parse_args()
     selected = list(SOURCES) if args.translation == "all" else [args.translation]
