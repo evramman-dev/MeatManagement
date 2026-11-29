@@ -83,6 +83,162 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .liturgical-reading .reading-ending{font-weight:700;text-align:center;line-height:2.1;margin:14px 4px}
 .liturgical-reading .reading-ref-line{font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px}
 .coptic-reading-loading{padding:16px;text-align:center;color:var(--muted)}
+/* v39 liturgical reading layout */
+.home-synax-names{display:grid;gap:7px;margin-top:8px}
+.home-synax-names span{display:block;font-size:12px;color:var(--muted);line-height:1.75}
+#homeSynaxariumNames.reading-summary{display:grid;gap:7px}
+#homeSynaxariumNames.reading-summary .reading-heading{margin:0 0 2px}
+#homeSynaxariumNames.reading-summary span{display:block}
+
+.synaxarium-in-liturgy,.liturgical-reading.synaxarium-in-liturgy{padding:18px 2px}
+.synaxarium-in-liturgy .synaxarium-entry,
+#standaloneSynaxContent .synaxarium-entry{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.synaxarium-in-liturgy .synaxarium-entry:last-child,
+#standaloneSynaxContent .synaxarium-entry:last-child{border-bottom:0}
+.synaxarium-in-liturgy .synaxarium-entry h3,
+#standaloneSynaxContent .synaxarium-entry h3{font-size:18px;color:var(--accent);margin:0 0 10px;text-align:right}
+.synaxarium-in-liturgy .synaxarium-entry p,
+#standaloneSynaxContent .synaxarium-entry p{
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:18px;
+ line-height:2.15;
+ word-spacing:normal;
+ margin:0;
+ text-align:justify;
+}
+.synaxarium-in-liturgy .reading-preamble,
+#standaloneSynaxContent .synaxarium-preamble{
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:18px;
+ line-height:2.15;
+ text-align:justify;
+ margin:12px 0 16px;
+}
+#standaloneSynaxContent .liturgical-reading{padding:18px 2px}
+#standaloneSynaxContent .reading-ref-line{margin-bottom:12px}
+
+.agpeya-reader-shell{
+ position:relative;
+ width:100%;
+ height:min(72dvh,680px);
+ min-height:500px;
+ margin-top:10px;
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ overflow:hidden;
+}
+.agpeya-reader-toolbar{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto auto;
+ gap:7px;
+ align-items:center;
+ flex:none;
+}
+.agpeya-reader-toolbar select{
+ min-width:0;
+ width:100%;
+ padding:10px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:#fff;
+ color:var(--ink);
+}
+.agpeya-reader-pageflip{
+ position:relative;
+ flex:1 1 auto;
+ min-height:0;
+ width:100%;
+ overflow:hidden;
+ background:#fffdf7;
+ border:1px solid var(--line);
+ border-radius:18px;
+}
+.agpeya-reader-pageflip .reader-book-page{
+ position:absolute;
+ inset:0;
+ display:block;
+ overflow:auto;
+ padding:22px 20px 30px;
+ background:#fffdf7;
+ color:var(--ink);
+}
+.agpeya-reader-pageflip .reader-book-page:not(:first-child){display:none}
+.agpeya-reader-pageflip .reader-book-page.is-current{display:block}
+.agpeya-reader-pageflip .reader-running-head{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:14px;
+}
+.agpeya-reader-pageflip .lit-page-title{
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:20px;
+ line-height:1.8;
+ color:var(--accent);
+ text-align:center;
+ margin:0 0 12px;
+}
+.agpeya-reader-pageflip .lit-page-subtitle,
+.agpeya-reader-pageflip .lit-page-rubric{
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:14px;
+ line-height:2.1;
+ color:var(--muted);
+ text-align:center;
+ margin:8px 0 14px;
+}
+.agpeya-reader-pageflip .lit-page-text,
+.agpeya-reader-pageflip .lit-page-verse{
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:18px;
+ line-height:2.15;
+ word-spacing:normal;
+ text-align:justify;
+ margin:0 0 10px;
+}
+.agpeya-reader-pageflip .lit-page-verse b{
+ color:#8a6b35;
+ font-size:12px;
+ margin-inline-end:5px;
+}
+.agpeya-reader-controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ flex:none;
+}
+.agpeya-reader-shell.agpeya-fullscreen{
+ position:fixed;
+ inset:0;
+ z-index:1200;
+ width:100vw;
+ height:100dvh;
+ min-height:100dvh;
+ margin:0;
+ padding:12px 12px max(12px,env(safe-area-inset-bottom));
+ background:#f7f1df;
+ box-sizing:border-box;
+}
+.agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip{
+ border:0;
+ border-radius:0;
+ height:auto;
+}
+.agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip .reader-book-page{
+ padding:70px 20px 45px;
+}
+@media(max-width:520px){
+ .agpeya-reader-shell{height:calc(100dvh - 220px);min-height:430px}
+ .agpeya-reader-toolbar{grid-template-columns:1fr 1fr}
+ .agpeya-reader-toolbar select{grid-column:1/-1}
+ .agpeya-reader-pageflip .reader-book-page{padding:20px 16px 28px}
+ .agpeya-reader-shell.agpeya-fullscreen{padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+ .agpeya-reader-shell.agpeya-fullscreen .agpeya-reader-pageflip .reader-book-page{padding:60px 16px 38px}
+}
+
 
 .reader-font-naskh,.reader-font-naskh .verse-text,.reader-font-naskh .reader-verse-text,.reader-font-naskh .reader-paragraph{font-family:"Noto Naskh Arabic","Amiri",serif;font-weight:500}\n.reader-font-amiri,.reader-font-amiri .verse-text,.reader-font-amiri .reader-verse-text,.reader-font-amiri .reader-paragraph{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:400}\n.reader-font-scheherazade,.reader-font-scheherazade .verse-text,.reader-font-scheherazade .reader-verse-text,.reader-font-scheherazade .reader-paragraph{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-weight:500}\n.reader-font-markazi,.reader-font-markazi .verse-text,.reader-font-markazi .reader-verse-text,.reader-font-markazi .reader-paragraph{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500}\n.reader-font-lateef,.reader-font-lateef .verse-text,.reader-font-lateef .reader-verse-text,.reader-font-lateef .reader-paragraph{font-family:"Lateef","Noto Naskh Arabic",serif;font-weight:500}
 .reader-font-ruqaa,.reader-font-ruqaa .verse-text,.reader-font-ruqaa .reader-verse-text,.reader-font-ruqaa .reader-paragraph{font-family:"Aref Ruqaa","Amiri",serif;font-weight:400}
@@ -133,7 +289,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v37 · السنكسار والأجبية محليًا</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v39 · السنكسار والأجبية محليًا</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -142,7 +298,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   <div class="card home-study-entry"><div class="eyebrow">مكتبة ودراسة الكتاب</div><h2>مركز الدراسة</h2><p>مقدمات الأسفار، القاموس، البحث الموضوعي، الخرائط، وإحصائيات قراءتك.</p><button id="homeStudyButton" class="primary" type="button">افتح مركز الدراسة</button></div>
   <div class="card home-intro"><div class="eyebrow" style="color:#d5e3da">مساحتك مع كلمة الله</div><h2>ابدأ من هنا، وخذ خطوة واحدة اليوم</h2><p>اختَر ما يشغلك، اقرأ، اكتب، وتابع رحلتك يومًا بيوم.</p><button id="homeStartJourney" class="primary" type="button" style="background:#fff;color:var(--accent)">افتح رحلتي</button></div>
   <div class="home-grid"><div class="mini-card"><strong>رحلة 30 يومًا</strong><span id="homeJourneyStatus">لم تبدأ بعد</span><div class="progress-track"><i></i></div></div><div class="mini-card"><strong>مذكراتي</strong><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div></div>
-  <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div><div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><button id="openHomeSynaxariumButton" class="secondary" type="button" style="width:100%;margin-top:8px">فتح السنكسار</button><p id="homeReadingsStatus" class="note"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
+  <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div><div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><button id="openHomeSynaxariumButton" class="secondary" type="button" style="width:100%;margin-top:8px">فتح السنكسار</button><p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
     <h2>اختر ما يشغلك الآن</h2>
     <p>هذه النسخة تبني تجربة قصيرة حول اختيارك. النصوص الكاملة ستضاف بعد حسم حقوق الترجمة المستخدمة.</p>
     <div id="moodChoices" class="choices"></div>
@@ -723,7 +879,7 @@ async function loadCopticReadings(){
   document.getElementById("homeReadingsCard").classList.remove("hidden");
   const c=calendar&&calendar.coptic?calendar.coptic:copticDateFallback(targetDate);
   document.getElementById("copticGregorianDate").textContent=dateText;
-  document.getElementById("copticDateText").textContent=(c.month||"")+" "+(c.day||"")+" · السنة القبطية "+(c.year||"");  if(window.renderLocalSynaxariumHome)window.renderLocalSynaxariumHome(dateKey,c);  const season=readings&&readings.season?readings.season:"",seasonEl=document.getElementById("copticSeason");
+  document.getElementById("homeCopticDate").textContent="الموافق "+readerVerseNumberText(c.day)+" "+(c.month||"")+" "+readerVerseNumberText(c.year)+" للشهداء";  if(window.renderLocalSynaxariumHome)window.renderLocalSynaxariumHome(dateKey,c);  const season=readings&&readings.season?readings.season:"",seasonEl=document.getElementById("copticSeason");
   if(season){seasonEl.textContent="الموسم: "+formatCopticSeason(season);seasonEl.classList.remove("hidden")}else seasonEl.classList.add("hidden");
   document.getElementById("copticReadingRows").innerHTML=readingRowsHtml(readings);
   const readingsView=document.getElementById("copticReadings");
@@ -741,7 +897,7 @@ async function loadCopticReadings(){
   try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
   localStorage.setItem(readingCacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarCacheKey,JSON.stringify(calendar));
   paint();document.getElementById("copticReadingsStatus").textContent="تم تحديث مراجع "+(isNextLiturgicalDay?"الغد":"اليوم")+".";
-  document.getElementById("homeReadingsStatus").textContent="تم تحديث المراجع من Coptic.IO.";
+  document.getElementById("homeReadingsStatus").textContent="";document.getElementById("homeReadingsStatus").classList.add("hidden");
  }catch(e){
   document.getElementById("copticReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن. حاول مرة أخرى عند توفر الاتصال.";
   document.getElementById("homeReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن.";
