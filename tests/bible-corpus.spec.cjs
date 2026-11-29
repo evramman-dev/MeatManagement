@@ -520,6 +520,7 @@ test('local editions load chapter and verse choices from their book files', asyn
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
+    { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
@@ -758,7 +759,7 @@ test('remaining English editions open representative local text in the reader', 
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="read"]').click();
   // Full-corpus audits above cover every English edition. Exercise the reader UI
-  // with the standalone WEB corpus and a large Apocrypha-bearing KJV corpus.
+  // with WEB, MSB, and a large Apocrypha-bearing KJV corpus.
   const cases = [
     { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-KJVD-1769', covenant: 'OT', section: 'إضافات الطبعة', book: '2ES', chapter: 1 }
