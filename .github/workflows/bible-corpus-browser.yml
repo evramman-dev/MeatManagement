@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rehla-bible-corpus-browser
+  group: rehla-bible-corpus-browser-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
