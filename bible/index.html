@@ -731,7 +731,7 @@ async function loadCopticReadings(){
   if(readingsView&&readingsView.classList.contains("active")) renderCopticReadingText(readings,dateKey);
   else document.getElementById("copticReadingTextSections").innerHTML="<p class=\"note\">افتح صفحة القراءات لعرض نصوص القراءات كاملة.</p>";
   document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
-  document.getElementById("homeReadingsSummary").textContent=readings?getReadingReferences(readings).slice(0,2).map(x=>x.label+": "+x.text).join(" · "):"تعذر تحميل المراجع الآن";
+  if(window.renderLocalSynaxariumHome)window.renderLocalSynaxariumHome(dateKey,c);
   document.querySelectorAll("[data-reading-ref]").forEach(b=>b.addEventListener("click",()=>openReadingReference(b.dataset.readingRef,b.querySelector(".reading-item-title")?.textContent||"القراءة")));
  };
  if(readings){paint();document.getElementById("copticReadingsStatus").textContent="المراجع محفوظة على هذا الجهاز."}
