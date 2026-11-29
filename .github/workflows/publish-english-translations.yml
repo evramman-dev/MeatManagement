@@ -89,4 +89,6 @@ jobs:
           git add bible/data/en-*_audit.json bible/data/en-*.jsonl.gz bible/data/ENGLISH_TRANSLATION_SOURCES.md
           git diff --cached --quiet && exit 0
           git commit -m "Bible: add verified English translation corpora"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
