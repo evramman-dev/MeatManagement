@@ -21,40 +21,55 @@ REVIEW_PAGES = [1, 2, 3, 4, 5, 10, 20, 50, 100, 150, 200, 250, 268]
 
 
 def download(url: str, path: Path, max_bytes: int = 60 * 1024 * 1024) -> bool:
-    """Download in bounded chunks and report progress instead of hanging silently."""
-    request = urllib.request.Request(url, headers={"User-Agent": "RehlaBibleResearch/1.0"})
+    """Download with a hard wall-clock limit, retries, and explicit progress."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
-    received = 0
+    command = [
+        "curl", "--fail", "--location", "--silent", "--show-error",
+        "--retry", "2", "--retry-all-errors", "--connect-timeout", "20",
+        "--max-time", "300", "--max-filesize", str(max_bytes),
+        "--user-agent", "RehlaBibleResearch/1.0",
+        "--output", str(path), "--write-out",
+        "HTTP %{http_code}; downloaded %{size_download} bytes in %{time_total}s",
+        url,
+    ]
     try:
-        with urllib.request.urlopen(request, timeout=30) as response, path.open("wb") as output:
-            expected = response.headers.get("Content-Length")
-            expected_bytes = int(expected) if expected and expected.isdigit() else None
-            if expected_bytes and expected_bytes > max_bytes:
-                raise RuntimeError(f"Source exceeds size limit: {expected_bytes} bytes")
-            print(
-                f"Downloading {url} (expected {expected_bytes or 'unknown'} bytes)",
-                flush=True,
-            )
-            while True:
-                chunk = response.read(256 * 1024)
-                if not chunk:
-                    break
-                received += len(chunk)
-                if received > max_bytes:
-                    raise RuntimeError(f"Download exceeded size limit: {max_bytes} bytes")
-                output.write(chunk)
-                if received % (1024 * 1024) < len(chunk):
-                    print(
-                        f"Download progress: {received:,} bytes in {time.monotonic() - started:.1f}s",
-                        flush=True,
-                    )
-        elapsed = time.monotonic() - started
-        print(f"Download complete: {received:,} bytes in {elapsed:.1f}s", flush=True)
-        return path.exists() and path.stat().st_size > 1000
+        result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=330)
+        print(f"Download complete: {result.stdout}; wall time {time.monotonic() - started:.1f}s", flush=True)
+        size = path.stat().st_size if path.exists() else 0
+        if size <= 1000:
+            raise RuntimeError(f"Downloaded file is unexpectedly small: {size} bytes")
+        return True
     except Exception as exc:
-        print(f"Optional download unavailable: {url}: {exc}", flush=True)
+        print(f"Download failed within bounded time: {url}: {exc}", flush=True)
         path.unlink(missing_ok=True)
         return False
+
+
+def download_archive_page_previews(output: Path) -> list[dict]:
+    """Fetch a small set of original Internet Archive page images for OCR review."""
+    preview_dir = output / "page-previews"
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    rendered = []
+    for page in REVIEW_PAGES:
+        image_path = preview_dir / f"page-{page:03d}.jpg"
+        url = f"https://archive.org/download/{IDENTIFIER}/page/n{page}_medium.jpg"
+        command = [
+            "curl", "--fail", "--location", "--silent", "--show-error",
+            "--connect-timeout", "15", "--max-time", "45",
+            "--user-agent", "RehlaBibleResearch/1.0", "--output", str(image_path), url,
+        ]
+        try:
+            subprocess.run(command, check=True, capture_output=True, text=True, timeout=55)
+            if image_path.exists() and image_path.stat().st_size > 3000:
+                rendered.append({"page": page, "file": f"page-previews/{image_path.name}", "bytes": image_path.stat().st_size, "source": url})
+            else:
+                image_path.unlink(missing_ok=True)
+                print(f"Archive page image unavailable for page {page}", flush=True)
+        except Exception as exc:
+            image_path.unlink(missing_ok=True)
+            print(f"Could not fetch archive page image {page}: {exc}", flush=True)
+    return rendered
 
 
 def run(*args: str) -> str:
@@ -136,7 +151,7 @@ def main() -> None:
     page_line = next((line for line in info.splitlines() if line.startswith("Pages:")), "")
     pages = int(page_line.split(":", 1)[1].strip()) if page_line else None
     digest = hashlib.sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else None
-    previews = render_page_previews(pdf, pages, output) if pdf.exists() else []
+    previews = render_page_previews(pdf, pages, output) if pdf.exists() else download_archive_page_previews(output)
     titles = ["طوبيا", "يهوديت", "أستير", "الحكمة", "يشوع بن سيراخ", "باروخ", "إرميا", "المكابيين"]
     report = {
         "source_identifier": IDENTIFIER,
