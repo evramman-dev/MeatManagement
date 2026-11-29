@@ -181,7 +181,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v46 · قارئ الأجبية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v47 · قراءات وأجبية</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -532,7 +532,7 @@ function normalizeReadingDigits(value){
 }
 function readingReferenceParts(reference){
  let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\\s+/g," ").trim();
- raw=raw.replace(/^(Psalms|Psalm)\\s+(\\d+):(\\d+(?:-\\d+)?):\\s*(?:Psalms|Psalm)\\s+\\d+:(\\d+)$/i,"$1 $2:$3; $1 $2:$4");
+ raw=raw.replace(/^(Psalms|Psalm)\s+(\d+):(\d+(?:-\d+)?):\s*(?:Psalms|Psalm)\s+\d+:(\d+)$/i,"$1 $2:$3; $1 $2:$4");
  const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
  const out=[];
  const pushSpec=(book,chapter,spec,continuation)=>{
