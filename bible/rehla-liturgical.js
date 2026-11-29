@@ -109,7 +109,7 @@ async function renderAgpeyaPageHtml(s){
  }else{
   body=sectionText(s).map(x=>"<p class='reader-paragraph'>"+esc(x)+"</p>").join("");
  }
- return "<article class='reader-book-page agpeya-book-page reader-font-"+esc(window.readerSelection?.font||"naskh")+" paper-"+esc(window.readerDisplay?.paper||"cream")+"' data-agpeya-kind='"+esc(s.kind||"")+"'><div class='reader-running-head'><span>"+esc(hourMeta[agpeyaState.hourId]?.name||"الأجبية")+"</span><span>"+esc(title)+"</span></div><h2 class='reader-book-title'>"+esc(title)+"</h2>"+(s.groupName?"<div class='agpeya-group-label'>"+esc(s.groupName)+"</div>":"")+body+"</article>";
+ return "<article class='reader-book-page agpeya-book-page reader-font-"+esc(typeof readerSelection!=="undefined"&&readerSelection.font?readerSelection.font:"naskh")+" paper-"+esc(typeof readerDisplay!=="undefined"&&readerDisplay.paper?readerDisplay.paper:"cream")+"' data-agpeya-kind='"+esc(s.kind||"")+"'><div class='reader-running-head'><span>"+esc(hourMeta[agpeyaState.hourId]?.name||"الأجبية")+"</span><span>"+esc(title)+"</span></div><h2 class='reader-book-title'>"+esc(title)+"</h2>"+(s.groupName?"<div class='agpeya-group-label'>"+esc(s.groupName)+"</div>":"")+body+"</article>";
 }
 async function openAgpeyaHour(id){
  await ensureData();
