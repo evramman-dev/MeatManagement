@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feature/rehla-english-translations-*"
+      - "feature/rehla-add-msb-english-*"
     paths:
       - "bible/tools/prepare_english_usfm.py"
       - "bible/tools/test_prepare_english_usfm.py"
