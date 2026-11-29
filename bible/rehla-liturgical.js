@@ -1,0 +1,170 @@
+(function(){
+"use strict";
+let synaxDateState=null;
+let agpeyaData=null;
+let agpeyaFlip=null;
+let agpeyaPages=[];
+let agpeyaPageIndex=0;
+const HOURS=[
+ {id:"prime",name:"باكر",time:"6:00 صباحًا",memory:"تذكار قيامة السيد المسيح"},
+ {id:"terce",name:"الساعة الثالثة",time:"9:00 صباحًا",memory:"تذكار حلول الروح القدس، ومعه تذكارات المحاكمة والصعود"},
+ {id:"sext",name:"الساعة السادسة",time:"12:00 ظهرًا",memory:"تذكار صلب السيد المسيح"},
+ {id:"none",name:"الساعة التاسعة",time:"3:00 عصرًا",memory:"تذكار موت السيد المسيح على الصليب"},
+ {id:"vespers",name:"الغروب",time:"6:00 مساءً",memory:"تذكار إنزال المسيح من على الصليب ودفنه"},
+ {id:"compline",name:"النوم",time:"9:00 مساءً",memory:"تذكار الموت والرجاء في القيامة"},
+ {id:"midnight",name:"نصف الليل",time:"12:00 منتصف الليل",memory:"تذكار السهر والاستعداد للمجيء الثاني"},
+ {id:"veil",name:"الستائر",time:"خدمة خاصة",memory:"صلاة الستار"}
+];
+const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
+const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
+function todayLiturgicalDate(){const now=new Date();return new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=17?1:0),12,0,0)}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+async function loadAgpeyaData(){
+ if(agpeyaData)return agpeyaData;
+ const r=await fetch("./data/liturgical/agpeya.ar.json",{headers:{Accept:"application/json"}});
+ if(!r.ok)throw new Error("local_agpeya_"+r.status);
+ agpeyaData=await r.json();
+ return agpeyaData;
+}
+function copticDisplay(c){
+ const month=copticMonths?.[Number(c.month)-1]||c.month||"النسيء";
+ return "الموافق "+(typeof readerVerseNumberText==="function"?readerVerseNumberText(c.day):c.day)+" "+month+" "+(typeof readerVerseNumberText==="function"?readerVerseNumberText(c.year):c.year)+" للشهداء";
+}
+function renderStandaloneSynaxarium(){
+ const input=document.getElementById("synaxDateInput"),host=document.getElementById("standaloneSynaxContent");
+ if(!input||!host)return;
+ if(!input.value)input.value=iso(todayLiturgicalDate());
+ const date=new Date(input.value+"T12:00:00");
+ if(Number.isNaN(date.getTime()))return;
+ synaxDateState=date;
+ host.innerHTML="<div class='coptic-reading-loading'>جاري تحميل السنكسار المحلي...</div>";
+ const dateLabel=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
+ document.getElementById("standaloneSynaxDate").textContent=dateLabel;
+ (async()=>{
+  try{
+   const syn=await window.rehlaGetLocalSynaxarium(date);
+   document.getElementById("standaloneSynaxDateSub").textContent=copticDisplay(syn.coptic);
+   const entries=syn.entries||[];
+   host.innerHTML="<div class='liturgical-reading'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+copticDisplay(syn.coptic)+"</div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+esc(e.text||"").replace(/\\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</div>";
+  }catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل سجل السنكسار المحلي.</div>"}
+ })();
+}
+window.renderStandaloneSynaxarium=renderStandaloneSynaxarium;
+function litText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
+function contentToHtml(value){
+ if(value==null)return "";
+ if(Array.isArray(value))return value.map(contentToHtml).join("");
+ if(typeof value==="string")return "<p class='lit-page-text'>"+esc(value)+"</p>";
+ if(typeof value==="object"){
+  const t=value.text||value.content||"";
+  return t?"<p class='lit-page-text"+(value.isResponse?" lit-response":"")+"'>"+esc(t)+"</p>":"";
+ }
+ return "";
+}
+async function gospelHtml(section){
+ const code=bookCodes[section.book]||section.book;
+ const edition=(typeof readerSelection!=="undefined"&&String(readerSelection.translation||"").startsWith("AR-"))?readerSelection.translation:"AR-SVD-1865";
+ try{
+  if(typeof ensureReaderCorpus==="function")await ensureReaderCorpus();
+  if(typeof loadTranslationChapter!=="function")throw new Error("reader");
+  const rows=await loadTranslationChapter(edition,code,Number(section.chapter));
+  const verses=rows.filter(v=>Number(v.verse)>=Number(section.startVerse)&&Number(v.verse)<=Number(section.endVerse));
+  return "<div class='lit-page-rubric'>"+esc(section.rubric||"فصل من الإنجيل المقدس")+"</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
+ }catch(e){return "<div class='study-empty'>تعذر تحميل نص الإنجيل من Corpus المحلي.</div>"}
+}
+function sectionLabel(s){
+ if(s.kind==="psalm")return s.title||("المزمور "+s.psalmNumber);
+ if(s.kind==="gospel")return "الإنجيل";
+ if(s.kind==="litany")return s.title||"القطع";
+ if(s.kind==="conclusion")return s.title||"التحليل";
+ if(s.kind==="opening")return s.title||"مقدمة كل ساعة";
+ if(s.kind==="thanksgiving")return s.title||"صلاة الشكر";
+ if(s.kind==="hour-intro")return s.title||"بدء الصلاة";
+ if(s.kind==="come-let-us-worship")return s.title||"هلم نسجد";
+ if(s.kind==="intro-psalm")return s.title||"المزمور";
+ return s.title||"صلاة";
+}
+async function sectionPageHtml(section,index,total,hourName,groupName){
+ let body="";
+ if(section.kind==="psalm"){
+  if(section.psalmsIntro)body+="<div class='lit-page-rubric'>"+esc(section.psalmsIntro)+"</div>";
+  if(section.verses?.length)body+=section.verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.num):v.num)+"</b>"+esc(v.text||"")+"</p>").join("");
+ }else if(section.kind==="gospel"){
+  body+=await gospelHtml(section);
+ }else{
+  body+=contentToHtml(section.content);
+  if(section.rubric)body="<div class='lit-page-rubric'>"+esc(section.rubric)+"</div>"+body;
+  if(section.reference)body="<div class='lit-page-rubric'>"+esc(section.reference)+"</div>"+body;
+ }
+ const group=groupName?"<div class='lit-page-subtitle'>"+esc(groupName)+"</div>":"";
+ return "<article class='reader-book-page'><div class='reader-running-head'><span>الأجبية · "+esc(hourName)+"</span><span>"+(index+1)+" / "+total+"</span></div><h2 class='lit-page-title'>"+esc(sectionLabel(section))+"</h2>"+group+body+"</article>";
+}
+function resolveHourSections(hourId,watch){
+ const data=agpeyaData;
+ const hour=data[hourId];
+ if(!hour)return [];
+ const common=data.common?.sections||{};
+ const own=Array.isArray(hour.sections)?hour.sections:[];
+ const ownMap=new Map(own.map(x=>[x.id,x]));
+ const order=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
+ const ids=order.length?order:[...own.map(x=>x.id)];
+ let list=ids.map(id=>ownMap.get(id)||common[id]).filter(Boolean);
+ if(hourId==="midnight"&&watch){
+  list=list.filter(s=>String(s.id||"").startsWith("midnight-"+watch+"-")||String(s.id||"")==="midnight-opening");
+ }
+ return list;
+}
+function closeAgpeyaReader(){
+ if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
+ const host=document.getElementById("agpeyaReaderHost");if(host)host.classList.add("hidden");
+ document.getElementById("agpeyaHours")?.classList.remove("hidden");
+}
+function toggleAgpeyaFullscreen(){const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;shell.classList.toggle("agpeya-fullscreen");}
+async function openAgpeyaHour(hourId,watch){
+ const host=document.getElementById("agpeyaReaderHost");if(!host)return;
+ document.getElementById("agpeyaHours")?.classList.add("hidden");
+ host.classList.remove("hidden");
+ host.innerHTML="<div class='agpeya-reader-shell'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaFullBtn' class='secondary' type='button'>ملء الشاشة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
+ try{await loadAgpeyaData()}catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل نص الأجبية المحلي.</div>";return}
+ const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
+ if(hourId==="veil"){host.innerHTML="<div class='study-card'><h2>صلاة الستار</h2><p>أضيفت صلاة الستار إلى قائمة السواعي، لكن النص العربي المراجع لم يدخل corpus المحلي بعد. لن نضع نصًا بديلًا غير موثق.</p><button class='secondary' id='agpeyaCloseVeil'>رجوع</button></div>";document.getElementById("agpeyaCloseVeil").onclick=closeAgpeyaReader;return}
+ let sections=resolveHourSections(hourId,watch);
+ const pageHtmls=[];
+ for(let i=0;i<sections.length;i++){const section=sections[i];let groupName="";if(hourId==="midnight"){const match=String(section.id||"").match(/^midnight-(1|2|3)-/);groupName=match?hour.groups?.["midnight-"+match[1]]?.name||"":""}else if(watch)groupName=hour.groups?.["midnight-"+watch]?.name||"";pageHtmls.push(await sectionPageHtml(section,i,sections.length,hour.name,groupName));}
+ const root=document.getElementById("agpeyaPageFlip");
+ agpeyaPages=pageHtmls;
+ root.innerHTML=pageHtmls.join("");
+ const pages=Array.from(root.children);
+ agpeyaPageIndex=0;
+ if(window.St?.PageFlip&&pages.length){
+  agpeyaFlip=new St.PageFlip(root,{width:Math.max(280,root.clientWidth||window.innerWidth||360),height:Math.max(450,root.clientHeight||window.innerHeight||640),size:"stretch",minWidth:240,maxWidth:4096,minHeight:360,maxHeight:4096,usePortrait:true,autoSize:false,startPage:0,drawShadow:true,maxShadowOpacity:.58,flippingTime:560,showCover:false,mobileScrollSupport:false,swipeDistance:16,clickEventForward:true,useMouseEvents:true,showPageCorners:false,disableFlipByClick:true});
+  agpeyaFlip.on("flip",e=>{agpeyaPageIndex=Number(e.data)||0;const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex)});
+  agpeyaFlip.loadFromHTML(pages);agpeyaFlip.update();
+ }
+ const q=document.getElementById("agpeyaQuickJump");
+ if(q){q.innerHTML=sections.map((s,i)=>"<option value='"+i+"'>"+esc(sectionLabel(s))+"</option>").join("");q.onchange=()=>{agpeyaPageIndex=Number(q.value)||0;agpeyaFlip?.turnToPage(agpeyaPageIndex)}}
+ document.getElementById("agpeyaPrev").onclick=()=>{if(agpeyaFlip)agpeyaFlip.flipPrev("bottom")};
+ document.getElementById("agpeyaNext").onclick=()=>{if(agpeyaFlip)agpeyaFlip.flipNext("bottom")};
+ document.getElementById("agpeyaFullBtn").onclick=toggleAgpeyaFullscreen;
+ document.getElementById("agpeyaCloseBtn").onclick=closeAgpeyaReader;
+}
+function renderAgpeyaHome(){
+ const grid=document.getElementById("agpeyaHours"),host=document.getElementById("agpeyaReaderHost");if(!grid)return;
+ closeAgpeyaReader();
+ grid.classList.remove("hidden");
+ grid.innerHTML=HOURS.map(h=>"<button class='agpeya-hour-card' type='button' data-agpeya-hour='"+h.id+"'><h3>"+h.name+"</h3><div class='agpeya-hour-time'>"+h.time+"</div><div class='agpeya-hour-memory'>"+h.memory+"</div></button>").join("");
+ grid.querySelectorAll("[data-agpeya-hour]").forEach(b=>b.onclick=async()=>{const id=b.dataset.agpeyaHour;if(id==="midnight"){await openAgpeyaHour(id)}else await openAgpeyaHour(id)});
+ loadAgpeyaData().catch(()=>{});
+}
+window.renderAgpeyaHome=renderAgpeyaHome;
+window.openAgpeyaHour=openAgpeyaHour;
+document.addEventListener("DOMContentLoaded",()=>{
+ const synPrev=document.getElementById("synaxPrevDay"),synNext=document.getElementById("synaxNextDay"),synInput=document.getElementById("synaxDateInput");
+ if(synInput)synInput.value=iso(todayLiturgicalDate());
+ synPrev?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()-1);synInput.value=iso(d);renderStandaloneSynaxarium()});
+ synNext?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+1);synInput.value=iso(d);renderStandaloneSynaxarium()});
+ synInput?.addEventListener("change",renderStandaloneSynaxarium);
+ renderStandaloneSynaxarium();
+ renderAgpeyaHome();
+});
+})();
