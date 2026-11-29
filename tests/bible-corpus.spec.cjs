@@ -607,6 +607,28 @@ test('Septuagint selection uses Swete 1907 for Ecclesiastes without a separate c
 });
 
 
+test('translation editions are grouped under concise language headings on both screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  await page.locator('.nav button[data-view="translations"]').click();
+  const englishGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'English' });
+  await expect(englishGroup).toBeVisible();
+  await englishGroup.locator('summary').click();
+  await expect(englishGroup.locator('[data-translation-toggle]')).toHaveCount(9);
+  for (const id of ['EN-WEB', 'EN-ASV-1901', 'EN-DBY-1884', 'EN-DRA-1899', 'EN-GNV-1599', 'EN-YLT-1898', 'EN-BSB-2020', 'EN-KJVD-1769', 'EN-WEBBE-2025']) {
+    await expect(englishGroup.locator(`[data-translation-toggle="${id}"]`)).toHaveCount(1);
+  }
+
+  await page.locator('.nav button[data-view="read"]').click();
+  await page.locator('#readerChooseButton').click();
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+  const readerEnglish = page.locator('#readerPickerOptions [data-language-group="en"]');
+  await expect(readerEnglish).toBeVisible();
+  await readerEnglish.click();
+  await expect(page.locator('#readerPickerOptions [data-reader-option="EN-DRA-1899"]')).toBeVisible();
+});
+
 test('English editions load locally and expose only their source Deuterocanonical coverage', async ({ page }) => {
   test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
