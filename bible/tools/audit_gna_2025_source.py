@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit and optionally extract unchanged Open.Bible Good News Arabic 2025 USX files."""
+"""Audit and optionally extract unchanged Open.Bible Good News Arabic 2025 USX files.\n\nExtracted USX payloads are copied byte-for-byte from the original archive.\n"""
 from __future__ import annotations
 import argparse, hashlib, json, urllib.request, zipfile
 from collections import defaultdict
