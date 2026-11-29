@@ -531,7 +531,8 @@ function normalizeReadingDigits(value){
  return String(value||"").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
 }
 function readingReferenceParts(reference){
- const raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
+ let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\\s+/g," ").trim();
+ raw=raw.replace(/^(Psalms|Psalm)\\s+(\\d+:[^:]+):\\s*(?:Psalms|Psalm)\\s+\\d+:(\\d+)$/i,"$1 $2: $3");
  const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
  const out=[];
  const pushSpec=(book,chapter,spec,continuation)=>{
