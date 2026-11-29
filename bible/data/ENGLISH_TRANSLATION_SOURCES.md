@@ -13,6 +13,6 @@ All eight corpora are separate editions downloaded from eBible.org USFM archives
 | EN-KJVD-1769 | King James Version (1769) with Apocrypha | KJVD | https://ebible.org/find/details.php?id=eng-kjv | Public Domain outside the United Kingdom; eBible notes UK printing/import restrictions |
 | EN-WEBBE-2025 | World English Bible British Edition with Deuterocanon | WEBBE | https://ebible.org/find/details.php?id=eng-webbe | Public Domain; World English Bible is a trademark |
 
-The 66-book editions do not supply the Deuterocanonical books. EN-WEBBE-2025 and EN-KJVD-1769 retain the additional books actually present in their source archives. Their extra-book lists and exact chapter/verse coverage are recorded in their adjacent audit JSON files. Additional source books are not silently folded into another book or renumbered.
+The 66-book editions do not supply the Deuterocanonical books. EN-DRA-1899 contains 73 books, including Tobit, Judith, Wisdom, Sirach, Baruch, 1 Maccabees and 2 Maccabees; Esther has 16 chapters and Daniel 14 chapters in this source. EN-KJVD-1769 contains 79 source books and EN-WEBBE-2025 contains 81. Their additional-book lists and exact chapter/verse coverage are recorded in adjacent audit JSON files. Additional source books are not silently folded into another book or renumbered.
 
 NKJV and NIV are not included because no redistribution license has been established for them.
