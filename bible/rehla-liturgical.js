@@ -203,7 +203,7 @@ function resolveHourSections(hourId,watch){
  }
  if(hourId==="midnight"&&watch){
   const target=String(watch);
-  list=list.filter(s=>String(s.id||"")==="midnight-opening"||String(s.id||"").startsWith("midnight-"+target+"-")||["thanksgiving-prayer","psalm-50"].includes(String(s.id||"")));
+  list=list.filter(s=>String(s.id||"")==="midnight-opening"||String(s.id||"").startsWith("midnight-"+target+"-")||String(s.id||"").startsWith("psalm-")||["thanksgiving-prayer","psalm-50"].includes(String(s.id||"")));
  }
  return list;
 }
