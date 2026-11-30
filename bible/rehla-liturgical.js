@@ -285,7 +285,7 @@ function agpeyaSetPage(index){
   p.style.visibility=active?"visible":"hidden";
   p.style.display=active?"block":"none";
   if(active){
-   p.style.overflowY="auto";
+   p.style.overflowY="visible";
    p.style.overflowX="hidden";
    p.style.touchAction="pan-y";
    p.scrollTop=0;
