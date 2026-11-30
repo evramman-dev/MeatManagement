@@ -308,8 +308,8 @@ function agpeyaInitSwipe(root){
   const wasHorizontal=Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.2&&elapsed<=maxDuration;
   startX=0;startY=0;startTime=0;
   if(!wasHorizontal)return;
-  if(dx<0)agpeyaSetPage(agpeyaPageIndex+1);
-  else agpeyaSetPage(agpeyaPageIndex-1);
+  if(dx<0)agpeyaSetPage(agpeyaPageIndex-1);
+  else agpeyaSetPage(agpeyaPageIndex+1);
  };
  root.ontouchcancel=()=>{startX=0;startY=0;startTime=0;moved=false};
 }
