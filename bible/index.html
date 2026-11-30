@@ -842,6 +842,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
   }
  }
  host.innerHTML=sections.join("");
+ applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
  document.querySelectorAll("[data-reading-back]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingBack)?.scrollIntoView({behavior:"smooth",block:"start"}));
@@ -2120,6 +2121,13 @@ document.getElementById("readerFontNaskh").addEventListener("click",()=>setReade
 
 const readerDisplayButtons={readerLineNormal:["lineSpacing","normal"],readerLineWide:["lineSpacing","wide"],readerLineExtra:["lineSpacing","extra"],readerWordNormal:["wordSpacing","normal"],readerWordWide:["wordSpacing","wide"],readerWordExtra:["wordSpacing","extra"],readerSizeNormal:["fontSize","normal"],readerSizeLarge:["fontSize","large"],readerSizeXL:["fontSize","xl"],readerPaperCream:["paper","cream"],readerPaperWhite:["paper","white"],readerPaperOld:["paper","old"],readerPaperIvory:["paper","ivory"],readerNumeralsArabic:["numerals","arabic"],readerNumeralsLatin:["numerals","latin"]};
 Object.entries(readerDisplayButtons).forEach(([id,pair])=>document.getElementById(id).addEventListener("click",()=>{readerDisplay[pair[0]]=pair[1];saveReaderDisplay();renderCurrentReader();updateReaderOptionState();updateReaderDisplayPreview()}));
+const copticReadingDisplayButtons={copticReadingFontNaskh:["font","naskh"],copticReadingFontAmiri:["font","amiri"],copticReadingFontScheherazade:["font","scheherazade"],copticReadingFontMarkazi:["font","markazi"],copticReadingFontLateef:["font","lateef"],copticReadingFontRuqaa:["font","ruqaa"],copticReadingFontAmoshrefNaskh:["font","amoshref-naskh"],copticReadingLineNormal:["lineSpacing","normal"],copticReadingLineWide:["lineSpacing","wide"],copticReadingLineExtra:["lineSpacing","extra"],copticReadingWordNormal:["wordSpacing","normal"],copticReadingWordWide:["wordSpacing","wide"],copticReadingWordExtra:["wordSpacing","extra"],copticReadingSizeNormal:["fontSize","normal"],copticReadingSizeLarge:["fontSize","large"],copticReadingSizeXL:["fontSize","xl"],copticReadingPaperCream:["paper","cream"],copticReadingPaperWhite:["paper","white"],copticReadingPaperOld:["paper","old"],copticReadingPaperIvory:["paper","ivory"]};
+Object.entries(copticReadingDisplayButtons).forEach(([id,pair])=>document.getElementById(id)?.addEventListener("click",()=>{copticReadingDisplay[pair[0]]=pair[1];saveCopticReadingDisplay();applyCopticReadingDisplay();updateCopticReadingDisplayOptions()}));
+document.getElementById("copticReadingOptionsButton").addEventListener("click",()=>{const m=document.getElementById("copticReadingOptionsModal");m.classList.remove("hidden");m.setAttribute("aria-hidden","false");updateCopticReadingDisplayOptions()});
+document.getElementById("copticReadingOptionsClose").addEventListener("click",()=>{const m=document.getElementById("copticReadingOptionsModal");m.classList.add("hidden");m.setAttribute("aria-hidden","true")});
+document.getElementById("copticReadingOptionsApply").addEventListener("click",()=>{saveCopticReadingDisplay();applyCopticReadingDisplay();const m=document.getElementById("copticReadingOptionsModal");m.classList.add("hidden");m.setAttribute("aria-hidden","true")});
+document.getElementById("copticReadingOptionsReset").addEventListener("click",()=>{copticReadingDisplay=Object.assign({},copticReadingDisplayDefaults);saveCopticReadingDisplay();applyCopticReadingDisplay();updateCopticReadingDisplayOptions()});
+document.getElementById("copticReadingOptionsModal").addEventListener("click",e=>{if(e.target.id==="copticReadingOptionsModal"){e.target.classList.add("hidden");e.target.setAttribute("aria-hidden","true")}});
 document.getElementById("readerPickerClose").addEventListener("click",closeReaderPicker);
 document.getElementById("readingTextClose").addEventListener("click",()=>{const m=document.getElementById("readingTextModal");m.classList.add("hidden");m.setAttribute("aria-hidden","true")});
 bindVerseActionModal();
