@@ -139,6 +139,27 @@ async function gospelHtml(section){
   return "<div class='lit-page-rubric'>"+esc(section.rubric||"فصل من الإنجيل المقدس")+"</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
  }catch(e){return "<div class='study-empty'>تعذر تحميل نص الإنجيل من Corpus المحلي.</div>"}
 }
+const AGPEYA_PSALM_50=[
+ "ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك امحُ إثمي.",
+ "اغسلني كثيرًا من إثمي، ومن خطيتي طهرني.",
+ "لأني أنا عارف بإثمي، وخطيتي أمامي في كل حين.",
+ "لك وحدك أخطأت، والشر قدام عينيك صنعت، لكي تتبرر في أقوالك، وتغلب في قضائك.",
+ "هأنذا بالإثم حُبل بي، وبالخطية ولدتني أمي.",
+ "لأنك هكذا قد أحببت الحق، وأوضحت لي غوامض حكمتك وسرائرك.",
+ "تنضح عليّ بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج.",
+ "تسمعني سرورًا وفرحًا، فتبتهج عظامي المنسحقة.",
+ "اصرف وجهك عن خطاياي، وامحُ كل آثامي.",
+ "قلبًا نقيًا اخلق فيّ يا الله، وروحًا مستقيمًا جدد في أحشائي.",
+ "لا تطرحني من قدام وجهك، وروحك القدوس لا تنزعه مني.",
+ "أعطني بهجة خلاصك، وبروح رئاسي عضدني.",
+ "فأعلم الأثمة طرقك، والمنافقون إليك يرجعون.",
+ "نجني من الدماء يا الله، إله خلاصي، فيبتهج لساني بعدلك.",
+ "يا رب افتح شفتي، فيخبر فمي بتسبيحك.",
+ "لأنك لو آثرت الذبيحة لكنت الآن أعطي، لكنك لا تسر بالمحرقات.",
+ "ذبائح الله هي روح منسحق، القلب المتخشع والمنكسر لا يرذله الله.",
+ "أنعم يا رب بمسرتك على صهيون، ولتبنَ أسوار أورشليم.",
+ "حينئذ تسر بذبائح البر، قربانًا وتقدمات، حينئذ يصعدون على مذبحك العجول."
+];
 function sectionLabel(s){
  if(s.kind==="psalm")return s.title||("المزمور "+s.psalmNumber);
  if(s.kind==="gospel")return "الإنجيل";
@@ -156,6 +177,9 @@ async function sectionPageHtml(section,index,total,hourName,groupName){
  if(section.kind==="psalm"){
   if(section.psalmsIntro)body+="<div class='lit-page-rubric'>"+esc(section.psalmsIntro)+"</div>";
   let psalmVerses=Array.isArray(section.verses)?section.verses:[];
+  if(String(section.id||"")==="psalm-50"&&!psalmVerses.length){
+   psalmVerses=AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}));
+  }
   if(!psalmVerses.length){
    const m=String(section.id||"").match(/psalm-(\d+)/);
    const psalmNumber=Number(section.psalmNumber||m?.[1]||0);
@@ -223,6 +247,7 @@ function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
  document.body.classList.remove("agpeya-reader-active");
  document.documentElement.classList.remove("agpeya-reader-fullscreen-html");
+ document.querySelector(".agpeya-reader-shell")?.classList.remove("agpeya-fullscreen");
  const fs=document.getElementById("agpeyaCloseReaderFullscreen");if(fs)fs.remove();
  if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen()}catch(e){}}
 
@@ -233,10 +258,18 @@ async function toggleAgpeyaFullscreen(){
  const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;
  const active=!shell.classList.contains("agpeya-fullscreen");
  shell.classList.toggle("agpeya-fullscreen",active);
- document.documentElement.classList.toggle("agpeya-reader-fullscreen-html",active);
- document.body.classList.toggle("agpeya-reader-active",active);
  const closeFs=document.getElementById("agpeyaCloseReaderFullscreen");if(closeFs)closeFs.hidden=!active;
-if(active){document.body.classList.add("agpeya-reader-active");document.getElementById("agpeyaPrev")?.setAttribute("hidden","");document.getElementById("agpeyaNext")?.setAttribute("hidden","");}else{document.body.classList.remove("agpeya-reader-active");document.getElementById("agpeyaPrev")?.removeAttribute("hidden");document.getElementById("agpeyaNext")?.removeAttribute("hidden");}
+ if(active){
+  document.body.classList.add("agpeya-reader-active");
+  document.getElementById("agpeyaPrev")?.setAttribute("hidden","");
+  document.getElementById("agpeyaNext")?.setAttribute("hidden","");
+  try{if(!document.fullscreenElement&&shell.requestFullscreen)await shell.requestFullscreen()}catch(e){}
+ }else{
+  try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}
+  document.body.classList.remove("agpeya-reader-active");
+  document.getElementById("agpeyaPrev")?.removeAttribute("hidden");
+  document.getElementById("agpeyaNext")?.removeAttribute("hidden");
+ }
 }
 function applyAgpeyaReaderDisplay(){
  const shell=document.querySelector(".agpeya-reader-shell");
