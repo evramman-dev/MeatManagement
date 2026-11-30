@@ -276,46 +276,36 @@ function applyAgpeyaReaderDisplay(){
  }
  pages.forEach(p=>{p.classList.remove("paper-cream","paper-white","paper-old","paper-ivory");p.classList.add("paper-"+(display.paper||"cream"),"reader-font-"+font);p.style.setProperty("--reader-line",lineMap[display.lineSpacing]||2.2);p.style.setProperty("--reader-word",wordMap[display.wordSpacing]||"0px");p.style.setProperty("--reader-size",sizeMap[display.fontSize]||"20px")});
 }
+function agpeyaResetScrollTop(root){
+ if(!root)return;
+ const reset=()=>{
+  root.scrollTop=0;
+  if(typeof root.scrollTo==="function")root.scrollTo({top:0,left:0,behavior:"auto"});
+ };
+ reset();
+ requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
+ [40,120,250,450].forEach(ms=>setTimeout(reset,ms));
+}
 function agpeyaSetPage(index){
  if(!agpeyaPages.length)return;
  agpeyaPageIndex=Math.max(0,Math.min(Number(index)||0,agpeyaPages.length-1));
  const root=document.getElementById("agpeyaPageFlip");
+ if(root){root.style.overflowY="auto";root.style.overflowX="hidden";root.style.touchAction="pan-y";}
  Array.from(root?.children||[]).forEach((p,i)=>{
   const active=i===agpeyaPageIndex;
   p.classList.toggle("is-current",active);
   p.classList.toggle("is-hidden",!active);
   p.style.visibility=active?"visible":"hidden";
   p.style.display=active?"block":"none";
-  if(active){
-   p.style.overflowY="visible";
-   p.style.overflowX="hidden";
-   p.style.touchAction="pan-y";
-   p.scrollTop=0;
-  }
+  p.style.overflowY="visible";
+  p.style.overflowX="hidden";
+  p.style.touchAction="pan-y";
+  if(active)p.scrollTop=0;
  });
- requestAnimationFrame(()=>{
-  const current=root?.children?.[agpeyaPageIndex];
-  if(current){current.scrollTop=0;current.style.overflowY="visible";current.style.overflowX="hidden";current.style.touchAction="pan-y";}
-  if(root?.classList.contains("reader-fullscreen")){
-   root.style.overflowY="auto";root.style.overflowX="hidden";root.style.touchAction="pan-y";
-   root.scrollTop=0;root.scrollTo?.({top:0,left:0,behavior:"instant"});
-   requestAnimationFrame(()=>{root.scrollTop=0;root.scrollTo?.(0,0);});
-  }
- });
+ agpeyaResetScrollTop(root);
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
  if(prev)prev.disabled=agpeyaPageIndex<=0;if(next)next.disabled=agpeyaPageIndex>=agpeyaPages.length-1;
-}
-function agpeyaInitSwipe(root){
- let startX=0,startY=0;
- root.style.touchAction="pan-y";
- root.addEventListener("touchstart",e=>{if(e.touches?.length){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
- root.addEventListener("touchend",e=>{
-  if(!e.changedTouches?.length)return;
-  const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
-  if(Math.abs(dx)<55||Math.abs(dx)<=Math.abs(dy))return;
-  if(dx<0)agpeyaSetPage(agpeyaPageIndex-1); else agpeyaSetPage(agpeyaPageIndex+1);
- },{passive:true});
 }
 async function openAgpeyaHour(hourId,watch){
  const host=document.getElementById("agpeyaReaderHost");if(!host)return;
