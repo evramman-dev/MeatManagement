@@ -193,7 +193,13 @@ function resolveHourSections(hourId,watch){
   const groupOrder=Array.isArray(groupEntry?.order)?groupEntry.order:[];
   const ids=["midnight-opening","thanksgiving-prayer","psalm-50",...groupOrder];
   const group=hour.groups?.[target];
-  const list=ids.map(getSection).filter(Boolean);
+  const list=[];
+  const seen=new Set();
+  ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
+  if(!seen.has("psalm-50")){
+   const psalm50=common["psalm-50"];
+   if(psalm50)list.splice(Math.min(2,list.length),0,psalm50);
+  }
   if(group){
    list.unshift({id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]});
   }
@@ -206,7 +212,12 @@ function resolveHourSections(hourId,watch){
   else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
  });
  if(!ids.length)own.forEach(x=>ids.push(x.id));
- return ids.map(getSection).filter(Boolean);
+ const list=[]; const seen=new Set();
+ ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
+ if(!seen.has("psalm-50") && hourId==="midnight"){
+  const psalm50=common["psalm-50"]; if(psalm50)list.splice(Math.min(2,list.length),0,psalm50);
+ }
+ return list;
 }
 function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
