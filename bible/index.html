@@ -163,11 +163,11 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 #agpeyaReaderHost .agpeya-reader-pageflip{width:100%;margin:0;border:1px solid #e2dacc;border-radius:16px;background:#fffdf8;box-shadow:0 2px 14px #263b3508}
 #agpeyaReaderHost .agpeya-reader-controls{width:100%;margin:12px 0 0;display:grid;position:relative;z-index:2;clear:both}#agpeyaReaderHost .agpeya-reader-shell{display:flex;flex-direction:column;align-items:stretch}#agpeyaReaderHost .agpeya-reader-toolbar{order:1}#agpeyaReaderHost .agpeya-reader-pageflip{order:2;display:block;position:relative;z-index:1;clear:both}#agpeyaReaderHost .agpeya-reader-controls{order:3}
 </style>
-</head>
+<style id="agpeya-v61-fullscreen-parity">.agpeya-reader-shell.reader-fullscreen .agpeya-reader-controls,#agpeyaReaderHost .agpeya-reader-shell.reader-fullscreen #agpeyaPrev,#agpeyaReaderHost .agpeya-reader-shell.reader-fullscreen #agpeyaNext{display:none!important}</style></head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v60 · قارئ الأجبية مطابق لقارئ الكتاب</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v61 · ملء شاشة الأجبية مطابق لقارئ الكتاب</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -2072,6 +2072,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=8"></script>
+<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=9"></script>
 </body>
 </html>
