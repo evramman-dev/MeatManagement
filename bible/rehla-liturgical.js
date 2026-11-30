@@ -284,7 +284,6 @@ function agpeyaResetScrollTop(root){
  };
  reset();
  requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
- [40,120,250,450].forEach(ms=>setTimeout(reset,ms));
 }
 function agpeyaSetPage(index){
  if(!agpeyaPages.length)return;
