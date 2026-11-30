@@ -29,7 +29,15 @@
       "status": "مرجع نصي ثانوي للمقارنة، لا يُوصف بأنه نسخة كنسية معتمدة ولا يُنسخ نصه كاملًا إلى التطبيق دون أساس حقوقي واضح",
       "url": "https://st-takla.org/books/en/church/synaxarium/"
     },
-    "current_local_status": "لا يزال الملف المحلي العربي الحالي غير مكتمل ولا يعتمد عليه كنسخة نهائية"
+    "current_local_status": "لا يزال الملف المحلي العربي الحالي غير مكتمل ولا يعتمد عليه كنسخة نهائية",
+    "full_arabic_corpus": {
+      "repository": "abanobmikaeel/coptic.io",
+      "commit": "1a2f16a7e05f2e29d18a994ce65da4fb52cd11be",
+      "file": "packages/data/src/ar/synaxarium/canonical.json",
+      "days": 366,
+      "entries": 857,
+      "upstream": "https://copticchurch.net/synaxarium/ar"
+    }
   },
   "agpeya": {
     "primary_text_candidate": {
@@ -48,7 +56,22 @@
       "status": "مرجع للطقس واستخدام السواعي",
       "url": "https://copticorthodox.church/%D8%A7%D9%84%D9%83%D9%86%D9%8A%D8%B3%D8%A9/coptic-rites/"
     },
-    "current_local_status": "البيانات الحالية تحتوي على بنية السواعي لكنها ليست الطبعة النهائية التي طلبها المستخدم"
+    "current_local_status": "البيانات الحالية تحتوي على بنية السواعي لكنها ليست الطبعة النهائية التي طلبها المستخدم",
+    "complete_arabic_corpus": {
+      "repository": "abanobmikaeel/coptic.io",
+      "commit": "1a2f16a7e05f2e29d18a994ce65da4fb52cd11be",
+      "files": [
+        "packages/data/src/ar/agpeya/prime.json",
+        "packages/data/src/ar/agpeya/terce.json",
+        "packages/data/src/ar/agpeya/sext.json",
+        "packages/data/src/ar/agpeya/none.json",
+        "packages/data/src/ar/agpeya/vespers.json",
+        "packages/data/src/ar/agpeya/compline.json",
+        "packages/data/src/ar/agpeya/midnight.json"
+      ],
+      "veil": "https://coptara.org/ar/agpeya/veil",
+      "status": "complete local corpus, source provenance recorded, no official Synod endorsement claimed"
+    }
   },
   "acceptance_rules": [
     "لا تُعرض أي سيرة مختصرة على أنها النص الكامل",
