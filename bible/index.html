@@ -681,7 +681,7 @@ function readingRowsHtml(readings){
    const ordered=[];
    items.forEach(x=>{
     if(x.key==="LPsalm")ordered.push(synax);
-    ordered.push("<button class='coptic-reference-link' type='button' data-reading-target='lit-"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+undefined");
+    ordered.push("<button class='coptic-reference-link' type='button' data-reading-target='lit-"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(toArabicDigits(x.text))");
    });
    if(!items.some(x=>x.key==="LPsalm"))ordered.push(synax);
    return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+ordered.join("")+"</div>";
