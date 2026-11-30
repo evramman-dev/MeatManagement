@@ -120,12 +120,33 @@ window.renderStandaloneSynaxarium=renderStandaloneSynaxarium;
 function litText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
 function contentToHtml(value){
  if(value==null)return "";
- if(Array.isArray(value))return value.map(contentToHtml).join("");
+ if(Array.isArray(value)){
+  let html="",i=0;
+  while(i<value.length){
+   const item=value[i];
+   const isEnd=item&&typeof item==="object"&&(item.isResponse||item.isAgpeyaAddedRubric);
+   if(isEnd){
+    const parts=[];
+    while(i<value.length){
+     const next=value[i];
+     const yes=next&&typeof next==="object"&&(next.isResponse||next.isAgpeyaAddedRubric);
+     if(!yes)break;
+     parts.push(next);i++;
+    }
+    html+="<div class='lit-ending-card'>"+parts.map(part=>contentToHtml(part)).join("")+"</div>";
+    continue;
+   }
+   html+=contentToHtml(item);i++;
+  }
+  return html;
+ }
  if(typeof value==="string")return "<p class='lit-page-text'>"+esc(value)+"</p>";
  if(typeof value==="object"){
   const t=value.text||value.content||"";
   const added=value.isAgpeyaAddedRubric?" lit-added-rubric":"";
-  return t?"<p class='lit-page-text"+added+(value.isResponse?" lit-response":"")+"'>"+esc(t)+"</p>":"";
+  const response=value.isResponse?" lit-response":"";
+  const coptic=value.isResponse&&value.coptic?"<p class='lit-page-text lit-added-rubric'>"+esc(value.coptic)+"</p>":"";
+  return t?"<p class='lit-page-text"+added+response+"'>"+esc(t)+"</p>"+coptic:"";
  }
  return "";
 }
@@ -217,7 +238,26 @@ function resolveHourSections(hourId,watch){
   const groupEntry=configured.find(item=>item&&typeof item==="object"&&String(item.group)===target);
   const groupOrder=Array.isArray(groupEntry?.order)?groupEntry.order:[],group=hour.groups?.[target];
   const list=[],seen=new Set();
-  const push=id=>{const key=String(id);if(seen.has(key))return;let section=getSection(key);if(key==="psalm-50"&&!section)section={id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))};if(section){list.push(section);seen.add(key)}};
+  const localPsalm50=()=>({id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))});
+  const expandMidnight=section=>{
+   if(!section)return [];
+   if(section.kind!=="litany"||!Array.isArray(section.content)||section.content.length<=1)return [section];
+   const pieces=[];
+   section.content.forEach(item=>{
+    const isEnding=!!(item&&typeof item==="object"&&(item.isResponse||item.isAgpeyaAddedRubric));
+    if(isEnding&&pieces.length){pieces[pieces.length-1].content.push(item);return;}
+    pieces.push({content:[item]});
+   });
+   const names=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"];
+   return pieces.map((piece,i)=>({id:String(section.id)+"-piece-"+(i+1),kind:"litany-piece",title:"القطعة "+(names[i]||String(i+1)),content:piece.content,rubric:section.rubric,reference:section.reference}));
+  };
+  const push=id=>{
+   const key=String(id);if(seen.has(key))return;
+   let section=getSection(key);
+   if(key==="psalm-50"&&!section)section=localPsalm50();
+   if(section)expandMidnight(section).forEach(item=>{if(!item)return;list.push(item);seen.add(String(item.id||key));});
+   seen.add(key);
+  };
   push("midnight-opening");push("thanksgiving-prayer");push("psalm-50");groupOrder.forEach(push);
   if(group)list.unshift({id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]});
   return list;
