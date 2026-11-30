@@ -182,8 +182,14 @@ function resolveHourSections(hourId,watch){
  });
  if(!ids.length)own.forEach(x=>ids.push(x.id));
  let list=ids.map(id=>ownMap.get(String(id))||common[String(id)]).filter(Boolean);
- if(hourId==="midnight"){
-  const target=watch?String(watch):"1";
+ if(hourId==="midnight"&&watch){
+  const group=hour.groups?.["midnight-"+String(watch)];
+  if(group){
+   list=[{id:"midnight-"+String(watch)+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]},...list];
+  }
+ }
+ if(hourId==="midnight"&&watch){
+  const target=String(watch);
   list=list.filter(s=>String(s.id||"")==="midnight-opening"||String(s.id||"").startsWith("midnight-"+target+"-")||["thanksgiving-prayer","psalm-50"].includes(String(s.id||"")));
  }
  return list;

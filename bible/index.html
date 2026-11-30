@@ -68,7 +68,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .coptic-reading-page .reading-heading{font-size:27px;font-weight:900;color:var(--accent);margin:22px 0 10px}
 .coptic-reference-card{background:#f7f8f4;border:1px solid var(--line);border-radius:16px;padding:13px;margin:12px 0}
 .coptic-reference-group{font-weight:800;color:var(--accent);margin-bottom:8px}
-.coptic-reference-link{display:block;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:right;padding:9px 2px;color:var(--ink);font-size:13px;line-height:1.8}
+.coptic-reference-link{display:block;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:right;padding:9px 2px;color:var(--ink);font-size:13px;line-height:1.8}.synax-reading-names{display:inline-flex;flex-direction:column;gap:4px;vertical-align:middle;max-width:100%}.synax-reading-names>span{display:block;line-height:1.65;white-space:normal}
 .coptic-reference-link:last-child{border-bottom:0}
 .coptic-reference-link strong{color:var(--accent)}
 .coptic-reading-group-heading{font-size:20px;font-weight:800;color:var(--accent);margin:24px 2px 10px;padding-top:6px}
@@ -181,7 +181,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v49 · قراءات وأجبية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v50 · مراجعة القراءات والأجبية</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -256,7 +256,6 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <section id="synaxarium" class="view">
   <div class="card coptic-reading-page">
     <div class="reading-top" style="margin-top:14px"><div class="reading-date-icon">✦</div><div>
-      <div class="eyebrow">السنكسار القبطي</div>
       <h2 style="font-size:30px;margin:2px 0">السنكسار القبطي</h2>
       <div id="standaloneSynaxDate" class="reading-date-main">جاري تحميل التاريخ...</div>
       <div id="standaloneSynaxDateSub" class="reading-date-sub"></div>
@@ -615,7 +614,7 @@ function readingRowsHtml(readings){
  return readingGroups.map(group=>{
   let items=refs.filter(x=>x.group===group.title);
   if(group.title==="القداس الإلهي"){
-   const synax="<button class='coptic-reference-link' type='button' data-reading-target='lit-Synaxarium'><strong>السنكسار:</strong> <span id='readingSynaxNames'>جاري تحميل التذكارات...</span></button>";
+   const synax="<button class='coptic-reference-link synax-reference-link' type='button' data-reading-target='lit-Synaxarium'><strong>السنكسار:</strong> <span id='readingSynaxNames' class='synax-reading-names'><span>جاري تحميل التذكارات...</span></span></button>";
    const ordered=[];
    items.forEach(x=>{
     if(x.key==="LPsalm")ordered.push(synax);
@@ -723,7 +722,7 @@ function copticReadingHeading(group,key,label){
  if(key.endsWith("Gospel"))return "إنجيل "+group;
  return label;
 }
-async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
+async async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
  const host=document.getElementById("copticReadingTextSections");
  const refs=getReadingReferences(readings);
  const ordered=[];
@@ -788,7 +787,7 @@ async function loadCopticReadings(){
  const cachedReadings=localStorage.getItem(readingCacheKey),cachedCalendar=localStorage.getItem(calendarCacheKey);let readings=null,calendar=null;
  try{if(cachedReadings)readings=JSON.parse(cachedReadings)}catch(e){}
  try{if(cachedCalendar)calendar=JSON.parse(cachedCalendar)}catch(e){}
- const paint=()=>{
+ const paint=async()=>{
   document.getElementById("homeReadingsCard").classList.remove("hidden");
   const c=calendar&&calendar.coptic?calendar.coptic:copticDateFallback(targetDate);
   document.getElementById("copticGregorianDate").textContent=dateText;
@@ -796,7 +795,7 @@ async function loadCopticReadings(){
   if(season){seasonEl.textContent="الموسم: "+formatCopticSeason(season);seasonEl.classList.remove("hidden")}else seasonEl.classList.add("hidden");
   document.getElementById("copticReadingRows").innerHTML=readingRowsHtml(readings);
   const readingsView=document.getElementById("copticReadings");
-  if(readingsView&&readingsView.classList.contains("active")) renderCopticReadingText(readings,dateKey);
+  if(readingsView&&readingsView.classList.contains("active")) await renderCopticReadingText(readings,dateKey);
   else document.getElementById("copticReadingTextSections").innerHTML="<p class=\"note\">افتح صفحة القراءات لعرض نصوص القراءات كاملة.</p>";
   document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
   if(window.renderLocalSynaxariumHome)window.renderLocalSynaxariumHome(dateKey,c);
