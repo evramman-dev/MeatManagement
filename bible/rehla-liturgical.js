@@ -294,7 +294,11 @@ function agpeyaSetPage(index){
  requestAnimationFrame(()=>{
   const current=root?.children?.[agpeyaPageIndex];
   if(current){current.scrollTop=0;current.style.overflowY="visible";current.style.overflowX="hidden";current.style.touchAction="pan-y";}
-  if(root?.classList.contains("reader-fullscreen")){root.style.overflowY="scroll";root.style.touchAction="pan-y";root.scrollTop=0;}
+  if(root?.classList.contains("reader-fullscreen")){
+   root.style.overflowY="auto";root.style.overflowX="hidden";root.style.touchAction="pan-y";
+   root.scrollTop=0;root.scrollTo?.({top:0,left:0,behavior:"instant"});
+   requestAnimationFrame(()=>{root.scrollTop=0;root.scrollTo?.(0,0);});
+  }
  });
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
@@ -390,4 +394,5 @@ document.addEventListener("fullscreenchange",()=>{
  document.getElementById("agpeyaPrev")?.toggleAttribute("hidden",active);
  document.getElementById("agpeyaNext")?.toggleAttribute("hidden",active);
  if(exit)exit.classList.toggle("hidden",!active);
+ if(active){const root=document.getElementById("agpeyaPageFlip");if(root){root.scrollTop=0;root.scrollTo?.(0,0);}}
 });
