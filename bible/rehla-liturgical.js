@@ -283,8 +283,18 @@ function resolveHourSections(hourId,watch){
    if(section)expandMidnight(section).forEach(item=>{if(!item)return;list.push(item);seen.add(String(item.id||key));});
    seen.add(key);
   };
-  push("midnight-opening");push("thanksgiving-prayer");push("psalm-50");groupOrder.forEach(push);
-  if(group)list.unshift({id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]});
+  push("midnight-opening");push("thanksgiving-prayer");push("psalm-50");
+  if(group){
+   const intro={id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||"",{text:group.psalmsIntro||"من مزامير وتراتيل أبينا داود النبي والملك الطاهر. بركاته علي جميعنا. أمين.",isAgpeyaAddedRubric:true}]};
+   const introAfter=target==="midnight-1"?"midnight-1-light-sons":null;
+   let introAdded=false;
+   groupOrder.forEach(id=>{
+    if(!introAfter&&!introAdded){list.push(intro);introAdded=true;}
+    push(id);
+    if(introAfter&&String(id)===introAfter&&!introAdded){list.push(intro);introAdded=true;}
+   });
+   if(!introAdded)list.push(intro);
+  }
   return list;
  }
  const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
