@@ -155,7 +155,19 @@ async function sectionPageHtml(section,index,total,hourName,groupName){
  let body="";
  if(section.kind==="psalm"){
   if(section.psalmsIntro)body+="<div class='lit-page-rubric'>"+esc(section.psalmsIntro)+"</div>";
-  if(section.verses?.length)body+=section.verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.num):v.num)+"</b>"+esc(v.text||"")+"</p>").join("");
+  let psalmVerses=Array.isArray(section.verses)?section.verses:[];
+  if(!psalmVerses.length){
+   const m=String(section.id||"").match(/psalm-(\d+)/);
+   const psalmNumber=Number(section.psalmNumber||m?.[1]||0);
+   try{
+    const edition=(typeof readerSelection!=="undefined"&&String(readerSelection.translation||"").startsWith("AR-"))?readerSelection.translation:"AR-SVD-1865";
+    const ref=typeof parseChapterReference==="function"?parseChapterReference("مزمور "+psalmNumber):null;
+    if(psalmNumber&&ref&&typeof loadTranslationChapter==="function"){
+     psalmVerses=await loadTranslationChapter(edition,ref.bookCode,psalmNumber);
+    }
+   }catch(e){}
+  }
+  if(psalmVerses.length)body+=psalmVerses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse??v.num):v.verse??v.num)+"</b>"+esc(v.text||"")+"</p>").join("");
  }else if(section.kind==="gospel"){
   body+=await gospelHtml(section);
  }else{
