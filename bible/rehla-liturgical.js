@@ -226,7 +226,6 @@ function resolveHourSections(hourId,watch){
   if(typeof item==="string")ids.push(item);
   else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
  });
- if(hourId==="prime"&&!ids.includes("psalm-50")){const at=ids.indexOf("thanksgiving-prayer");ids.splice(at>=0?at+1:Math.min(2,ids.length),0,"psalm-50");}
  if(!ids.length)own.forEach(x=>ids.push(x.id));
  const list=[]; const seen=new Set();
  ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
@@ -294,7 +293,8 @@ function agpeyaSetPage(index){
  });
  requestAnimationFrame(()=>{
   const current=root?.children?.[agpeyaPageIndex];
-  if(current){current.scrollTop=0;current.style.overflowY="visible";current.style.overflowX="hidden";current.style.touchAction="pan-y";}if(root?.classList.contains("reader-fullscreen"))root.scrollTop=0;
+  if(current){current.scrollTop=0;current.style.overflowY="visible";current.style.overflowX="hidden";current.style.touchAction="pan-y";}
+  if(root?.classList.contains("reader-fullscreen")){root.style.overflowY="scroll";root.style.touchAction="pan-y";root.scrollTop=0;}
  });
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
@@ -322,7 +322,7 @@ async function openAgpeyaHour(hourId,watch){
   document.getElementById("agpeyaMidnightBack")?.addEventListener("click",closeAgpeyaReader);
   return;
  }
- host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><select id='agpeyaQuickJump' aria-label='الانتقال السريع'></select><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
+ host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-primary'><select id='agpeyaQuickJump' aria-label='اختيار صفحة من الصلاة'></select><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button></div><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-secondary'><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div></div>";
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  
  let sections=resolveHourSections(hourId,watch);
