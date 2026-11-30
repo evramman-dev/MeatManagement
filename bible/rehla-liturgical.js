@@ -228,8 +228,10 @@ function resolveHourSections(hourId,watch){
  });
  if(!ids.length)own.forEach(x=>ids.push(x.id));
  const list=[]; const seen=new Set();
- ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
- if(!seen.has("psalm-50")&&hourId==="midnight"){const psalm50=common["psalm-50"]||{id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))};list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
+ const localPsalm50=()=>({id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))});
+ ids.forEach(id=>{const key=String(id);if(seen.has(key))return;let section=getSection(key);if(key==="psalm-50")section=localPsalm50();if(section){list.push(section);seen.add(key)}});
+ if(hourId==="prime"&&!seen.has("psalm-50")){const psalm50=localPsalm50(),at=list.findIndex(s=>String(s.id)==="thanksgiving-prayer");list.splice(at>=0?at+1:Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
+ if(hourId==="midnight"&&!seen.has("psalm-50")){const psalm50=localPsalm50();list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
  return list;
 }
 function closeAgpeyaReader(){
