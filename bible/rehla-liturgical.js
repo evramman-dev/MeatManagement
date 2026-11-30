@@ -85,7 +85,7 @@ async function renderLocalSynaxariumInline(dateKey){
   const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
   const dateLine="الموافق "+readerVerseNumberText(syn.coptic.day)+" "+(copticMonths[rehlaSynaxCopticMonthNumber(syn.coptic)-1]||"النسيء")+" "+readerVerseNumberText(syn.coptic.year)+" للشهداء";
   const entries=syn.entries||[];
-  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
+  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"<div class='reading-back-wrap'><button class='secondary' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div></section>";
  }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
 }
 window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
@@ -185,27 +185,28 @@ function resolveHourSections(hourId,watch){
  const common=data.common?.sections||{};
  const own=Array.isArray(hour.sections)?hour.sections:[];
  const ownMap=new Map(own.map(x=>[String(x.id),x]));
+ const getSection=id=>ownMap.get(String(id))||common[String(id)];
+ if(hourId==="midnight"&&watch){
+  const target="midnight-"+String(watch);
+  const configured=Array.isArray(data.order?.midnight)?data.order.midnight:[];
+  const groupEntry=configured.find(item=>item&&typeof item==="object"&&String(item.group)===target);
+  const groupOrder=Array.isArray(groupEntry?.order)?groupEntry.order:[];
+  const ids=["midnight-opening","thanksgiving-prayer","psalm-50",...groupOrder];
+  const group=hour.groups?.[target];
+  const list=ids.map(getSection).filter(Boolean);
+  if(group){
+   list.unshift({id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]});
+  }
+  return list;
+ }
  const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
  const ids=[];
  configured.forEach(item=>{
   if(typeof item==="string")ids.push(item);
-  else if(item&&typeof item==="object"&&item.group){
-   if(!watch||String(item.group)==="midnight-"+watch) (item.order||[]).forEach(id=>ids.push(id));
-  }
+  else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
  });
  if(!ids.length)own.forEach(x=>ids.push(x.id));
- let list=ids.map(id=>ownMap.get(String(id))||common[String(id)]).filter(Boolean);
- if(hourId==="midnight"&&watch){
-  const group=hour.groups?.["midnight-"+String(watch)];
-  if(group){
-   list=[{id:"midnight-"+String(watch)+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]},...list];
-  }
- }
- if(hourId==="midnight"&&watch){
-  const target=String(watch);
-  list=list.filter(s=>String(s.id||"")==="midnight-opening"||String(s.id||"").startsWith("midnight-"+target+"-")||String(s.id||"").startsWith("psalm-")||["thanksgiving-prayer","psalm-50"].includes(String(s.id||"")));
- }
- return list;
+ return ids.map(getSection).filter(Boolean);
 }
 function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
