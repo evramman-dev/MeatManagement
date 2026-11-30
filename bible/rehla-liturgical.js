@@ -177,7 +177,7 @@ async function sectionPageHtml(section,index,total,hourName,groupName){
  if(section.kind==="psalm"){
   if(section.psalmsIntro)body+="<div class='lit-page-rubric'>"+esc(section.psalmsIntro)+"</div>";
   let psalmVerses=Array.isArray(section.verses)?section.verses:[];
-  if(String(section.id||"")==="psalm-50"&&!psalmVerses.length){
+  if(String(section.id||"")==="psalm-50"){
    psalmVerses=AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}));
   }
   if(!psalmVerses.length){
@@ -279,10 +279,21 @@ function agpeyaSetPage(index){
  agpeyaPageIndex=Math.max(0,Math.min(Number(index)||0,agpeyaPages.length-1));
  const root=document.getElementById("agpeyaPageFlip");
  Array.from(root?.children||[]).forEach((p,i)=>{
-  p.classList.toggle("is-current",i===agpeyaPageIndex);
-  p.classList.toggle("is-hidden",i!==agpeyaPageIndex);
-  p.style.visibility=i===agpeyaPageIndex?"visible":"hidden";
-  p.style.display=i===agpeyaPageIndex?"block":"none";
+  const active=i===agpeyaPageIndex;
+  p.classList.toggle("is-current",active);
+  p.classList.toggle("is-hidden",!active);
+  p.style.visibility=active?"visible":"hidden";
+  p.style.display=active?"block":"none";
+  if(active){
+   p.style.overflowY="auto";
+   p.style.overflowX="hidden";
+   p.style.touchAction="pan-y";
+   p.scrollTop=0;
+  }
+ });
+ requestAnimationFrame(()=>{
+  const current=root?.children?.[agpeyaPageIndex];
+  if(current)current.scrollTop=0;
  });
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
