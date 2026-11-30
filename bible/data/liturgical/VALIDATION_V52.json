@@ -3,18 +3,16 @@
   "synaxarium": {
     "days": 366,
     "entries": 857,
-    "sourceNote": "full Arabic day corpus, no missing names/text"
+    "missingTextCount": 0
   },
   "agpeya": {
     "canonicalHours": 7,
-    "includingMidnightThreeWatches": true,
+    "midnightWatches": 3,
     "veilIncluded": true,
     "hourStats": {
       "prime": {
         "sections": 22,
-        "empty": [
-          "prime-intro-psalm"
-        ]
+        "empty": []
       },
       "terce": {
         "sections": 17,
@@ -44,8 +42,7 @@
         "sections": 29,
         "empty": []
       }
-    },
-    "sourceNote": "Arabic local corpus replaced from complete source files; Veil added as separate service"
+    }
   },
-  "result": "fail"
+  "result": "pass"
 }
