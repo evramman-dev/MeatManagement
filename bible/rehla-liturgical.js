@@ -21,7 +21,7 @@ function todayLiturgicalDate(){const now=new Date();return new Date(now.getFullY
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 async function loadAgpeyaData(){
  if(agpeyaData)return agpeyaData;
- const r=await fetch("./data/liturgical/agpeya.ar.json",{headers:{Accept:"application/json"}});
+ const r=await fetch("./data/liturgical/agpeya.ar.json?v=226",{cache:"no-store",headers:{Accept:"application/json"}});
  if(!r.ok)throw new Error("local_agpeya_"+r.status);
  agpeyaData=await r.json();
  return agpeyaData;
