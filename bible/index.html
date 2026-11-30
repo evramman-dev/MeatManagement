@@ -11,7 +11,7 @@
 @import url('https://cdn.jsdelivr.net/gh/mokhtarbsaid/rare-arabic-fonts/amoshref-thulth/all.min.css');
 @import url('https://cdn.jsdelivr.net/gh/mokhtarbsaid/rare-arabic-fonts/amoshref-naskh/all.min.css');
 :root{--bg:#f4f0e7;--card:#fffdf8;--ink:#24332e;--muted:#718078;--line:#ded8cc;--accent:#31584b;--soft:#e6eee9;--gold:#a47b3b;--shadow:0 12px 30px #263b3512}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{min-height:100%;background:var(--bg)}html.agpeya-reader-fullscreen,html.agpeya-reader-fullscreen body{background:#fffdf8!important}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body.agpeya-reader-active{overflow:hidden}
 button,input,textarea{font:inherit}button{border:0;cursor:pointer}
 .app{max-width:620px;margin:auto;min-height:100vh;padding-bottom:82px}
 header{padding:28px 18px 12px}.brand{font-size:14px;color:var(--gold)}h1{margin:7px 0 4px;font-size:29px}header p{margin:0;color:var(--muted)}
@@ -181,7 +181,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v57 · إصلاح ملء الشاشة ومزمور 50</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v58 · إصلاح ملء الشاشة ومزمور 50</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -2086,6 +2086,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=5"></script>
+<script src="./rehla-study.js?v=522"></script><script src="./rehla-liturgical.js?v=6"></script>
 </body>
 </html>
