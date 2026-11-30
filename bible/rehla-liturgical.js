@@ -293,7 +293,7 @@ function agpeyaSetPage(index){
  });
  requestAnimationFrame(()=>{
   const current=root?.children?.[agpeyaPageIndex];
-  if(current)current.scrollTop=0;
+  if(current){current.scrollTop=0;current.style.overflowY="auto";current.style.overflowX="hidden";current.style.touchAction="pan-y";}
  });
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
