@@ -149,6 +149,13 @@ function contentToHtml(value){
  }
  return "";
 }
+function arabicDigits(value){return String(value??"").replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)])}
+function gospelBookName(book){return ({Matthew:"متى",Mark:"مرقس",Luke:"لوقا",John:"يوحنا"})[book]||String(book||"")}
+function gospelWitness(section){
+ const name=gospelBookName(section.book);
+ const start=arabicDigits(section.startVerse),end=arabicDigits(section.endVerse),chapter=arabicDigits(section.chapter);
+ return "("+name+" "+chapter+": "+start+"-"+end+")";
+}
 async function gospelHtml(section){
  const code=bookCodes[section.book]||section.book;
  const edition=(typeof readerSelection!=="undefined"&&String(readerSelection.translation||"").startsWith("AR-"))?readerSelection.translation:"AR-SVD-1865";
@@ -157,7 +164,8 @@ async function gospelHtml(section){
   if(typeof loadTranslationChapter!=="function")throw new Error("reader");
   const rows=await loadTranslationChapter(edition,code,Number(section.chapter));
   const verses=rows.filter(v=>Number(v.verse)>=Number(section.startVerse)&&Number(v.verse)<=Number(section.endVerse));
-  return "<div class='lit-page-rubric'>"+esc(section.rubric||"فصل من الإنجيل المقدس")+"</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
+  const rubric="فصل من الإنجيل المقدس، لمعلمنا "+gospelBookName(section.book)+" البشير بركته علي جميعنا امين.";
+  return "<div class='lit-page-rubric'>"+esc(rubric)+"</div><div class='lit-page-rubric'>"+esc(gospelWitness(section))+"</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
  }catch(e){return "<div class='study-empty'>تعذر تحميل نص الإنجيل من Corpus المحلي.</div>"}
 }
 const AGPEYA_PSALM_50=[
