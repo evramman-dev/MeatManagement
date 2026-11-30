@@ -246,7 +246,8 @@ function resolveHourSections(hourId,watch){
 function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
  document.body.classList.remove("agpeya-reader-active");
- document.documentElement.classList.remove("agpeya-reader-fullscreen-html");\n document.querySelector(".agpeya-reader-shell")?.classList.remove("agpeya-fullscreen");
+ document.documentElement.classList.remove("agpeya-reader-fullscreen-html");
+ document.querySelector(".agpeya-reader-shell")?.classList.remove("agpeya-fullscreen");
  const fs=document.getElementById("agpeyaCloseReaderFullscreen");if(fs)fs.remove();
  if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen()}catch(e){}}
 
