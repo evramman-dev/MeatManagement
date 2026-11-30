@@ -226,6 +226,7 @@ function resolveHourSections(hourId,watch){
   if(typeof item==="string")ids.push(item);
   else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
  });
+ if(hourId==="prime"&&!ids.includes("psalm-50")){const at=ids.indexOf("thanksgiving-prayer");ids.splice(at>=0?at+1:Math.min(2,ids.length),0,"psalm-50");}
  if(!ids.length)own.forEach(x=>ids.push(x.id));
  const list=[]; const seen=new Set();
  ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
@@ -285,7 +286,7 @@ function agpeyaSetPage(index){
   p.style.visibility=active?"visible":"hidden";
   p.style.display=active?"block":"none";
   if(active){
-   p.style.overflowY="auto";
+   p.style.overflowY="visible";
    p.style.overflowX="hidden";
    p.style.touchAction="pan-y";
    p.scrollTop=0;
@@ -293,7 +294,7 @@ function agpeyaSetPage(index){
  });
  requestAnimationFrame(()=>{
   const current=root?.children?.[agpeyaPageIndex];
-  if(current){current.scrollTop=0;current.style.overflowY="auto";current.style.overflowX="hidden";current.style.touchAction="pan-y";}
+  if(current){current.scrollTop=0;current.style.overflowY="visible";current.style.overflowX="hidden";current.style.touchAction="pan-y";}if(root?.classList.contains("reader-fullscreen"))root.scrollTop=0;
  });
  const q=document.getElementById("agpeyaQuickJump");if(q)q.value=String(agpeyaPageIndex);
  const prev=document.getElementById("agpeyaPrev"),next=document.getElementById("agpeyaNext");
