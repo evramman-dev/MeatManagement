@@ -285,7 +285,7 @@ function resolveHourSections(hourId,watch){
   return pieces.map((piece,i)=>({
    id:String(section.id)+"-piece-"+(i+1),
    kind:"litany-piece",
-   title:"القطعة "+(i+1),
+   title:"القطعة "+(["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"][i]||String(i+1)),
    content:piece.content,
    rubric:section.rubric,
    reference:section.reference
