@@ -248,7 +248,33 @@ function resolveHourSections(hourId,watch){
     pieces.push({content:[item]});
    });
    const names=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"];
-   return pieces.map((piece,i)=>({id:String(section.id)+"-piece-"+(i+1),kind:"litany-piece",title:"القطعة "+(names[i]||String(i+1)),content:piece.content,rubric:section.rubric,reference:section.reference}));
+   if(String(section.id)==="veil-litany"){
+   const merged=[];
+   const holyIndexes=new Set([3,5,6]);
+   pieces.forEach((piece,i)=>{
+    if(holyIndexes.has(i)){
+     const target=merged.find(x=>x.__threeHoly);
+     if(target){
+      piece.content.forEach(item=>{
+       const isEnding=!!(item&&typeof item==="object"&&(item.isResponse||item.isAgpeyaAddedRubric));
+       if(!isEnding)target.content.push(item);
+      });
+     }else{
+      const content=piece.content.filter(item=>!(item&&typeof item==="object"&&(item.isResponse||item.isAgpeyaAddedRubric)));
+      merged.push({__threeHoly:true,content});
+     }
+     return;
+    }
+    merged.push({content:piece.content});
+   });
+   let pieceNo=0;
+   return merged.map(piece=>{
+    if(piece.__threeHoly)return{id:String(section.id)+"-three-holies",kind:"litany-piece",title:"الثلاث تقديسات",content:piece.content,rubric:section.rubric,reference:section.reference};
+    pieceNo++;
+    return{id:String(section.id)+"-piece-"+pieceNo,kind:"litany-piece",title:"القطعة "+(names[pieceNo-1]||String(pieceNo)),content:piece.content,rubric:section.rubric,reference:section.reference};
+   });
+  }
+  return pieces.map((piece,i)=>({id:String(section.id)+"-piece-"+(i+1),kind:"litany-piece",title:"القطعة "+(names[i]||String(i+1)),content:piece.content,rubric:section.rubric,reference:section.reference}));
   };
   const push=id=>{
    const key=String(id);if(seen.has(key))return;
