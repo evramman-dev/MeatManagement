@@ -62,14 +62,22 @@ async function rehlaGetLocalSynaxarium(date){
 function synaxNamesHtml(entries){
  return entries.length?entries.map(e=>"<span>"+esc(e.name||"تذكار")+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>";
 }
-async function renderLocalSynaxariumHome(dateKey,coptic){
+async async function renderLocalSynaxariumHome(dateKey,coptic){
  const host=document.getElementById("homeSynaxariumNames");
  if(!host)return;
  try{
   const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
   const names=(syn.entries||[]).map(e=>e.name||"تذكار");
-  host.innerHTML="<div class='reading-heading'>التذكارات</div>"+(names.length?names.map(n=>"<span>"+esc(n)+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>");
- }catch(e){host.innerHTML="<div class='reading-heading'>التذكارات</div><span>تعذر تحميل التذكارات المحلية.</span>"}
+  const html=names.length?names.map(n=>"<span>"+esc(n)+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>";
+  host.innerHTML="<div class='reading-heading'>التذكارات</div>"+html;
+  const readingHost=document.getElementById("readingSynaxNames");
+  if(readingHost)readingHost.innerHTML=html;
+ }catch(e){
+  const html="<span>تعذر تحميل التذكارات المحلية.</span>";
+  host.innerHTML="<div class='reading-heading'>التذكارات</div>"+html;
+  const readingHost=document.getElementById("readingSynaxNames");
+  if(readingHost)readingHost.innerHTML=html;
+ }
 }
 async function renderLocalSynaxariumInline(dateKey){
  try{
@@ -82,6 +90,7 @@ async function renderLocalSynaxariumInline(dateKey){
 window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
 window.rehlaSynaxPreamble=rehlaSynaxPreamble;
 window.renderLocalSynaxariumHome=renderLocalSynaxariumHome;
+window.renderRehlaSynaxariumSummary=renderLocalSynaxariumHome;
 window.renderLocalSynaxariumInline=renderLocalSynaxariumInline;
 function copticDisplay(c){
  const month=copticMonths?.[Number(c.month)-1]||c.month||"النسيء";
