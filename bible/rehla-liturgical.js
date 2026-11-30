@@ -285,6 +285,34 @@ function agpeyaResetScrollTop(root){
  reset();
  requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
 }
+function agpeyaInitSwipe(root){
+ if(!root)return;
+ let startX=0,startY=0,startTime=0,moved=false;
+ const threshold=48,maxDuration=900;
+ root.ontouchstart=event=>{
+  if(event.touches.length!==1)return;
+  const t=event.touches[0];
+  startX=t.clientX;startY=t.clientY;startTime=Date.now();moved=false;
+ };
+ root.ontouchmove=event=>{
+  if(!startTime||event.touches.length!==1)return;
+  const t=event.touches[0];
+  const dx=t.clientX-startX,dy=t.clientY-startY;
+  moved=Math.abs(dx)>12||Math.abs(dy)>12;
+ };
+ root.ontouchend=event=>{
+  if(!startTime)return;
+  const elapsed=Date.now()-startTime;
+  const dx=event.changedTouches?.[0]?.clientX-startX;
+  const dy=event.changedTouches?.[0]?.clientY-startY;
+  const wasHorizontal=Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.2&&elapsed<=maxDuration;
+  startX=0;startY=0;startTime=0;
+  if(!wasHorizontal)return;
+  if(dx<0)agpeyaSetPage(agpeyaPageIndex+1);
+  else agpeyaSetPage(agpeyaPageIndex-1);
+ };
+ root.ontouchcancel=()=>{startX=0;startY=0;startTime=0;moved=false};
+}
 function agpeyaSetPage(index){
  if(!agpeyaPages.length)return;
  agpeyaPageIndex=Math.max(0,Math.min(Number(index)||0,agpeyaPages.length-1));
