@@ -197,8 +197,8 @@ function resolveHourSections(hourId,watch){
   const seen=new Set();
   ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
   if(!seen.has("psalm-50")){
-   const psalm50=common["psalm-50"];
-   if(psalm50)list.splice(Math.min(2,list.length),0,psalm50);
+   const psalm50=ownMap.get("psalm-50")||common["psalm-50"];
+   if(psalm50){list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
   }
   if(group){
    list.unshift({id:target+"-intro",kind:"hour-intro",title:group.name,content:[group.prayer||""]});
@@ -232,10 +232,8 @@ async function toggleAgpeyaFullscreen(){
  const shell=document.querySelector(".agpeya-reader-shell");if(!shell)return;
  const active=!shell.classList.contains("agpeya-fullscreen");
  shell.classList.toggle("agpeya-fullscreen",active);
- try{
-  if(active&&!document.fullscreenElement&&shell.requestFullscreen)await shell.requestFullscreen();
-  if(!active&&document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
- }catch(e){}
+ document.documentElement.classList.toggle("agpeya-reader-fullscreen-html",active);
+ document.body.classList.toggle("agpeya-reader-active",active);
  const closeFs=document.getElementById("agpeyaCloseReaderFullscreen");if(closeFs)closeFs.hidden=!active;
 if(active){document.body.classList.add("agpeya-reader-active");document.getElementById("agpeyaPrev")?.setAttribute("hidden","");document.getElementById("agpeyaNext")?.setAttribute("hidden","");}else{document.body.classList.remove("agpeya-reader-active");document.getElementById("agpeyaPrev")?.removeAttribute("hidden");document.getElementById("agpeyaNext")?.removeAttribute("hidden");}
 }
@@ -246,9 +244,10 @@ function applyAgpeyaReaderDisplay(){
  const wordMap={normal:"0px",wide:"3px",extra:"6px"};
  const sizeMap={normal:"20px",large:"23px",xl:"26px"};
  const font=typeof readerSelection!=="undefined"?readerSelection.font:"naskh";
+ const wasFullscreen=!!shell?.classList.contains("agpeya-fullscreen");
  const display=typeof readerDisplay!=="undefined"?readerDisplay:{lineSpacing:"normal",wordSpacing:"normal",fontSize:"normal",paper:"cream"};
  if(shell){
-  shell.className="agpeya-reader-shell reader-font-"+font+" paper-"+(display.paper||"cream");
+  shell.className="agpeya-reader-shell reader-font-"+font+" paper-"+(display.paper||"cream")+(wasFullscreen?" agpeya-fullscreen":"");
   shell.style.setProperty("--reader-line",lineMap[display.lineSpacing]||2.2);
   shell.style.setProperty("--reader-word",wordMap[display.wordSpacing]||"0px");
   shell.style.setProperty("--reader-size",sizeMap[display.fontSize]||"20px");
