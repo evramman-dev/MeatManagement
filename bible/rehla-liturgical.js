@@ -145,8 +145,7 @@ function contentToHtml(value){
   const t=value.text||value.content||"";
   const added=value.isAgpeyaAddedRubric?" lit-added-rubric":"";
   const response=value.isResponse?" lit-response":"";
-  const coptic=value.isResponse&&value.coptic?"<p class='lit-page-text lit-added-rubric'>"+esc(value.coptic)+"</p>":"";
-  return t?"<p class='lit-page-text"+added+response+"'>"+esc(t)+"</p>"+coptic:"";
+  return t?"<p class='lit-page-text"+added+response+"'>"+esc(t)+"</p>":"";
  }
  return "";
 }
