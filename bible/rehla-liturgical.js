@@ -226,7 +226,8 @@ function resolveHourSections(hourId,watch){
   if(typeof item==="string")ids.push(item);
   else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
  });
- if(hourId==="prime"&&!ids.includes("psalm-50")){const at=ids.indexOf("thanksgiving-prayer");ids.splice(at>=0?at+1:Math.min(2,ids.length),0,"psalm-50");}\n if(!ids.length)own.forEach(x=>ids.push(x.id));
+ if(hourId==="prime"&&!ids.includes("psalm-50")){const at=ids.indexOf("thanksgiving-prayer");ids.splice(at>=0?at+1:Math.min(2,ids.length),0,"psalm-50");}
+ if(!ids.length)own.forEach(x=>ids.push(x.id));
  const list=[]; const seen=new Set();
  ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getSection(key);if(section){list.push(section);seen.add(key)}});
  if(!seen.has("psalm-50")&&hourId==="midnight"){const psalm50=common["psalm-50"]||{id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))};list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
