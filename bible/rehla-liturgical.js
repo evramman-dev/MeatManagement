@@ -46,7 +46,8 @@ function rehlaSynaxCopticKey(coptic){
  const monthNumber=rehlaSynaxCopticMonthNumber(coptic);
  return String(coptic.day)+" "+rehlaSynaxMonthKeys[monthNumber-1];
 }
-function rehlaSynaxText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
+function rehlaSynaxText(value){let text=String(value??"");for(let i=0;i<3;i++){text=text.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#x27;/gi,"'").replace(/&#34;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">");}return text;}
+function synaxTextHtml(value){return rehlaSynaxText(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function rehlaSynaxPreamble(coptic){
  const monthNumber=rehlaSynaxCopticMonthNumber(coptic);
  const month=Array.isArray(copticMonths)?(copticMonths[monthNumber-1]||coptic.month):coptic.month;
@@ -84,7 +85,7 @@ async function renderLocalSynaxariumInline(dateKey){
   const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
   const dateLine="الموافق "+readerVerseNumberText(syn.coptic.day)+" "+(copticMonths[rehlaSynaxCopticMonthNumber(syn.coptic)-1]||"النسيء")+" "+readerVerseNumberText(syn.coptic.year)+" للشهداء";
   const entries=syn.entries||[];
-  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+esc(rehlaSynaxText(e.text||"")).replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
+  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
  }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
 }
 window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
@@ -111,7 +112,7 @@ function renderStandaloneSynaxarium(){
    const syn=await window.rehlaGetLocalSynaxarium(date);
    document.getElementById("standaloneSynaxDateSub").textContent=copticDisplay(syn.coptic);
    const entries=syn.entries||[];
-   host.innerHTML="<div class='liturgical-reading'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+copticDisplay(syn.coptic)+"</div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+esc(e.text||"").replace(/\\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</div>";
+   host.innerHTML="<div class='liturgical-reading'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+copticDisplay(syn.coptic)+"</div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</div>";
   }catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل سجل السنكسار المحلي.</div>"}
  })();
 }
