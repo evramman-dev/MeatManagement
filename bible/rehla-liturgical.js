@@ -124,7 +124,8 @@ function contentToHtml(value){
  if(typeof value==="string")return "<p class='lit-page-text'>"+esc(value)+"</p>";
  if(typeof value==="object"){
   const t=value.text||value.content||"";
-  return t?"<p class='lit-page-text"+(value.isResponse?" lit-response":"")+"'>"+esc(t)+"</p>":"";
+  const added=value.isAgpeyaAddedRubric?" lit-added-rubric":"";
+  return t?"<p class='lit-page-text"+added+(value.isResponse?" lit-response":"")+"'>"+esc(t)+"</p>":"";
  }
  return "";
 }
@@ -163,6 +164,7 @@ const AGPEYA_PSALM_50=[
 function sectionLabel(s){
  if(s.kind==="psalm")return s.title||("المزمور "+s.psalmNumber);
  if(s.kind==="gospel")return "الإنجيل";
+ if(s.kind==="litany-piece")return s.title||"قطعة";
  if(s.kind==="litany")return s.title||"القطع";
  if(s.kind==="conclusion")return s.title||"التحليل";
  if(s.kind==="opening")return s.title||"مقدمة كل ساعة";
@@ -229,7 +231,25 @@ function resolveHourSections(hourId,watch){
  if(!ids.length)own.forEach(x=>ids.push(x.id));
  const list=[]; const seen=new Set();
  const localPsalm50=()=>({id:"psalm-50",kind:"psalm",psalmNumber:50,title:"المزمور الخمسون",verses:AGPEYA_PSALM_50.map((text,i)=>({num:i+1,text}))});
- ids.forEach(id=>{const key=String(id);if(seen.has(key))return;let section=getSection(key);if(key==="psalm-50")section=localPsalm50();if(section){list.push(section);seen.add(key)}});
+ const expandSection=section=>{
+  if(!section)return [];
+  if(section.kind!=="litany"||!Array.isArray(section.content)||section.content.length<=1)return [section];
+  return section.content.map((item,i)=>{
+   const text=typeof item==="string"?item:(item?.text||item?.content||"");
+   return {id:String(section.id)+"-piece-"+(i+1),kind:"litany-piece",title:"القطعة "+(i+1),content:[item],rubric:section.rubric,reference:section.reference};
+  });
+ };
+ ids.forEach(id=>{
+  const key=String(id);if(seen.has(key))return;
+  let section=getSection(key);if(key==="psalm-50")section=localPsalm50();
+  expandSection(section).forEach((item,i)=>{
+   if(!item)return;
+   const itemKey=String(item.id||key+"-piece-"+(i+1));
+   if(seen.has(itemKey))return;
+   list.push(item);seen.add(itemKey);
+  });
+  seen.add(key);
+ });
  if(hourId==="prime"&&!seen.has("psalm-50")){const psalm50=localPsalm50(),at=list.findIndex(s=>String(s.id)==="thanksgiving-prayer");list.splice(at>=0?at+1:Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
  if(hourId==="midnight"&&!seen.has("psalm-50")){const psalm50=localPsalm50();list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
  return list;
