@@ -234,10 +234,23 @@ function resolveHourSections(hourId,watch){
  const expandSection=section=>{
   if(!section)return [];
   if(section.kind!=="litany"||!Array.isArray(section.content)||section.content.length<=1)return [section];
-  return section.content.map((item,i)=>{
-   const text=typeof item==="string"?item:(item?.text||item?.content||"");
-   return {id:String(section.id)+"-piece-"+(i+1),kind:"litany-piece",title:"القطعة "+(i+1),content:[item],rubric:section.rubric,reference:section.reference};
+  const pieces=[];
+  section.content.forEach(item=>{
+   const isEnding=!!(item&&typeof item==="object"&&(item.isResponse||item.isAgpeyaAddedRubric));
+   if(isEnding&&pieces.length){
+    pieces[pieces.length-1].content.push(item);
+    return;
+   }
+   pieces.push({content:[item]});
   });
+  return pieces.map((piece,i)=>({
+   id:String(section.id)+"-piece-"+(i+1),
+   kind:"litany-piece",
+   title:"القطعة "+(i+1),
+   content:piece.content,
+   rubric:section.rubric,
+   reference:section.reference
+  }));
  };
  ids.forEach(id=>{
   const key=String(id);if(seen.has(key))return;
