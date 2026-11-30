@@ -242,9 +242,18 @@ async function toggleAgpeyaFullscreen(){
  const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");
  if(!screen)return;
  const active=!screen.classList.contains("reader-fullscreen");
- screen.classList.toggle("reader-fullscreen",active);
+ if(active){
+  screen.classList.add("reader-fullscreen");
+  document.getElementById("agpeyaPrev")?.setAttribute("aria-hidden","true");
+  document.getElementById("agpeyaNext")?.setAttribute("aria-hidden","true");
+  try{if(!document.fullscreenElement&&screen.requestFullscreen)await screen.requestFullscreen()}catch(e){}
+ }else{
+  try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}
+  screen.classList.remove("reader-fullscreen");
+  document.getElementById("agpeyaPrev")?.removeAttribute("aria-hidden");
+  document.getElementById("agpeyaNext")?.removeAttribute("aria-hidden");
+ }
  if(exit)exit.classList.toggle("hidden",!active);
- try{if(active&&!document.fullscreenElement&&screen.requestFullscreen)await screen.requestFullscreen();else if(!active&&document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}
 }
 function applyAgpeyaReaderDisplay(){
  const shell=document.querySelector(".agpeya-reader-shell");
@@ -254,7 +263,9 @@ function applyAgpeyaReaderDisplay(){
  const display=typeof readerDisplay!=="undefined"?readerDisplay:{lineSpacing:"normal",wordSpacing:"normal",fontSize:"normal",paper:"cream"};
  if(shell){
   shell.classList.add("reader-screen");
-  shell.classList.remove("agpeya-fullscreen","reader-fullscreen");
+  const keepFullscreen=shell.classList.contains("reader-fullscreen");
+  shell.classList.remove("agpeya-fullscreen");
+  shell.classList.toggle("reader-fullscreen",keepFullscreen);
   shell.classList.remove("reader-font-naskh","reader-font-thuluth","reader-font-amoshref-thulth");
   shell.classList.add("reader-font-"+font,"paper-"+(display.paper||"cream"));
   shell.style.setProperty("--reader-line",lineMap[display.lineSpacing]||2.2);
@@ -359,4 +370,12 @@ document.addEventListener("DOMContentLoaded",()=>{
  renderAgpeyaHome();
 });
 })();
-document.addEventListener("fullscreenchange",()=>{const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");if(!screen)return;const active=!!document.fullscreenElement;screen.classList.toggle("reader-fullscreen",active);if(exit)exit.classList.toggle("hidden",!active);});
+document.addEventListener("fullscreenchange",()=>{
+ const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");
+ if(!screen)return;
+ const active=!!document.fullscreenElement;
+ screen.classList.toggle("reader-fullscreen",active);
+ document.getElementById("agpeyaPrev")?.toggleAttribute("hidden",active);
+ document.getElementById("agpeyaNext")?.toggleAttribute("hidden",active);
+ if(exit)exit.classList.toggle("hidden",!active);
+});
