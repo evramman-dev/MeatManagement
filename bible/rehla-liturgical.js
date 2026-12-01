@@ -13,7 +13,7 @@ const HOURS=[
  {id:"vespers",name:"الغروب",time:"6:00 مساءً",memory:"تذكار إنزال المسيح من على الصليب ودفنه"},
  {id:"compline",name:"النوم",time:"9:00 مساءً",memory:"تذكار الموت والرجاء في القيامة"},
  {id:"midnight",name:"نصف الليل",time:"12:00 منتصف الليل",memory:"تذكار السهر والاستعداد للمجيء الثاني"},
- {id:"veil",name:"الستائر",time:"خدمة خاصة",memory:"صلاة الستار"}
+ {id:"veil",name:"الستار",time:"خدمة خاصة",memory:"صلاة الستار"}
 ];
 const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
 const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
