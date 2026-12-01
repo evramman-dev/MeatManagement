@@ -12,8 +12,8 @@ const HOURS=[
  {id:"none",name:"الساعة التاسعة",time:"3:00 عصرًا",memory:"تذكار موت السيد المسيح على الصليب"},
  {id:"vespers",name:"الغروب",time:"6:00 مساءً",memory:"تذكار إنزال المسيح من على الصليب ودفنه"},
  {id:"compline",name:"النوم",time:"9:00 مساءً",memory:"تذكار الموت والرجاء في القيامة"},
- {id:"midnight",name:"نصف الليل",time:"12:00 منتصف الليل",memory:"تذكار السهر والاستعداد للمجيء الثاني"},
- {id:"veil",name:"الستار",time:"خدمة خاصة",memory:"صلاة الستار"}
+ {id:"veil",name:"الستار",time:"خدمة خاصة",memory:"صلاة الستار"},
+ {id:"midnight",name:"نصف الليل",time:"12:00 منتصف الليل",memory:"تذكار السهر والاستعداد للمجيء الثاني"}
 ];
 const bookCodes={Matthew:"MAT",Mark:"MRK",Luke:"LUK",John:"JHN"};
 const esc=v=>typeof escapeHtml==="function"?escapeHtml(String(v??"")):String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
@@ -543,7 +543,7 @@ async function openAgpeyaHour(hourId,watch){
  document.getElementById("agpeyaGospelBtn").onclick=()=>{const index=sections.findIndex(s=>s.kind==="gospel");if(index>=0)agpeyaSetPage(index);};
  document.getElementById("agpeyaFullBtn").onclick=toggleAgpeyaFullscreen;
  const closeFs=document.createElement("button");closeFs.id="agpeyaCloseReaderFullscreen";closeFs.className="secondary agpeya-reader-fullscreen-close";closeFs.type="button";closeFs.textContent="×";closeFs.hidden=true;root.parentElement.appendChild(closeFs);closeFs.onclick=toggleAgpeyaFullscreen;
- document.getElementById("agpeyaCloseBtn").onclick=closeAgpeyaReader;
+ document.getElementById("agpeyaCloseBtn").onclick=()=>{if(hourId==="midnight"&&watch){openAgpeyaHour("midnight");return}closeAgpeyaReader();};
 }
 function renderAgpeyaHome(){
  const grid=document.getElementById("agpeyaHours"),host=document.getElementById("agpeyaReaderHost");if(!grid)return;
