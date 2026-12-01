@@ -246,7 +246,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v108 · إصلاح تشغيل مركز الدراسات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v109 · إصلاح تشغيل مركز الدراسات</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -1407,6 +1407,7 @@ function renderCurrentReader(){
  readerPageCount=1;
  readerPageTarget="first";
  content.innerHTML=markup;
+ if(currentReaderLanguage==="cop"&&readerSelection.font==="coptic-noto"){content.querySelectorAll(".reader-verse-text.coptic-script,.reader-paragraph.coptic-script").forEach(el=>{el.style.setProperty("font-family","\"Noto Sans Coptic\",sans-serif","important")})}
  applyCopticLegacyDisplay(content);
  content.scrollTop=0;
  bindReaderVerseActions();
@@ -2161,6 +2162,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=528"></script><script src="./rehla-liturgical.js?v=26"></script>
+<script src="./rehla-study.js?v=529"></script><script src="./rehla-liturgical.js?v=26"></script>
 </body>
 </html>
