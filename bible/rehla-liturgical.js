@@ -189,7 +189,7 @@ const AGPEYA_PSALM_50=[
  "أنعم يا رب بمسرتك على صهيون، ولتبنَ أسوار أورشليم.",
  "حينئذ تسر بذبائح البر، قربانًا وتقدمات، حينئذ يصعدون على مذبحك العجول."
 ];
-async async function paulineHtml(){
+async function paulineHtml(){
  const edition="AR-SVD-1865";
  try{
   if(typeof loadTranslationCorpus==="function")await loadTranslationCorpus(edition);
