@@ -189,6 +189,16 @@ const AGPEYA_PSALM_50=[
  "أنعم يا رب بمسرتك على صهيون، ولتبنَ أسوار أورشليم.",
  "حينئذ تسر بذبائح البر، قربانًا وتقدمات، حينئذ يصعدون على مذبحك العجول."
 ];
+async function paulineHtml(){
+ const edition=(typeof readerSelection!=="undefined"&&String(readerSelection.translation||"").startsWith("AR-"))?readerSelection.translation:"AR-SVD-1865";
+ try{
+  if(typeof ensureReaderCorpus==="function")await ensureReaderCorpus();
+  if(typeof loadTranslationChapter!=="function")throw new Error("reader");
+  const rows=await loadTranslationChapter(edition,"EPH",4);
+  const verses=rows.filter(v=>Number(v.verse)>=1&&Number(v.verse)<=5);
+  return "<div class='lit-page-rubric'>بولس الرسول إلى أهل أفسس</div><div class='lit-page-rubric'>(أفسس ٤: ١-٥)</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
+ }catch(e){return "<div class='study-empty'>تعذر تحميل نص البولس من Corpus المحلي.</div>"}
+}
 function sectionLabel(s){
  if(s.kind==="psalm")return s.title||("المزمور "+s.psalmNumber);
  if(s.kind==="gospel")return "الإنجيل";
@@ -224,6 +234,8 @@ async function sectionPageHtml(section,index,total,hourName,groupName){
   if(psalmVerses.length)body+=psalmVerses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse??v.num):v.verse??v.num)+"</b>"+esc(v.text||"")+"</p>").join("");
  }else if(section.kind==="gospel"){
   body+=await gospelHtml(section);
+ }else if(section.kind==="pauline"){
+  body+=await paulineHtml();
  }else{
   body+=contentToHtml(section.content);
   if(section.rubric)body="<div class='lit-page-rubric'>"+esc(section.rubric)+"</div>"+body;
@@ -302,6 +314,29 @@ function resolveHourSections(hourId,watch){
     if(introAfter&&String(id)===introAfter&&!introAdded){list.push(intro);introAdded=true;}
    });
    if(!introAdded)list.push(intro);
+  }
+  return list;
+ }
+ if(hourId==="prime"){
+  const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
+  const ids=[];
+  configured.forEach(item=>{
+   if(typeof item==="string")ids.push(item);
+   else if(item&&typeof item==="object"&&item.group)(item.order||[]).forEach(id=>ids.push(id));
+  });
+  if(!ids.length)own.forEach(x=>ids.push(x.id));
+  const list=[];const seen=new Set();
+  const getPrime=id=>getSection(id);
+  ids.forEach(id=>{const key=String(id);if(seen.has(key))return;const section=getPrime(key);if(section){list.push(section);seen.add(key)}});
+  const worshipIndex=list.findIndex(s=>String(s.id)==="prime-come-let-us-worship");
+  const startIndex=list.findIndex(s=>String(s.id)==="prime-hour-intro");
+  if(worshipIndex>=0){
+   const cards=[
+    {id:"prime-pauline",kind:"pauline",title:"البولس",reference:"أفسس ٤: ١-٥"},
+    {id:"prime-faith-of-church",kind:"litany-piece",title:"من إيمان الكنيسة",content:["واحد هو الله أبو كل أحد. واحد هو أيضا ابنه يسوع المسيح الكلمة، الذي تجسد ومات وقام من الأموات في اليوم الثالث وأقامنا معه، واحد هو الروح القدس المعزى الواحد بأقنومه، منبثق من الآب، يطهر كل البرية. يعلمنا أن نسجد للثالوث القدوس بلاهوت واحد وطبيعة واحدة، نسبحه ونباركه إلى الأبد. آمين."]}
+   ];
+   const insertAt=startIndex>worshipIndex?worshipIndex+1:list.length;
+   list.splice(insertAt,0,...cards);
   }
   return list;
  }
