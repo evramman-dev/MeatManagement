@@ -709,7 +709,8 @@ function parseReadingReferencePart(raw){
  if(!part)return null;
  const sourceName=String(part.sourceBook||part.book||"").trim();
  const arabicName=readingBookForParser(arabicReadingBooks[sourceName]||sourceName);
- const p=parseChapterReference(arabicName+" "+part.chapter);
+ let p=parseChapterReference(arabicName+" "+part.chapter);
+ if(!p&&/^ال/.test(arabicName))p=parseChapterReference(arabicName.slice(2)+" "+part.chapter);
  if(!p)return null;
  return {
   book:part.book,
@@ -2153,6 +2154,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=530"></script><script src="./rehla-liturgical.js?v=32"></script>
+<script src="./rehla-study.js?v=530"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
 </html>
