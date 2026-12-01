@@ -244,6 +244,16 @@ async function sectionPageHtml(section,index,total,hourName,groupName){
  const group=groupName?"<div class='lit-page-subtitle'>"+esc(groupName)+"</div>":"";
  return "<article class='reader-book-page'><div class='reader-running-head'><span>الأجبية · "+esc(hourName)+"</span><span>"+(index+1)+" / "+total+"</span></div><h2 class='lit-page-title'>"+esc(sectionLabel(section))+"</h2>"+group+body+"</article>";
 }
+function addSecondLordsPrayerAfterConclusion(list,hourId){
+ const conclusionId=hourId==="veil"?"veil-conclusion-of-every-hour":"conclusion-of-every-hour";
+ const conclusionIndex=list.findIndex(section=>String(section?.id||"")===conclusionId);
+ if(conclusionIndex<0)return list;
+ const prayer=list.find(section=>String(section?.id||"")==="lords-prayer");
+ if(!prayer)return list;
+ const duplicate={...prayer,id:conclusionId+"-lords-prayer"};
+ list.splice(conclusionIndex+1,0,duplicate);
+ return list;
+}
 function resolveHourSections(hourId,watch){
  const data=agpeyaData;
  const hour=data[hourId];
@@ -338,9 +348,8 @@ function resolveHourSections(hourId,watch){
    const insertAt=startIndex>worshipIndex?worshipIndex+1:list.length;
    list.splice(insertAt,0,...cards);
   }
-  return list;
+  return addSecondLordsPrayerAfterConclusion(list,hourId);
  }
- const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
  const ids=[];
  configured.forEach(item=>{
   if(typeof item==="string")ids.push(item);
@@ -383,7 +392,7 @@ function resolveHourSections(hourId,watch){
  });
  if(hourId==="prime"&&!seen.has("psalm-50")){const psalm50=localPsalm50(),at=list.findIndex(s=>String(s.id)==="thanksgiving-prayer");list.splice(at>=0?at+1:Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
  if(hourId==="midnight"&&!seen.has("psalm-50")){const psalm50=localPsalm50();list.splice(Math.min(2,list.length),0,psalm50);seen.add("psalm-50");}
- return list;
+ return addSecondLordsPrayerAfterConclusion(list,hourId);
 }
 function closeAgpeyaReader(){
  if(agpeyaFlip){try{agpeyaFlip.destroy()}catch(e){}agpeyaFlip=null}
