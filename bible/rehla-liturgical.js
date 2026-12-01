@@ -190,9 +190,9 @@ const AGPEYA_PSALM_50=[
  "حينئذ تسر بذبائح البر، قربانًا وتقدمات، حينئذ يصعدون على مذبحك العجول."
 ];
 async function paulineHtml(){
- const edition=(typeof readerSelection!=="undefined"&&String(readerSelection.translation||"").startsWith("AR-"))?readerSelection.translation:"AR-SVD-1865";
+ const edition="AR-SVD-1865";
  try{
-  if(typeof ensureReaderCorpus==="function")await ensureReaderCorpus();
+  if(typeof loadTranslationCorpus==="function")await loadTranslationCorpus(edition);
   if(typeof loadTranslationChapter!=="function")throw new Error("reader");
   const rows=await loadTranslationChapter(edition,"EPH",4);
   const verses=rows.filter(v=>Number(v.verse)>=1&&Number(v.verse)<=5);
