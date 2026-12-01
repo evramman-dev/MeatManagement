@@ -662,7 +662,7 @@ function formatReadingReference(reference){
   const items=group.items;
   const renderPart=p=>p.start==null
    ?String(p.chapter)
-   :(p.endChapter?String(p.start)+"-"+String(p.endChapter)+":"+String(p.endVerse):(String(p.start)+(p.end!=null?"-"+String(p.end):"")));
+   :(p.endChapter?String(p.start)+"- "+String(p.endVerse)+":"+String(p.endChapter):(String(p.start)+(p.end!=null?"-"+String(p.end):"")));
   const body=items.map(renderPart).join("، ");
   return group.book+" "+group.chapter+(items[0].start!=null?": "+body:"");
  }).join("، ");
