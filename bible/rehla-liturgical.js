@@ -189,14 +189,14 @@ const AGPEYA_PSALM_50=[
  "أنعم يا رب بمسرتك على صهيون، ولتبنَ أسوار أورشليم.",
  "حينئذ تسر بذبائح البر، قربانًا وتقدمات، حينئذ يصعدون على مذبحك العجول."
 ];
-async function paulineHtml(){
+async async function paulineHtml(){
  const edition="AR-SVD-1865";
  try{
   if(typeof loadTranslationCorpus==="function")await loadTranslationCorpus(edition);
   if(typeof loadTranslationChapter!=="function")throw new Error("reader");
   const rows=await loadTranslationChapter(edition,"EPH",4);
   const verses=rows.filter(v=>Number(v.verse)>=1&&Number(v.verse)<=5);
-  return "<div class='lit-page-rubric'>بولس الرسول إلى أهل أفسس</div><div class='lit-page-rubric'>(أفسس ٤: ١-٥)</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
+  return "<div class='lit-page-rubric'>بولس الرسول إلى أهل أفسس</div><div class='lit-page-rubric'>البولس فصل من رسالة معلمنا بولس الرسول إلى أهل أفسس، بركته تكون معنا. آمين.</div><div class='lit-page-rubric'>(أفسس ٤: ١-٥)</div>"+verses.map(v=>"<p class='lit-page-verse'><b>"+esc(typeof readerVerseNumberText==="function"?readerVerseNumberText(v.verse):v.verse)+"</b>"+esc(v.text||"")+"</p>").join("")+"<p class='note'>النص الكتابي من Corpus رِحلة المحلي · "+esc(translationCatalog?.find?.(x=>x.id===edition)?.name||edition)+"</p>";
  }catch(e){return "<div class='study-empty'>تعذر تحميل نص البولس من Corpus المحلي.</div>"}
 }
 function sectionLabel(s){
