@@ -595,8 +595,8 @@ function normalizeReadingDigits(value){
  return String(value||"").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
 }
 function readingReferenceParts(reference){
- let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\\s+/g," ").trim();
- raw=raw.replace(/^(Psalms|Psalm)\s+(\d+):(\d+(?:-\d+)?):\s*(?:Psalms|Psalm)\s+\d+:(\d+)$/i,"$1 $2:$3; $1 $2:$4");
+ let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
+ raw=raw.replace(/\b(Psalms|Psalm)\s+(\d+):(\d+(?:-\d+)?):\s*(?:Psalms|Psalm)\s+\d+:(\d+)/gi,"$1 $2:$3; $1 $2:$4");
  const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
  const out=[];
  const pushSpec=(book,chapter,spec,continuation)=>{
@@ -610,34 +610,41 @@ function readingReferenceParts(reference){
   const range=value.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
   if(range)out.push({sourceBook:book,book:arabicReadingBooks[book]||book,chapter:Number(chapter),start:Number(range[1]),end:range[2]?Number(range[2]):null,endChapter:null,endVerse:null,continuation:!!continuation});
  };
+ const addToken=(token,state)=>{
+  const value=String(token||"").trim();
+  if(!value)return;
+  let m=value.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)\s*-\s*(\d+)\s*[:.]\s*(\d+)$/);
+  if(m){
+   state.book=m[1].trim();state.chapter=Number(m[2]);
+   pushSpec(state.book,state.chapter,m[3]+"-"+m[4]+":"+m[5],false);
+   return;
+  }
+  m=value.match(/^(.+?)\s+(\d+)\s*[:.]\s*(.+)$/);
+  if(m){
+   state.book=m[1].trim();state.chapter=Number(m[2]);
+   m[3].split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,false));
+   return;
+  }
+  m=value.match(/^(.+?)\s+(\d+)$/);
+  if(m){
+   state.book=m[1].trim();state.chapter=Number(m[2]);
+   out.push({sourceBook:state.book,book:arabicReadingBooks[state.book]||state.book,chapter:state.chapter,start:null,end:null,endChapter:null,endVerse:null,continuation:false});
+   return;
+  }
+  m=value.match(/^(\d+)\s*:\s*(\d+)(?:\s*-\s*(\d+))?$/);
+  if(m&&state.book&&state.chapter!=null){
+   const chapter=Number(m[1]),start=Number(m[2]),end=m[3]?Number(m[3]):null;
+   state.chapter=chapter;
+   pushSpec(state.book,chapter,String(start)+(end!=null?"-"+end:""),true);
+   return;
+  }
+  if(state.book&&state.chapter!=null){
+   value.split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,true));
+  }
+ };
  chunks.forEach(chunk=>{
-  let currentBook="",currentChapter=null;
-  const tokens=chunk.split(/\s*[;]\s*/).map(x=>x.trim()).filter(Boolean);
-  tokens.forEach(token=>{
-   let m=token.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)\s*-\s*(\d+)\s*[:.]\s*(\d+)$/);
-   if(m){
-    currentBook=m[1].trim();currentChapter=Number(m[2]);
-    pushSpec(currentBook,currentChapter,m[3]+"-"+m[4]+":"+m[5],false);
-    return;
-   }
-   m=token.match(/^(.+?)\s+(\d+)\s*[:.]\s*(.+)$/);
-   if(m){
-    currentBook=m[1].trim();currentChapter=Number(m[2]);
-    const specs=m[3].split(/\s*[،,]\s*/).map(x=>x.trim()).filter(Boolean);
-    specs.forEach(spec=>pushSpec(currentBook,currentChapter,spec,false));
-    return;
-   }
-   m=token.match(/^(.+?)\s+(\d+)$/);
-   if(m){
-    currentBook=m[1].trim();currentChapter=Number(m[2]);
-    out.push({sourceBook:currentBook,book:arabicReadingBooks[currentBook]||currentBook,chapter:currentChapter,start:null,end:null,endChapter:null,endVerse:null,continuation:false});
-    return;
-   }
-   if(currentBook&&currentChapter!=null){
-    const specs=token.split(/\s*[،,]\s*/).map(x=>x.trim()).filter(Boolean);
-    specs.forEach(spec=>pushSpec(currentBook,currentChapter,spec,true));
-   }
-  });
+  const state={book:"",chapter:null};
+  chunk.split(/\s*;\s*|\s*,\s*/).map(x=>x.trim()).filter(Boolean).forEach(token=>addToken(token,state));
  });
  return out;
 }
@@ -2146,6 +2153,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=530"></script><script src="./rehla-liturgical.js?v=31"></script>
+<script src="./rehla-study.js?v=530"></script><script src="./rehla-liturgical.js?v=32"></script>
 </body>
 </html>
