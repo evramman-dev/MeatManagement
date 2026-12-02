@@ -5,23 +5,107 @@ const canonicalStudyAliases={JHN:'JOH',EZE:'EZK',JOE:'JOL'};
 
 function studyWordArabicMorphology(word){
  const raw=String(word?.morphology||word?.parsing||"").trim();
- if(!raw)return "";
+ const lang=word?.lang;
+ if(!raw)return "لا يحتوي سجل هذه المفردة على تحليل صرفي من المصدر، لذلك لا يمكن تحديد نوعها أو وظيفتها النحوية من هذه البيانات وحدها.";
+ const greekCase={N:"الرفع",G:"المضاف إليه",D:"المجرور غير المباشر",A:"النصب",V:"النداء"};
+ const gender={M:"مذكر",F:"مؤنث",N:"محايد"};
+ const number={S:"مفرد",P:"جمع"};
+ if(lang==="grc"){
+  const parts=raw.toUpperCase().split("-");
+  const pos=parts[0]||"";
+  const second=parts[1]||"";
+  const tail=parts[2]||"";
+  const posNames={N:"اسم",V:"فعل",A:"صفة",T:"أداة تعريف",P:"ضمير",R:"حرف جر",D:"ظرف",C:"حرف عطف",X:"أداة أو جسيم لغوي",I:"صيغة تعجب"};
+  const pieces=[];
+  if(posNames[pos])pieces.push(posNames[pos]);
+  if(pos==="V"&&second.length>=3){
+   const tense={P:"المضارع",I:"الماضي الناقص",F:"المستقبل",A:"الأوريست (حدث ماضٍ يُعرض كوحدة)",X:"التام",Y:"ما قبل التام"}[second[0]];
+   const voice={A:"المعلوم",M:"المتوسط",P:"المجهول",E:"المتوسط أو المجهول",D:"صيغة وسطية لازمة"}[second[1]];
+   const mood={I:"الخبر",S:"الاحتمال أو التبعية",O:"التمني",M:"الأمر",N:"المصدر",P:"اسم الفاعل أو اسم المفعول (صيغة المشاركة)"}[second[2]];
+   if(tense)pieces.push(tense);
+   if(voice)pieces.push(voice);
+   if(mood)pieces.push(mood);
+   const person=tail.match(/^([123])([SP])/);
+   if(person)pieces.push(({1:"المتكلم",2:"المخاطب",3:"الغائب"})[person[1]]+"، "+number[person[2]]);
+   const participle=second[2]==="P"&&tail.length>=3;
+   if(participle){
+    const c=tail[0],n=tail[1],g=tail[2];
+    if(gender[g])pieces.push(gender[g]);
+    if(number[n])pieces.push(number[n]);
+    if(greekCase[c])pieces.push("في حالة "+greekCase[c]);
+   }
+  }else{
+   const morphology=second||"";
+   const pronoun=pos==="P"&&/^[123]/.test(morphology);
+   if(pronoun)pieces.push(({1:"ضمير المتكلم",2:"ضمير المخاطب",3:"ضمير الغائب"})[morphology[0]]);
+   const offset=pronoun?1:0;
+   const c=morphology[offset],n=morphology[offset+1],g=morphology[offset+2];
+   if(greekCase[c])pieces.push("في حالة "+greekCase[c]);
+   if(number[n])pieces.push(number[n]);
+   if(gender[g])pieces.push(gender[g]);
+  }
+  if(pieces.length>1){
+   let explanation="التحليل يصف الكلمة بأنها "+pieces.join("، ")+".";
+   if(greekCase.G&&raw.toUpperCase().includes("G"))explanation+=" حالة المضاف إليه قد تعبّر عن الملكية أو التخصيص أو تأتي بعد حرف جر، ولا نختار المقابل العربي قبل فحص تركيب العبارة.";
+   if(raw.toUpperCase().includes("-PAP-")||raw.toUpperCase().includes("-PMP-")||raw.toUpperCase().includes("-PPP-"))explanation+=" صيغة المشاركة تحمل وصفًا مرتبطًا بالفعل، وقد تُترجم باسم فاعل أو مفعول أو بجملة فعلية بحسب السياق.";
+   return explanation;
+  }
+  if(/3rd\s+gen\s+sg/i.test(raw))return "ضمير غائب في حالة المضاف إليه، مفرد. تحدد الجملة ما إذا كان المقصود «له» أو «منه» أو «معه» أو معنى آخر.";
+  return "رمز التحليل اليوناني محفوظ كما ورد من المصدر. لم نتمكن من تفكيك جميع علاماته آليًا، لذلك لن ننسب إليه وظيفة غير مؤكدة.";
+ }
+ if(lang==="he"){
+  const code=raw.replace(/^H/i,"");
+  const pos=code[0]||"";
+  const posNames={N:"اسم",V:"فعل",A:"صفة",P:"ضمير",C:"حرف عطف",R:"حرف جر",D:"ظرف",T:"أداة أو علامة نحوية",S:"علامة صرفية"};
+  const pieces=[];
+  if(posNames[pos])pieces.push(posNames[pos]);
+  if(pos==="V"){
+   const stem=code[1]||"";
+   const form=code[2]||"";
+   const stems={q:"قال",n:"نيفعال",p:"پيعل",P:"پوَعَل",h:"هيفعيل",H:"هوفعال",t:"هتپيعل"};
+   const forms={p:"تام",q:"غير تام (مضارع أو مستقبل بحسب السياق)",w:"صيغة واو السرد",v:"أمر",P:"اسم فاعل أو صيغة مشاركة",a:"مصدر مطلق",c:"مصدر مضاف"};
+   if(stems[stem])pieces.push("بناء "+stems[stem]);
+   if(forms[form])pieces.push(forms[form]);
+   const match=code.slice(3).match(/^([123])([mf])([sp])/i);
+   if(match)pieces.push(({1:"المتكلم",2:"المخاطب",3:"الغائب"})[match[1]]+"، "+({m:"مذكر",f:"مؤنث"})[match[2].toLowerCase()]+"، "+({s:"مفرد",p:"جمع"})[match[3].toLowerCase()]);
+  }else if(pos==="N"||pos==="A"){
+   const subtype=code[1]||"";
+   const g=code[2]||"",n=code[3]||"",state=code[4]||"";
+   if(pos==="N"&&subtype==="c")pieces.push("اسم جنس");
+   if(pos==="N"&&subtype==="p")pieces.push("اسم علم");
+   if(g==="m"||g==="f")pieces.push(g==="m"?"مذكر":"مؤنث");
+   if(n==="s"||n==="p")pieces.push(n==="s"?"مفرد":"جمع");
+   if(state==="a")pieces.push("في حالة الإطلاق");
+   if(state==="c")pieces.push("في حالة الإضافة");
+   if(state==="d")pieces.push("في حالة التعريف");
+  }else if(pos==="P"){
+   const person=code.match(/([123])([mf])?([sp])?/i);
+   if(person)pieces.push(({1:"المتكلم",2:"المخاطب",3:"الغائب"})[person[1]]);
+  }
+  if(pieces.length>1){
+   let explanation="التحليل العبري يصف الكلمة بأنها "+pieces.join("، ")+".";
+   if(code[0]==="N"&&code[4]==="c")explanation+=" حالة الإضافة تربط الاسم بما يليه، وغالبًا نعبّر عنها بالعربية بالإضافة مثل «كلمة الله».";
+   if(code[0]==="V")explanation+=" وصف البناء يشرح طريقة تصريف الفعل، ولا يكفي وحده لتحديد زمن عربي حرفي؛ نقرأه مع الفاعل وبقية الجملة.";
+   return explanation;
+  }
+  return "الرمز الصرفي العبري محفوظ من قاعدة Open Scriptures Hebrew Bible. لم نتمكن من تفكيك جميع علاماته بثقة، لذلك نعرض الرمز ومصدره دون تخمين.";
+ }
+ return "التحليل الصرفي محفوظ من مصدر النص الأصلي. لم تُضف ترجمة عربية موثقة لكل رموزه.";
+}
+function studyWordArabicContextGuidance(word){
+ const raw=String(word?.morphology||word?.parsing||"").toUpperCase();
  if(word?.lang==="grc"){
-  if(/3rd\s+gen\s+sg/i.test(raw))return "ضمير غائب في حالة المضاف إليه، مفرد. حالة المضاف إليه قد تدل على الملكية أو الارتباط أو تأتي بعد حرف جر، ولذلك يتحدد المقابل العربي من تركيب الجملة.";
-  if(/gen.*sg|sg.*gen/i.test(raw))return "صيغة مفردة في حالة المضاف إليه. يتحدد معناها بالعربية بحسب الكلمة التي تتعلق بها أو حرف الجر الذي يسبقها.";
-  if(/dat.*sg|sg.*dat/i.test(raw))return "صيغة مفردة في حالة المجرور غير المباشر، وقد تدل على المفعول له أو جهة التلقي أو المصاحبة بحسب تركيب الجملة.";
-  if(/acc.*sg|sg.*acc/i.test(raw))return "صيغة مفردة في حالة المفعول به غالبًا، ويحدد الفعل أو حرف الجر وظيفتها في الجملة.";
-  if(/nom.*sg|sg.*nom/i.test(raw))return "صيغة مفردة في حالة الرفع، وتأتي غالبًا فاعلًا أو خبرًا بحسب تركيب الجملة.";
-  if(/pres/i.test(raw)&&/part/i.test(raw))return "اسم فاعل أو صيغة مشاركة مرتبطة بالفعل في الزمن الحاضر، ويحدد السياق ترجمتها العربية.";
-  if(/aor/i.test(raw))return "صيغة فعلية يونانية تعبّر عن الحدث بوصفه وحدة، ولا تقابل زمنًا عربيًا واحدًا في كل السياقات.";
-  if(/imperf/i.test(raw))return "صيغة فعلية تصف حدثًا ماضيًا مستمرًا أو متكررًا بحسب السياق.";
-  if(/perf/i.test(raw))return "صيغة فعلية تربط حدثًا سابقًا بحالة أو نتيجة قائمة.";
+  if(/(^|-)V-/.test(raw))return "هذه مفردة فعلية. لفهمها داخل الآية، حدّد من يقوم بالفعل، وما الذي يقع عليه الفعل، ثم اربط صيغة الفعل بزمن السرد وتسلسل الأحداث.";
+  if(/(^|-)N-/.test(raw)||/(^|-)A-/.test(raw))return "هذه مفردة اسمية أو وصفية. اقرأ الكلمة مع الأداة والصفة وحروف الجر القريبة منها لتعرف علاقتها ببقية العبارة.";
+  if(/(^|-)P-/.test(raw))return "هذه ضمير. ارجع إلى الاسم أو الشخص الذي يشير إليه في الجملة، ولا تعتمد على معنى الضمير في القاموس وحده.";
+  if(/(^|-)R-/.test(raw))return "هذا حرف جر. معناه يتحدد بالحالة الإعرابية للاسم الذي يليه وبالعلاقة التي يصنعها داخل الجملة.";
  }
  if(word?.lang==="he"){
-  if(/^N-/i.test(raw))return "اسم عبري. تحدد بقية العلامات في التحليل جنسه وعدده وحالته إن كانت متاحة.";
-  if(/^V-/i.test(raw))return "فعل عبري. يحدد التحليل صيغة الفعل وبناءه والشخص والعدد بحسب الرموز المسجلة.";
+  if(/^H?V/i.test(raw))return "هذه صيغة فعلية. افحص الفاعل والضمائر الملحقة بالفعل والكلمات المرتبطة به قبل تحديد المعنى العربي.";
+  if(/^H?N/i.test(raw))return "هذه مفردة اسمية. افحص حالة الإضافة والتعريف، ثم اقرأ الاسم مع الكلمة التي تتعلق به.";
+  if(/^H?R/i.test(raw))return "هذه أداة جر أو علاقة. لا تُترجم منفصلة عن الاسم أو الضمير المتصل بها.";
  }
- return "التحليل الصرفي محفوظ من مصدر النص الأصلي. لم تُضف بعد ترجمة عربية موثقة لكل رموزه، لذلك نعرضه كما ورد من دون تخمين.";
+ return "لفهم وظيفة الكلمة في الجملة، نحتاج إلى تحليل الكلمات المحيطة بها وربطها بالنص الأصلي الكامل. لا تتوفر بعد ملاحظة سياقية موثقة خاصة بهذه المفردة.";
 }
 function studyWordArabicLexicalExplanation(word){
  const lemma=String(word?.lemma||"").trim();
@@ -139,7 +223,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
     const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
+    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
@@ -152,7 +236,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     '<section class="study-word-explanation"><h5>الصيغة الموجودة في الآية</h5><p>'+esc(w.token)+'</p><small>هذه هي صورة الكلمة كما وردت في النص، وقد تختلف عن صورتها في القاموس.</small></section>'+
     (w.lemma?'<section class="study-word-explanation"><h5>المدخل المعجمي والجذر</h5><p dir="'+(w.lang==='grc'?'ltr':'auto')+'">'+esc(w.lemma)+'</p>'+(w.lemmaArabic?'<p>'+esc(w.lemmaArabic)+'</p>':'')+'</section>':'')+
     (w.lexical?'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>'+esc(w.lexical)+'</p></section>':(w.lemmaArabic?'<section class="study-word-explanation"><h5>المعنى المعجمي</h5><p>'+esc(w.lemmaArabic)+'</p></section>':'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>لم تتوفر ترجمة عربية موثقة لهذا المدخل في القاموس المحلي حتى الآن.</p></section>'))+
-    (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+
+    (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي بالعربية</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+'<section class="study-word-explanation"><h5>كيف نقرأها داخل الجملة؟</h5><p>'+esc(w.contextGuidance)+'</p></section>+
     (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
     (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
     (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
