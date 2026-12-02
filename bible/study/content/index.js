@@ -42,6 +42,10 @@ import { FIRST_CORINTHIANS_STUDY } from "./1corinthians.js";
 import { SECOND_CORINTHIANS_STUDY } from "./2corinthians.js";
 import { GALATIANS_STUDY } from "./galatians.js";
 import { EPHESIANS_STUDY } from "./ephesians.js";
+import { PHILIPPIANS_STUDY } from "./philippians.js";
+import { COLOSSIANS_STUDY } from "./colossians.js";
+import { FIRST_THESSALONIANS_STUDY } from "./1thessalonians.js";
+import { SECOND_THESSALONIANS_STUDY } from "./2thessalonians.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -98,6 +102,10 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   "2CO": SECOND_CORINTHIANS_STUDY,
   GAL: GALATIANS_STUDY,
   EPH: EPHESIANS_STUDY,
+  PHP: PHILIPPIANS_STUDY,
+  COL: COLOSSIANS_STUDY,
+  "1TH": FIRST_THESSALONIANS_STUDY,
+  "2TH": SECOND_THESSALONIANS_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
