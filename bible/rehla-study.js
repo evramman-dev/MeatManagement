@@ -115,6 +115,40 @@ function studyWordArabicLexicalExplanation(word){
  }
  return "";
 }
+function studyWordSentenceContext(word,items,verseText,lang){
+ const list=Array.isArray(items)?items:[];
+ const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
+ const previous=index>0?list[index-1]:null;
+ const next=index>=0&&index<list.length-1?list[index+1]:null;
+ const token=value=>String(value?.text||value?.surface||"").trim();
+ const morphology=String(word?.morphology||word?.parsing||"").trim();
+ let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تسلسل النص الأصلي والكلمات الملاصقة لها دون افتراض علاقة لا تثبتها بيانات التحليل.";
+ if(lang==="grc"){
+  const current=morphology.toUpperCase();
+  const prevMorph=String(previous?.morphology||previous?.parsing||"").toUpperCase();
+  if(/(^|-)G[A-Z]{2,3}$/.test(current)&&/(^|-)R(?:-|$)/.test(prevMorph)){
+   relation="تأتي هذه المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». الحالة الإعرابية هنا جزء من تركيب حرف الجر، ولذلك تُقرأ الكلمتان معًا لا كل كلمة منفصلة.";
+  }else if(/(^|-)R(?:-|$)/.test(current)&&next&&/(^|-)G[A-Z]{2,3}$/.test(String(next.morphology||next.parsing||"").toUpperCase())){
+   relation="حرف الجر «"+token(word)+"» يتبعه اسم أو ضمير في حالة المضاف إليه «"+token(next)+"». اقرأ حرف الجر مع هذه المفردة لتحديد العلاقة التي ينشئها التركيب.";
+  }else if(/(^|-)N-G/.test(current)||/(^|-)P-[123]?G/.test(current)){
+   relation="تظهر المفردة في حالة المضاف إليه. هذه الحالة تربطها بكلمة أو تركيب آخر، لكن نوع العلاقة الدقيق لا يُحسم من رمز الصرف وحده؛ نحتاج إلى مراجعة تركيب العبارة كاملًا.";
+  }
+ }
+ if(lang==="he"){
+  const code=morphology.replace(/^H/i,"");
+  if(code[0]==="N"&&code[4]==="c"){
+   relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
+    ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا ترتيب تركيب إضافي محتمل، ويظل تحديد طرفي الإضافة ومعناها بحاجة إلى مراجعة سياق العبارة كاملة."
+    :"تظهر المفردة في حالة الإضافة العبرية. لا تتوفر في بيانات هذه الآية كلمة تالية يمكن ربطها بها، لذلك لا نحدد طرف الإضافة.";
+  }
+ }
+ return {
+  sentence:list.map(token).filter(Boolean).join(" ")||String(verseText||"").trim(),
+  position:index>=0?("الكلمة "+(index+1)+" من "+list.length):"",
+  previous:token(previous),current:token(word),next:token(next),
+  relation
+ };
+}
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
  if(word?.lang!=="grc"||book!=="GEN"||Number(chapter)!==8||Number(verse?.verse)!==1)return "";
  const greek=String(texts?.greek||"");
@@ -223,7 +257,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
     const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
+    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
@@ -236,7 +270,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     '<section class="study-word-explanation"><h5>الصيغة الموجودة في الآية</h5><p>'+esc(w.token)+'</p><small>هذه هي صورة الكلمة كما وردت في النص، وقد تختلف عن صورتها في القاموس.</small></section>'+
     (w.lemma?'<section class="study-word-explanation"><h5>المدخل المعجمي والجذر</h5><p dir="'+(w.lang==='grc'?'ltr':'auto')+'">'+esc(w.lemma)+'</p>'+(w.lemmaArabic?'<p>'+esc(w.lemmaArabic)+'</p>':'')+'</section>':'')+
     (w.lexical?'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>'+esc(w.lexical)+'</p></section>':(w.lemmaArabic?'<section class="study-word-explanation"><h5>المعنى المعجمي</h5><p>'+esc(w.lemmaArabic)+'</p></section>':'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>لم تتوفر ترجمة عربية موثقة لهذا المدخل في القاموس المحلي حتى الآن.</p></section>'))+
-    (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي بالعربية</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+'<section class="study-word-explanation"><h5>كيف نقرأها داخل الجملة؟</h5><p>'+esc(w.contextGuidance)+'</p></section>' +
+    (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي بالعربية</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+'<section class="study-word-explanation"><h5>كيف نقرأها داخل الجملة؟</h5><p>'+esc(w.contextGuidance)+'</p></section>' + (w.syntaxContext?'<section class="study-word-explanation study-word-syntax"><h5>تركيب الجملة في تسلسل النص الأصلي</h5>'+(w.syntaxContext.position?'<small>'+esc(w.syntaxContext.position)+'</small>':'')+(w.syntaxContext.sentence?'<p class="study-original-sentence" dir="'+(w.lang==='he'?'rtl':'ltr')+'">'+esc(w.syntaxContext.sentence)+'</p>':'')+'<p>'+esc(w.syntaxContext.relation)+'</p>'+(w.syntaxContext.previous||w.syntaxContext.next?'<small>السياق القريب: '+(w.syntaxContext.previous?esc(w.syntaxContext.previous)+' ← ':'')+'<b>'+esc(w.syntaxContext.current)+'</b>'+(w.syntaxContext.next?' → '+esc(w.syntaxContext.next):'')+'</small>':'')+'</section>':'') +
     (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
     (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
     (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
