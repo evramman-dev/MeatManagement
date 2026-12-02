@@ -596,7 +596,14 @@ function normalizeReadingDigits(value){
 }
 function readingReferenceParts(reference){
  let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
+ const repeatedBookNames=Object.keys(arabicReadingBooks).sort((a,b)=>b.length-a.length).map(name=>name.replace(/[.*+?^${}()|[\\]\\]/g,"\\function readingReferenceParts(reference){
+ let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
  raw=raw.replace(/\b(Psalms|Psalm)\s+(\d+):(\d+(?:-\d+)?):\s*(?:Psalms|Psalm)\s+\d+:(\d+)/gi,"$1 $2:$3; $1 $2:$4");
+ const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);"));
+ if(repeatedBookNames.length){
+  const repeatedBooks=new RegExp("\\\\b("+repeatedBookNames.join("|")+ ")\\\\s+(\\\\d+)\\\\s*:\\s*(\\\\d+(?:\\\\s*-\\\\s*\\\\d+)?)\\\\s*:\\s*\\\\1\\\\s+(\\\\d+)\\\\s*:\\s*(\\\\d+(?:\\\\s*-\\\\s*\\\\d+)?)","gi");
+  raw=raw.replace(repeatedBooks,"$1 $2:$3; $1 $4:$5");
+ }
  const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
  const out=[];
  const pushSpec=(book,chapter,spec,continuation)=>{
