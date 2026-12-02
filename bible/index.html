@@ -1177,12 +1177,14 @@ function renderVerseMarkup(verses,language,mode){
   const headingByVerse={};
   heads.forEach(h=>{const verse=Number(h.verse);if(!Number.isFinite(verse))return;(headingByVerse[verse]||(headingByVerse[verse]=[])).push(String(h.title||"").trim())});
   Object.keys(headingByVerse).forEach(verse=>{headingByVerse[verse]=headingByVerse[verse].filter(Boolean).filter((title,index,list)=>list.indexOf(title)===index)});
-  let current="",currentTitle="";
+  let current="",currentTitle=[];
   if(chapterTitle)paragraphs.push("<h3 class='reader-chapter-title'>"+escapeHtml(chapterTitle)+"</h3>");
   const pushParagraph=()=>{
    if(!current)return;
-   paragraphs.push("<section class='reader-paragraph-block'>"+(currentTitle?"<h4 class='reader-paragraph-title'>"+escapeHtml(currentTitle)+"</h4>":"")+"<div class='reader-paragraph'>"+current+"</div></section>");
+   const titles=currentTitle.filter(Boolean).map(title=>"<h4 class='reader-paragraph-title'>"+escapeHtml(title)+"</h4>").join("");
+   paragraphs.push("<section class='reader-paragraph-block'>"+titles+"<div class='reader-paragraph'>"+current+"</div></section>");
    current="";
+   currentTitle=[];
   };
   const appendVerse=(v,clean,showNumber=true)=>{
    const mark=getVerseMark(readerVerseKey(v)),key=readerVerseKey(v);
