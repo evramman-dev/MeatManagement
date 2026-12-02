@@ -477,6 +477,50 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
  #studyPanel .study-stat{padding:10px}
  #studyPanel .study-map{padding:10px}
 }
+/* Study verse text and strict mobile containment */
+#study,#studyPanel,.study-verse-workspace,.study-verse-detail,.study-verse-tab-content,.study-word-grid,.study-word-card,.study-text-line{box-sizing:border-box;min-width:0;max-width:100%}
+#study{width:100%;overflow-x:hidden}
+#studyPanel{width:100%;overflow-x:hidden}
+.study-verse-workspace{width:100%;overflow-x:hidden}
+.study-workspace-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,112px);align-items:end;gap:8px}
+.study-workspace-heading>div,.study-workspace-heading label{min-width:0;max-width:100%}
+.study-verse-detail{width:100%;max-width:100%;overflow:hidden}
+.study-verse-detail-head{min-width:0;max-width:100%;flex-wrap:wrap}
+.study-verse-detail-head>div{min-width:0;max-width:100%}
+.study-verse-texts{display:grid;gap:0;padding:0 14px 12px;border-bottom:1px solid #edf0ed;min-width:0;max-width:100%}
+.study-text-line{min-width:0;max-width:100%;padding:9px 0;border-top:1px solid #eef1ed}
+.study-text-line:first-child{border-top:0}
+.study-text-line b{display:block;margin-bottom:5px;color:#92713c;font-size:11px}
+.study-text-line p{margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.9;color:#334d3e;font-size:14px}
+.study-text-line p[lang="he"],.study-text-line p[lang="grc"],.study-text-line p[lang="cop"]{font-size:17px;text-align:left;unicode-bidi:plaintext}
+.study-verse-tabs{max-width:100%;min-width:0}
+.study-verse-tab-content{padding:12px;overflow-wrap:anywhere}
+.study-word-intro,.study-word-count{margin:0 0 10px;color:#65736a;font-size:11px;line-height:1.8}
+.study-word-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+.study-word-card{width:100%;overflow:hidden;overflow-wrap:anywhere}
+.study-word-original{max-width:100%;white-space:normal;word-break:break-word}
+.study-word-card p,.study-word-card small{display:block;overflow-wrap:anywhere;word-break:normal;line-height:1.8}
+.study-word-missing{color:#8a6b35!important;font-size:11px!important}
+.study-word-language{display:block;color:#758078;font-size:10px;margin-bottom:4px}
+.study-word-loading{padding:16px;text-align:center;color:#718078;font-size:12px}
+.study-word-count{margin:0 0 8px}
+.study-verse-pager{min-width:0;max-width:100%;flex-wrap:wrap}
+.study-verse-pager button{min-width:0;max-width:100%}
+@media(max-width:520px){
+ #study{padding-left:0!important;padding-right:0!important}
+ #studyPanel>.card{min-width:0;max-width:100%;padding:10px!important}
+ .study-workspace-heading{grid-template-columns:minmax(0,1fr) 92px;padding:12px;gap:7px}
+ .study-workspace-heading h3{font-size:16px}
+ .study-verse-detail-head{padding:12px 11px 9px}
+ .study-verse-detail-head h3{font-size:17px}
+ .study-open-reader{padding:8px 9px;font-size:10px}
+ .study-verse-texts{padding-left:11px;padding-right:11px}
+ .study-verse-tab-content{padding:10px}
+ .study-verse-tabs{padding-left:9px;padding-right:9px}
+ .study-verse-pager{padding:10px}
+ .study-verse-pager button{flex:1 1 120px}
+}
+
 `;document.head.appendChild(st)}document.getElementById('studyContinue').onclick=()=>{const h=history()[0];if(h?.book)openBook(h.book,h.chapter);else if(typeof readerSelection!=='undefined'&&readerSelection.book)openBook(readerSelection.book,Number(readerSelection.chapter)||1);else showBooks()};document.getElementById('studyPick').onclick=showBooks;document.getElementById('studySynaxariumButton').onclick=()=>window.openRehlaSynaxarium?.();document.getElementById('studyAgpeyaButton').onclick=()=>window.openRehlaAgpeya?.();sec.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');panel(b.dataset.tab)});renderDaily();panel('books')}
 function renderDaily(){const el=document.getElementById('studyDaily');if(!el)return;const journeyId=localStorage.getItem('rh_journey_id')||'';const day=Math.max(1,Math.min(30,Number(localStorage.getItem('rh_journey_day')||1)));const mood=typeof moods!=='undefined'?moods.find(x=>x.id===journeyId):null;const journeyItem=journeyId&&typeof journeyDays!=='undefined'?journeyDays[day-1]:null;const d=journeyItem?.refs?.length?[journeyItem.refs[0],journeyItem.title]:dailyRefs[(new Date().getDate()-1)%dailyRefs.length];const label=journeyItem?'قراءة اليوم من رحلتك':'مقطع اليوم';const extra=journeyItem?'<p class="note">اليوم '+day+' من 30'+(mood?' · '+esc(mood.title):'')+'</p><div class="study-meta"><div><strong>سؤال اليوم</strong><br>'+esc(journeyItem.question)+'</div><div><strong>خطوة اليوم</strong><br>'+esc(journeyItem.step)+'</div></div><p class="note" style="margin-top:9px"><strong>صلاة</strong> · '+esc(journeyItem.prayer)+'</p>':'';const refsHtml=journeyItem?.refs?.length?'<div class="study-actions" style="margin-top:9px">'+journeyItem.refs.map((r,i)=>'<button class="secondary" data-daily-ref="'+esc(r)+'">'+(i?'القراءة الثانية':'ابدأ القراءة')+' · '+esc(r)+'</button>').join('')+'</div>':'<button class="secondary" id="dailyOpen">'+esc(d[0])+'</button>';el.innerHTML='<div class="study-chip">'+label+'</div><h3 style="margin:7px 0">'+esc(d[1])+'</h3><p>'+esc(d[0])+'</p>'+extra+refsHtml;document.querySelectorAll('[data-daily-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.dailyRef));const open=document.getElementById('dailyOpen');if(open)open.onclick=()=>openRef(d[0])}
 function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();if(t==='dictionary')showDict();if(t==='topics')showTopics();if(t==='maps')showMaps();if(t==='stats')showStats();if(t==='history')showHistory();if(t==='synaxarium')showSynaxarium();if(t==='agpeya')showAgpeya()}
