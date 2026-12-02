@@ -2,6 +2,7 @@
 export const GENESIS_1_VERSE_STUDY = {
  bookCode:"GEN", chapter:1, title:"التكوين 1 — بدء الخليقة",
  summary:"يعرض الإصحاح الله خالقًا، يرتب الخليقة بكلمته، ويهيئها للحياة، ثم يخلق الإنسان على صورته ويكلفه برعايتها. يركز السرد على هوية الخالق وصلاح الخليقة وكرامة الإنسان ومسؤوليته.",
+ review:{status:"draft",reviewedAt:"",notes:"تجربة أولى مكتملة من حيث تغطية الآيات 1–31. لم تعتمد بعد؛ تحتاج مراجعة كنسية ولغوية وتدقيق الشواهد والكلمات الأصلية."},
  structure:[{range:"1:1-2",title:"إعلان الخلق وحالة الأرض"},{range:"1:3-5",title:"النور واليوم الأول"},{range:"1:6-8",title:"السماء واليوم الثاني"},{range:"1:9-13",title:"اليابسة والنبات واليوم الثالث"},{range:"1:14-19",title:"الأنوار واليوم الرابع"},{range:"1:20-23",title:"كائنات البحر والجو واليوم الخامس"},{range:"1:24-31",title:"الحيوان والإنسان واليوم السادس"}],
  sourceRecords:[{sourceId:"tadros-yacoub-malty",name:"تفسير القمص تادرس يعقوب ملطي",url:"https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/01-Sefr-El-Takween/Tafseer-Sefr-El-Takwin__01-Chapter-01.html"},{sourceId:"antonios-fikry",name:"تفسير القمص أنطونيوس فكري",url:"https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Antonious-Fekry/01-Sefr-El-Takween/Tafseer-Sefr-El-Takwin__01-Chapter-01.html"}],
  verses:[
