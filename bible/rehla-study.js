@@ -400,6 +400,133 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 @media(max-width:520px){.study-liturgical-entry{display:flex;align-items:flex-start}.study-liturgical-entry .study-actions{margin-top:0;flex-wrap:wrap}.study-liturgical-entry .study-actions button{flex:0 0 auto}.study-tabs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.study-tabs button{min-height:62px;flex:initial}.study-hero-actions button{flex:1 1 120px}.study-grid{grid-template-columns:1fr}#studyPanel>.card{padding:13px}}
 @media(hover:hover){.study-tabs button:not(.active):hover{border-color:#9eb3a5;transform:translateY(-1px)}}
 
+/* Rehla study button harmonization */
+.study-book-actions{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  align-items:stretch;
+}
+.study-book-actions button{
+  min-width:0;
+  width:100%;
+  min-height:42px;
+  height:42px;
+  padding:9px 10px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.25;
+  font-size:11px;
+  font-weight:800;
+  white-space:normal;
+}
+.study-book-actions button.primary{
+  box-shadow:0 3px 8px rgba(23,60,44,.10);
+}
+.study-book-actions [data-study-jump="library"]{
+  background:#f8faf7;
+  color:#45604f;
+  border-color:#d9e3db;
+}
+.study-actions{
+  align-items:stretch;
+}
+.study-actions button,
+#studyPanel .study-ref,
+#studyPanel .study-original-ref{
+  min-height:38px;
+  min-width:0;
+  padding:8px 11px;
+  border-radius:11px;
+  line-height:1.35;
+  font-size:11px;
+  font-weight:700;
+}
+.study-actions button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.study-search button{
+  min-height:43px;
+  height:43px;
+  padding:9px 14px;
+  border-radius:12px;
+}
+.study-library-book{
+  min-height:0;
+}
+.study-library-book strong{
+  line-height:1.45;
+}
+.study-book-main-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.study-book-main-nav button{
+  min-width:0;
+  min-height:70px;
+  padding:10px;
+  border:1px solid #dfe7df;
+  border-radius:15px;
+  background:#fff;
+  color:#294b3b;
+  text-align:right;
+}
+.study-book-main-nav button.active{
+  border-color:#9db5a4;
+  background:#f0f6f0;
+  box-shadow:0 0 0 2px rgba(49,87,68,.06);
+}
+.study-book-main-nav .study-main-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  margin-bottom:6px;
+  border-radius:9px;
+  background:#edf3ee;
+  color:#315744;
+  font-size:10px;
+  font-weight:800;
+}
+.study-book-main-nav strong{
+  display:block;
+  font-size:12px;
+  line-height:1.4;
+}
+.study-book-main-nav small{
+  display:block;
+  margin-top:3px;
+  color:#718078;
+  font-size:9px;
+  line-height:1.5;
+}
+@media(max-width:620px){
+  .study-book-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .study-book-actions button{
+    min-height:40px;
+    height:40px;
+    padding:8px 7px;
+    font-size:10px;
+  }
+}
+@media(min-width:621px){
+  .study-book-actions button{
+    min-height:44px;
+    height:44px;
+    font-size:11px;
+  }
+}
+
 /* Rehla study center redesign */
 #study{max-width:100%;overflow:hidden}
 
