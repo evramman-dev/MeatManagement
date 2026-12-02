@@ -54,6 +54,10 @@ import { HEBREWS_STUDY } from "./hebrews.js";
 import { JAMES_STUDY } from "./james.js";
 import { FIRST_PETER_STUDY } from "./1peter.js";
 import { SECOND_PETER_STUDY } from "./2peter.js";
+import { FIRST_JOHN_STUDY } from "./1john.js";
+import { SECOND_JOHN_STUDY } from "./2john.js";
+import { THIRD_JOHN_STUDY } from "./3john.js";
+import { JUDE_STUDY } from "./jude.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -122,6 +126,10 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   JAS: JAMES_STUDY,
   "1PE": FIRST_PETER_STUDY,
   "2PE": SECOND_PETER_STUDY,
+  "1JN": FIRST_JOHN_STUDY,
+  "2JN": SECOND_JOHN_STUDY,
+  "3JN": THIRD_JOHN_STUDY,
+  JUD: JUDE_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
