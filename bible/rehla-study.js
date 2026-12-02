@@ -38,15 +38,17 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
    const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
    const bookLabel=readerBookHeading((books.find(b=>b.id===code)?.name||data.title||''),code);
-   const notes=(verse.interpretiveNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
+   const notes=(Array.isArray(verse.interpretiveNotes)?verse.interpretiveNotes:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>'<p>'+esc(x)+'</p>').join('');
    const translations=(verse.translationNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const sourceLinks=(data.sourceRecords||[]).map(s=>'<a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||s.sourceId||'المصدر')+'</a>').join(' · ');
    let body='';
-   if(activeTab==='meaning')body='<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary||'')+'</p></div><section class="study-detail-section"><h4>المعنى والتفسير</h4><p>'+esc(verse.meaning||'')+'</p></section>'+(verse.theology?.length?'<section class="study-detail-section"><h4>الدلالة اللاهوتية</h4><ul>'+verse.theology.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+(notes?'<section class="study-detail-section"><h4>ملاحظات تفسيرية</h4>'+notes+'</section>':'')+(translations?'<section class="study-detail-section"><h4>ملاحظات الترجمة</h4>'+translations+'</section>':'');
+   const theology=Array.isArray(verse.theology)?verse.theology.filter(x=>typeof x==='string'&&x.trim()):typeof verse.theology==='string'&&verse.theology.trim()?[verse.theology]:[];
+   const topics=Array.isArray(verse.topics)?verse.topics.filter(x=>typeof x==='string'&&x.trim()):[];
+   if(activeTab==='meaning')body='<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary||'')+'</p></div><section class="study-detail-section"><h4>المعنى والتفسير</h4><p>'+esc(verse.meaning||'')+'</p></section>'+(theology.length?'<section class="study-detail-section"><h4>الدلالة اللاهوتية</h4><ul>'+theology.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+(notes?'<section class="study-detail-section"><h4>ملاحظات تفسيرية</h4>'+notes+'</section>':'')+(translations?'<section class="study-detail-section"><h4>ملاحظات الترجمة</h4>'+translations+'</section>':'');
    if(activeTab==='language')body='<div class="study-word-intro">يعرض هذا القسم كل مفردات النص العربي والعبري واليوناني. تظهر المعاني المعجمية المتاحة، ويميز العرض بينها وبين معنى الكلمة في سياق الآية.</div><div class="study-word-grid" data-study-word-list>'+words+'</div>';
    if(activeTab==='background')body='<div class="study-detail-section"><h4>السياق التاريخي</h4><p>'+esc(verse.background?.historical||'')+'</p></div><div class="study-detail-section"><h4>السياق الثقافي</h4><p>'+esc(verse.background?.cultural||'')+'</p></div><div class="study-detail-section"><h4>السياق الجغرافي</h4><p>'+esc(verse.background?.geographical||'')+'</p></div><div class="study-detail-section"><h4>السياق الاجتماعي</h4><p>'+esc(verse.background?.social||'')+'</p></div><div class="study-detail-section"><h4>السياق الديني والسياسي</h4><p>'+esc(verse.background?.religious||'')+' '+esc(verse.background?.political||'')+'</p></div>';
    if(activeTab==='cross')body=cross?'<div class="study-cross-grid">'+cross+'</div>':'<div class="study-empty">لم تضف شواهد لهذه الآية بعد.</div>';
-   if(activeTab==='application')body='<div class="study-focus-card"><span class="study-focus-label">خطوة عملية</span><p>'+esc(verse.application||'')+'</p></div><div class="study-detail-section"><h4>موضوعات مرتبطة</h4><div class="study-cross-grid">'+(verse.topics||[]).map(t=>'<span class="study-ref-pill">'+esc(t)+'</span>').join('')+'</div></div><div class="study-detail-section"><h4>مصادر الدراسة</h4><p>'+sourceLinks+'</p><small>المحتوى صياغة أصلية لرِحلة، وليس نقلًا حرفيًا من التفاسير.</small></div>';
+   if(activeTab==='application')body=(verse.application?'<div class="study-focus-card"><span class="study-focus-label">خطوة عملية</span><p>'+esc(verse.application)+'</p></div>':'')+(topics.length?'<div class="study-detail-section"><h4>موضوعات مرتبطة</h4><div class="study-cross-grid">'+topics.map(t=>'<span class="study-ref-pill">'+esc(t)+'</span>').join('')+'</div></div>':'')+'<div class="study-detail-section"><h4>مصادر الدراسة</h4><p>'+sourceLinks+'</p><small>المحتوى صياغة أصلية لرِحلة، وليس نقلًا حرفيًا من التفاسير.</small></div>';
    results.innerHTML=
     '<details class="study-chapter-overview"><summary><span>ملخص الإصحاح وتقسيمه</span><span class="study-overview-hint">عرض</span></summary><div class="study-overview-content"><div><span class="study-focus-label">ملخص الإصحاح</span><p>'+esc(data.summary||'')+'</p></div><div class="study-chapter-structure">'+(data.structure||[]).map(x=>'<div><strong>'+esc(x.range||'')+'</strong><span>'+esc(x.title||'')+'</span></div>').join('')+'</div></div></details>'+
     '<div class="study-verse-picker-head"><div><span class="study-section-kicker">تصفح الآيات</span><strong>الآية '+verseNo+' من '+total+'</strong></div><span class="study-chip">'+esc(verse.review?.status||data.review?.status||'draft')+'</span></div>'+
@@ -78,36 +80,43 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   };
   const renderAllStudyWords=async(results,texts,verse)=>{
    const wordHost=results.querySelector('[data-study-word-list]');if(!wordHost)return;
-   wordHost.innerHTML='<div class="study-word-loading">جاري تحميل المفردات وربطها بالمعاجم...</div>';
-   const lexicon=await getStudyLexicon();if(!wordHost.isConnected)return;
-   const terms=[...(Array.isArray(verse.keyWords)?verse.keyWords:[]),...(Array.isArray(verse.keyTerms)?verse.keyTerms:[])];
-   const rows=[['العربية',texts.arabic,'ar'],['العبرية',texts.hebrew,'he'],['اليونانية',texts.greek,'grc']];
-   const words=rows.flatMap(([label,value,lang])=>tokenizeStudyText(value).map((token,index)=>{
-    const normalized=normalizeStudyWord(token);
-    const term=terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return !!(t.strongId||t.strongNumber||t.strong)&&tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)})||terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)});
-    const strongRaw=term?.strongId||term?.strongNumber||term?.strong||'';
-    const strongId=strongRaw?(String(strongRaw).startsWith('H')||String(strongRaw).startsWith('G')?String(strongRaw):(lang==='he'?'H':'G')+String(strongRaw).padStart(4,'0')):'';
-    const entry=strongId?lexicon?.[strongId]:null;
-    const termMeanings=Array.isArray(term?.meanings)?term.meanings:(term?.meaning?[term.meaning]:[]);
-    const dictionaryMeanings=Array.isArray(entry?.arabic)?entry.arabic:[];
-    const lexical=[...new Set([...dictionaryMeanings,...termMeanings].filter(Boolean))].join('، ');
-    const pronunciation=lang==='ar'?'':(term?.pronunciation||entry?.pronunciation||'');
+   wordHost.innerHTML='<div class="study-word-loading">جاري تحميل المفردات وربطها بالمصادر المعجمية والصرفية...</div>';
+   const terms=[...(Array.isArray(verse.keyWords)?verse.keyWords:[]),...(Array.isArray(verse.keyTerms)?verse.keyTerms:[])].filter(Boolean);
+   let original={hebrew:[],greek:[]};
+   try{
+    if(typeof window.rehlaGetCanonicalStudyWords==='function')original=await window.rehlaGetCanonicalStudyWords(code,activeChapter,Number(verse.verse)||1);
+   }catch(error){console.warn('Canonical original-language study unavailable',error)}
+   if(!wordHost.isConnected)return;
+   const normalizeLemma=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[\\u0591-\\u05C7]/g,'').replace(/[\\u064B-\\u065F\\u0670]/g,'').replace(/[־ـ]/g,'').replace(/[ךםןףץ]/g,ch=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[ch])).toLowerCase();
+   const termFor=w=>terms.find(t=>{
+    const strong=String(t.strongId||t.strongNumber||t.strong||'').toUpperCase();
+    if(strong&&w.strongs&&strong.replace(/^([HG])0+/,'$1')===String(w.strongs).toUpperCase().replace(/^([HG])0+/,'$1'))return true;
+    const candidates=[t.hebrew,t.greek,t.lemma,t.root].filter(Boolean).map(normalizeLemma);
+    return candidates.includes(normalizeLemma(w.lemma))||candidates.includes(normalizeLemma(w.text));
+   })||null;
+   const rows=[
+    {label:'العربية',lang:'ar',items:tokenizeStudyText(texts.arabic).map((token,index)=>({text:token,index,lang:'ar',source:'نص فان دايك 1865'}))},
+    {label:'العبرية',lang:'he',items:(original.hebrew||[]).map((w,index)=>({...w,index,lang:'he',text:w.text||w.surface||''}))},
+    {label:'اليونانية',lang:'grc',items:(original.greek||[]).map((w,index)=>({...w,index,lang:'grc',text:w.text||w.surface||''}))}
+   ];
+   const words=rows.flatMap(group=>group.items.map(w=>{
+    const term=termFor(w);
+    const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
+    const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {label,lang,token,index,strongId,pronunciation,lexical,contextual,source:entry?.source||term?.source||'',occurrences:term?.occurrences||[]};
+    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,source:w.source||term?.source||'',occurrences:term?.occurrences||[]};
    }));
-   if(!words.length){wordHost.innerHTML='<div class="study-empty">لم يصل نص هذه الآية بعد.</div>';return;}
-   const groups=rows.map(([label,,lang])=>({label,lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===lang)}));
-   wordHost.innerHTML='<p class="study-word-count">اختر أي مفردة لمقارنة أصلها ومعانيها المعجمية ومعناها في الآية.</p><div class="study-word-groups study-word-groups-comparison">'+groups.map(group=>'<section class="study-word-group"><h4>'+group.label+' <span>'+group.items.length+' كلمة</span></h4><div class="study-word-chips">'+group.items.map(w=>'<button type="button" class="study-word-chip" data-study-word="'+w.globalIndex+'" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</button>').join('')+'</div></section>').join('')+'</div><article class="study-word-detail" data-study-word-detail aria-live="polite"></article>';
+   if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
+   const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
+   wordHost.innerHTML='<p class="study-word-count">المفردات مرتبطة بنصوص WLC والسبعينية أو Robinson-Pierpont، مع إظهار بيانات المعجم والصرف المتاحة.</p><div class="study-word-groups study-word-groups-comparison">'+groups.map(group=>'<section class="study-word-group"><h4>'+group.label+' <span>'+group.items.length+' كلمة</span></h4><div class="study-word-chips">'+group.items.map(w=>'<button type="button" class="study-word-chip" data-study-word="'+w.globalIndex+'" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</button>').join('')+'</div></section>').join('')+'</div><article class="study-word-detail" data-study-word-detail aria-live="polite"></article>';
    const showWord=index=>{
     const w=words[index];if(!w)return;
     wordHost.querySelectorAll('[data-study-word]').forEach(b=>b.classList.toggle('active',Number(b.dataset.studyWord)===index));
     const detail=wordHost.querySelector('[data-study-word-detail]');
-    detail.innerHTML='<div class="study-word-detail-head"><span class="study-word-language">'+w.label+' · المفردة '+(w.index+1)+'</span><strong class="study-word-original" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</strong></div>'+(w.pronunciation?'<p><b>النقل الصوتي:</b> '+esc(w.pronunciation)+'</p>':'')+(w.lexical?'<p><b>المعاني في المعجم:</b> '+esc(w.lexical)+'</p>':'<p class="study-word-missing">لا يوجد حتى الآن مدخل معجمي موثّق مرتبط بهذه الصيغة.</p>')+(w.contextual?'<p><b>المعنى في سياق الآية:</b> '+esc(w.contextual)+'</p>':'<p class="study-word-context-missing">المعنى السياقي لهذه المفردة لم يراجع بعد.</p>')+(w.strongId?'<small><b>رقم المدخل:</b> '+esc(w.strongId)+'</small>':'')+(w.source?'<small><b>المصدر:</b> '+esc(w.source)+'</small>':'')+(w.occurrences.length?'<small><b>مواضع أخرى:</b> '+w.occurrences.map(esc).join(' · ')+'</small>':'');
+    detail.innerHTML='<div class="study-word-detail-head"><span class="study-word-language">'+w.label+' · المفردة '+(w.index+1)+'</span><strong class="study-word-original" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</strong></div>'+(w.pronunciation?'<p><b>النقل الصوتي:</b> '+esc(w.pronunciation)+'</p>':'')+(w.lexical?'<p><b>المعنى بالعربية:</b> '+esc(w.lexical)+'</p>':'')+(w.gloss?'<p><b>المقابل المعجمي:</b> '+esc(w.gloss)+'</p>':'')+(w.definition?'<p><b>تعريف المصدر:</b> '+esc(w.definition)+'</p>':'')+(w.contextual?'<p><b>المعنى في سياق الآية:</b> '+esc(w.contextual)+'</p>':'')+(w.transliteration?'<p><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</p>':'')+(w.lemma?'<small><b>الجذر أو المدخل:</b> '+esc(w.lemma)+'</small>':'')+(w.strongId?'<small><b>رقم Strong:</b> '+esc(w.strongId)+'</small>':'')+(w.morphology?'<small><b>التحليل الصرفي:</b> '+esc(w.morphology)+'</small>':'')+(w.source?'<small><b>المصدر:</b> '+esc(w.source)+'</small>':'')+(w.occurrences.length?'<small><b>مواضع أخرى:</b> '+w.occurrences.map(esc).join(' · ')+'</small>':'')+(!w.lexical&&!w.gloss&&!w.definition?'<p class="study-word-missing">لم يكتمل التعريب المعجمي لهذا المدخل في قاموس رِحلة بعد.</p>':'')+(!w.contextual?'<p class="study-word-context-missing">لم تُضف ملاحظة تفسيرية خاصة بهذه المفردة بعد.</p>':'');
    };
    wordHost.querySelectorAll('[data-study-word]').forEach(b=>b.addEventListener('click',()=>showWord(Number(b.dataset.studyWord))));
-   const firstOriginal=words.findIndex(w=>w.lang!=='ar'&&w.lexical);showWord(firstOriginal>=0?firstOriginal:0);
-   const missing=words.filter(w=>w.lang!=='ar'&&!w.lexical).length,contextualMissing=words.filter(w=>w.lang!=='ar'&&!w.contextual).length;
-   wordHost.querySelector('.study-word-count').textContent='عدد المفردات: '+words.length+' · تحتاج ربطًا معجميًا: '+missing+' · تحتاج معنى سياقيًا: '+contextualMissing;
+   const firstOriginal=words.findIndex(w=>w.lang!=='ar'&&(w.lexical||w.gloss||w.definition));showWord(firstOriginal>=0?firstOriginal:0);
   };
 
   host.innerHTML='<section class="study-verse-workspace"><div class="study-workspace-heading"><div><span class="study-section-kicker">دراسة تفصيلية</span><h3>من الآية إلى المعنى</h3><p>اختر الإصحاح، ثم الآية، وانتقل بين طبقات الدراسة.</p></div><label>الإصحاح<select class="study-select" data-verse-study-chapter>'+chapters.map(ch=>'<option value="'+ch+'">الإصحاح '+ch+'</option>').join('')+'</select></label></div><div data-verse-study-results></div></section>';
