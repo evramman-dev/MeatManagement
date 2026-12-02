@@ -3,6 +3,41 @@ const H='rehla.study.history.v2';
 let canonicalStudyModulePromise=null;
 const canonicalStudyAliases={JHN:'JOH',EZE:'EZK',JOE:'JOL'};
 
+function studyWordArabicMorphology(word){
+ const raw=String(word?.morphology||word?.parsing||"").trim();
+ if(!raw)return "";
+ if(word?.lang==="grc"){
+  if(/3rd\s+gen\s+sg/i.test(raw))return "ضمير غائب في حالة المضاف إليه، مفرد. حالة المضاف إليه قد تدل على الملكية أو الارتباط أو تأتي بعد حرف جر، ولذلك يتحدد المقابل العربي من تركيب الجملة.";
+  if(/gen.*sg|sg.*gen/i.test(raw))return "صيغة مفردة في حالة المضاف إليه. يتحدد معناها بالعربية بحسب الكلمة التي تتعلق بها أو حرف الجر الذي يسبقها.";
+  if(/dat.*sg|sg.*dat/i.test(raw))return "صيغة مفردة في حالة المجرور غير المباشر، وقد تدل على المفعول له أو جهة التلقي أو المصاحبة بحسب تركيب الجملة.";
+  if(/acc.*sg|sg.*acc/i.test(raw))return "صيغة مفردة في حالة المفعول به غالبًا، ويحدد الفعل أو حرف الجر وظيفتها في الجملة.";
+  if(/nom.*sg|sg.*nom/i.test(raw))return "صيغة مفردة في حالة الرفع، وتأتي غالبًا فاعلًا أو خبرًا بحسب تركيب الجملة.";
+  if(/pres/i.test(raw)&&/part/i.test(raw))return "اسم فاعل أو صيغة مشاركة مرتبطة بالفعل في الزمن الحاضر، ويحدد السياق ترجمتها العربية.";
+  if(/aor/i.test(raw))return "صيغة فعلية يونانية تعبّر عن الحدث بوصفه وحدة، ولا تقابل زمنًا عربيًا واحدًا في كل السياقات.";
+  if(/imperf/i.test(raw))return "صيغة فعلية تصف حدثًا ماضيًا مستمرًا أو متكررًا بحسب السياق.";
+  if(/perf/i.test(raw))return "صيغة فعلية تربط حدثًا سابقًا بحالة أو نتيجة قائمة.";
+ }
+ if(word?.lang==="he"){
+  if(/^N-/i.test(raw))return "اسم عبري. تحدد بقية العلامات في التحليل جنسه وعدده وحالته إن كانت متاحة.";
+  if(/^V-/i.test(raw))return "فعل عبري. يحدد التحليل صيغة الفعل وبناءه والشخص والعدد بحسب الرموز المسجلة.";
+ }
+ return "التحليل الصرفي محفوظ من مصدر النص الأصلي. لم تُضف بعد ترجمة عربية موثقة لكل رموزه، لذلك نعرضه كما ورد من دون تخمين.";
+}
+function studyWordArabicLexicalExplanation(word){
+ const lemma=String(word?.lemma||"").trim();
+ const token=String(word?.token||"").trim();
+ if(word?.lang==="grc"&&(lemma==="αὐτός"||token==="αὐτοῦ")){
+  return "المدخل المعجمي αὐτός هو ضمير الغائب. تتغير ترجمته بحسب الحالة الإعرابية والسياق، وقد يأتي بمعنى هو أو إياه أو نفسه أو الخاص به. لا نختار معنى واحدًا قبل قراءة تركيب الجملة.";
+ }
+ return "";
+}
+function studyWordVerifiedContext(word,verse,texts,book,chapter){
+ if(word?.lang!=="grc"||book!=="GEN"||Number(chapter)!==8||Number(verse?.verse)!==1)return "";
+ const greek=String(texts?.greek||"");
+ if(!greek.includes("αὐτοῦ")||!/(μετ[’']?\s*αὐτοῦ|μετὰ\s+αὐτοῦ)/u.test(greek))return "";
+ if(word.token!=="αὐτοῦ")return "";
+ return "تأتي الكلمة هنا في العبارة اليونانية «μετ’ αὐτοῦ»؛ وحرف الجر μετά مع حالة المضاف إليه يفيد المصاحبة. لذلك فالمعنى في هذا الموضع «معه»، والضمير يعود على نوح المذكور في الآية. العبارة تصف الحيوانات والطيور التي كانت مع نوح في الفلك، ولا تعني هنا «منه» أو «خاصته».";
+}
 function renderCanonicalVerseStudy(id,host,preferredChapter=0){
  if(!host)return;
  const code=canonicalStudyAliases[id]||id;
@@ -104,7 +139,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
     const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[]};
+    return {...w,label:group.label,lang:group.lang,token:w.text,strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
@@ -113,7 +148,19 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const w=words[index];if(!w)return;
     wordHost.querySelectorAll('[data-study-word]').forEach(b=>b.classList.toggle('active',Number(b.dataset.studyWord)===index));
     const detail=wordHost.querySelector('[data-study-word-detail]');
-    detail.innerHTML='<div class="study-word-detail-head"><span class="study-word-language">'+w.label+' · المفردة '+(w.index+1)+'</span><strong class="study-word-original" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</strong></div>'+(w.pronunciation?'<p><b>النقل الصوتي:</b> '+esc(w.pronunciation)+'</p>':'')+(w.lexical?'<p><b>المعنى بالعربية:</b> '+esc(w.lexical)+'</p>':'')+(w.gloss?'<p><b>المقابل المعجمي:</b> '+esc(w.gloss)+'</p>':'')+(w.definition?'<p><b>تعريف المصدر:</b> '+esc(w.definition)+'</p>':'')+(w.contextual?'<p><b>ملاحظة سياقية:</b> '+esc(w.contextual)+'</p>':(w.verseContext?'<p><b>سياق الآية:</b> '+esc(w.verseContext)+'</p>':''))+(w.transliteration?'<p><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</p>':'')+(w.lemma?'<small><b>الجذر أو المدخل:</b> '+esc(w.lemma)+'</small>':'')+(w.strongId?'<small><b>رقم Strong:</b> '+esc(w.strongId)+'</small>':'')+(w.morphology?'<small><b>التحليل الصرفي:</b> '+esc(w.morphology)+'</small>':'')+(w.source?'<small><b>المصدر:</b> '+esc(w.source)+'</small>':'')+(w.occurrences.length?'<small><b>مواضع أخرى:</b> '+w.occurrences.map(esc).join(' · ')+'</small>':'')+(!w.lexical&&!w.gloss&&!w.definition?'<p class="study-word-missing">لم يكتمل التعريب المعجمي لهذا المدخل في قاموس رِحلة بعد.</p>':'')+(!w.contextual?'<p class="study-word-context-missing">لم تُضف ملاحظة تفسيرية خاصة بهذه المفردة بعد.</p>':'');
+    detail.innerHTML='<div class="study-word-detail-head"><span class="study-word-language">'+w.label+' · المفردة '+(w.index+1)+'</span><strong class="study-word-original" dir="'+(w.lang==='ar'?'rtl':'ltr')+'">'+esc(w.token)+'</strong></div>'+
+    '<section class="study-word-explanation"><h5>الصيغة الموجودة في الآية</h5><p>'+esc(w.token)+'</p><small>هذه هي صورة الكلمة كما وردت في النص، وقد تختلف عن صورتها في القاموس.</small></section>'+
+    (w.lemma?'<section class="study-word-explanation"><h5>المدخل المعجمي والجذر</h5><p dir="'+(w.lang==='grc'?'ltr':'auto')+'">'+esc(w.lemma)+'</p>'+(w.lemmaArabic?'<p>'+esc(w.lemmaArabic)+'</p>':'')+'</section>':'')+
+    (w.lexical?'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>'+esc(w.lexical)+'</p></section>':(w.lemmaArabic?'<section class="study-word-explanation"><h5>المعنى المعجمي</h5><p>'+esc(w.lemmaArabic)+'</p></section>':'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>لم تتوفر ترجمة عربية موثقة لهذا المدخل في القاموس المحلي حتى الآن.</p></section>'))+
+    (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+
+    (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
+    (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
+    (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
+    (w.gloss?'<small><b>المقابل المختصر في المصدر:</b> '+esc(w.gloss)+'</small>':'')+
+    (w.strongId?'<small><b>رقم Strong:</b> '+esc(w.strongId)+'</small>':'')+
+    (w.source?'<small><b>مصدر بيانات الكلمة:</b> '+esc(w.source)+'</small>':'')+
+    (w.occurrences.length?'<small><b>مواضع أخرى:</b> '+w.occurrences.map(esc).join(' · ')+'</small>':'')+
+    '<section class="study-word-explanation"><h5>كيف تستفيد من التحليل؟</h5><p>ابدأ بصيغة الكلمة، ثم افهم وظيفتها النحوية، وبعد ذلك اقرأها داخل العبارة كاملة. رقم Strong والمدخل المعجمي يساعدانك في البحث، لكنهما لا يحددان وحدهما ترجمة الكلمة في كل موضع.</p></section>';
    };
    wordHost.querySelectorAll('[data-study-word]').forEach(b=>b.addEventListener('click',()=>showWord(Number(b.dataset.studyWord))));
    const firstOriginal=words.findIndex(w=>w.lang!=='ar'&&(w.lexical||w.gloss||w.definition));showWord(firstOriginal>=0?firstOriginal:0);
