@@ -12,6 +12,11 @@ function renderCanonicalVerseStudy(id,host){
   const chapters=mod.listVerseChapterStudies(code);
   if(!chapters.length){host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
   let activeChapter=chapters[0],activeVerse=1,activeTab='meaning';
+  const studyTextCache=new Map();
+  const normalizeStudyWord=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[\\u0591-\\u05C7]/g,'').replace(/[\\u064B-\\u065F\\u0670]/g,'').replace(/[־ـ]/g,'').toLowerCase();
+  const tokenizeStudyText=s=>String(s||'').replace(/[¶]/g,' ').split(/[\\s،؛,.!?׃־]+/u).map(x=>x.trim()).filter(Boolean);
+  const hebrewToArabic=s=>String(s||'').replace(/[א-תךםןףץ]/g,ch=>({'א':'أ','ב':'ب','ג':'ج','ד':'د','ה':'ه','ו':'و','ז':'ز','ח':'ح','ט':'ط','י':'ي','כ':'ك','ך':'ك','ל':'ل','מ':'م','ם':'م','נ':'ن','ן':'ن','ס':'س','ע':'ع','פ':'ف','ף':'ف','צ':'ص','ץ':'ص','ק':'ق','ר':'ر','ש':'ش','ת':'ت'}[ch]||ch));
+  const greekToArabic=s=>String(s||'').replace(/[Α-ωΆ-ώ]/g,ch=>({'Α':'أ','α':'ا','Β':'ڤ','β':'ڤ','Γ':'غ','γ':'غ','Δ':'د','δ':'ذ','Ε':'إ','ε':'إ','Ζ':'ز','ζ':'ز','Η':'إي','η':'إي','Θ':'ث','θ':'ث','Ι':'ي','ι':'ي','Κ':'ك','κ':'ك','Λ':'ل','λ':'ل','Μ':'م','μ':'م','Ν':'ن','ν':'ن','Ξ':'كس','ξ':'كس','Ο':'أو','ο':'و','Π':'ب','π':'ب','Ρ':'ر','ρ':'ر','Σ':'س','σ':'س','ς':'س','Τ':'ت','τ':'ت','Υ':'ي','υ':'ي','Φ':'ف','φ':'ف','Χ':'خ','χ':'خ','Ψ':'بس','ψ':'بس','Ω':'أو','ω':'أو','Ά':'آ','ά':'آ','Έ':'إي','έ':'إي','Ή':'إي','ή':'إي','Ί':'ي','ί':'ي','Ό':'أو','ό':'أو','Ύ':'ي','ύ':'ي','Ώ':'أو','ώ':'أو'}[ch]||ch));
   const tabLabels=[['meaning','المعنى'],['language','الكلمات الأصلية'],['background','الخلفية'],['cross','الشواهد'],['application','التطبيق']];
   const draw=()=>{
    const data=mod.getVerseChapterStudy(code,activeChapter);
@@ -20,14 +25,14 @@ function renderCanonicalVerseStudy(id,host){
    const verse=(data.verses||[]).find(v=>Number(v.verse)===activeVerse)||data.verses?.[0];
    if(!verse){results.innerHTML='<div class="study-empty">لا توجد آيات مسجلة لهذا الإصحاح بعد.</div>';return;}
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
-   const words=(verse.keyTerms||verse.keyWords||[]).map(w=>'<article class="study-word-card"><span class="study-word-language">'+(w.hebrew?'عبري':w.greek?'يوناني':'عربي')+'</span><div class="study-word-original">'+esc(w.hebrew||w.greek||w.arabic||'')+'</div><strong>'+esc(w.pronunciation||'')+'</strong><p>'+esc(w.meaning||'')+'</p><small>'+esc(w.note||'')+'</small>'+(w.occurrences?.length?'<div class="study-word-occurrences"><b>مواضع:</b> '+w.occurrences.map(esc).join(' · ')+'</div>':'')+'</article>').join('');
+   const words='<div class="study-word-loading" data-study-word-list>جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
    const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
    const notes=(verse.interpretiveNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const translations=(verse.translationNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const sourceLinks=(data.sourceRecords||[]).map(s=>'<a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||s.sourceId||'المصدر')+'</a>').join(' · ');
    let body='';
    if(activeTab==='meaning')body='<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary||'')+'</p></div><section class="study-detail-section"><h4>المعنى والتفسير</h4><p>'+esc(verse.meaning||'')+'</p></section>'+(verse.theology?.length?'<section class="study-detail-section"><h4>الدلالة اللاهوتية</h4><ul>'+verse.theology.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+(notes?'<section class="study-detail-section"><h4>ملاحظات تفسيرية</h4>'+notes+'</section>':'')+(translations?'<section class="study-detail-section"><h4>ملاحظات الترجمة</h4>'+translations+'</section>':'');
-   if(activeTab==='language')body=words?'<div class="study-word-grid">'+words+'</div>':'<div class="study-empty">لا توجد دراسة كلمات مستقلة لهذه الآية حتى الآن.</div>';
+   if(activeTab==='language')body='<div class="study-word-intro">يعرض هذا القسم كل مفردات النص العربي والعبري واليوناني. تظهر المعاني المعجمية المتاحة، ويميز العرض بينها وبين معنى الكلمة في سياق الآية.</div><div class="study-word-grid" data-study-word-list>'+words+'</div>';
    if(activeTab==='background')body='<div class="study-detail-section"><h4>السياق التاريخي</h4><p>'+esc(verse.background?.historical||'')+'</p></div><div class="study-detail-section"><h4>السياق الثقافي</h4><p>'+esc(verse.background?.cultural||'')+'</p></div><div class="study-detail-section"><h4>السياق الجغرافي</h4><p>'+esc(verse.background?.geographical||'')+'</p></div><div class="study-detail-section"><h4>السياق الاجتماعي</h4><p>'+esc(verse.background?.social||'')+'</p></div><div class="study-detail-section"><h4>السياق الديني والسياسي</h4><p>'+esc(verse.background?.religious||'')+' '+esc(verse.background?.political||'')+'</p></div>';
    if(activeTab==='cross')body=cross?'<div class="study-cross-grid">'+cross+'</div>':'<div class="study-empty">لم تضف شواهد لهذه الآية بعد.</div>';
    if(activeTab==='application')body='<div class="study-focus-card"><span class="study-focus-label">خطوة عملية</span><p>'+esc(verse.application||'')+'</p></div><div class="study-detail-section"><h4>موضوعات مرتبطة</h4><div class="study-cross-grid">'+(verse.topics||[]).map(t=>'<span class="study-ref-pill">'+esc(t)+'</span>').join('')+'</div></div><div class="study-detail-section"><h4>مصادر الدراسة</h4><p>'+sourceLinks+'</p><small>المحتوى صياغة أصلية لرِحلة، وليس نقلًا حرفيًا من التفاسير.</small></div>';
@@ -36,6 +41,7 @@ function renderCanonicalVerseStudy(id,host){
     '<div class="study-verse-picker-head"><div><span class="study-section-kicker">تصفح الآيات</span><strong>الآية '+verseNo+' من '+total+'</strong></div><span class="study-chip">'+esc(verse.review?.status||data.review?.status||'draft')+'</span></div>'+
     '<div class="study-verse-picker">'+(data.verses||[]).map(v=>'<button type="button" class="'+(Number(v.verse)===verseNo?'active':'')+'" data-pick-verse="'+v.verse+'">'+v.verse+'</button>').join('')+'</div>'+
     '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">سفر التكوين · الإصحاح '+activeChapter+'</span><h3>الآية '+verseNo+'</h3></div><button type="button" class="study-open-reader" data-open-reader>افتح في الكتاب</button></div>'+
+    '<div class="study-verse-texts" data-study-verse-texts><div class="study-text-line"><b>العربية</b><p>جاري تحميل نص الآية...</p></div></div>'+
     '<nav class="study-verse-tabs" aria-label="أقسام دراسة الآية">'+tabLabels.map(([key,label])=>'<button type="button" data-verse-tab="'+key+'" class="'+(activeTab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>'+
     '<div class="study-verse-tab-content">'+body+'</div>'+
     '<div class="study-verse-pager"><button type="button" data-prev-verse '+(verseNo<=1?'disabled':'')+'>الآية السابقة</button><button type="button" data-next-verse '+(verseNo>=total?'disabled':'')+'>الآية التالية</button></div></article>';
@@ -45,7 +51,38 @@ function renderCanonicalVerseStudy(id,host){
    results.querySelector('[data-open-reader]')?.addEventListener('click',()=>openBook(id,activeChapter,String(verseNo)));
    results.querySelector('[data-prev-verse]')?.addEventListener('click',()=>{if(activeVerse>1){activeVerse--;draw()}});
    results.querySelector('[data-next-verse]')?.addEventListener('click',()=>{if(activeVerse<total){activeVerse++;draw()}});
+   hydrateStudyVerseTexts(results,code,activeChapter,verseNo,verse);
   };
+  const hydrateStudyVerseTexts=async(results,book,chapter,verseNo,verse)=>{
+   const box=results.querySelector('[data-study-verse-texts]');if(!box)return;
+   const cacheKey=book+':'+chapter+':'+verseNo;
+   try{
+    let texts=studyTextCache.get(cacheKey);
+    if(!texts){texts=await window.rehlaGetStudyVerseTexts(book,chapter,verseNo);studyTextCache.set(cacheKey,texts)}
+    if(!box.isConnected)return;
+    const rows=[['العربية',texts.arabic,'rtl'],['العبرية',texts.hebrew,'rtl'],['اليونانية',texts.greek,'ltr'],['القبطية',texts.coptic,'ltr']];
+    box.innerHTML=rows.map(([label,value,dir])=>'<div class="study-text-line"><b>'+label+'</b><p dir="'+dir+'" lang="'+(label==='العربية'?'ar':label==='العبرية'?'he':label==='اليونانية'?'grc':'cop')+'">'+(value?esc(value):'النص غير متاح في هذه الترجمة لهذا الموضع')+'</p></div>').join('');
+    if(activeTab==='language')renderAllStudyWords(results,texts,verse);
+   }catch(error){if(box.isConnected)box.innerHTML='<div class="study-empty">تعذر تحميل نصوص الآية من المخزون المحلي.</div>';console.error('Rehla study verse texts failed',error)}
+  };
+  const renderAllStudyWords=(results,texts,verse)=>{
+   const host=results.querySelector('[data-study-word-list]');if(!host)return;
+   const terms=Array.isArray(verse.keyTerms)?verse.keyTerms:[];
+   const rows=[['العربية',texts.arabic,'ar'],['العبرية',texts.hebrew,'he'],['اليونانية',texts.greek,'grc']];
+   const cards=rows.flatMap(([label,value,lang])=>tokenizeStudyText(value).map((token,index)=>{
+    const normalized=normalizeStudyWord(token);
+    const term=terms.find(t=>normalizeStudyWord(t.hebrew||t.greek||t.arabic||'')===normalized);
+    const isHebrew=lang==='he',isGreek=lang==='grc';
+    const pronunciation=lang==='ar'?'النطق بالعربية':isHebrew?hebrewToArabic(token):isGreek?greekToArabic(token):'';
+    const lexical=term?.meaning||'';
+    const contextual=term?.contextMeaning||term?.contextualMeaning||term?.note||'';
+    return '<article class="study-word-card" data-word-language="'+lang+'"><span class="study-word-language">'+label+' · الكلمة '+(index+1)+'</span><div class="study-word-original" dir="'+(lang==='ar'?'rtl':'ltr')+'">'+esc(token)+'</div><strong>النطق: '+esc(term?.pronunciation||pronunciation)+'</strong>'+(lexical?'<p><b>المعاني المعجمية:</b> '+esc(lexical)+'</p>':'<p class="study-word-missing">لم يُربط بهذه المفردة مدخل معجمي مستقل بعد.</p>')+(contextual?'<small><b>في سياق الآية:</b> '+esc(contextual)+'</small>':'<small>يحتاج تحديد المعنى السياقي إلى تحليل صرفي وربط معجمي لهذه المفردة.</small>')+(term?.occurrences?.length?'<div class="study-word-occurrences"><b>مواضع:</b> '+term.occurrences.map(esc).join(' · ')+'</div>':'')+'</article>';
+   }));
+   host.innerHTML=cards.length?cards.join(''):'<div class="study-empty">لم يصل نص هذه الآية بعد.</div>';
+   const missing=cards.length-host.querySelectorAll('.study-word-card:not(:has(.study-word-missing))').length;
+   host.insertAdjacentHTML('beforebegin','<p class="study-word-count">عدد المفردات المعروضة: '+cards.length+' · المفردات التي تحتاج ربطًا معجميًا: '+missing+'</p>');
+  };
+
   host.innerHTML='<section class="study-verse-workspace"><div class="study-workspace-heading"><div><span class="study-section-kicker">دراسة تفصيلية</span><h3>من الآية إلى المعنى</h3><p>اختر الإصحاح، ثم الآية، وانتقل بين طبقات الدراسة.</p></div><label>الإصحاح<select class="study-select" data-verse-study-chapter>'+chapters.map(ch=>'<option value="'+ch+'">الإصحاح '+ch+'</option>').join('')+'</select></label></div><div data-verse-study-results></div></section>';
   const select=host.querySelector('[data-verse-study-chapter]');
   select.addEventListener('change',()=>{activeChapter=Number(select.value);activeVerse=1;activeTab='meaning';draw()});
