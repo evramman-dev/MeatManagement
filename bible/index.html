@@ -1241,7 +1241,7 @@ function renderVerseMarkup(verses,language,mode){
    const chunks=String(v.text||"").split("¶").map(chunk=>String(chunk||"").trim()).filter(Boolean);
    if(!chunks.length)return;
    const boundaryTitles=headingByVerse[Number(v.verse)];
-   if(boundaryTitles&&boundaryTitles.length){pushParagraph();currentTitle=boundaryTitles.join(" · ")}
+   if(boundaryTitles&&boundaryTitles.length){pushParagraph();currentTitle=boundaryTitles.slice()}
    chunks.forEach((clean,i)=>{
     appendVerse(v,clean,i===0);
     if(i<chunks.length-1)pushParagraph();
