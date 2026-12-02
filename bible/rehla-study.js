@@ -341,10 +341,12 @@ function studyWordClauseInfo(list,index,lang){
  };
  let start=0,end=items.length-1;
  for(let i=index-1;i>=0;i--){
-  if(punctuation.test(text(items[i]))||isClauseConjunction(i)){start=i+1;break;}
+  if(punctuation.test(text(items[i]))){start=i+1;break;}
+  if(isClauseConjunction(i)){start=i;break;}
  }
  for(let i=index;i<items.length;i++){
-  if(punctuation.test(text(items[i]))||isClauseConjunction(i)){end=i;break;}
+  if(punctuation.test(text(items[i]))){end=i;break;}
+  if(isClauseConjunction(i)){end=i-1;break;}
  }
  return {start,end,items:items.slice(start,end+1),index:index-start};
 }
