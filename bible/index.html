@@ -944,7 +944,7 @@ function currentReaderFieldValue(field){return field==="translation"?readerSelec
 const COP_BOHAIRIC_BOOK_ID_MAP={MAT:"mat",MRK:"mar",LUK:"luk",JHN:"joh",ACT:"act",ROM:"rom","1CO":"1co","2CO":"2co",GAL:"gal",EPH:"eph",PHP:"php",COL:"col","1TH":"1th","2TH":"2th","1TI":"1ti","2TI":"2ti",TIT:"tit",PHM:"phm",HEB:"heb",JAS:"jas","1PE":"1pe","2PE":"2pe","1JN":"1jo","2JN":"2jo","3JN":"3jo",JUD:"jud",REV:"rev"};
 function readerSourceBookId(){const id=readerSelection.translation,b=readerSelection.book;return id==="HE-WLC-2017"?(HEBREW_SOURCE_CODE_TO_ID[b]||b):id==="GRC-LXX-BRENTON-1851"?(LXX_BOOK_ID_MAP[b]||b.toLowerCase()):(id==="COP-BOHAIRIC-HORNER"||id==="COP-BOHAIRIC-DEIR-ANBA-BISHOI")?(COP_BOHAIRIC_BOOK_ID_MAP[b]||b.toLowerCase()):id==="GRC-KOINE-RP-2018"?b.toLowerCase():b}
 function readerCurrentCorpusRows(){const id=readerSelection.translation,b=readerSourceBookId();return LOCAL_BOOK_CORPUS_PATHS[id]?.[b]?corpusCache[id+"|"+b]:corpusCache[id]}
-function readerChapterNumbers(){const rows=readerCurrentCorpusRows();if(!rows)return [];const b=String(readerSourceBookId()||"").toLowerCase(),local=!!LOCAL_BOOK_CORPUS_PATHS[readerSelection.translation]?.[readerSourceBookId()];return [...new Set(rows.filter(r=>local||String(r.book_id||"").toLowerCase()===b).map(r=>Number(r.chapter)).filter(Number.isFinite))].sort((a,b)=>a-b)}
+function readerChapterNumbers(){const rows=readerCurrentCorpusRows();const b=String(readerSourceBookId()||"").toLowerCase(),local=!!LOCAL_BOOK_CORPUS_PATHS[readerSelection.translation]?.[readerSourceBookId()];if(rows){const values=[...new Set(rows.filter(r=>local||String(r.book_id||"").toLowerCase()===b).map(r=>Number(r.chapter)).filter(Number.isFinite))].sort((a,b)=>a-b);if(values.length)return values}const fallbackCount=typeof PARALLEL_CHAPTER_COUNTS!=="undefined"?Number(PARALLEL_CHAPTER_COUNTS[String(readerSelection.book||"").toUpperCase()]||0):0;return fallbackCount>0?Array.from({length:fallbackCount},(_,i)=>i+1):[]}
 function readerVerseNumbers(){const rows=readerCurrentCorpusRows();if(!rows)return [];const sourceBook=readerSourceBookId(),b=String(sourceBook||"").toLowerCase(),c=Number(readerSelection.chapter),local=!!LOCAL_BOOK_CORPUS_PATHS[readerSelection.translation]?.[sourceBook];const values=[...new Set(rows.filter(r=>(local||String(r.book_id||"").toLowerCase()===b)&&Number(r.chapter)===c).map(r=>String(r.verse).trim()).filter(Boolean))];return values.sort((a,b)=>{const ma=a.match(/^(\d+)(.*)$/),mb=b.match(/^(\d+)(.*)$/);if(!ma||!mb)return a.localeCompare(b);return Number(ma[1])-Number(mb[1])||ma[2].localeCompare(mb[2],"en")})}
 async function ensureReaderCorpus(){const id=readerSelection.translation,b=readerSourceBookId();if(LOCAL_BOOK_CORPUS_PATHS[id]?.[b]){await loadLocalBookCorpus(id,b);return}if(corpusCache[id])return;document.getElementById("readerStatus").textContent="جاري تجهيز نص الترجمة...";await loadTranslationCorpus(id)}
 async function openReaderPicker(field){
@@ -957,7 +957,7 @@ async function openReaderPicker(field){
  pathEl.querySelectorAll("[data-reader-picker-field]").forEach(b=>b.addEventListener("click",()=>openReaderPicker(b.dataset.readerPickerField)));
  optionsEl.innerHTML="<p class='note'>جاري تجهيز الاختيارات...</p>";
  try{
-  if(field==="chapter"||field==="verse")await ensureReaderCorpus();
+  if(field==="verse")await ensureReaderCorpus();
   const options=readerOptionsFor(field),current=currentReaderFieldValue(field);
   searchWrap.classList.toggle("hidden",options.length<=12);
   const translationGroupOpen={ar:true,he:false,grc:false,cop:false,en:false};
