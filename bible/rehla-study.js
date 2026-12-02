@@ -3,7 +3,7 @@ const H='rehla.study.history.v2';
 let canonicalStudyModulePromise=null;
 const canonicalStudyAliases={JHN:'JOH',EZE:'EZK',JOE:'JOL'};
 
-function renderCanonicalVerseStudy(id,host){
+function renderCanonicalVerseStudy(id,host,preferredChapter=0){
  if(!host)return;
  const code=canonicalStudyAliases[id]||id;
  if(!canonicalStudyModulePromise)canonicalStudyModulePromise=import('./study/content/index.js');
@@ -11,7 +11,7 @@ function renderCanonicalVerseStudy(id,host){
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==id)return;
   const chapters=mod.listVerseChapterStudies(code);
   if(!chapters.length){host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
-  let activeChapter=chapters[0],activeVerse=1,activeTab='meaning';
+  let activeChapter=chapters.includes(Number(preferredChapter))?Number(preferredChapter):chapters[0],activeVerse=1,activeTab='meaning';
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
   const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
@@ -593,38 +593,89 @@ function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();i
 function showStudySearch(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="card"><div class="eyebrow">بحث محلي</div><h2>ابحث داخل مركز الدراسة</h2><p class="note">البحث يعمل داخل فهرس الأسفار والقاموس والموضوعات ومسيرتك. لا يعتمد على مصدر خارجي.</p><div class="study-search"><input id="studySearchQ" type="search" placeholder="اسم سفر أو كلمة أو موضوع أو مرجع"><button id="studySearchGo" class="primary">بحث</button></div><div id="studySearchRows" class="study-list" style="margin-top:12px"></div></div>';const input=document.getElementById('studySearchQ');const run=()=>{const rawQ=input.value.trim(),q=searchKey(rawQ);const rows=[];if(q){books.filter(b=>searchKey(b.name+' '+b.group).includes(q)).slice(0,12).forEach(b=>rows.push({kind:'سفر',title:b.name,body:b.group,action:()=>{showBooks();const s=document.getElementById('bookSelect');if(s){s.value=b.id;bookDetail(b.id)}}}));dict.filter(x=>searchKey(x[0]+' '+x[1]+' '+x[2]).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'قاموس',title:x[0],body:x[1]+' · '+x[2],action:()=>openRef(x[2])}));topics.filter(x=>searchKey(x[0]+' '+x[1].join(' ')).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'موضوع',title:x[0],body:x[1].join(' · '),action:()=>openRef(x[1][0])}));history().filter(x=>searchKey(x.topic||'').includes(q)||searchKey(x.book||'').includes(q)||String(x.chapter||'').includes(q)).slice(0,8).forEach(x=>{const b=books.find(z=>z.id===x.book);rows.push({kind:'مسيرتي',title:x.topic||b?.name||'قراءة',body:x.book?'الإصحاح '+x.chapter:((x.refs||[]).join(' · ')),action:()=>x.book?openBook(x.book,Number(x.chapter)||1):x.refs?.[0]&&openRef(x.refs[0])})});const compactRef=rawQ.replace(/^([12])\s+(?=[أ-ي])/,'$1');const refMatch=compactRef.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);const parsedRef=refMatch&&refs[refMatch[1]]?{bookCode:refs[refMatch[1]],chapter:Number(refMatch[2])}:typeof parseChapterReference==='function'?parseChapterReference(rawQ):null;if(parsedRef?.bookCode&&Number.isInteger(Number(parsedRef.chapter))&&Number(parsedRef.chapter)>0)rows.unshift({kind:'مرجع',title:rawQ,body:'فتح المرجع في شاشة القراءة',action:()=>openRef(rawQ)});}document.getElementById('studySearchRows').innerHTML=rows.slice(0,30).map((x,i)=>'<div class="study-card"><span class="study-chip">'+esc(x.kind)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><button class="secondary" data-study-search="'+i+'">فتح</button></div>').join('')||'<div class="study-empty">'+(q?'لا توجد نتيجة محلية.':'اكتب اسم سفر أو كلمة أو موضوع أو مرجع للبحث.')+'</div>';document.querySelectorAll('[data-study-search]').forEach(b=>b.onclick=()=>rows[Number(b.dataset.studySearch)]?.action())};document.getElementById('studySearchGo').onclick=run;input.oninput=run;input.onkeydown=e=>{if(e.key==='Enter')run();};run()}
 function showBooks(){
  const p=document.getElementById('studyPanel');
- const deutero=new Set(['TOB','JDT','WIS','SIR','BAR','1MA','2MA','LJE','SUS','BEL']);
+ const storageKey='rehla.study.location.v1';
+ const readSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{return {}}};
+ const saveSaved=value=>{try{localStorage.setItem(storageKey,JSON.stringify(value))}catch{}};
+ const validBook=id=>books.find(book=>book.id===id)||books[0];
+ const saved=readSaved();
+ const initial=validBook((typeof readerSelection!=='undefined'&&readerSelection.book)||saved.book||'GEN');
+ let selectedBook=initial,selectedChapter=Math.max(1,Number(saved.chapter)||1);
+ if(selectedChapter>(chapters[selectedBook.id]||1))selectedChapter=1;
  p.innerHTML=
- '<div class="study-library">'+
-  '<header class="study-library-head"><div><span class="study-section-kicker">مكتبة رِحلة</span><h2>اختر نقطة البداية</h2><p>افتح بطاقة أي سفر، اقرأ مقدمته، ثم انتقل إلى دراسة الإصحاحات والآيات.</p></div><div class="study-library-mark">كلمة<br>وحياة</div></header>'+
-  '<div class="study-library-tools"><label class="study-library-search"><span>ابحث عن سفر</span><input id="bookSearch" type="search" placeholder="اكتب اسم السفر..."></label><label class="study-library-filter"><span>النطاق</span><select id="bookScope"><option value="all">كل الأسفار</option><option value="old">العهد القديم</option><option value="new">العهد الجديد</option><option value="deutero">الأسفار القانونية الثانية</option></select></label></div>'+
-  '<div class="study-library-count" id="bookCount"></div>'+
-  '<div class="study-library-grid" id="bookGrid"></div>'+
-  '<div class="study-library-detail" id="bookDetail"></div>'+
- '</div>';
- const search=document.getElementById('bookSearch'),scope=document.getElementById('bookScope'),grid=document.getElementById('bookGrid');
- const draw=()=>{
-  const q=searchKey(search.value.trim()),filter=scope.value;
-  const rows=books.filter(book=>{
-   const isDeutero=deutero.has(book.id);
-   const scopeMatch=filter==='all'||(filter==='old'&&book.testament==='العهد القديم'&&!isDeutero)||(filter==='new'&&book.testament==='العهد الجديد')||(filter==='deutero'&&isDeutero);
-   return scopeMatch&&(!q||searchKey(book.name+' '+book.group).includes(q));
-  });
-  document.getElementById('bookCount').textContent='عرض '+rows.length+' من '+books.length+' سفرًا';
-  grid.innerHTML=rows.map(book=>'<button type="button" class="study-library-book '+(grid.dataset.active===book.id?'active':'')+'" data-book-card="'+esc(book.id)+'"><span class="study-library-book-top"><small>'+esc(book.testament)+'</small><small>'+((chapters[book.id]||0)+' إصحاح')+'</small></span><strong>'+esc(book.name)+'</strong><span>'+esc(book.group)+'</span></button>').join('')||'<div class="study-empty">لا توجد أسفار تطابق البحث.</div>';
-  grid.querySelectorAll('[data-book-card]').forEach(button=>button.addEventListener('click',()=>{
-   grid.dataset.active=button.dataset.bookCard;
-   draw();
-   bookDetail(button.dataset.bookCard);
-   document.getElementById('bookDetail').scrollIntoView({behavior:'smooth',block:'start'});
-  }));
+  '<section class="study-location-shell">'+
+   '<div class="study-location-eyebrow">مكتبة رِحلة · دراسة الكتاب المقدس</div>'+
+   '<div class="study-location-current"><div class="study-location-copy"><span>موقعك الحالي</span><strong id="studyLocationLabel">'+esc(selectedBook.name)+' · الإصحاح '+selectedChapter+'</strong><small id="studyLocationMeta">'+esc(selectedBook.testament)+' / '+esc(selectedBook.group)+'</small></div><button type="button" class="study-location-change" id="studyLocationChange"><span>تغيير المكان</span><b>⌄</b></button></div>'+
+   '<div class="study-location-tip"><span class="study-location-tip-mark">✦</span><span>اختر العهد والقسم والسفر والإصحاح. القوائم تتغير مع كل اختيار.</span></div>'+
+  '</section>'+
+  '<div id="bookDetail" class="study-library-detail"></div>'+
+  '<dialog class="study-location-dialog" id="studyLocationDialog" aria-labelledby="studyLocationDialogTitle">'+
+   '<form method="dialog" class="study-location-dialog-card">'+
+    '<div class="study-location-dialog-head"><div><span class="study-section-kicker">انتقال سريع</span><h3 id="studyLocationDialogTitle">حدد مكان الدراسة</h3><p>ابدأ بالعهد، وستظهر لك الأقسام والأسفار التابعة له.</p></div><button type="button" class="study-location-close" id="studyLocationClose" aria-label="إغلاق">×</button></div>'+
+    '<div class="study-location-fields">'+
+     '<label><span>1 · العهد</span><select id="studyPickTestament"><option value="العهد القديم">العهد القديم</option><option value="العهد الجديد">العهد الجديد</option></select></label>'+
+     '<label><span>2 · القسم</span><select id="studyPickGroup"></select></label>'+
+     '<label><span>3 · السفر</span><select id="studyPickBook"></select></label>'+
+     '<label><span>4 · الإصحاح</span><select id="studyPickChapter"></select></label>'+
+    '</div>'+
+    '<div class="study-location-preview" id="studyLocationPreview"></div>'+
+    '<div class="study-location-dialog-actions"><button type="button" class="secondary" id="studyLocationCancel">إلغاء</button><button type="button" class="primary" id="studyLocationApply">اعرض الدراسة</button></div>'+
+   '</form>'+
+  '</dialog>';
+ const detail=document.getElementById('bookDetail');
+ const dialog=document.getElementById('studyLocationDialog');
+ const testament=document.getElementById('studyPickTestament'),group=document.getElementById('studyPickGroup'),book=document.getElementById('studyPickBook'),chapter=document.getElementById('studyPickChapter');
+ const closeDialog=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else dialog.removeAttribute('open')};
+ const openDialog=()=>{
+  const current=validBook(selectedBook.id);
+  testament.value=current.testament;
+  fillGroups(current.group);
+  fillBooks(current.id);
+  fillChapters(selectedChapter);
+  updatePreview();
+  if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal()}else dialog.setAttribute('open','');
  };
- search.addEventListener('input',draw);scope.addEventListener('change',draw);draw();
- if(typeof readerSelection!=='undefined'&&readerSelection.book&&books.some(b=>b.id===readerSelection.book)){
-  grid.dataset.active=readerSelection.book;draw();bookDetail(readerSelection.book);
- }
+ const fillGroups=preferred=>{
+  const groups=[...new Set(books.filter(x=>x.testament===testament.value).map(x=>x.group))];
+  group.innerHTML=groups.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+  group.value=groups.includes(preferred)?preferred:groups[0]||'';
+ };
+ const fillBooks=preferred=>{
+  const rows=books.filter(x=>x.testament===testament.value&&x.group===group.value);
+  book.innerHTML=rows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+  book.value=rows.some(x=>x.id===preferred)?preferred:rows[0]?.id||'';
+ };
+ const fillChapters=preferred=>{
+  const count=Math.max(1,Number(chapters[book.value])||1);
+  chapter.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">الإصحاح '+(i+1)+'</option>').join('');
+  chapter.value=String(Math.min(count,Math.max(1,Number(preferred)||1)));
+ };
+ const updatePreview=()=>{
+  const current=validBook(book.value),ch=Number(chapter.value)||1;
+  document.getElementById('studyLocationPreview').innerHTML='<span>ستنتقل إلى</span><strong>'+esc(current.name)+' · الإصحاح '+ch+'</strong><small>'+esc(current.testament)+' / '+esc(current.group)+'</small>';
+ };
+ testament.addEventListener('change',()=>{fillGroups();fillBooks();fillChapters(1);updatePreview()});
+ group.addEventListener('change',()=>{fillBooks();fillChapters(1);updatePreview()});
+ book.addEventListener('change',()=>{fillChapters(1);updatePreview()});
+ chapter.addEventListener('change',updatePreview);
+ const cancel=()=>closeDialog();
+ document.getElementById('studyLocationChange').addEventListener('click',openDialog);
+ document.getElementById('studyLocationClose').addEventListener('click',cancel);
+ document.getElementById('studyLocationCancel').addEventListener('click',cancel);
+ dialog.addEventListener('click',event=>{if(event.target===dialog)closeDialog()});
+ document.getElementById('studyLocationApply').addEventListener('click',()=>{
+  selectedBook=validBook(book.value);selectedChapter=Number(chapter.value)||1;
+  saveSaved({book:selectedBook.id,chapter:selectedChapter});
+  document.getElementById('studyLocationLabel').textContent=selectedBook.name+' · الإصحاح '+selectedChapter;
+  document.getElementById('studyLocationMeta').textContent=selectedBook.testament+' / '+selectedBook.group;
+  closeDialog();
+  bookDetail(selectedBook.id,selectedChapter);
+  detail.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ window.rehlaOpenStudyLocationPicker=openDialog;
+ bookDetail(selectedBook.id,selectedChapter);
 }
-function bookDetail(id){
+
+function bookDetail(id,chapterNumber=1){
  const p=document.getElementById('bookDetail'),b=books.find(x=>x.id===id);
  if(!b)return;
  p.dataset.bookId=id;
@@ -639,10 +690,10 @@ function bookDetail(id){
   '<div class="study-book-section-title" id="studyBookVerses"><span class="study-section-kicker">02 · ادخل إلى النص</span><h3>دراسة الآيات</h3><p>اختر الإصحاح والآية، ثم افتح المعنى أو اللغة الأصلية أو الشواهد أو التطبيق.</p></div>'+
   '<div id="canonicalVerseStudy" class="canonical-verse-study"></div>'+
  '</div>';
- document.getElementById('startBook').onclick=()=>openBook(id,1);
- p.querySelectorAll('[data-study-jump]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.studyJump==='overview'?document.getElementById('studyBookOverview'):button.dataset.studyJump==='verses'?document.getElementById('studyBookVerses'):document.querySelector('.study-library-head');target?.scrollIntoView({behavior:'smooth',block:'start'})}));
+ document.getElementById('startBook').onclick=()=>openBook(id,Math.max(1,Number(chapterNumber)||1));
+ p.querySelectorAll('[data-study-jump]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.studyJump==='overview'?document.getElementById('studyBookOverview'):button.dataset.studyJump==='verses'?document.getElementById('studyBookVerses'):null;if(target)target.scrollIntoView({behavior:'smooth',block:'start'});else window.rehlaOpenStudyLocationPicker?.()}));
  renderCanonicalBookStudy(id,document.getElementById('canonicalStudyContent'));
- renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'));
+ renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'),chapterNumber);
 }
 function showDict(){
  const p=document.getElementById('studyPanel');
