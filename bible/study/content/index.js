@@ -71,6 +71,7 @@ import { FIRST_KINGS_STUDY } from "./1kings.js";
 import { REVELATION_STUDY } from "./revelation.js";
 import { ESTHER_STUDY } from "./esther.js";
 import { JONAH_STUDY } from "./jonah.js";
+import { GENESIS_1_VERSE_STUDY } from "./chapters/genesis-1.js";
 
 export const REHLA_BOOK_STUDIES = Object.freeze({
   GEN: GENESIS_STUDY,
@@ -154,4 +155,22 @@ export function getBookStudy(bookCode){
 
 export function listBookStudies(){
   return Object.values(REHLA_BOOK_STUDIES);
+}
+
+
+export const REHLA_VERSE_CHAPTER_STUDIES = Object.freeze({
+  GEN: Object.freeze({ 1: GENESIS_1_VERSE_STUDY })
+});
+
+export function getVerseChapterStudy(bookCode, chapter) {
+  const code = String(bookCode || "").trim().toUpperCase();
+  const number = Number(chapter);
+  return REHLA_VERSE_CHAPTER_STUDIES[code]?.[number] || null;
+}
+
+export function listVerseChapterStudies(bookCode) {
+  const code = String(bookCode || "").trim().toUpperCase();
+  return Object.keys(REHLA_VERSE_CHAPTER_STUDIES[code] || {})
+    .map(Number)
+    .sort((a, b) => a - b);
 }
