@@ -384,11 +384,62 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-verse-pager button{border:1px solid #dce5dd;border-radius:11px;background:#fff;color:#315744;padding:9px 13px;font-size:11px}
 .study-verse-pager button:disabled{opacity:.35}
 @media(max-width:520px){.study-book-cover{padding:16px}.study-book-title-row h2{font-size:24px}.study-book-facts{gap:7px}.study-book-facts>div{padding:10px}.study-workspace-heading{align-items:stretch;flex-direction:column}.study-workspace-heading label{flex:auto}.study-chapter-structure{grid-template-columns:1fr}.study-word-grid{grid-template-columns:1fr}.study-verse-detail-head{align-items:flex-start}.study-book-actions button{flex:1 1 120px}}
+
+.study-library{display:grid;gap:12px;min-width:0}
+.study-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid #dce5dc;border-radius:20px;background:linear-gradient(135deg,#f4f7f1,#fffaf0)}
+.study-library-head h2{margin:5px 0;color:#203d31;font-size:20px}
+.study-library-head p{margin:0;color:#6e7b72;font-size:11px;line-height:1.8}
+.study-library-mark{flex:0 0 58px;width:58px;height:58px;display:grid;place-content:center;border-radius:18px;background:#173c2c;color:#f7f2e6;text-align:center;font-size:12px;line-height:1.5;font-weight:800}
+.study-library-tools{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px}
+.study-library-tools label{display:grid;gap:5px;color:#738078;font-size:10px}
+.study-library-tools input,.study-library-tools select{width:100%;min-width:0;min-height:43px;padding:9px 11px;border:1px solid #d8e1d9;border-radius:12px;background:#fff;color:#294b3b}
+.study-library-count{font-size:10px;color:#839087;padding:0 3px}
+.study-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.study-library-book{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:11px;border:1px solid #e0e7e1;border-radius:14px;background:#fff;text-align:right;box-shadow:0 2px 8px rgba(30,55,40,.03)}
+.study-library-book.active{border-color:#8eaa96;background:#f0f6f0;box-shadow:0 0 0 2px rgba(49,87,68,.08)}
+.study-library-book-top{display:flex;justify-content:space-between;gap:4px;color:#8a958d;font-size:9px}
+.study-library-book strong{color:#294b3b;font-size:13px;line-height:1.5}
+.study-library-book>span:last-child{color:#7a877e;font-size:9px;line-height:1.4}
+.study-library-detail{scroll-margin-top:90px;min-width:0}
+@media(min-width:620px){.study-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.study-library-tools{grid-template-columns:minmax(0,1fr) 112px}.study-library-head{padding:14px}.study-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-library-book{padding:10px}}
 `;document.head.appendChild(st)}document.getElementById('studyContinue').onclick=()=>{const h=history()[0];if(h?.book)openBook(h.book,h.chapter);else if(typeof readerSelection!=='undefined'&&readerSelection.book)openBook(readerSelection.book,Number(readerSelection.chapter)||1);else showBooks()};document.getElementById('studyPick').onclick=showBooks;document.getElementById('studySynaxariumButton').onclick=()=>window.openRehlaSynaxarium?.();document.getElementById('studyAgpeyaButton').onclick=()=>window.openRehlaAgpeya?.();sec.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');panel(b.dataset.tab)});renderDaily();panel('books')}
 function renderDaily(){const el=document.getElementById('studyDaily');if(!el)return;const journeyId=localStorage.getItem('rh_journey_id')||'';const day=Math.max(1,Math.min(30,Number(localStorage.getItem('rh_journey_day')||1)));const mood=typeof moods!=='undefined'?moods.find(x=>x.id===journeyId):null;const journeyItem=journeyId&&typeof journeyDays!=='undefined'?journeyDays[day-1]:null;const d=journeyItem?.refs?.length?[journeyItem.refs[0],journeyItem.title]:dailyRefs[(new Date().getDate()-1)%dailyRefs.length];const label=journeyItem?'قراءة اليوم من رحلتك':'مقطع اليوم';const extra=journeyItem?'<p class="note">اليوم '+day+' من 30'+(mood?' · '+esc(mood.title):'')+'</p><div class="study-meta"><div><strong>سؤال اليوم</strong><br>'+esc(journeyItem.question)+'</div><div><strong>خطوة اليوم</strong><br>'+esc(journeyItem.step)+'</div></div><p class="note" style="margin-top:9px"><strong>صلاة</strong> · '+esc(journeyItem.prayer)+'</p>':'';const refsHtml=journeyItem?.refs?.length?'<div class="study-actions" style="margin-top:9px">'+journeyItem.refs.map((r,i)=>'<button class="secondary" data-daily-ref="'+esc(r)+'">'+(i?'القراءة الثانية':'ابدأ القراءة')+' · '+esc(r)+'</button>').join('')+'</div>':'<button class="secondary" id="dailyOpen">'+esc(d[0])+'</button>';el.innerHTML='<div class="study-chip">'+label+'</div><h3 style="margin:7px 0">'+esc(d[1])+'</h3><p>'+esc(d[0])+'</p>'+extra+refsHtml;document.querySelectorAll('[data-daily-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.dailyRef));const open=document.getElementById('dailyOpen');if(open)open.onclick=()=>openRef(d[0])}
 function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();if(t==='dictionary')showDict();if(t==='topics')showTopics();if(t==='maps')showMaps();if(t==='stats')showStats();if(t==='history')showHistory();if(t==='synaxarium')showSynaxarium();if(t==='agpeya')showAgpeya()}
 function showStudySearch(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="card"><div class="eyebrow">بحث محلي</div><h2>ابحث داخل مركز الدراسة</h2><p class="note">البحث يعمل داخل فهرس الأسفار والقاموس والموضوعات ومسيرتك. لا يعتمد على مصدر خارجي.</p><div class="study-search"><input id="studySearchQ" type="search" placeholder="اسم سفر أو كلمة أو موضوع أو مرجع"><button id="studySearchGo" class="primary">بحث</button></div><div id="studySearchRows" class="study-list" style="margin-top:12px"></div></div>';const input=document.getElementById('studySearchQ');const run=()=>{const rawQ=input.value.trim(),q=searchKey(rawQ);const rows=[];if(q){books.filter(b=>searchKey(b.name+' '+b.group).includes(q)).slice(0,12).forEach(b=>rows.push({kind:'سفر',title:b.name,body:b.group,action:()=>{showBooks();const s=document.getElementById('bookSelect');if(s){s.value=b.id;bookDetail(b.id)}}}));dict.filter(x=>searchKey(x[0]+' '+x[1]+' '+x[2]).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'قاموس',title:x[0],body:x[1]+' · '+x[2],action:()=>openRef(x[2])}));topics.filter(x=>searchKey(x[0]+' '+x[1].join(' ')).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'موضوع',title:x[0],body:x[1].join(' · '),action:()=>openRef(x[1][0])}));history().filter(x=>searchKey(x.topic||'').includes(q)||searchKey(x.book||'').includes(q)||String(x.chapter||'').includes(q)).slice(0,8).forEach(x=>{const b=books.find(z=>z.id===x.book);rows.push({kind:'مسيرتي',title:x.topic||b?.name||'قراءة',body:x.book?'الإصحاح '+x.chapter:((x.refs||[]).join(' · ')),action:()=>x.book?openBook(x.book,Number(x.chapter)||1):x.refs?.[0]&&openRef(x.refs[0])})});const compactRef=rawQ.replace(/^([12])\s+(?=[أ-ي])/,'$1');const refMatch=compactRef.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);const parsedRef=refMatch&&refs[refMatch[1]]?{bookCode:refs[refMatch[1]],chapter:Number(refMatch[2])}:typeof parseChapterReference==='function'?parseChapterReference(rawQ):null;if(parsedRef?.bookCode&&Number.isInteger(Number(parsedRef.chapter))&&Number(parsedRef.chapter)>0)rows.unshift({kind:'مرجع',title:rawQ,body:'فتح المرجع في شاشة القراءة',action:()=>openRef(rawQ)});}document.getElementById('studySearchRows').innerHTML=rows.slice(0,30).map((x,i)=>'<div class="study-card"><span class="study-chip">'+esc(x.kind)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><button class="secondary" data-study-search="'+i+'">فتح</button></div>').join('')||'<div class="study-empty">'+(q?'لا توجد نتيجة محلية.':'اكتب اسم سفر أو كلمة أو موضوع أو مرجع للبحث.')+'</div>';document.querySelectorAll('[data-study-search]').forEach(b=>b.onclick=()=>rows[Number(b.dataset.studySearch)]?.action())};document.getElementById('studySearchGo').onclick=run;input.oninput=run;input.onkeydown=e=>{if(e.key==='Enter')run();};run()}
-function showBooks(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="card"><div class="eyebrow">مكتبة الأسفار</div><h2>بطاقة السفر</h2><select id="bookSelect" class="study-select"><option value="">اختر سفرًا</option>'+books.map(b=>'<option value="'+b.id+'">'+esc(b.name)+' · '+esc(b.group)+'</option>').join('')+'</select><div id="bookDetail"></div></div>';const s=document.getElementById('bookSelect');s.onchange=()=>bookDetail(s.value);if(typeof readerSelection!=='undefined'&&readerSelection.book){s.value=readerSelection.book;bookDetail(readerSelection.book)}}
+function showBooks(){
+ const p=document.getElementById('studyPanel');
+ const deutero=new Set(['TOB','JDT','WIS','SIR','BAR','1MA','2MA','LJE','SUS','BEL']);
+ p.innerHTML=
+ '<div class="study-library">'+
+  '<header class="study-library-head"><div><span class="study-section-kicker">مكتبة رِحلة · 73 سفرًا</span><h2>اختر نقطة البداية</h2><p>افتح بطاقة أي سفر، اقرأ مقدمته، ثم انتقل إلى دراسة الإصحاحات والآيات.</p></div><div class="study-library-mark">كلمة<br>وحياة</div></header>'+
+  '<div class="study-library-tools"><label class="study-library-search"><span>ابحث عن سفر</span><input id="bookSearch" type="search" placeholder="اكتب اسم السفر..."></label><label class="study-library-filter"><span>النطاق</span><select id="bookScope"><option value="all">كل الأسفار</option><option value="old">العهد القديم</option><option value="new">العهد الجديد</option><option value="deutero">الأسفار القانونية الثانية</option></select></label></div>'+
+  '<div class="study-library-count" id="bookCount"></div>'+
+  '<div class="study-library-grid" id="bookGrid"></div>'+
+  '<div class="study-library-detail" id="bookDetail"></div>'+
+ '</div>';
+ const search=document.getElementById('bookSearch'),scope=document.getElementById('bookScope'),grid=document.getElementById('bookGrid');
+ const draw=()=>{
+  const q=searchKey(search.value.trim()),filter=scope.value;
+  const rows=books.filter(book=>{
+   const isDeutero=deutero.has(book.id);
+   const scopeMatch=filter==='all'||(filter==='old'&&book.testament==='العهد القديم'&&!isDeutero)||(filter==='new'&&book.testament==='العهد الجديد')||(filter==='deutero'&&isDeutero);
+   return scopeMatch&&(!q||searchKey(book.name+' '+book.group).includes(q));
+  });
+  document.getElementById('bookCount').textContent='عرض '+rows.length+' من '+books.length+' سفرًا';
+  grid.innerHTML=rows.map(book=>'<button type="button" class="study-library-book '+(grid.dataset.active===book.id?'active':'')+'" data-book-card="'+esc(book.id)+'"><span class="study-library-book-top"><small>'+esc(book.testament)+'</small><small>'+((chapters[book.id]||0)+' إصحاح')+'</small></span><strong>'+esc(book.name)+'</strong><span>'+esc(book.group)+'</span></button>').join('')||'<div class="study-empty">لا توجد أسفار تطابق البحث.</div>';
+  grid.querySelectorAll('[data-book-card]').forEach(button=>button.addEventListener('click',()=>{
+   grid.dataset.active=button.dataset.bookCard;
+   draw();
+   bookDetail(button.dataset.bookCard);
+   document.getElementById('bookDetail').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+ };
+ search.addEventListener('input',draw);scope.addEventListener('change',draw);draw();
+ if(typeof readerSelection!=='undefined'&&readerSelection.book&&books.some(b=>b.id===readerSelection.book)){
+  grid.dataset.active=readerSelection.book;draw();bookDetail(readerSelection.book);
+ }
+}
 function bookDetail(id){
  const p=document.getElementById('bookDetail'),b=books.find(x=>x.id===id);
  if(!b)return;
