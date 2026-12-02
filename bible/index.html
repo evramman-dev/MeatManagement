@@ -1715,6 +1715,26 @@ async function loadLexiconEntry(strongs){
  }
  return null;
 }
+window.rehlaGetCanonicalStudyWords=async function(bookCode,chapter,verse){
+ const code=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=Number(verse);
+ if(!code||!ch||!vn)return {hebrew:[],greek:[]};
+ const nt=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(code);
+ const requests=[];
+ if(!nt)requests.push(loadVerseWordStudy(["HE-WLC-2017",code,ch,vn].join("|")).then(words=>({language:"hebrew",words})).catch(error=>({language:"hebrew",words:[],error:String(error?.message||error)})));
+ const greekEdition=nt?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
+ requests.push(loadVerseWordStudy([greekEdition,code,ch,vn].join("|")).then(words=>({language:"greek",words})).catch(error=>({language:"greek",words:[],error:String(error?.message||error)})));
+ const results=await Promise.all(requests),output={hebrew:[],greek:[]};
+ for(const result of results){
+  const enriched=await Promise.all((result.words||[]).map(async word=>{
+   const id=normalizeStrongNumber(word.strongs||"");
+   const local= id.startsWith("H")?await loadLocalHebrewStrongEntry(id):id.startsWith("G")?await loadLocalGreekStrongEntry(id):null;
+   const arabic=await loadArabicLexiconGloss(id);
+   return {...word,arabicValues:arabic?.values||[],arabicMeaning:arabic?.meaning||"",arabicPronunciation:arabic?.pronunciation||"",definition:String(local?.definition||""),gloss:String(word.gloss||local?.gloss||""),lemma:String(word.lemma||local?.lemma||""),transliteration:String(word.transliteration||local?.transliteration||""),source:String(word.source||"")+(local?" · معجم STEPBible المحلي":"")};
+  }));
+  output[result.language]=enriched;
+ }
+ return output;
+};
 function arabicPronunciationFromTransliteration(value,strongs){
  let s=String(value||"").toLowerCase().normalize("NFC")
   .replace(/[.·•]/g,"").replace(/[ʼ’']/g,"").replace(/[\s-]+/g,"").trim();
