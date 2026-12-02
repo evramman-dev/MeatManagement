@@ -596,12 +596,9 @@ function normalizeReadingDigits(value){
 }
 function readingReferenceParts(reference){
  let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
- const repeatedBookNames=Object.keys(arabicReadingBooks).sort((a,b)=>b.length-a.length).map(name=>name.replace(/[.*+?^${}()|[\\]\\]/g,"\\function readingReferenceParts(reference){
- let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
- raw=raw.replace(/\b(Psalms|Psalm)\s+(\d+):(\d+(?:-\d+)?):\s*(?:Psalms|Psalm)\s+\d+:(\d+)/gi,"$1 $2:$3; $1 $2:$4");
- const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);"));
+ const repeatedBookNames=Object.keys(arabicReadingBooks).sort((a,b)=>b.length-a.length).map(name=>name.replace(/[.*+?^${}()|[\\]\\]/g,"\\$&"));
  if(repeatedBookNames.length){
-  const repeatedBooks=new RegExp("\\\\b("+repeatedBookNames.join("|")+ ")\\\\s+(\\\\d+)\\\\s*:\\s*(\\\\d+(?:\\\\s*-\\\\s*\\\\d+)?)\\\\s*:\\s*\\\\1\\\\s+(\\\\d+)\\\\s*:\\s*(\\\\d+(?:\\\\s*-\\\\s*\\\\d+)?)","gi");
+  const repeatedBooks=new RegExp("\\b("+repeatedBookNames.join("|")+ ")\\s+(\\d+)\\s*:\\s*(\\d+(?:\\s*-\\s*\\d+)?)\\s*:\\s*\\1\\s+(\\d+)\\s*:\\s*(\\d+(?:\\s*-\\s*\\d+)?)","gi");
   raw=raw.replace(repeatedBooks,"$1 $2:$3; $1 $4:$5");
  }
  const chunks=raw.split(/\s*(?:&|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
@@ -621,38 +618,16 @@ function readingReferenceParts(reference){
   const value=String(token||"").trim();
   if(!value)return;
   let m=value.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)\s*-\s*(\d+)\s*[:.]\s*(\d+)$/);
-  if(m){
-   state.book=m[1].trim();state.chapter=Number(m[2]);
-   pushSpec(state.book,state.chapter,m[3]+"-"+m[4]+":"+m[5],false);
-   return;
-  }
+  if(m){state.book=m[1].trim();state.chapter=Number(m[2]);pushSpec(state.book,state.chapter,m[3]+"-"+m[4]+":"+m[5],false);return;}
   m=value.match(/^(.+?)\s+(\d+)\s*[:.]\s*(.+)$/);
-  if(m){
-   state.book=m[1].trim();state.chapter=Number(m[2]);
-   m[3].split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,false));
-   return;
-  }
+  if(m){state.book=m[1].trim();state.chapter=Number(m[2]);m[3].split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,false));return;}
   m=value.match(/^(.+?)\s+(\d+)$/);
-  if(m){
-   state.book=m[1].trim();state.chapter=Number(m[2]);
-   out.push({sourceBook:state.book,book:arabicReadingBooks[state.book]||state.book,chapter:state.chapter,start:null,end:null,endChapter:null,endVerse:null,continuation:false});
-   return;
-  }
+  if(m){state.book=m[1].trim();state.chapter=Number(m[2]);out.push({sourceBook:state.book,book:arabicReadingBooks[state.book]||state.book,chapter:state.chapter,start:null,end:null,endChapter:null,endVerse:null,continuation:false});return;}
   m=value.match(/^(\d+)\s*:\s*(\d+)(?:\s*-\s*(\d+))?$/);
-  if(m&&state.book&&state.chapter!=null){
-   const chapter=Number(m[1]),start=Number(m[2]),end=m[3]?Number(m[3]):null;
-   state.chapter=chapter;
-   pushSpec(state.book,chapter,String(start)+(end!=null?"-"+end:""),true);
-   return;
-  }
-  if(state.book&&state.chapter!=null){
-   value.split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,true));
-  }
+  if(m&&state.book&&state.chapter!=null){const chapter=Number(m[1]),start=Number(m[2]),end=m[3]?Number(m[3]):null;state.chapter=chapter;pushSpec(state.book,chapter,String(start)+(end!=null?"-"+end:""),true);return;}
+  if(state.book&&state.chapter!=null)value.split(/\s*,\s*|\s*،\s*/).map(x=>x.trim()).filter(Boolean).forEach(spec=>pushSpec(state.book,state.chapter,spec,true));
  };
- chunks.forEach(chunk=>{
-  const state={book:"",chapter:null};
-  chunk.split(/\s*;\s*|\s*,\s*/).map(x=>x.trim()).filter(Boolean).forEach(token=>addToken(token,state));
- });
+ chunks.forEach(chunk=>{const state={book:"",chapter:null};chunk.split(/\s*;\s*|\s*,\s*/).map(x=>x.trim()).filter(Boolean).forEach(token=>addToken(token,state));});
  return out;
 }
 function formatReadingReference(reference){
