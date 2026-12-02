@@ -115,32 +115,116 @@ function studyWordArabicLexicalExplanation(word){
  }
  return "";
 }
-function studyWordArabicSyntacticRole(word,syntaxContext){
- const raw=String(word?.morphology||word?.parsing||"").toUpperCase();
+function studyWordMorphInfo(word){
+ const raw=String(word?.morphology||word?.parsing||"").trim().toUpperCase();
  const lang=word?.lang;
- if(!raw)return "";
+ if(!raw)return {raw,lang,pos:""};
  if(lang==="grc"){
-  const pos=raw.split("-")[0]||"";
-  const caseCode=pos==="V"?"":(raw.split("-")[1]||"").replace(/^\d/,"")[0]||"";
-  if(pos==="V")return "هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
-  if(caseCode==="N")return "حالة الرفع تجعل المفردة مرشحة لأن تكون فاعلًا أو خبرًا أو عنصرًا مرفوعًا آخر. لا نثبت وظيفة «فاعل» من الحالة وحدها.";
-  if(caseCode==="A")return "حالة النصب تجعل المفردة مرشحة لأن تكون مفعولًا به أو عنصرًا منصوبًا آخر. لا نثبت وظيفة «مفعول به» من الحالة وحدها.";
-  if(caseCode==="G")return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
-  if(caseCode==="D")return "حالة المجرور غير المباشر تشير إلى علاقة يحددها الفعل أو الحرف أو التركيب، ولا نختزلها في معنى عربي واحد.";
-  if(caseCode==="V")return "هذه صيغة نداء، ووظيفتها مناداة المخاطب داخل الجملة.";
-  if(pos==="R")return "هذه حرف جر، ووظيفته إنشاء علاقة مع الاسم أو الضمير الذي يرتبط به.";
-  if(pos==="P")return "هذه ضمير. وظيفته الإشارة إلى شخص أو شيء آخر في السياق، ومرجعه يحتاج إلى قراءة الجملة.";
+  const parts=raw.split("-");
+  const pos=parts[0]||"";
+  const form=parts[1]||"";
+  let caseCode="",numberCode="",genderCode="",personCode="";
+  if(pos==="V"){
+   const tail=parts[2]||"";
+   if(/^[123][SP]$/.test(tail)){personCode=tail[0];numberCode=tail[1];}
+   else if(/^[NAGDV][SP][MFN]$/.test(tail)){caseCode=tail[0];numberCode=tail[1];genderCode=tail[2];}
+  }else{
+   const code=form;
+   const pronoun=pos==="P"&&/^[123]/.test(code);
+   const offset=pronoun?1:0;
+   if(pronoun)personCode=code[0]||"";
+   caseCode=code[offset]||"";
+   numberCode=code[offset+1]||"";
+   genderCode=code[offset+2]||"";
+  }
+  return {raw,lang,pos,form,caseCode,numberCode,genderCode,personCode};
  }
  if(lang==="he"){
   const code=raw.replace(/^H/,"");
   const pos=code[0]||"";
-  if(pos==="V")return "هذه مفردة فعلية. تحديد الفاعل والمفعول والعلاقات التابعة لها يحتاج إلى قراءة بقية الجملة مع علامات الصرف.";
-  if(pos==="N"||pos==="A"){
-   if(code[4]==="c")return "هذه مفردة اسمية في حالة الإضافة، فهي مرتبطة بما يليها في تركيب إضافي. لا نحدد معنى الإضافة من الحالة وحدها.";
+  let numberCode="",genderCode="",personCode="",stateCode="";
+  if(pos==="V"){
+   const m=code.slice(3).match(/^([123])([MF])([SP])/);
+   if(m){personCode=m[1];genderCode=m[2];numberCode=m[3];}
+  }else if(pos==="N"||pos==="A"){
+   genderCode=code[2]||"";numberCode=code[3]||"";stateCode=code[4]||"";
+  }else if(pos==="P"){
+   const m=code.match(/([123])([MF])?([SP])?/);
+   if(m){personCode=m[1];genderCode=m[2]||"";numberCode=m[3]||"";}
+  }
+  return {raw,lang,pos,genderCode,numberCode,personCode,stateCode};
+ }
+ return {raw,lang,pos:""};
+}
+function studyWordMorphCompatible(a,b,options={}){
+ if(!a||!b)return false;
+ if(options.caseCode&&b.caseCode!==options.caseCode)return false;
+ if(a.numberCode&&b.numberCode&&a.numberCode!==b.numberCode)return false;
+ if(a.genderCode&&b.genderCode&&a.genderCode!==b.genderCode)return false;
+ return true;
+}
+function studyWordNearest(list,index,predicate,limit=6){
+ const hits=[];
+ for(let distance=1;distance<=limit;distance++){
+  for(const direction of [-1,1]){
+   const i=index+(distance*direction);
+   if(i<0||i>=list.length)continue;
+   const item=list[i];
+   if(predicate(item,i,distance,direction))hits.push({item,index:i,distance,direction});
+  }
+ }
+ return hits;
+}
+function studyWordArabicSyntacticRole(word,syntaxContext){
+ const info=studyWordMorphInfo(word);
+ if(!info.raw)return "";
+ if(info.lang==="grc"){
+  if(info.pos==="V"){
+   let text="هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
+   if(syntaxContext?.subjectCandidate)text+=" يوجد «"+syntaxContext.subjectCandidate+"» كمرشح قريب للفاعل، مع توافق الصرف المتاح.";
+   if(syntaxContext?.objectCandidate)text+=" ويوجد «"+syntaxContext.objectCandidate+"» كمرشح قريب للمفعول به، مع بقاء الحكم النهائي متعلقًا بتركيب الجملة.";
+   return text;
+  }
+  if(info.caseCode==="N"){
+   let text="حالة الرفع تجعل المفردة مرشحة لأن تكون فاعلًا أو خبرًا أو عنصرًا مرفوعًا آخر. لا نثبت وظيفة «فاعل» من الحالة وحدها.";
+   if(syntaxContext?.governingVerb)text+=" يرتبط بها فعل قريب «"+syntaxContext.governingVerb+"» بوصفه الفعل الذي يستحق فحص علاقتها به.";
+   return text;
+  }
+  if(info.caseCode==="A"){
+   let text="حالة النصب تجعل المفردة مرشحة لأن تكون مفعولًا به أو عنصرًا منصوبًا آخر. لا نثبت وظيفة «مفعول به» من الحالة وحدها.";
+   if(syntaxContext?.governingVerb)text+=" يوجد فعل قريب «"+syntaxContext.governingVerb+"» يستحق فحص علاقته بها.";
+   return text;
+  }
+  if(info.caseCode==="G")return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
+  if(info.caseCode==="D")return "حالة المجرور غير المباشر تشير إلى علاقة يحددها الفعل أو الحرف أو التركيب، ولا نختزلها في معنى عربي واحد.";
+  if(info.caseCode==="V")return "هذه صيغة نداء، ووظيفتها مناداة المخاطب داخل الجملة.";
+  if(info.pos==="R"){
+   return syntaxContext?.governedWord
+    ?"هذه حرف جر، وتظهر بعده المفردة «"+syntaxContext.governedWord+"» بوصفها الكلمة المرتبطة به صرفيًا في هذا الموضع."
+    :"هذه حرف جر، ووظيفته إنشاء علاقة مع الاسم أو الضمير الذي يرتبط به.";
+  }
+  if(info.pos==="P"){
+   return syntaxContext?.pronounReference
+    ?"هذه ضمير، ويظهر «"+syntaxContext.pronounReference+"» كمرجع محتمل قريب له وفق توافق العدد والجنس المتاح. هذا مرجع محتمل وليس حكمًا قطعيًا."
+    :"هذه ضمير. وظيفته الإشارة إلى شخص أو شيء آخر في السياق، ومرجعه يحتاج إلى قراءة الجملة.";
+  }
+ }
+ if(info.lang==="he"){
+  if(info.pos==="V"){
+   let text="هذه مفردة فعلية. تحديد الفاعل والمفعول والعلاقات التابعة لها يحتاج إلى قراءة بقية الجملة مع علامات الصرف.";
+   if(syntaxContext?.subjectCandidate)text+=" يوجد «"+syntaxContext.subjectCandidate+"» كمرشح قريب للفاعل مع توافق العدد والجنس المتاح.";
+   return text;
+  }
+  if(info.pos==="N"||info.pos==="A"){
+   if(info.stateCode==="C")return "هذه مفردة اسمية في حالة الإضافة، فهي مرتبطة بما يليها في تركيب إضافي. لا نحدد معنى الإضافة من الحالة وحدها.";
    return "هذه مفردة اسمية أو وصفية. قد تكون فاعلًا أو مفعولًا أو خبرًا بحسب موقعها، ولا يثبت ذلك رمز الصرف وحده.";
   }
-  if(pos==="P")return "هذه ضمير، ومرجعه ووظيفته داخل الجملة يحتاجان إلى مراجعة الكلمات المرتبطة به.";
-  if(pos==="R")return "هذه أداة جر أو علاقة، وتُقرأ مع الاسم أو الضمير الذي تتصل به.";
+  if(info.pos==="P"){
+   return syntaxContext?.pronounReference
+    ?"هذه ضمير، ويظهر «"+syntaxContext.pronounReference+"» كمرجع محتمل قريب وفق توافق العدد والجنس المتاح. هذا ترجيح سياقي وليس حكمًا قطعيًا."
+    :"هذه ضمير، ومرجعه ووظيفته داخل الجملة يحتاجان إلى مراجعة الكلمات المرتبطة به.";
+  }
+  if(info.pos==="R")return syntaxContext?.governedWord?"هذه أداة جر أو علاقة، وترتبط هنا بالمفردة «"+syntaxContext.governedWord+"».":"هذه أداة جر أو علاقة، وتُقرأ مع الاسم أو الضمير الذي تتصل به.";
  }
  return "";
 }
@@ -203,31 +287,84 @@ function studyWordSentenceContext(word,items,verseText,lang){
  const next=index>=0&&index<list.length-1?list[index+1]:null;
  const token=value=>String(value?.text||value?.surface||"").trim();
  const morphology=String(word?.morphology||word?.parsing||"").trim();
+ const info=studyWordMorphInfo({...word,lang});
  let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تسلسل النص الأصلي والكلمات الملاصقة لها دون افتراض علاقة لا تثبتها بيانات التحليل.";
- if(lang==="grc"){
-  const current=morphology.toUpperCase();
-  const prevMorph=String(previous?.morphology||previous?.parsing||"").toUpperCase();
-  if(/(^|-)G[A-Z]{2,3}$/.test(current)&&/(^|-)R(?:-|$)/.test(prevMorph)){
-   relation="تأتي هذه المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». الحالة الإعرابية هنا جزء من تركيب حرف الجر، ولذلك تُقرأ الكلمتان معًا لا كل كلمة منفصلة.";
-  }else if(/(^|-)R(?:-|$)/.test(current)&&next&&/(^|-)G[A-Z]{2,3}$/.test(String(next.morphology||next.parsing||"").toUpperCase())){
-   relation="حرف الجر «"+token(word)+"» يتبعه اسم أو ضمير في حالة المضاف إليه «"+token(next)+"». اقرأ حرف الجر مع هذه المفردة لتحديد العلاقة التي ينشئها التركيب.";
-  }else if(/(^|-)N-G/.test(current)||/(^|-)P-[123]?G/.test(current)){
-   relation="تظهر المفردة في حالة المضاف إليه. هذه الحالة تربطها بكلمة أو تركيب آخر، لكن نوع العلاقة الدقيق لا يُحسم من رمز الصرف وحده؛ نحتاج إلى مراجعة تركيب العبارة كاملًا.";
+ let subjectCandidate="",objectCandidate="",governingVerb="",governedWord="",pronounReference="";
+ if(index>=0&&info.raw){
+  if(lang==="grc"){
+   const candidateInfo=item=>studyWordMorphInfo({...item,lang});
+   if(info.pos==="V"){
+    const subjects=studyWordNearest(list,index,item=>{
+     const c=candidateInfo(item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="N"&&studyWordMorphCompatible(info,c,{caseCode:"N"});
+    },5);
+    const objects=studyWordNearest(list,index,item=>{
+     const c=candidateInfo(item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c,{caseCode:"A"});
+    },5);
+    if(subjects.length)subjectCandidate=token(subjects[0].item);
+    if(objects.length)objectCandidate=token(objects[0].item);
+    if(subjectCandidate||objectCandidate){
+     const parts=[];
+     if(subjectCandidate)parts.push("«"+subjectCandidate+"» مرشح قريب للفاعل");
+     if(objectCandidate)parts.push("«"+objectCandidate+"» مرشح قريب للمفعول به");
+     relation="حول الفعل تظهر علاقة صرفية محتملة: "+parts.join("، ")+". نعرضها كقرائن للمراجعة، لا كشجرة إعراب مكتملة.";
+    }
+   }else if(info.pos==="N"||info.pos==="A"||info.pos==="P"){
+    const verbs=studyWordNearest(list,index,item=>studyWordMorphInfo({...item,lang}).pos==="V",4);
+    if(verbs.length)governingVerb=token(verbs[0].item);
+    if(info.pos==="P"){
+     const refs=studyWordNearest(list,index,item=>{
+      const c=candidateInfo(item);
+      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+     },6);
+     if(refs.length)pronounReference=token(refs[0].item);
+    }
+   }else if(info.pos==="R"){
+    const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
+    const prep=token(word).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
+    const allowed=expected[prep]||[];
+    const governed=list[index+1];
+    const g=governed&&candidateInfo(governed);
+    if(governed&&(!allowed.length||allowed.includes(g.caseCode)))governedWord=token(governed);
+    if(governedWord)relation="حرف الجر «"+token(word)+"» يرتبط بالمفردة التالية «"+governedWord+"»، والحالة الإعرابية لها متوافقة مع الاستعمال المعروف للحرف في هذا الموضع. نعرض العلاقة كقرينة من الصرف وترتيب الكلمات.";
+   }
+   if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
+    const prevToken=token(previous);
+    relation="تأتي هذه المفردة في حالة المضاف إليه بعد حرف الجر «"+prevToken+"». الحالة الإعرابية هنا جزء من تركيب حرف الجر، ولذلك تُقرأ الكلمتان معًا لا كل كلمة منفصلة.";
+   }else if(info.pos==="R"&&next&&studyWordMorphInfo({...next,lang}).caseCode==="G"){
+    relation="حرف الجر «"+token(word)+"» يتبعه اسم أو ضمير في حالة المضاف إليه «"+token(next)+"». اقرأ حرف الجر مع هذه المفردة لتحديد العلاقة التي ينشئها التركيب.";
+   }else if(info.caseCode==="G"&&/^(N|P)-/.test(info.raw)){
+    relation="تظهر المفردة في حالة المضاف إليه. هذه الحالة تربطها بكلمة أو تركيب آخر، لكن نوع العلاقة الدقيق لا يُحسم من رمز الصرف وحده؛ نحتاج إلى مراجعة تركيب العبارة كاملًا.";
+   }
   }
- }
- if(lang==="he"){
-  const code=morphology.replace(/^H/i,"");
-  if(code[0]==="N"&&code[4]==="c"){
-   relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
-    ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا ترتيب تركيب إضافي محتمل، ويظل تحديد طرفي الإضافة ومعناها بحاجة إلى مراجعة سياق العبارة كاملة."
-    :"تظهر المفردة في حالة الإضافة العبرية. لا تتوفر في بيانات هذه الآية كلمة تالية يمكن ربطها بها، لذلك لا نحدد طرف الإضافة.";
+  if(lang==="he"){
+   if(info.pos==="V"){
+    const subjects=studyWordNearest(list,index,item=>{
+     const c=studyWordMorphInfo({...item,lang});
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&(!info.numberCode||!c.numberCode||c.numberCode===info.numberCode)&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+    },5);
+    if(subjects.length)subjectCandidate=token(subjects[0].item);
+    if(subjectCandidate)relation="يظهر «"+subjectCandidate+"» كمرشح قريب للفاعل مع توافق العدد والجنس المتاح في الصرف. هذا ترشيح للمراجعة وليس حكمًا نحويًا قطعيًا.";
+   }else if(info.pos==="P"){
+    const refs=studyWordNearest(list,index,item=>{
+     const c=studyWordMorphInfo({...item,lang});
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+    },6);
+    if(refs.length)pronounReference=token(refs[0].item);
+   }else if(info.pos==="R"&&next)governedWord=token(next);
+   if(info.stateCode==="C"){
+    relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
+     ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا ترتيب تركيب إضافي محتمل، ويظل تحديد طرفي الإضافة ومعناها بحاجة إلى مراجعة سياق العبارة كاملة."
+     :"تظهر المفردة في حالة الإضافة العبرية. لا تتوفر في بيانات هذه الآية كلمة تالية يمكن ربطها بها، لذلك لا نحدد طرف الإضافة.";
+   }
   }
  }
  return {
   sentence:list.map(token).filter(Boolean).join(" ")||String(verseText||"").trim(),
   position:index>=0?("الكلمة "+(index+1)+" من "+list.length):"",
   previous:token(previous),current:token(word),next:token(next),
-  relation
+  relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference
  };
 }
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
