@@ -377,6 +377,25 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 #studyPanel .study-search button{min-width:82px;border-radius:12px}
 #studyPanel .study-empty{background:#fafbf8;color:#68766f}
 #studyPanel .study-progress{height:9px;margin:8px 0 12px}
+.study-center-menu{display:grid;gap:12px;margin:0 0 16px}
+.study-center-menu-card{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;min-width:0;padding:15px 14px;border:1px solid #d7e0da;border-radius:18px;background:linear-gradient(135deg,#fffefa,#f4f8f5);box-shadow:0 7px 18px rgba(38,59,53,.06);text-align:right;cursor:pointer}
+.study-center-menu-card:active{transform:translateY(1px)}
+.study-center-menu-card>span:nth-child(2){min-width:0}
+.study-center-menu-card b{display:block;margin-bottom:4px;color:#244536;font-size:15px;line-height:1.45}
+.study-center-menu-card small{display:block;color:#718079;font-size:10px;line-height:1.65}
+.study-center-menu-card i{font-style:normal;font-size:25px;line-height:1;color:#315748}
+.study-menu-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#e8f0ea;color:#315748;font-size:11px;font-weight:800}
+.study-screen-head{display:grid;gap:10px;margin:0 0 13px;padding:0 2px}
+.study-screen-head h2{margin:4px 0 3px;color:#244536;font-size:20px}
+.study-screen-head p{margin:0;color:#718079;font-size:11px;line-height:1.7}
+.study-back-button{justify-self:start;border:0;background:transparent;padding:3px 0;color:#315748;font-size:12px;font-weight:800}
+.study-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.study-library-grid button{min-width:0;min-height:78px;padding:12px;border:1px solid #d8e0da;border-radius:16px;background:#fffefa;box-shadow:0 4px 12px rgba(38,59,53,.045);text-align:right}
+.study-library-grid b{display:block;margin-bottom:5px;color:#294b3c;font-size:13px}
+.study-library-grid small{display:block;color:#7b857f;font-size:10px;line-height:1.5}
+.study-daily-screen-card{margin-top:0}
+@media(max-width:390px){.study-center-menu-card{grid-template-columns:40px minmax(0,1fr) 18px;padding:13px 11px}.study-menu-icon{width:38px;height:38px}.study-center-menu-card b{font-size:14px}.study-library-grid{gap:7px}.study-library-grid button{padding:10px 9px}}
+@media(min-width:620px){.study-library-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:620px){.study-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.study-liturgical-entry{display:flex;align-items:flex-start}.study-liturgical-entry .study-actions{margin-top:0;flex-wrap:wrap}.study-liturgical-entry .study-actions button{flex:0 0 auto}.study-tabs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.study-tabs button{min-height:62px;flex:initial}.study-hero-actions button{flex:1 1 120px}.study-grid{grid-template-columns:1fr}#studyPanel>.card{padding:13px}}
 @media(hover:hover){.study-tabs button:not(.active):hover{border-color:#9eb3a5;transform:translateY(-1px)}}
@@ -679,7 +698,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-book-subscreen .canonical-study-section{margin:0}
 @media(min-width:560px){.study-book-subnav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.study-book-main-nav button{padding:10px 8px;column-gap:6px}.study-book-main-nav button small{font-size:9px}.study-book-subnav{gap:6px}.study-book-subnav button{padding:9px}}
-`;document.head.appendChild(st)}document.getElementById('studyContinue').onclick=()=>{const h=history()[0];if(h?.book)openBook(h.book,h.chapter);else if(typeof readerSelection!=='undefined'&&readerSelection.book)openBook(readerSelection.book,Number(readerSelection.chapter)||1);else showBooks()};document.getElementById('studyPick').onclick=showBooks;document.getElementById('studySynaxariumButton').onclick=()=>window.openRehlaSynaxarium?.();document.getElementById('studyAgpeyaButton').onclick=()=>window.openRehlaAgpeya?.();sec.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');panel(b.dataset.tab)});showStudyHome();}
+`;document.head.appendChild(st)}showStudyHome();}
 function showStudyHome(){const p=document.getElementById('studyPanel');if(!p)return;p.innerHTML='<section class="study-center-menu"><button type="button" class="study-center-menu-card" data-study-home="daily"><span class="study-menu-icon">01</span><span><b>قراءة اليوم من رحلتك</b><small>القراءة والسؤال والخطوة والصلاة</small></span><i>›</i></button><button type="button" class="study-center-menu-card" data-study-home="library"><span class="study-menu-icon">02</span><span><b>مكتبة رِحلة</b><small>الأسفار والبحث والقاموس والموضوعات والخرائط والإحصائيات ومسيرتي</small></span><i>›</i></button></section>';p.querySelector('[data-study-home="daily"]').onclick=showDailyScreen;p.querySelector('[data-study-home="library"]').onclick=showLibraryScreen}
 function showDailyScreen(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="study-screen-head"><button type="button" class="study-back-button" data-study-back>‹ مركز الدراسة</button><div><span class="study-section-kicker">01 · رِحلة اليوم</span><h2>قراءة اليوم من رحلتك</h2><p>محتوى محطتك الحالية في شاشة واحدة.</p></div></div><div id="studyDaily" class="study-daily-card study-daily-screen-card"></div>';renderDaily();p.querySelector('[data-study-back]').onclick=showStudyHome}
 function showLibraryScreen(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="study-screen-head"><button type="button" class="study-back-button" data-study-back>‹ مركز الدراسة</button><div><span class="study-section-kicker">02 · مكتبة رِحلة</span><h2>ماذا تريد أن تدرس؟</h2><p>اختر مساحة الدراسة التي تريد فتحها.</p></div></div><div class="study-library-grid"><button type="button" data-library-tab="books"><b>الأسفار</b><small>فهرس الكتاب</small></button><button type="button" data-library-tab="search"><b>بحث</b><small>ابحث في المكتبة</small></button><button type="button" data-library-tab="dictionary"><b>القاموس</b><small>الكلمات والمعاني</small></button><button type="button" data-library-tab="topics"><b>الموضوعات</b><small>دراسة حسب الموضوع</small></button><button type="button" data-library-tab="maps"><b>الخرائط</b><small>جغرافيا الكتاب</small></button><button type="button" data-library-tab="stats"><b>الإحصائيات</b><small>تقدم القراءة</small></button><button type="button" data-library-tab="history"><b>مسيرتي</b><small>سجل قراءتك</small></button></div>';p.querySelector('[data-study-back]').onclick=showStudyHome;p.querySelectorAll('[data-library-tab]').forEach(b=>b.onclick=()=>{const t=b.dataset.libraryTab;if(t==='books')showBooks();else panel(t)})}
