@@ -396,6 +396,13 @@ function studyWordSentenceContext(word,items,verseText,lang){
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c);
     },8,{precedingFirst:false});
     if(subjects.length){subjectCandidate=token(subjects[0].item);subjectDistance=subjects[0].distance;}
+    if(!subjectCandidate){
+     const followingSubjects=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="N"&&studyWordMorphCompatible(info,c);
+     },8,{precedingFirst:false});
+     if(followingSubjects.length){subjectCandidate=token(followingSubjects[0].item);subjectDistance=followingSubjects[0].distance;}
+    }
     if(objects.length){objectCandidate=token(objects[0].item);objectDistance=objects[0].distance;}
     if(subjectCandidate||objectCandidate){
      const parts=[];
@@ -443,6 +450,13 @@ function studyWordSentenceContext(word,items,verseText,lang){
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&(!info.numberCode||!c.numberCode||c.numberCode===info.numberCode)&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
     },8,{precedingFirst:true});
     if(subjects.length)subjectCandidate=token(subjects[0].item);
+    if(!subjectCandidate){
+     const followingSubjects=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&(!info.numberCode||!c.numberCode||c.numberCode===info.numberCode)&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+     },8,{precedingFirst:false});
+     if(followingSubjects.length)subjectCandidate=token(followingSubjects[0].item);
+    }
     if(subjectCandidate)relation="داخل التركيب المحلي يظهر «"+subjectCandidate+"» كمرشح للفاعل مع توافق العدد والجنس المتاح. هذا ترشيح للمراجعة وليس حكمًا قطعيًا.";
    }else if(info.pos==="P"){
     const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
