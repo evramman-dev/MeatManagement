@@ -283,6 +283,37 @@ function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
  parts.push("طريقة القراءة: ابدأ بالصورة الموجودة في النص، ثم المدخل المعجمي، ثم التحليل الصرفي، ثم علاقة الكلمة بما قبلها وما بعدها، وبعد ذلك حدد المعنى العربي في هذا الموضع. بهذه الخطوات نفصل بين معنى القاموس ومعنى الآية.");
  return parts.join(" ");
 }
+function studyWordArabicSentenceExplanation(word,syntaxContext){
+ const token=String(word?.token||"").trim();
+ const lexical=String(word?.lexical||"").trim();
+ const ctx=syntaxContext||{};
+ if(!token||!ctx.clause)return "";
+ const subject=String(ctx.subjectCandidate||"").trim();
+ const object=String(ctx.objectCandidate||"").trim();
+ const verb=String(ctx.governingVerb||"").trim();
+ const ref=String(ctx.pronounReference||"").trim();
+ const governed=String(ctx.governedWord||"").trim();
+ const info=studyWordMorphInfo(word);
+ const meaning=lexical?(" والمعنى العربي المتاح لها هنا «"+lexical+"»"):"";
+ if(info.lang==="grc"){
+  if(info.pos==="V"){
+   if(subject&&object)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في هذا التركيب، والفعل «"+token+"» هو الحدث، و«"+object+"» هو المرشح للمفعول به. لذلك نقرأ العلاقة داخل هذا التركيب نفسه ولا ننقل فاعلًا أو مفعولًا من تركيب آخر."+meaning+".";
+   if(subject)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في التركيب المحلي، و«"+token+"» هو الفعل الذي يصف الحدث. لا يظهر مفعول به موثوق في البيانات الحالية، لذلك لا نضيف واحدًا بالتخمين."+meaning+".";
+   if(object)return "قراءة الجملة: الفعل «"+token+"» يرتبط بمرشح للمفعول به هو «"+object+"». لا نثبت فاعلًا من كلمة بعيدة ما لم يدعمه تركيب الجملة."+meaning+".";
+   return "قراءة الجملة: «"+token+"» فعل داخل التركيب المحلي «"+ctx.clause+"». لا توجد في البيانات الحالية قرينة كافية لتسمية الفاعل أو المفعول، لذلك نعرض العلاقة دون تخمين."+meaning+".";
+  }
+  if(info.pos==="P"&&ref)return "قراءة الجملة: «"+token+"» ضمير، ويظهر «"+ref+"» كمرجع محتمل له داخل التركيب نفسه بسبب التوافق الصرفي والسياق القريب. هذا ترجيح سياقي وليس حكمًا قطعيًا."+meaning+".";
+  if(info.pos==="R"&&governed)return "قراءة الجملة: حرف الجر «"+token+"» يعمل مع «"+governed+"» في هذا الموضع. نقرأهما كوحدة واحدة، ثم نحدد المعنى العربي من الحالة الإعرابية والسياق."+meaning+".";
+  if((info.pos==="N"||info.pos==="A")&&verb)return "قراءة الجملة: المفردة «"+token+"» ترتبط بالفعل «"+verb+"» داخل التركيب المحلي. علامة الصرف تجعلها عنصرًا يحتاج إلى تحديد الوظيفة من بقية الجملة، لذلك لا نحولها إلى فاعل أو مفعول قطعي دون قرينة إضافية."+meaning+".";
+ }
+ if(info.lang==="he"){
+  if(info.pos==="V"&&subject)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في التركيب المحلي، والفعل «"+token+"» يصف الحدث. هذا الربط يعتمد على توافق العدد والجنس المتاح، ولا نضيف مفعولًا غير مدعوم."+meaning+".";
+  if(info.pos==="P"&&ref)return "قراءة الجملة: «"+token+"» ضمير، و«"+ref+"» هو المرجع المحتمل داخل التركيب نفسه وفق توافق العدد والجنس المتاح. هذا ترجيح سياقي."+meaning+".";
+  if((info.pos==="N"||info.pos==="A")&&verb)return "قراءة الجملة: «"+token+"» عنصر اسمي أو وصفي مرتبط بفعل «"+verb+"» داخل التركيب المحلي. نحتاج إلى بقية العلاقات لتحديد وظيفته النهائية."+meaning+".";
+  if(info.pos==="R"&&governed)return "قراءة الجملة: الأداة «"+token+"» مرتبطة بالمفردة «"+governed+"»، لذلك لا نقرأها منفصلة عن الكلمة التي تتعلق بها."+meaning+".";
+ }
+ return "قراءة الجملة: الكلمة «"+token+"» تقع داخل التركيب «"+ctx.clause+"». نربطها بالكلمات القريبة ونحافظ على الحكم كقرينة عندما لا تكفي البيانات لإثبات الوظيفة."+meaning+".";
+}
 function studyWordClauseInfo(list,index,lang){
  const items=Array.isArray(list)?list:[];
  const text=value=>String(value?.text||value?.surface||"").trim();
@@ -535,7 +566,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
     const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter),detailedArabicExplanation:studyWordArabicDetailedExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter))};
+    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter),sentenceArabicExplanation:studyWordArabicSentenceExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang)),detailedArabicExplanation:studyWordArabicDetailedExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter))};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
@@ -549,7 +580,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     (w.lemma?'<section class="study-word-explanation"><h5>المدخل المعجمي والجذر</h5><p dir="'+(w.lang==='grc'?'ltr':'auto')+'">'+esc(w.lemma)+'</p>'+(w.lemmaArabic?'<p>'+esc(w.lemmaArabic)+'</p>':'')+'</section>':'')+
     (w.lexical?'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>'+esc(w.lexical)+'</p></section>':(w.lemmaArabic?'<section class="study-word-explanation"><h5>المعنى المعجمي</h5><p>'+esc(w.lemmaArabic)+'</p></section>':'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>لم تتوفر ترجمة عربية موثقة لهذا المدخل في القاموس المحلي حتى الآن.</p></section>'))+
     (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي بالعربية</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+'<section class="study-word-explanation"><h5>كيف نقرأها داخل الجملة؟</h5><p>'+esc(w.contextGuidance)+'</p></section>' + (w.syntaxContext?'<section class="study-word-explanation study-word-syntax"><h5>تركيب الجملة في تسلسل النص الأصلي</h5>'+(w.syntaxContext.position?'<small>'+esc(w.syntaxContext.position)+'</small>':'')+(w.syntaxContext.sentence?'<p class="study-original-sentence" dir="'+(w.lang==='he'?'rtl':'ltr')+'">'+esc(w.syntaxContext.sentence)+'</p>':'')+'<p>'+esc(w.syntaxContext.relation)+'</p>'+(w.syntaxContext.previous||w.syntaxContext.next?'<small>السياق القريب: '+(w.syntaxContext.previous?esc(w.syntaxContext.previous)+' ← ':'')+'<b>'+esc(w.syntaxContext.current)+'</b>'+(w.syntaxContext.next?' → '+esc(w.syntaxContext.next):'')+'</small>':'')+'</section>':'') +
-    (w.detailedArabicExplanation?'<section class="study-word-explanation study-word-context"><h5>شرح الكلمة بالعربية</h5><p>'+esc(w.detailedArabicExplanation)+'</p></section>':'')+
+    (w.sentenceArabicExplanation?'<section class="study-word-explanation study-word-context"><h5>شرح الجملة بالعربية</h5><p>'+esc(w.sentenceArabicExplanation)+'</p></section>':'')+(w.detailedArabicExplanation?'<section class="study-word-explanation study-word-context"><h5>شرح الكلمة بالعربية</h5><p>'+esc(w.detailedArabicExplanation)+'</p></section>':'')+
     (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
     (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
     (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
