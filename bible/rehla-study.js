@@ -121,7 +121,7 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
  if(!raw)return "";
  if(lang==="grc"){
   const pos=raw.split("-")[0]||"";
-  const caseCode=pos==="V"?"":(raw.split("-")[1]||"").replace(/^\\d/,"")[0]||"";
+  const caseCode=pos==="V"?"":(raw.split("-")[1]||"").replace(/^\d/,"")[0]||"";
   if(pos==="V")return "هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
   if(caseCode==="N")return "حالة الرفع تجعل المفردة مرشحة لأن تكون فاعلًا أو خبرًا أو عنصرًا مرفوعًا آخر. لا نثبت وظيفة «فاعل» من الحالة وحدها.";
   if(caseCode==="A")return "حالة النصب تجعل المفردة مرشحة لأن تكون مفعولًا به أو عنصرًا منصوبًا آخر. لا نثبت وظيفة «مفعول به» من الحالة وحدها.";
