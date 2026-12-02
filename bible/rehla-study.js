@@ -119,42 +119,50 @@ function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
  const token=String(word?.token||"").trim();
  const lemma=String(word?.lemma||"").trim();
  const morphology=String(word?.morphology||word?.parsing||"").trim();
+ const morphologyArabic=String(word?.morphologyArabic||"").trim();
  const lexical=String(word?.lexical||"").trim();
- const gloss=String(word?.gloss||"").trim();
  const contextual=String(word?.contextual||"").trim();
  const pronunciation=String(word?.pronunciation||"").trim();
+ const source=String(word?.source||"").trim();
  const parts=[];
  if(!token)return "";
  if(word?.lang==="grc"){
-  if(token==="αὐτοῦ"||lemma==="αὐτός"){
-   let text="αὐτοῦ هي صيغة من الضمير اليوناني αὐτός. هذه الصيغة ليست مدخلًا معجميًا مستقلًا، بل صورة صرفية تتغير وظيفتها بحسب موقعها في الجملة.";
-   if(/G/i.test(morphology))text+=" تظهر هنا في حالة المضاف إليه، والمفرد، والضمير يعود إلى الغائب.";
-   if(verifiedContext)text+=" في تكوين 8:1 لا نقرأها منفردة. تأتي مع حرف الجر μετά في تركيب «μετ’ αὐτοῦ»، ولذلك يكون المعنى هنا «معه» لا «منه» ولا «خاصته».";
-   if(syntaxContext?.previous)text+=" الكلمة السابقة هي «"+syntaxContext.previous+"»، وهي التي تبدأ التركيب الذي يحدد معنى الضمير في هذا الموضع.";
-   text+=" هذا يوضح لماذا لا تكفي قائمة معاني القاموس وحدها. نفس lemma يمكن أن تظهر بمعانٍ عربية مختلفة عندما تتغير الحالة الإعرابية أو الحرف المرتبط بها أو وظيفة الضمير في الجملة.";
-   return text;
+  parts.push("الصيغة «"+token+"» هي الصورة التي نقرأها في النص اليوناني هنا.");
+  if(lemma)parts.push("ترجع هذه الصيغة إلى المدخل المعجمي «"+lemma+"». هذا يحدد أصل المفردة، لكنه لا يفرض ترجمة عربية واحدة في كل موضع.");
+  if(morphologyArabic)parts.push(morphologyArabic);
+  if(syntaxContext?.previous||syntaxContext?.next){
+   const near=[];
+   if(syntaxContext.previous)near.push("قبلها «"+syntaxContext.previous+"»");
+   if(syntaxContext.next)near.push("وبعدها «"+syntaxContext.next+"»");
+   parts.push("في تسلسل النص تقع «"+token+"» "+near.join(" ")+"، ولذلك نقرأها مع الكلمات المحيطة بها لا منفصلة.");
   }
-  parts.push("تبدأ قراءة هذه المفردة من صورتها «"+token+"» كما ظهرت في النص اليوناني.");
+  if(syntaxContext?.relation&&syntaxContext.relation.indexOf("لم تُراجع بعد")===-1)parts.push(syntaxContext.relation);
+  if(verifiedContext)parts.push(verifiedContext);
+  else if(contextual)parts.push("المعنى السياقي المسجل في بيانات الدراسة هو «"+contextual+"».");
+  if(lexical)parts.push("المعنى المعجمي العربي المتاح هو «"+lexical+"». نستخدمه كنقطة بداية، ثم نراجع الحالة الإعرابية والتركيب والسياق.");
+  else parts.push("لا يوجد مقابل عربي معجمي موثق في السجل الحالي، لذلك لا نضيف معنى من عندنا.");
+  if(pronunciation)parts.push("النقل الصوتي «"+pronunciation+"» يساعد في قراءة اللفظ، لكنه لا يحدد المعنى.");
  }else if(word?.lang==="he"){
-  parts.push("تبدأ قراءة هذه المفردة من صورتها «"+token+"» كما ظهرت في النص العبري.");
+  parts.push("الصيغة «"+token+"» هي الصورة التي نقرأها في النص العبري هنا.");
+  if(lemma)parts.push("ترجع هذه الصيغة إلى المدخل المعجمي «"+lemma+"». المدخل يوضح الأصل، لكن المعنى العربي يتحدد مع الصيغة وتركيب الجملة.");
+  if(morphologyArabic)parts.push(morphologyArabic);
+  if(syntaxContext?.previous||syntaxContext?.next){
+   const near=[];
+   if(syntaxContext.previous)near.push("قبلها «"+syntaxContext.previous+"»");
+   if(syntaxContext.next)near.push("وبعدها «"+syntaxContext.next+"»");
+   parts.push("السياق القريب يضم "+near.join(" ")+"، لذلك نربط الصيغة بما حولها قبل اختيار المقابل العربي.");
+  }
+  if(syntaxContext?.relation&&syntaxContext.relation.indexOf("لم تُراجع بعد")===-1)parts.push(syntaxContext.relation);
+  if(verifiedContext)parts.push(verifiedContext);
+  else if(contextual)parts.push("المعنى السياقي المسجل في بيانات الدراسة هو «"+contextual+"».");
+  if(lexical)parts.push("المعنى المعجمي العربي المتاح هو «"+lexical+"». نختبره داخل الجملة ولا نعتبره ترجمة نهائية منفصلة عن السياق.");
+  else parts.push("لا يوجد مقابل عربي معجمي موثق في السجل الحالي، لذلك لا نضيف معنى من عندنا.");
+  if(pronunciation)parts.push("النقل الصوتي «"+pronunciation+"» يساعد في القراءة ولا يحدد المعنى.");
  }else{
   return "";
  }
- if(lemma)parts.push("المدخل المعجمي «"+lemma+"» يساعدنا على معرفة الأصل الذي ترجع إليه الصيغة، لكنه لا يحدد وحده المعنى العربي في كل موضع.");
- if(morphology)parts.push("التحليل الصرفي «"+morphology+"» يحدد خصائص الصيغة ووظيفتها العامة. نستخدمه مع تركيب الجملة بدل ترجمة الرمز ترجمة حرفية.");
- if(syntaxContext?.previous||syntaxContext?.next){
-  const near=[];
-  if(syntaxContext.previous)near.push("قبلها «"+syntaxContext.previous+"»");
-  if(syntaxContext.next)near.push("وبعدها «"+syntaxContext.next+"»");
-  parts.push("في تسلسل الآية نجد "+near.join(" ")+". هذا السياق القريب يساعد على تحديد العلاقة بين المفردة وما حولها.");
- }
- if(syntaxContext?.relation&&syntaxContext.relation.indexOf("لم تُراجع بعد")===-1)parts.push(syntaxContext.relation);
- if(lexical)parts.push("المعنى العربي المتاح من المصدر هو «"+lexical+"». هذا معنى معجمي يساعد في الدراسة، ثم نختبره داخل الجملة.");
- else if(gloss&&/[\u0600-\u06FF]/.test(gloss))parts.push("يوجد مقابل عربي في المصدر: «"+gloss+"». نستخدمه كقرينة مع بقية بيانات التحليل.");
- else parts.push("لا يوجد في السجل الحالي مقابل عربي موثق كافٍ لهذه المفردة، لذلك لا نضيف معنى من عندنا.");
- if(contextual)parts.push("يوجد في بيانات الآية معنى سياقي مسجل: «"+contextual+"».");
- else if(!verifiedContext)parts.push("لم تُراجع دلالة هذه المفردة في هذا الموضع مراجعة خاصة بعد، لذلك نترك المعنى السياقي مفتوحًا بدل تقديم ترجمة غير موثقة.");
- if(pronunciation)parts.push("النقل الصوتي «"+pronunciation+"» يساعدك على قراءة اللفظ ولا يحدد المعنى.");
+ if(source)parts.push("مصدر بيانات المفردة: «"+source+"».");
+ parts.push("طريقة القراءة: ابدأ بالصورة الموجودة في النص، ثم المدخل المعجمي، ثم التحليل الصرفي، ثم علاقة الكلمة بما قبلها وما بعدها، وبعد ذلك حدد المعنى العربي في هذا الموضع. بهذه الخطوات نفصل بين معنى القاموس ومعنى الآية.");
  return parts.join(" ");
 }
 function studyWordSentenceContext(word,items,verseText,lang){
