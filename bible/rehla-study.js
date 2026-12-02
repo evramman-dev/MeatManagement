@@ -783,7 +783,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-location-preview strong{color:#244b36;font-size:14px}
 .study-location-preview small{color:#7d8a80;font-size:10px}
 .study-location-dialog-actions{display:flex;gap:8px;margin-top:15px}
-.study-location-dialog-actions button{flex:1;min-height:43px;height:43px;margin-top:0;border-radius:12px}
+.study-location-dialog-actions button{flex:1;min-height:43px;height:43px;margin-top:0;border-radius:12px;display:flex;align-items:center;justify-content:center;line-height:1.2;padding-top:0;padding-bottom:0}
 .study-library-detail{min-width:0;max-width:100%;margin-top:8px}
 @media(max-width:520px){
  #study{padding-inline:11px!important}
