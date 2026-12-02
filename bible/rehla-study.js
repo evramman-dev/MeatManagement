@@ -10,8 +10,14 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
  canonicalStudyModulePromise.then(mod=>{
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==id)return;
   const chapters=mod.listVerseChapterStudies(code);
+  const requestedChapter=Number(preferredChapter)||0;
+  if(requestedChapter>0&&(!chapters.length||!chapters.includes(requestedChapter))){
+   host.innerHTML='<div class="study-empty study-chapter-not-ready"><strong>دراسة الإصحاح '+requestedChapter+' لم تكتمل بعد.</strong><p>اخترنا الإصحاح الصحيح. يمكنك قراءة نصه الآن، وستظهر دراسته هنا عند إضافتها.</p><button type="button" class="secondary" data-open-selected-chapter>افتح الإصحاح في الكتاب</button></div>';
+   host.querySelector('[data-open-selected-chapter]')?.addEventListener('click',()=>openBook(id,requestedChapter));
+   return;
+  }
   if(!chapters.length){host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
-  let activeChapter=chapters.includes(Number(preferredChapter))?Number(preferredChapter):chapters[0],activeVerse=1,activeTab='meaning';
+  let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0],activeVerse=1,activeTab='meaning';
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
   const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
