@@ -800,3 +800,26 @@ test('remaining English editions open representative local text in the reader', 
     await expect(verse).not.toHaveText(/^\s*$/);
   }
 });
+
+
+test('word study opens the canonical Greek word analysis with Arabic explanation and verified context', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await expect(page.locator('#study')).toBeVisible();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="books"]').click();
+  await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
+  await page.locator('[data-study-jump="verses"]').click();
+  const chapter = page.locator('[data-verse-study-chapter]');
+  await expect(chapter).toBeVisible();
+  await chapter.selectOption('8');
+  const word = page.locator('[data-study-word]').filter({ hasText: 'αὐτοῦ' }).first();
+  await expect(word).toBeVisible();
+  await word.click();
+  const detail = page.locator('[data-study-word-detail]');
+  await expect(detail).toContainText('المعنى المعجمي بالعربية');
+  await expect(detail).toContainText('معه');
+  await expect(detail).toContainText('معنى الكلمة في هذه الآية');
+  await expect(detail).toContainText('حرف الجر μετά');
+});
