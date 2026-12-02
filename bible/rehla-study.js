@@ -25,7 +25,7 @@ function renderCanonicalVerseStudy(id,host){
    const verse=(data.verses||[]).find(v=>Number(v.verse)===activeVerse)||data.verses?.[0];
    if(!verse){results.innerHTML='<div class="study-empty">لا توجد آيات مسجلة لهذا الإصحاح بعد.</div>';return;}
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
-   const words='<div class="study-word-loading" data-study-word-list>جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
+   const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
    const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
    const notes=(verse.interpretiveNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const translations=(verse.translationNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
@@ -79,7 +79,7 @@ function renderCanonicalVerseStudy(id,host){
     return '<article class="study-word-card" data-word-language="'+lang+'"><span class="study-word-language">'+label+' · الكلمة '+(index+1)+'</span><div class="study-word-original" dir="'+(lang==='ar'?'rtl':'ltr')+'">'+esc(token)+'</div><strong>النطق: '+esc(term?.pronunciation||pronunciation)+'</strong>'+(lexical?'<p><b>المعاني المعجمية:</b> '+esc(lexical)+'</p>':'<p class="study-word-missing">لم يُربط بهذه المفردة مدخل معجمي مستقل بعد.</p>')+(contextual?'<small><b>في سياق الآية:</b> '+esc(contextual)+'</small>':'<small>يحتاج تحديد المعنى السياقي إلى تحليل صرفي وربط معجمي لهذه المفردة.</small>')+(term?.occurrences?.length?'<div class="study-word-occurrences"><b>مواضع:</b> '+term.occurrences.map(esc).join(' · ')+'</div>':'')+'</article>';
    }));
    host.innerHTML=cards.length?cards.join(''):'<div class="study-empty">لم يصل نص هذه الآية بعد.</div>';
-   const missing=cards.length-host.querySelectorAll('.study-word-card:not(:has(.study-word-missing))').length;
+   const missing=host.querySelectorAll('.study-word-missing').length;
    host.insertAdjacentHTML('beforebegin','<p class="study-word-count">عدد المفردات المعروضة: '+cards.length+' · المفردات التي تحتاج ربطًا معجميًا: '+missing+'</p>');
   };
 
