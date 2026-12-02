@@ -115,6 +115,23 @@ function studyWordArabicLexicalExplanation(word){
  }
  return "";
 }
+function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
+ const token=String(word?.token||"").trim();
+ const lemma=String(word?.lemma||"").trim();
+ const morphology=String(word?.morphology||word?.parsing||"").trim();
+ if(word?.lang==="grc"&&(token==="αὐτοῦ"||lemma==="αὐτός")){
+  let text="αὐτοῦ هي صيغة من الضمير اليوناني αὐτός. هذه الصيغة ليست مدخلًا معجميًا مستقلًا، بل صورة صرفية تتغير وظيفتها بحسب موقعها في الجملة.";
+  if(/G/i.test(morphology))text+=" تظهر هنا في حالة المضاف إليه، والمفرد، والضمير يعود إلى الغائب.";
+  if(verifiedContext)text+=" في تكوين 8:1 لا نقرأها منفردة. تأتي مع حرف الجر μετά في تركيب «μετ’ αὐτοῦ»، ولذلك يكون المعنى هنا «معه» لا «منه» ولا «خاصته».";
+  if(syntaxContext?.previous)text+=" الكلمة السابقة هي «"+syntaxContext.previous+"»، وهي التي تبدأ التركيب الذي يحدد معنى الضمير في هذا الموضع.";
+  text+=" هذا يوضح لماذا لا تكفي قائمة معاني القاموس وحدها. نفس lemma يمكن أن تظهر بمعانٍ عربية مختلفة عندما تتغير الحالة الإعرابية أو الحرف المرتبط بها أو وظيفة الضمير في الجملة.";
+  return text;
+ }
+ if(word?.lang==="grc"&&/G/i.test(morphology)){
+  return "وجود المفردة في حالة المضاف إليه لا يفرض ترجمة عربية واحدة. قد تدل على ملكية أو تخصيص أو علاقة يحددها حرف الجر أو الفعل أو الاسم المحيط بها. لذلك نربطها بالتركيب الكامل قبل اختيار المعنى.";
+ }
+ return "";
+}
 function studyWordSentenceContext(word,items,verseText,lang){
  const list=Array.isArray(items)?items:[];
  const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
@@ -257,7 +274,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
     const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
     const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter)};
+    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter),detailedArabicExplanation:studyWordArabicDetailedExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter))};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
@@ -271,6 +288,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     (w.lemma?'<section class="study-word-explanation"><h5>المدخل المعجمي والجذر</h5><p dir="'+(w.lang==='grc'?'ltr':'auto')+'">'+esc(w.lemma)+'</p>'+(w.lemmaArabic?'<p>'+esc(w.lemmaArabic)+'</p>':'')+'</section>':'')+
     (w.lexical?'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>'+esc(w.lexical)+'</p></section>':(w.lemmaArabic?'<section class="study-word-explanation"><h5>المعنى المعجمي</h5><p>'+esc(w.lemmaArabic)+'</p></section>':'<section class="study-word-explanation"><h5>المعنى المعجمي بالعربية</h5><p>لم تتوفر ترجمة عربية موثقة لهذا المدخل في القاموس المحلي حتى الآن.</p></section>'))+
     (w.morphology?'<section class="study-word-explanation"><h5>التحليل النحوي والصرفي بالعربية</h5><p>'+esc(w.morphologyArabic)+'</p><small>رمز المصدر: '+esc(w.morphology)+'</small></section>':'')+'<section class="study-word-explanation"><h5>كيف نقرأها داخل الجملة؟</h5><p>'+esc(w.contextGuidance)+'</p></section>' + (w.syntaxContext?'<section class="study-word-explanation study-word-syntax"><h5>تركيب الجملة في تسلسل النص الأصلي</h5>'+(w.syntaxContext.position?'<small>'+esc(w.syntaxContext.position)+'</small>':'')+(w.syntaxContext.sentence?'<p class="study-original-sentence" dir="'+(w.lang==='he'?'rtl':'ltr')+'">'+esc(w.syntaxContext.sentence)+'</p>':'')+'<p>'+esc(w.syntaxContext.relation)+'</p>'+(w.syntaxContext.previous||w.syntaxContext.next?'<small>السياق القريب: '+(w.syntaxContext.previous?esc(w.syntaxContext.previous)+' ← ':'')+'<b>'+esc(w.syntaxContext.current)+'</b>'+(w.syntaxContext.next?' → '+esc(w.syntaxContext.next):'')+'</small>':'')+'</section>':'') +
+    (w.detailedArabicExplanation?'<section class="study-word-explanation study-word-context"><h5>شرح الكلمة بالعربية</h5><p>'+esc(w.detailedArabicExplanation)+'</p></section>':'')+
     (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
     (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
     (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
