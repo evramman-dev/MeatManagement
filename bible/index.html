@@ -957,7 +957,7 @@ async function openReaderPicker(field){
  pathEl.querySelectorAll("[data-reader-picker-field]").forEach(b=>b.addEventListener("click",()=>openReaderPicker(b.dataset.readerPickerField)));
  optionsEl.innerHTML="<p class='note'>جاري تجهيز الاختيارات...</p>";
  try{
-  if(field==="verse")await ensureReaderCorpus();
+  if(field==="verse"){try{await ensureReaderCorpus()}catch(error){console.warn("Reader verse options deferred until text open",error)}}
   const options=readerOptionsFor(field),current=currentReaderFieldValue(field);
   searchWrap.classList.toggle("hidden",options.length<=12);
   const translationGroupOpen={ar:true,he:false,grc:false,cop:false,en:false};
