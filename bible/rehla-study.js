@@ -339,12 +339,14 @@ function studyWordClauseInfo(list,index,lang){
   }
   return false;
  };
- let start=0,end=items.length-1;
- for(let i=index-1;i>=0;i--){
+ const currentIsBoundary=index>=0&&isClauseConjunction(index);
+ let start=currentIsBoundary?index:0,end=items.length-1;
+ for(let i=index-1;i>=0&&!currentIsBoundary;i--){
   if(punctuation.test(text(items[i]))){start=i+1;break;}
-  if(isClauseConjunction(i)){start=i;break;}
+  if(isClauseConjunction(i)){start=i+1;break;}
  }
- for(let i=index;i<items.length;i++){
+ const endStart=currentIsBoundary?index+1:index;
+ for(let i=endStart;i<items.length;i++){
   if(punctuation.test(text(items[i]))){end=i;break;}
   if(isClauseConjunction(i)){end=i-1;break;}
  }
