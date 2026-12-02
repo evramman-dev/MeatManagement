@@ -246,7 +246,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v119 · استعادة المشتركة 2025 المحلية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v120 · إصلاح تحميل المشتركة 2025</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -1179,6 +1179,15 @@ async function loadGna2025Book(bookId){
 }
 async function loadTranslationCorpus(id){
  if(corpusCache[id])return corpusCache[id];
+ if(id==="AR-GNA-2025"){
+  const rows=[];
+  for(let i=0;i<EBIBLE_BOOK_CODES.length;i+=8){
+   const batch=await Promise.all(EBIBLE_BOOK_CODES.slice(i,i+8).map(loadGna2025Book));
+   for(const bookRows of batch)rows.push(...bookRows);
+  }
+  corpusCache[id]=rows;
+  return rows;
+ }
  const path=CORPUS_PATHS[id];
  if(!path)throw new Error("Translation corpus is not available");
  const readGzip=async sourcePath=>{
@@ -2250,7 +2259,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=293").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=294").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=561"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
