@@ -280,83 +280,119 @@ function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
  parts.push("طريقة القراءة: ابدأ بالصورة الموجودة في النص، ثم المدخل المعجمي، ثم التحليل الصرفي، ثم علاقة الكلمة بما قبلها وما بعدها، وبعد ذلك حدد المعنى العربي في هذا الموضع. بهذه الخطوات نفصل بين معنى القاموس ومعنى الآية.");
  return parts.join(" ");
 }
+function studyWordClauseInfo(list,index,lang){
+ const items=Array.isArray(list)?list:[];
+ const text=value=>String(value?.text||value?.surface||"").trim();
+ const punctuation=lang==="grc"?/[.;·:?!·]/:lang==="he"?/[׃:;,.?!]/:/[.;:?!]/;
+ let start=0,end=items.length-1;
+ for(let i=index-1;i>=0;i--){if(punctuation.test(text(items[i]))) {start=i+1;break;}}
+ for(let i=index;i<items.length;i++){if(punctuation.test(text(items[i]))){end=i;break;}}
+ return {start,end,items:items.slice(start,end+1),index:index-start};
+}
+function studyWordClauseNearest(clause,index,predicate,limit=8,options={}){
+ const hits=[];
+ const precedingFirst=options.precedingFirst!==false;
+ for(let distance=1;distance<=limit;distance++){
+  const dirs=precedingFirst?[-1,1]:[1,-1];
+  for(const direction of dirs){
+   const i=index+(distance*direction);
+   if(i<0||i>=clause.length)continue;
+   const item=clause[i];
+   if(predicate(item,i,distance,direction))hits.push({item,index:i,distance,direction});
+  }
+ }
+ return hits;
+}
 function studyWordSentenceContext(word,items,verseText,lang){
  const list=Array.isArray(items)?items:[];
  const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
  const previous=index>0?list[index-1]:null;
  const next=index>=0&&index<list.length-1?list[index+1]:null;
  const token=value=>String(value?.text||value?.surface||"").trim();
- const morphology=String(word?.morphology||word?.parsing||"").trim();
  const info=studyWordMorphInfo({...word,lang});
- let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تسلسل النص الأصلي والكلمات الملاصقة لها دون افتراض علاقة لا تثبتها بيانات التحليل.";
+ const clauseInfo=studyWordClauseInfo(list,index,lang);
+ const clause=clauseInfo.items;
+ const clauseIndex=clauseInfo.index;
+ let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تركيبها المحلي دون افتراض علاقة لا تثبتها بيانات التحليل.";
  let subjectCandidate="",objectCandidate="",governingVerb="",governedWord="",pronounReference="";
- if(index>=0&&info.raw){
+ let subjectDistance=0,objectDistance=0;
+ if(index>=0&&info.raw&&clause.length){
   if(lang==="grc"){
    const candidateInfo=item=>studyWordMorphInfo({...item,lang});
    if(info.pos==="V"){
-    const subjects=studyWordNearest(list,index,item=>{
+    const subjects=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
-     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="N"&&studyWordMorphCompatible(info,c,{caseCode:"N"});
-    },5);
-    const objects=studyWordNearest(list,index,item=>{
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="N"&&studyWordMorphCompatible(info,c);
+    },8,{precedingFirst:true});
+    const objects=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
-     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c,{caseCode:"A"});
-    },5);
-    if(subjects.length)subjectCandidate=token(subjects[0].item);
-    if(objects.length)objectCandidate=token(objects[0].item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c);
+    },8,{precedingFirst:false});
+    if(subjects.length){subjectCandidate=token(subjects[0].item);subjectDistance=subjects[0].distance;}
+    if(objects.length){objectCandidate=token(objects[0].item);objectDistance=objects[0].distance;}
     if(subjectCandidate||objectCandidate){
      const parts=[];
-     if(subjectCandidate)parts.push("«"+subjectCandidate+"» مرشح قريب للفاعل");
-     if(objectCandidate)parts.push("«"+objectCandidate+"» مرشح قريب للمفعول به");
-     relation="حول الفعل تظهر علاقة صرفية محتملة: "+parts.join("، ")+". نعرضها كقرائن للمراجعة، لا كشجرة إعراب مكتملة.";
+     if(subjectCandidate)parts.push("«"+subjectCandidate+"» مرشح للفاعل ضمن التركيب نفسه"+(subjectDistance===1?"":" وعلى مسافة "+subjectDistance+" كلمات"));
+     if(objectCandidate)parts.push("«"+objectCandidate+"» مرشح للمفعول به ضمن التركيب نفسه"+(objectDistance===1?"":" وعلى مسافة "+objectDistance+" كلمات"));
+     relation="داخل التركيب المحلي تظهر قرائن صرفية: "+parts.join("، ")+". لا نعبر هذه القرائن إلى حكم إعرابي قطعي.";
     }
-   }else if(info.pos==="N"||info.pos==="A"||info.pos==="P"){
-    const verbs=studyWordNearest(list,index,item=>studyWordMorphInfo({...item,lang}).pos==="V",4);
+   }else if(info.pos==="N"||info.pos==="A"){
+    const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
     if(verbs.length)governingVerb=token(verbs[0].item);
-    if(info.pos==="P"){
-     const refs=studyWordNearest(list,index,item=>{
-      const c=candidateInfo(item);
-      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
-     },6);
-     if(refs.length)pronounReference=token(refs[0].item);
-    }
+   }else if(info.pos==="P"){
+    const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+    },8,{precedingFirst:true});
+    if(refs.length)pronounReference=token(refs[0].item);
+    const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",6,{precedingFirst:true});
+    if(verbs.length)governingVerb=token(verbs[0].item);
    }else if(info.pos==="R"){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
-    const prep=token(word).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
+    const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
     const allowed=expected[prep]||[];
-    const governed=list[index+1];
+    const governed=clause[clauseIndex+1];
     const g=governed&&candidateInfo(governed);
     if(governed&&(!allowed.length||allowed.includes(g.caseCode)))governedWord=token(governed);
-    if(governedWord)relation="حرف الجر «"+token(word)+"» يرتبط بالمفردة التالية «"+governedWord+"»، والحالة الإعرابية لها متوافقة مع الاستعمال المعروف للحرف في هذا الموضع. نعرض العلاقة كقرينة من الصرف وترتيب الكلمات.";
    }
    if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
-    const prevToken=token(previous);
-    relation="تأتي هذه المفردة في حالة المضاف إليه بعد حرف الجر «"+prevToken+"». الحالة الإعرابية هنا جزء من تركيب حرف الجر، ولذلك تُقرأ الكلمتان معًا لا كل كلمة منفصلة.";
-   }else if(info.pos==="R"&&next&&studyWordMorphInfo({...next,lang}).caseCode==="G"){
-    relation="حرف الجر «"+token(word)+"» يتبعه اسم أو ضمير في حالة المضاف إليه «"+token(next)+"». اقرأ حرف الجر مع هذه المفردة لتحديد العلاقة التي ينشئها التركيب.";
-   }else if(info.caseCode==="G"&&/^(N|P)-/.test(info.raw)){
-    relation="تظهر المفردة في حالة المضاف إليه. هذه الحالة تربطها بكلمة أو تركيب آخر، لكن نوع العلاقة الدقيق لا يُحسم من رمز الصرف وحده؛ نحتاج إلى مراجعة تركيب العبارة كاملًا.";
+    relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». اقرأ الحرف والمفردة كتركيب واحد.";
+   }else if(info.pos==="R"&&governedWord){
+    relation="حرف الجر «"+token(word)+"» يرتبط داخل التركيب المحلي بالمفردة «"+governedWord+"» وفق الحالة الإعرابية الظاهرة. العلاقة هنا مبنية على الصرف وترتيب الكلمات.";
+   }else if(info.pos==="P"&&pronounReference){
+    relation="يظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه، مع توافق العدد والجنس المتاح. نعرضه كمرجع محتمل وليس كحكم قطعي.";
+   }else if((info.pos==="N"||info.pos==="A")&&governingVerb){
+    relation="يرتبط هذا العنصر بفعل قريب «"+governingVerb+"» داخل التركيب نفسه، وتحتاج وظيفته النهائية إلى قراءة العلاقة بين الفعل وبقية العناصر.";
+   }else if(info.caseCode==="G"){
+    relation="تظهر المفردة في حالة المضاف إليه داخل التركيب المحلي. لا نحدد نوع العلاقة من الصرف وحده.";
    }
-  }
-  if(lang==="he"){
+  }else if(lang==="he"){
+   const candidateInfo=item=>studyWordMorphInfo({...item,lang});
    if(info.pos==="V"){
-    const subjects=studyWordNearest(list,index,item=>{
-     const c=studyWordMorphInfo({...item,lang});
+    const subjects=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&(!info.numberCode||!c.numberCode||c.numberCode===info.numberCode)&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
-    },5);
+    },8,{precedingFirst:true});
     if(subjects.length)subjectCandidate=token(subjects[0].item);
-    if(subjectCandidate)relation="يظهر «"+subjectCandidate+"» كمرشح قريب للفاعل مع توافق العدد والجنس المتاح في الصرف. هذا ترشيح للمراجعة وليس حكمًا نحويًا قطعيًا.";
+    if(subjectCandidate)relation="داخل التركيب المحلي يظهر «"+subjectCandidate+"» كمرشح للفاعل مع توافق العدد والجنس المتاح. هذا ترشيح للمراجعة وليس حكمًا قطعيًا.";
    }else if(info.pos==="P"){
-    const refs=studyWordNearest(list,index,item=>{
-     const c=studyWordMorphInfo({...item,lang});
+    const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
-    },6);
+    },8,{precedingFirst:true});
     if(refs.length)pronounReference=token(refs[0].item);
+   }else if(info.pos==="N"||info.pos==="A"){
+    const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
+    if(verbs.length)governingVerb=token(verbs[0].item);
    }else if(info.pos==="R"&&next)governedWord=token(next);
    if(info.stateCode==="C"){
     relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
-     ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا ترتيب تركيب إضافي محتمل، ويظل تحديد طرفي الإضافة ومعناها بحاجة إلى مراجعة سياق العبارة كاملة."
-     :"تظهر المفردة في حالة الإضافة العبرية. لا تتوفر في بيانات هذه الآية كلمة تالية يمكن ربطها بها، لذلك لا نحدد طرف الإضافة.";
+     ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا تركيب إضافي محتمل، ويظل تحديد معناه مرتبطًا بالسياق الكامل."
+     :"تظهر المفردة في حالة الإضافة العبرية، ولا تتوفر كلمة تالية يمكن ربطها بها.";
+   }else if(info.pos==="P"&&pronounReference){
+    relation="يظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه مع توافق العدد والجنس المتاح.";
+   }else if((info.pos==="N"||info.pos==="A")&&governingVerb){
+    relation="يوجد فعل قريب «"+governingVerb+"» داخل التركيب نفسه، وتحتاج الوظيفة النهائية للمفردة إلى قراءة العبارة كاملة.";
    }
   }
  }
@@ -364,6 +400,8 @@ function studyWordSentenceContext(word,items,verseText,lang){
   sentence:list.map(token).filter(Boolean).join(" ")||String(verseText||"").trim(),
   position:index>=0?("الكلمة "+(index+1)+" من "+list.length):"",
   previous:token(previous),current:token(word),next:token(next),
+  clause:clause.map(token).filter(Boolean).join(" "),
+  clausePosition:clauseIndex>=0?("الكلمة "+(clauseIndex+1)+" من "+clause.length+" داخل التركيب المحلي"):"",
   relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference
  };
 }
