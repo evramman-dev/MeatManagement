@@ -13,6 +13,11 @@ import { SECOND_MACCABEES_STUDY } from "./2maccabees.js";
 import { WISDOM_STUDY } from "./wisdom.js";
 import { SIRACH_STUDY } from "./sirach.js";
 import { BARUCH_STUDY } from "./baruch.js";
+import { JOB_STUDY } from "./job.js";
+import { PSALMS_STUDY } from "./psalms.js";
+import { PROVERBS_STUDY } from "./proverbs.js";
+import { ECCLESIASTES_STUDY } from "./ecclesiastes.js";
+import { SONG_STUDY } from "./song.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -40,6 +45,11 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   WIS: WISDOM_STUDY,
   SIR: SIRACH_STUDY,
   BAR: BARUCH_STUDY,
+  JOB: JOB_STUDY,
+  PSA: PSALMS_STUDY,
+  PRO: PROVERBS_STUDY,
+  ECC: ECCLESIASTES_STUDY,
+  SNG: SONG_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
