@@ -341,6 +341,10 @@ function studyWordClauseInfo(list,index,lang){
  };
  const currentIsBoundary=index>=0&&isClauseConjunction(index);
  let start=currentIsBoundary?index:0,end=items.length-1;
+ if(currentIsBoundary&&index>0&&lang==="he"){
+  const previousInfo=studyWordMorphInfo({...items[index-1],lang});
+  if((previousInfo.pos==="N"||previousInfo.pos==="A")&&studyWordMorphCompatible(studyWordMorphInfo({...items[index],lang}),previousInfo))start=index-1;
+ }
  for(let i=index-1;i>=0&&!currentIsBoundary;i--){
   if(punctuation.test(text(items[i]))){start=i+1;break;}
   if(isClauseConjunction(i)){start=i+1;break;}
@@ -414,7 +418,9 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
     const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
     const allowed=expected[prep]||[];
-    const governed=clause[clauseIndex+1];
+    let governedIndex=clauseIndex+1;
+    while(governedIndex<clause.length&&candidateInfo(clause[governedIndex]).pos==="T")governedIndex++;
+    const governed=clause[governedIndex];
     const g=governed&&candidateInfo(governed);
     if(governed&&(!allowed.length||allowed.includes(g.caseCode)))governedWord=token(governed);
    }
