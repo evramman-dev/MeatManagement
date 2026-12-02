@@ -83,6 +83,21 @@ export const verseStudyShape = {
   }
 };
 
+export const chapterStudyShape = {
+  bookCode: "",
+  chapter: 0,
+  title: "",
+  summary: "",
+  structure: [],
+  verses: [],
+  sourceRecords: [],
+  review: {
+    status: "draft",
+    reviewedAt: "",
+    notes: ""
+  }
+};
+
 export const wordStudyShape = {
   id: "",
   arabic: "",
