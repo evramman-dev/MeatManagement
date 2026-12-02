@@ -22,6 +22,11 @@ import { ISAIAH_STUDY } from "./isaiah.js";
 import { JEREMIAH_STUDY } from "./jeremiah.js";
 import { LAMENTATIONS_STUDY } from "./lamentations.js";
 import { EZEKIEL_STUDY } from "./ezekiel.js";
+import { DANIEL_STUDY } from "./daniel.js";
+import { HOSEA_STUDY } from "./hosea.js";
+import { JOEL_STUDY } from "./joel.js";
+import { AMOS_STUDY } from "./amos.js";
+import { OBADIAH_STUDY } from "./obadiah.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -58,6 +63,11 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   JER: JEREMIAH_STUDY,
   LAM: LAMENTATIONS_STUDY,
   EZK: EZEKIEL_STUDY,
+  DAN: DANIEL_STUDY,
+  HOS: HOSEA_STUDY,
+  JOL: JOEL_STUDY,
+  AMO: AMOS_STUDY,
+  OBA: OBADIAH_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
