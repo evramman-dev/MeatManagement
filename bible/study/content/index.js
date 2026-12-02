@@ -6,6 +6,10 @@ import { DEUTERONOMY_STUDY } from "./deuteronomy.js";
 import { JOSHUA_STUDY } from "./joshua.js";
 import { MATTHEW_STUDY } from "./matthew.js";
 import { JOHN_STUDY } from "./john.js";
+import { TOBIT_STUDY } from "./tobit.js";
+import { JUDITH_STUDY } from "./judith.js";
+import { FIRST_MACCABEES_STUDY } from "./1maccabees.js";
+import { SECOND_MACCABEES_STUDY } from "./2maccabees.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -26,6 +30,10 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   JOS: JOSHUA_STUDY,
   MAT: MATTHEW_STUDY,
   JOH: JOHN_STUDY,
+  TOB: TOBIT_STUDY,
+  JDT: JUDITH_STUDY,
+  "1MA": FIRST_MACCABEES_STUDY,
+  "2MA": SECOND_MACCABEES_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
