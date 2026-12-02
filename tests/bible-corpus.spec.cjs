@@ -814,8 +814,7 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   const chapter = page.locator('[data-verse-study-chapter]');
   await expect(chapter).toBeVisible();
   await chapter.selectOption('8');
-  const canonical = await page.evaluate(() => window.rehlaGetCanonicalStudyWords('GEN', 8, 1));
-  console.log('GEN8_CANONICAL_GREEK_WORDS', JSON.stringify(canonical?.greek || []));
+  await page.locator('[data-verse-tab="language"]').click();
   const word = page.locator('[data-study-word]').filter({ hasText: 'αὐτοῦ' }).first();
   await expect(word).toBeVisible();
   await word.click();
