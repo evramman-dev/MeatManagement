@@ -81,7 +81,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const rows=[['العربية',texts.arabic,'ar'],['العبرية',texts.hebrew,'he'],['اليونانية',texts.greek,'grc']];
    const words=rows.flatMap(([label,value,lang])=>tokenizeStudyText(value).map((token,index)=>{
     const normalized=normalizeStudyWord(token);
-    const term=terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)} )||terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return !!(t.strongId||t.strongNumber||t.strong)&&tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)});
+    const term=terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return !!(t.strongId||t.strongNumber||t.strong)&&tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)})||terms.find(t=>{const raw=lang==='he'?t.hebrew:lang==='grc'?t.greek:t.arabic;return tokenizeStudyText(raw||'').some(part=>normalizeStudyWord(part)===normalized)});
     const strongRaw=term?.strongId||term?.strongNumber||term?.strong||'';
     const strongId=strongRaw?(String(strongRaw).startsWith('H')||String(strongRaw).startsWith('G')?String(strongRaw):(lang==='he'?'H':'G')+String(strongRaw).padStart(4,'0')):'';
     const entry=strongId?lexicon?.[strongId]:null;
