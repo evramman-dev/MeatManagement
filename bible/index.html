@@ -1143,7 +1143,52 @@ function parseGna2025Usx(xmlText,expectedBookId){
  walk(doc.documentElement);
  return rows.map(row=>Object.assign({},row,{text:String(row.text||"").replace(/\\s+/gu," ").trim()})).filter(row=>row.text);
 }
-async function loadTranslationCorpus(id){if(corpusCache[id])return corpusCache[id];const path=CORPUS_PATHS[id];if(!path)throw new Error("Translation corpus is not available");const readGzip=async sourcePath=>{const response=await fetch(sourcePath,{cache:"no-store"});if(!response.ok)throw new Error("Corpus download failed: "+sourcePath+" ("+response.status+")");const buffer=await response.arrayBuffer();let body="";if(typeof DecompressionStream!=="undefined"){try{const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));body=await new Response(stream).text()}catch(error){console.warn("Gzip decompression fallback",sourcePath,error)}}if(!body){try{body=new TextDecoder("utf-8",{fatal:true}).decode(buffer)}catch(error){throw new Error("تعذر قراءة ملف النص: "+sourcePath)}}const lines=body.replace(/^\\uFEFF/,"").trim().split(/\\r?\\n/).filter(Boolean);try{return lines.map(line=>JSON.parse(line))}catch(error){throw new Error("بيانات الترجمة غير صالحة: "+sourcePath)}};let rows=await readGzip(path);if(id==="GRC-LXX-BRENTON-1851"){const sweteRows=await readGzip("./data/grc-lxx-swete-1907-ecclesiastes.jsonl.gz");rows=rows.filter(row=>String(row.book_id||"").toLowerCase()!=="ecc").concat(sweteRows)}corpusCache[id]=rows;return rows}
+async function loadTranslationCorpus(id){
+ if(corpusCache[id])return corpusCache[id];
+ const path=CORPUS_PATHS[id];
+ if(!path)throw new Error("Translation corpus is not available");
+ const readGzip=async sourcePath=>{
+  const response=await fetch(sourcePath,{cache:"no-store"});
+  if(!response.ok)throw new Error("Corpus download failed: "+sourcePath+" ("+response.status+")");
+  const buffer=await response.arrayBuffer();
+  const bytes=new Uint8Array(buffer);
+  const isGzip=bytes.length>=2&&bytes[0]===0x1f&&bytes[1]===0x8b;
+  let body;
+  if(isGzip){
+   if(typeof DecompressionStream==="undefined")throw new Error("Gzip decompression is not supported by this browser: "+sourcePath);
+   try{
+    const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
+    body=await new Response(stream).text();
+   }catch(error){
+    throw new Error("تعذر فك ضغط ملف النص: "+sourcePath+" ("+(error&&error.message?error.message:String(error))+")");
+   }
+  }else{
+   try{body=new TextDecoder("utf-8",{fatal:true}).decode(buffer)}
+   catch(error){throw new Error("تعذر قراءة ملف النص: "+sourcePath)}
+  }
+  const normalized=body.replace(/^\uFEFF/,"").trim();
+  if(!normalized)throw new Error("ملف الترجمة فارغ: "+sourcePath);
+  const lines=normalized.split(/\r?\n/).filter(Boolean);
+  const rows=[];
+  for(let index=0;index<lines.length;index++){
+   try{
+    const row=JSON.parse(lines[index]);
+    if(!row||typeof row!=="object"||Array.isArray(row))throw new Error("Invalid verse row");
+    rows.push(row);
+   }catch(error){
+    throw new Error("بيانات الترجمة غير صالحة: "+sourcePath+" — السطر "+(index+1)+" ("+(error&&error.message?error.message:String(error))+")");
+   }
+  }
+  return rows;
+ };
+ let rows=await readGzip(path);
+ if(id==="GRC-LXX-BRENTON-1851"){
+  const sweteRows=await readGzip("./data/grc-lxx-swete-1907-ecclesiastes.jsonl.gz");
+  rows=rows.filter(row=>String(row.book_id||"").toLowerCase()!=="ecc").concat(sweteRows);
+ }
+ corpusCache[id]=rows;
+ return rows;
+}
 async function loadLocalBookCorpus(id,bookId){const key=id+"|"+bookId;if(corpusCache[key])return corpusCache[key];const paths=LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId];if(!paths)throw new Error("Local translation book is not available");const list=Array.isArray(paths)?paths:[paths];const chunks=[];for(const path of list){const response=await fetch(path);if(!response.ok)throw new Error("Local translation file failed");chunks.push(await response.text())}const rows=chunks.join("\n").trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));corpusCache[key]=rows;return rows}
 async function loadTranslationChapter(id,bookId,chapter){const key=id+"|"+bookId+"|"+chapter;if(chapterCache[key])return chapterCache[key];let verses=[];const sourceBookId=bookId,targetChapter=Number(chapter);if(!Number.isFinite(targetChapter))return [];if(LOCAL_BOOK_CORPUS_PATHS[id]?.[sourceBookId]){const rows=await loadLocalBookCorpus(id,sourceBookId);verses=rows.filter(row=>Number(row.chapter)===targetChapter)}else{const rows=await loadTranslationCorpus(id);verses=rows.filter(row=>String(row.book_id||"").toLowerCase()===String(sourceBookId||"").toLowerCase()&&Number(row.chapter)===targetChapter)}chapterCache[key]=verses;return verses}
 window.rehlaGetStudyVerseTexts=async function(bookCode,chapter,verseNumber){
@@ -2151,7 +2196,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=281").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=282").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=556"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
