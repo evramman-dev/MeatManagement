@@ -1184,19 +1184,19 @@ function renderVerseMarkup(verses,language,mode){
    paragraphs.push("<section class='reader-paragraph-block'>"+(currentTitle?"<h4 class='reader-paragraph-title'>"+escapeHtml(currentTitle)+"</h4>":"")+"<div class='reader-paragraph'>"+current+"</div></section>");
    current="";
   };
-  const appendVerse=(v,clean)=>{
+  const appendVerse=(v,clean,showNumber=true)=>{
    const mark=getVerseMark(readerVerseKey(v)),key=readerVerseKey(v);
-   const number="<span class='reader-verse-number' dir='"+dir+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>";
+   const number=showNumber?"<span class='reader-verse-number' dir='"+dir+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>":"";
    const text="<span class='reader-verse-text"+scriptClass+(mark.highlight?" reader-highlight-"+mark.highlight:"")+"' lang='"+lang+"' dir='"+dir+"'>"+escapeHtml(clean)+"</span>";
    current+="<span class='reader-verse-unit' tabindex='0' role='button' data-reader-verse='"+escapeHtml(key)+"' aria-label='الآية "+escapeHtml(readerVerseNumberText(v.verse))+"'>"+number+text+"</span> ";
   };
   verses.forEach(v=>{
-   const chunks=String(v.text||"").split("¶");
-   chunks.forEach((chunk,i)=>{
-    const clean=String(chunk||"").trim();if(!clean)return;
-    const boundaryTitles=i===0?headingByVerse[Number(v.verse)]:null;
-    if(boundaryTitles&&boundaryTitles.length){pushParagraph();currentTitle=boundaryTitles.join(" · ")}
-    appendVerse(v,clean);
+   const chunks=String(v.text||"").split("¶").map(chunk=>String(chunk||"").trim()).filter(Boolean);
+   if(!chunks.length)return;
+   const boundaryTitles=headingByVerse[Number(v.verse)];
+   if(boundaryTitles&&boundaryTitles.length){pushParagraph();currentTitle=boundaryTitles.join(" · ")}
+   chunks.forEach((clean,i)=>{
+    appendVerse(v,clean,i===0);
     if(i<chunks.length-1)pushParagraph();
    });
   });
