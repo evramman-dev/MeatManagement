@@ -412,7 +412,7 @@ function showBooks(){
  const deutero=new Set(['TOB','JDT','WIS','SIR','BAR','1MA','2MA','LJE','SUS','BEL']);
  p.innerHTML=
  '<div class="study-library">'+
-  '<header class="study-library-head"><div><span class="study-section-kicker">مكتبة رِحلة · 73 سفرًا</span><h2>اختر نقطة البداية</h2><p>افتح بطاقة أي سفر، اقرأ مقدمته، ثم انتقل إلى دراسة الإصحاحات والآيات.</p></div><div class="study-library-mark">كلمة<br>وحياة</div></header>'+
+  '<header class="study-library-head"><div><span class="study-section-kicker">مكتبة رِحلة</span><h2>اختر نقطة البداية</h2><p>افتح بطاقة أي سفر، اقرأ مقدمته، ثم انتقل إلى دراسة الإصحاحات والآيات.</p></div><div class="study-library-mark">كلمة<br>وحياة</div></header>'+
   '<div class="study-library-tools"><label class="study-library-search"><span>ابحث عن سفر</span><input id="bookSearch" type="search" placeholder="اكتب اسم السفر..."></label><label class="study-library-filter"><span>النطاق</span><select id="bookScope"><option value="all">كل الأسفار</option><option value="old">العهد القديم</option><option value="new">العهد الجديد</option><option value="deutero">الأسفار القانونية الثانية</option></select></label></div>'+
   '<div class="study-library-count" id="bookCount"></div>'+
   '<div class="study-library-grid" id="bookGrid"></div>'+
