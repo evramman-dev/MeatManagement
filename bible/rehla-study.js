@@ -343,7 +343,7 @@ function studyWordClauseInfo(list,index,lang){
  let start=currentIsBoundary?index:0,end=items.length-1;
  if(currentIsBoundary&&index>0&&lang==="he"){
   const previousInfo=studyWordMorphInfo({...items[index-1],lang});
-  if((previousInfo.pos==="N"||previousInfo.pos==="A"||previousInfo.pos==="P")&&studyWordMorphCompatible(studyWordMorphInfo({...items[index],lang}),previousInfo))start=index-1;
+  if((previousInfo.pos==="N"||previousInfo.pos==="A")&&studyWordMorphCompatible(studyWordMorphInfo({...items[index],lang}),previousInfo))start=index-1;
  }
  for(let i=index-1;i>=0&&!currentIsBoundary;i--){
   if(punctuation.test(text(items[i]))){start=i+1;break;}
