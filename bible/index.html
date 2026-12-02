@@ -1174,6 +1174,9 @@ function renderVerseMarkup(verses,language,mode){
  if(mode==="paragraphs"){
   const paragraphs=[],heads=currentReaderSectionHeadings||[];
   const chapterTitle=VERIFIED_SVD_CHAPTER_TITLES[readerSelection.book]?.[Number(readerSelection.chapter)]||"";
+  const headingByVerse={};
+  heads.forEach(h=>{const verse=Number(h.verse);if(!Number.isFinite(verse))return;(headingByVerse[verse]||(headingByVerse[verse]=[])).push(String(h.title||"").trim())});
+  Object.keys(headingByVerse).forEach(verse=>{headingByVerse[verse]=headingByVerse[verse].filter(Boolean).filter((title,index,list)=>list.indexOf(title)===index)});
   let current="",currentTitle="";
   if(chapterTitle)paragraphs.push("<h3 class='reader-chapter-title'>"+escapeHtml(chapterTitle)+"</h3>");
   const pushParagraph=()=>{
@@ -1191,8 +1194,8 @@ function renderVerseMarkup(verses,language,mode){
    const chunks=String(v.text||"").split("¶");
    chunks.forEach((chunk,i)=>{
     const clean=String(chunk||"").trim();if(!clean)return;
-    const boundary=heads.find(h=>Number(h.verse)===Number(v.verse)&&i===0);
-    if(boundary){pushParagraph();currentTitle=boundary.title}
+    const boundaryTitles=i===0?headingByVerse[Number(v.verse)]:null;
+    if(boundaryTitles&&boundaryTitles.length){pushParagraph();currentTitle=boundaryTitles.join(" · ")}
     appendVerse(v,clean);
     if(i<chunks.length-1)pushParagraph();
    });
