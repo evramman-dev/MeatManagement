@@ -245,6 +245,9 @@ function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
   if(morphologyArabic)parts.push(morphologyArabic);
  const syntacticRole=studyWordArabicSyntacticRole(word,syntaxContext);
  if(syntacticRole)parts.push(syntacticRole);
+  if(syntaxContext?.clause&&syntaxContext.clause!==syntaxContext.sentence){
+   parts.push("التركيب المحلي الذي تقع فيه الكلمة هو «"+syntaxContext.clause+"»، وهذا يساعد على فهم علاقتها بالكلمات القريبة دون خلطها بتركيب آخر داخل الآية.");
+  }
   if(syntaxContext?.previous||syntaxContext?.next){
    const near=[];
    if(syntaxContext.previous)near.push("قبلها «"+syntaxContext.previous+"»");
