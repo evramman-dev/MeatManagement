@@ -34,7 +34,7 @@ function studyWordArabicLexicalExplanation(word){
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
  if(word?.lang!=="grc"||book!=="GEN"||Number(chapter)!==8||Number(verse?.verse)!==1)return "";
  const greek=String(texts?.greek||"");
- if(!greek.includes("αὐτοῦ")||!/(μετ[’']?\s*αὐτοῦ|μετὰ\s+αὐτοῦ)/u.test(greek))return "";
+ if(!greek.includes("αὐτοῦ")||!/(μετ[’'᾽]?\s*αὐτοῦ|μετὰ\s+αὐτοῦ)/u.test(greek))return "";
  if(word.token!=="αὐτοῦ")return "";
  return "تأتي الكلمة هنا في العبارة اليونانية «μετ’ αὐτοῦ»؛ وحرف الجر μετά مع حالة المضاف إليه يفيد المصاحبة. لذلك فالمعنى في هذا الموضع «معه»، والضمير يعود على نوح المذكور في الآية. العبارة تصف الحيوانات والطيور التي كانت مع نوح في الفلك، ولا تعني هنا «منه» أو «خاصته».";
 }
@@ -156,7 +156,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     (w.verifiedContext?'<section class="study-word-explanation study-word-context"><h5>معنى الكلمة في هذه الآية</h5><p>'+esc(w.verifiedContext)+'</p></section>':(w.contextual?'<section class="study-word-explanation study-word-context"><h5>ملاحظة سياقية</h5><p>'+esc(w.contextual)+'</p></section>':'<section class="study-word-explanation study-word-context"><h5>المعنى في السياق</h5><p>لم يُراجع المعنى السياقي لهذه المفردة بعد. لن نضع ترجمة تخمينية اعتمادًا على قائمة معاني القاموس وحدها.</p></section>'))+
     (w.pronunciation?'<p><b>النقل الصوتي بالعربية:</b> '+esc(w.pronunciation)+'</p>':'')+
     (w.transliteration?'<small><b>النقل اللاتيني:</b> '+esc(w.transliteration)+'</small>':'')+
-    (w.gloss?'<small><b>المقابل المختصر في المصدر:</b> '+esc(w.gloss)+'</small>':'')+
+    (w.gloss&&/[\u0600-\u06FF]/.test(w.gloss)?'<small><b>المقابل العربي في المصدر:</b> '+esc(w.gloss)+'</small>':'')+
     (w.strongId?'<small><b>رقم Strong:</b> '+esc(w.strongId)+'</small>':'')+
     (w.source?'<small><b>مصدر بيانات الكلمة:</b> '+esc(w.source)+'</small>':'')+
     (w.occurrences.length?'<small><b>مواضع أخرى:</b> '+w.occurrences.map(esc).join(' · ')+'</small>':'')+
