@@ -74,6 +74,7 @@ import { JONAH_STUDY } from "./jonah.js";
 import { GENESIS_1_VERSE_STUDY } from "./chapters/genesis-1.js";
 import { GENESIS_2_VERSE_STUDY } from "./chapters/genesis-2.js";
 import { GENESIS_3_VERSE_STUDY } from "./chapters/genesis-3.js";
+import { GENESIS_4_VERSE_STUDY } from "./chapters/genesis-4.js";
 
 export const REHLA_BOOK_STUDIES = Object.freeze({
   GEN: GENESIS_STUDY,
@@ -161,7 +162,7 @@ export function listBookStudies(){
 
 
 export const REHLA_VERSE_CHAPTER_STUDIES = Object.freeze({
-  GEN: Object.freeze({ 1: GENESIS_1_VERSE_STUDY, 2: GENESIS_2_VERSE_STUDY, 3: GENESIS_3_VERSE_STUDY })
+  GEN: Object.freeze({ 1: GENESIS_1_VERSE_STUDY, 2: GENESIS_2_VERSE_STUDY, 3: GENESIS_3_VERSE_STUDY, 4: GENESIS_4_VERSE_STUDY })
 });
 
 export function getVerseChapterStudy(bookCode, chapter) {
