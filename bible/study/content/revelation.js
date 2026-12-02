@@ -30,7 +30,6 @@ export const REVELATION_STUDY = {
   {sourceId:"tadros-yacoub-malty",scope:"Introduction and overall structure of Revelation",informationType:"Coptic Orthodox theological and spiritual synthesis",reuse:"synthesis-only"},
   {sourceId:"antonios-fikry",scope:"Introduction, historical setting, symbolic reading and pastoral themes",informationType:"Coptic Orthodox interpretive synthesis",reuse:"synthesis-only"},
   {sourceId:"st-mark-new-cairo",scope:"Church Encyclopedia introduction: authorship, audience, date, place and purpose",informationType:"ecclesiastical and historical synthesis",reuse:"synthesis-only"},
-  {sourceId:"henry-iron-side",scope:"General interpretive framework and historical reading",informationType:"commentary comparison and synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"
 };
