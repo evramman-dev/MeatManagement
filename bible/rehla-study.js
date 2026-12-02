@@ -407,6 +407,39 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-word-language{display:inline-block;margin-bottom:5px;padding:3px 7px;border-radius:99px;background:#edf3ee;color:#718075;font-size:9px}
 .study-word-occurrences{margin-top:7px;padding-top:7px;border-top:1px solid #e7ece7;color:#718078;font-size:9px;line-height:1.7}
 .study-word-occurrences b{color:#45614f}
+
+/* Unified presentation for all secondary study screens */
+#studyPanel>.card{min-width:0;padding:16px;border:1px solid #dfe7df;border-radius:20px;background:linear-gradient(180deg,#fff 0%,#fbfcfa 100%);box-shadow:0 5px 18px rgba(28,54,39,.045)}
+#studyPanel>.card>.eyebrow{display:inline-flex;margin-bottom:5px;padding:5px 9px;border:1px solid #e4eadf;border-radius:99px;background:#f3f7f0;color:#92713c;font-size:10px;font-weight:800}
+#studyPanel>.card>h2{margin:2px 0 8px;color:#203d31;font-size:20px;line-height:1.5}
+#studyPanel>.card>.note{margin:0 0 12px;color:#718078;font-size:11px;line-height:1.9}
+#studyPanel>.card>.study-search{display:flex;gap:8px;align-items:stretch;margin:12px 0}
+#studyPanel>.card>.study-search input{flex:1;min-width:0;min-height:45px;padding:10px 12px;border:1px solid #d9e2da;border-radius:13px;background:#fff;color:#294b3b;font-size:13px}
+#studyPanel>.card>.study-search button{min-width:76px;border-radius:13px}
+#studyPanel .study-grid{gap:10px}
+#studyPanel .study-grid>.study-card{min-width:0;border:1px solid #e1e8e2;border-radius:16px;background:#fff;box-shadow:0 3px 10px rgba(29,57,41,.035)}
+#studyPanel .study-card h3{color:#294b3b;font-size:14px;line-height:1.6}
+#studyPanel .study-card p{color:#586a5f;font-size:12px;line-height:1.9}
+#studyPanel .study-stat{display:flex;align-items:center;gap:12px;margin:5px 0;padding:12px;border:1px solid #e3e9e3;border-radius:13px;background:#f8faf7}
+#studyPanel .study-stat span{color:#65746a;font-size:11px}
+#studyPanel .study-stat b{color:#244b37;font-size:14px}
+#studyPanel .study-map{border:1px solid #dfe7df;border-radius:17px;background:linear-gradient(180deg,#fff,#f8faf7);box-shadow:0 3px 12px rgba(29,57,41,.035)}
+#studyPanel .study-map h3{margin:0 0 8px;color:#294b3b;font-size:14px}
+#studyPanel .study-map svg{border:1px solid #e6ece6;background:#f4f7f3}
+#studyPanel .study-map .note{color:#728077;font-size:11px;line-height:1.8}
+#studyPanel .study-actions button,#studyPanel .study-ref{border-radius:11px}
+#studyPanel .study-chip{border:1px solid #dce7de;background:#f0f5f0;color:#315744}
+#studyPanel .study-empty{border:1px dashed #cbd8cd;background:#fafcf9;color:#718078;font-size:12px;line-height:1.8}
+#studyPanel .study-progress{margin:9px 0 13px;background:#e8eee8}
+#studyPanel .study-progress i{background:linear-gradient(90deg,#315744,#8aa78f)}
+.study-book-actions [data-study-jump="library"]{background:#f8faf7;color:#45604f;border-color:#d9e3db}
+@media(max-width:520px){
+ #studyPanel>.card{padding:13px;border-radius:17px}
+ #studyPanel>.card>.study-search{flex-direction:column}
+ #studyPanel>.card>.study-search button{width:100%}
+ #studyPanel .study-stat{padding:10px}
+ #studyPanel .study-map{padding:10px}
+}
 `;document.head.appendChild(st)}document.getElementById('studyContinue').onclick=()=>{const h=history()[0];if(h?.book)openBook(h.book,h.chapter);else if(typeof readerSelection!=='undefined'&&readerSelection.book)openBook(readerSelection.book,Number(readerSelection.chapter)||1);else showBooks()};document.getElementById('studyPick').onclick=showBooks;document.getElementById('studySynaxariumButton').onclick=()=>window.openRehlaSynaxarium?.();document.getElementById('studyAgpeyaButton').onclick=()=>window.openRehlaAgpeya?.();sec.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');panel(b.dataset.tab)});renderDaily();panel('books')}
 function renderDaily(){const el=document.getElementById('studyDaily');if(!el)return;const journeyId=localStorage.getItem('rh_journey_id')||'';const day=Math.max(1,Math.min(30,Number(localStorage.getItem('rh_journey_day')||1)));const mood=typeof moods!=='undefined'?moods.find(x=>x.id===journeyId):null;const journeyItem=journeyId&&typeof journeyDays!=='undefined'?journeyDays[day-1]:null;const d=journeyItem?.refs?.length?[journeyItem.refs[0],journeyItem.title]:dailyRefs[(new Date().getDate()-1)%dailyRefs.length];const label=journeyItem?'قراءة اليوم من رحلتك':'مقطع اليوم';const extra=journeyItem?'<p class="note">اليوم '+day+' من 30'+(mood?' · '+esc(mood.title):'')+'</p><div class="study-meta"><div><strong>سؤال اليوم</strong><br>'+esc(journeyItem.question)+'</div><div><strong>خطوة اليوم</strong><br>'+esc(journeyItem.step)+'</div></div><p class="note" style="margin-top:9px"><strong>صلاة</strong> · '+esc(journeyItem.prayer)+'</p>':'';const refsHtml=journeyItem?.refs?.length?'<div class="study-actions" style="margin-top:9px">'+journeyItem.refs.map((r,i)=>'<button class="secondary" data-daily-ref="'+esc(r)+'">'+(i?'القراءة الثانية':'ابدأ القراءة')+' · '+esc(r)+'</button>').join('')+'</div>':'<button class="secondary" id="dailyOpen">'+esc(d[0])+'</button>';el.innerHTML='<div class="study-chip">'+label+'</div><h3 style="margin:7px 0">'+esc(d[1])+'</h3><p>'+esc(d[0])+'</p>'+extra+refsHtml;document.querySelectorAll('[data-daily-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.dailyRef));const open=document.getElementById('dailyOpen');if(open)open.onclick=()=>openRef(d[0])}
 function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();if(t==='dictionary')showDict();if(t==='topics')showTopics();if(t==='maps')showMaps();if(t==='stats')showStats();if(t==='history')showHistory();if(t==='synaxarium')showSynaxarium();if(t==='agpeya')showAgpeya()}
@@ -452,7 +485,7 @@ function bookDetail(id){
  p.innerHTML=
  '<div class="study-book-workspace">'+
   '<header class="study-book-cover"><div class="study-book-cover-top"><span class="study-chip">'+esc(b.group)+'</span><span class="study-book-kind">'+esc(b.testament)+'</span></div><div class="study-book-title-row"><div><span class="study-section-kicker">بطاقة السفر</span><h2>'+esc(b.name)+'</h2><p>'+esc(m.theme)+'</p></div><div class="study-book-number">'+(m.chapters||chapters[id]||'')+'<small>إصحاح</small></div></div>'+
-  '<div class="study-book-actions"><button type="button" class="primary" id="startBook">ابدأ القراءة</button><button type="button" class="secondary" data-study-jump="overview">مقدمة السفر</button><button type="button" class="secondary" data-study-jump="verses">دراسة الآيات</button></div></header>'+
+  '<div class="study-book-actions"><button type="button" class="primary" id="startBook">ابدأ القراءة</button><button type="button" class="secondary" data-study-jump="overview">مقدمة السفر</button><button type="button" class="secondary" data-study-jump="verses">دراسة الآيات</button><button type="button" class="secondary" data-study-jump="library">رجوع إلى المكتبة</button></div></header>'+
   '<section class="study-book-facts"><div><small>الكاتب</small><strong>'+esc(m.author)+'</strong></div><div><small>الفترة</small><strong>'+esc(m.period)+'</strong></div><div><small>الغرض</small><strong>'+esc(m.purpose)+'</strong></div><div><small>التقسيم الإرشادي</small><strong>'+esc(n[1])+'</strong></div></section>'+
   '<div class="study-book-section-title" id="studyBookOverview"><span class="study-section-kicker">01 · تعرف على السفر</span><h3>مقدمة ودراسة عامة</h3><p>الفكرة الرئيسية والسياق والموضوعات وبنية السفر.</p></div>'+
   '<div id="canonicalStudyContent" class="canonical-study-content"><div class="study-empty">جاري تحميل دراسة رِحلة لهذا السفر...</div></div>'+
@@ -460,7 +493,7 @@ function bookDetail(id){
   '<div id="canonicalVerseStudy" class="canonical-verse-study"></div>'+
  '</div>';
  document.getElementById('startBook').onclick=()=>openBook(id,1);
- p.querySelectorAll('[data-study-jump]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.studyJump==='overview'?'studyBookOverview':'studyBookVerses')?.scrollIntoView({behavior:'smooth',block:'start'})));
+ p.querySelectorAll('[data-study-jump]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.studyJump==='overview'?document.getElementById('studyBookOverview'):button.dataset.studyJump==='verses'?document.getElementById('studyBookVerses'):document.querySelector('.study-library-head');target?.scrollIntoView({behavior:'smooth',block:'start'})}));
  renderCanonicalBookStudy(id,document.getElementById('canonicalStudyContent'));
  renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'));
 }
