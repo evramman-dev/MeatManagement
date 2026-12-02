@@ -6,6 +6,11 @@ import { DEUTERONOMY_STUDY } from "./deuteronomy.js";
 import { JOSHUA_STUDY } from "./joshua.js";
 import { MATTHEW_STUDY } from "./matthew.js";
 import { JOHN_STUDY } from "./john.js";
+import { JUDGES_STUDY } from "./judges.js";
+import { RUTH_STUDY } from "./ruth.js";
+import { FIRST_SAMUEL_STUDY } from "./1samuel.js";
+import { SECOND_SAMUEL_STUDY } from "./2samuel.js";
+import { FIRST_KINGS_STUDY } from "./1kings.js";
 
 export const REHLA_BOOK_STUDIES = Object.freeze({
   GEN: GENESIS_STUDY,
@@ -15,7 +20,12 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   DEU: DEUTERONOMY_STUDY,
   JOS: JOSHUA_STUDY,
   MAT: MATTHEW_STUDY,
-  JOH: JOHN_STUDY
+  JOH: JOHN_STUDY,
+  JDG: JUDGES_STUDY,
+  RUT: RUTH_STUDY,
+  "1SA": FIRST_SAMUEL_STUDY,
+  "2SA": SECOND_SAMUEL_STUDY,
+  "1KI": FIRST_KINGS_STUDY
 });
 
 export function getBookStudy(bookCode){
