@@ -425,6 +425,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
   align-self:stretch;
 }
 .study-book-actions button.primary{
+  margin-top:0;
   box-shadow:0 3px 8px rgba(23,60,44,.10);
 }
 .study-book-actions [data-study-jump="library"]{
