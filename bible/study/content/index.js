@@ -34,6 +34,9 @@ import { ZEPHANIAH_STUDY } from "./zephaniah.js";
 import { HAGGAI_STUDY } from "./haggai.js";
 import { ZECHARIAH_STUDY } from "./zechariah.js";
 import { MALACHI_STUDY } from "./malachi.js";
+import { MARK_STUDY } from "./mark.js";
+import { LUKE_STUDY } from "./luke.js";
+import { ACTS_STUDY } from "./acts.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -82,6 +85,9 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   HAG: HAGGAI_STUDY,
   ZEC: ZECHARIAH_STUDY,
   MAL: MALACHI_STUDY,
+  MRK: MARK_STUDY,
+  LUK: LUKE_STUDY,
+  ACT: ACTS_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
