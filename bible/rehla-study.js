@@ -17,7 +17,9 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    return;
   }
   if(!chapters.length){host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
-  let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0],activeVerse=1,activeTab='meaning';
+  let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0];
+  const savedReaderVerse=(typeof readerSelection!=='undefined'&&readerSelection.book===code&&Number(readerSelection.chapter)===activeChapter)?Number(readerSelection.verse)||1:1;
+  let activeVerse=savedReaderVerse,activeTab='meaning';
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
   const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
@@ -35,6 +37,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
    const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
+   const bookLabel=readerBookHeading((books.find(b=>b.id===code)?.name||data.title||''),code);
    const notes=(verse.interpretiveNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const translations=(verse.translationNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
    const sourceLinks=(data.sourceRecords||[]).map(s=>'<a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||s.sourceId||'المصدر')+'</a>').join(' · ');
