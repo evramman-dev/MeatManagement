@@ -103,7 +103,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
 
   host.innerHTML='<section class="study-verse-workspace"><div class="study-workspace-heading"><div><span class="study-section-kicker">دراسة تفصيلية</span><h3>من الآية إلى المعنى</h3><p>اختر الإصحاح، ثم الآية، وانتقل بين طبقات الدراسة.</p></div><label>الإصحاح<select class="study-select" data-verse-study-chapter>'+chapters.map(ch=>'<option value="'+ch+'">الإصحاح '+ch+'</option>').join('')+'</select></label></div><div data-verse-study-results></div></section>';
   const select=host.querySelector('[data-verse-study-chapter]');
-  select.addEventListener('change',()=>{activeChapter=Number(select.value);activeVerse=1;activeTab='meaning';draw()});
+  select.addEventListener('change',()=>{activeChapter=Number(select.value);activeVerse=1;activeTab='meaning';try{const saved=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}');localStorage.setItem('rehla.study.location.v1',JSON.stringify({...saved,book:id,chapter:activeChapter}))}catch{}draw()});
   draw();
  }).catch(error=>{console.error('Rehla verse study load failed',error);if(host.isConnected)host.innerHTML='<div class="study-empty">تعذر تحميل دراسة الآيات الآن.</div>';});
 }
@@ -640,8 +640,8 @@ function showBooks(){
  const saveSaved=value=>{try{localStorage.setItem(storageKey,JSON.stringify(value))}catch{}};
  const validBook=id=>books.find(book=>book.id===id)||books[0];
  const saved=readSaved();
- const initial=validBook((typeof readerSelection!=='undefined'&&readerSelection.book)||saved.book||'GEN');
- let selectedBook=initial,selectedChapter=Math.max(1,Number(saved.chapter)||1);
+ const initial=validBook(saved.book||(typeof readerSelection!=='undefined'&&readerSelection.book)||'GEN');
+ let selectedBook=initial,selectedChapter=Math.max(1,Number(saved.chapter||(typeof readerSelection!=='undefined'&&readerSelection.chapter))||1);
  if(selectedChapter>(chapters[selectedBook.id]||1))selectedChapter=1;
  p.innerHTML=
   '<section class="study-location-shell">'+
@@ -725,7 +725,7 @@ function bookDetail(id,chapterNumber=1){
  p.innerHTML=
  '<div class="study-book-workspace">'+
   '<header class="study-book-cover"><div class="study-book-cover-top"><span class="study-chip">'+esc(b.group)+'</span><span class="study-book-kind">'+esc(b.testament)+'</span></div><div class="study-book-title-row"><div><span class="study-section-kicker">بطاقة السفر</span><h2>'+esc(b.name)+'</h2><p>'+esc(m.theme)+'</p></div><div class="study-book-number">'+(m.chapters||chapters[id]||'')+'<small>إصحاح</small></div></div>'+
-  '<div class="study-book-actions"><button type="button" class="primary" id="startBook">ابدأ القراءة</button><button type="button" class="secondary" data-study-jump="overview">مقدمة السفر</button><button type="button" class="secondary" data-study-jump="verses">دراسة الآيات</button><button type="button" class="secondary" data-study-jump="library">رجوع إلى المكتبة</button></div></header>'+
+  '<div class="study-book-actions"><button type="button" class="primary" id="startBook">ابدأ القراءة</button><button type="button" class="secondary" data-study-jump="overview">مقدمة السفر</button><button type="button" class="secondary" data-study-jump="verses">دراسة الآيات</button><button type="button" class="secondary" data-study-jump="library">تغيير مكان الدراسة</button></div></header>'+
   '<section class="study-book-facts"><div><small>الكاتب</small><strong>'+esc(m.author)+'</strong></div><div><small>الفترة</small><strong>'+esc(m.period)+'</strong></div><div><small>الغرض</small><strong>'+esc(m.purpose)+'</strong></div><div><small>التقسيم الإرشادي</small><strong>'+esc(n[1])+'</strong></div></section>'+
   '<div class="study-book-section-title" id="studyBookOverview"><span class="study-section-kicker">01 · تعرف على السفر</span><h3>مقدمة ودراسة عامة</h3><p>الفكرة الرئيسية والسياق والموضوعات وبنية السفر.</p></div>'+
   '<div id="canonicalStudyContent" class="canonical-study-content"><div class="study-empty">جاري تحميل دراسة رِحلة لهذا السفر...</div></div>'+
