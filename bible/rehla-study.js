@@ -329,7 +329,13 @@ function studyWordClauseInfo(list,index,lang){
   }
   if(lang==="he"){
    const t=text(items[i]).replace(/[\\u0591-\\u05C7]/g,"");
-   return /^ו/.test(t)&&items.slice(0,i).some((_,j)=>isFiniteVerb(j))&&items.slice(i+1).some((_,j)=>isFiniteVerb(i+1+j));
+   const hasEarlierVerb=items.slice(0,i).some((_,j)=>isFiniteVerb(j));
+   if(!hasEarlierVerb)return false;
+   const m=morphAt(i);
+   const narrativeWawVerb=m.pos==="V"&&/^וַ/.test(t);
+   const wawConjunction=/^ו(?:ְ|ּ|ִ|ָ)/.test(t);
+   if(narrativeWawVerb)return true;
+   return wawConjunction&&items.slice(i+1).some((_,j)=>isFiniteVerb(i+1+j));
   }
   return false;
  };
