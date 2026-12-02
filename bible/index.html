@@ -246,7 +246,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v112 · إصلاح قارئ الفقرات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v113 · إصلاح دراسة الآيات والكلمات الأصلية</div>
   <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
   <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
 </header>
@@ -957,7 +957,7 @@ async function openReaderPicker(field){
  pathEl.querySelectorAll("[data-reader-picker-field]").forEach(b=>b.addEventListener("click",()=>openReaderPicker(b.dataset.readerPickerField)));
  optionsEl.innerHTML="<p class='note'>جاري تجهيز الاختيارات...</p>";
  try{
-  if(field==="verse"){try{await ensureReaderCorpus()}catch(error){console.warn("Reader verse options deferred until text open",error)}}
+  if(field==="chapter"||field==="verse"){try{await ensureReaderCorpus()}catch(error){console.warn("Reader chapter/verse options deferred until text open",error)}}
   const options=readerOptionsFor(field),current=currentReaderFieldValue(field);
   searchWrap.classList.toggle("hidden",options.length<=12);
   const translationGroupOpen={ar:true,he:false,grc:false,cop:false,en:false};
@@ -1715,6 +1715,26 @@ async function loadLexiconEntry(strongs){
  }
  return null;
 }
+window.rehlaGetCanonicalStudyWords=async function(bookCode,chapter,verse){
+ const code=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=Number(verse);
+ if(!code||!ch||!vn)return {hebrew:[],greek:[]};
+ const nt=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(code);
+ const requests=[];
+ if(!nt)requests.push(loadVerseWordStudy(["HE-WLC-2017",code,ch,vn].join("|")).then(words=>({language:"hebrew",words})).catch(error=>({language:"hebrew",words:[],error:String(error?.message||error)})));
+ const greekEdition=nt?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
+ requests.push(loadVerseWordStudy([greekEdition,code,ch,vn].join("|")).then(words=>({language:"greek",words})).catch(error=>({language:"greek",words:[],error:String(error?.message||error)})));
+ const results=await Promise.all(requests),output={hebrew:[],greek:[]};
+ for(const result of results){
+  const enriched=await Promise.all((result.words||[]).map(async word=>{
+   const id=normalizeStrongNumber(word.strongs||"");
+   const local= id.startsWith("H")?await loadLocalHebrewStrongEntry(id):id.startsWith("G")?await loadLocalGreekStrongEntry(id):null;
+   const arabic=await loadArabicLexiconGloss(id);
+   return {...word,arabicValues:arabic?.values||[],arabicMeaning:arabic?.meaning||"",arabicPronunciation:arabic?.pronunciation||"",definition:String(local?.definition||""),gloss:String(word.gloss||local?.gloss||""),lemma:String(word.lemma||local?.lemma||""),transliteration:String(word.transliteration||local?.transliteration||""),source:String(word.source||"")+(local?" · معجم STEPBible المحلي":"")};
+  }));
+  output[result.language]=enriched;
+ }
+ return output;
+};
 function arabicPronunciationFromTransliteration(value,strongs){
  let s=String(value||"").toLowerCase().normalize("NFC")
   .replace(/[.·•]/g,"").replace(/[ʼ’']/g,"").replace(/[\s-]+/g,"").trim();
@@ -2196,8 +2216,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=282").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=556"></script><script src="./rehla-liturgical.js?v=33"></script>
+<script src="./rehla-study.js?v=557"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
 </html>
