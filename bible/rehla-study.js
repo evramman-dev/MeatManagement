@@ -152,7 +152,8 @@ function studyWordSentenceContext(word,items,verseText,lang){
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
  if(word?.lang!=="grc"||book!=="GEN"||Number(chapter)!==8||Number(verse?.verse)!==1)return "";
  const greek=String(texts?.greek||"");
- if(!greek.includes("αὐτοῦ")||!/(μετ[’'᾽]?\s*αὐτοῦ|μετὰ\s+αὐτοῦ)/u.test(greek))return "";
+ const normalizedGreek=greek.normalize("NFC").replace(/[᾿᾽'’′]/gu,"'");
+ if(!normalizedGreek.includes("αὐτοῦ")||!/(μετ(?:ὰ|ά)?\s*'?\s*αὐτοῦ)/u.test(normalizedGreek))return "";
  if(word.token!=="αὐτοῦ")return "";
  return "تأتي الكلمة هنا في العبارة اليونانية «μετ’ αὐτοῦ»؛ وحرف الجر μετά مع حالة المضاف إليه يفيد المصاحبة. لذلك فالمعنى في هذا الموضع «معه»، والضمير يعود على نوح المذكور في الآية. العبارة تصف الحيوانات والطيور التي كانت مع نوح في الفلك، ولا تعني هنا «منه» أو «خاصته».";
 }
