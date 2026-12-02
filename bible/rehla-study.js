@@ -419,9 +419,10 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
   justify-content:center;
   text-align:center;
   line-height:1.25;
-  font-size:11px;
+  font-size:13px;
   font-weight:800;
   white-space:normal;
+  align-self:stretch;
 }
 .study-book-actions button.primary{
   box-shadow:0 3px 8px rgba(23,60,44,.10);
@@ -516,7 +517,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
     min-height:40px;
     height:40px;
     padding:8px 7px;
-    font-size:10px;
+    font-size:12px;
   }
 }
 @media(min-width:621px){
