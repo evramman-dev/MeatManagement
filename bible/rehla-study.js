@@ -115,6 +115,35 @@ function studyWordArabicLexicalExplanation(word){
  }
  return "";
 }
+function studyWordArabicSyntacticRole(word,syntaxContext){
+ const raw=String(word?.morphology||word?.parsing||"").toUpperCase();
+ const lang=word?.lang;
+ if(!raw)return "";
+ if(lang==="grc"){
+  const pos=raw.split("-")[0]||"";
+  const caseCode=pos==="V"?"":(raw.split("-")[1]||"").replace(/^\d/,"")[0]||"";
+  if(pos==="V")return "هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
+  if(caseCode==="N")return "حالة الرفع تجعل المفردة مرشحة لأن تكون فاعلًا أو خبرًا أو عنصرًا مرفوعًا آخر. لا نثبت وظيفة «فاعل» من الحالة وحدها.";
+  if(caseCode==="A")return "حالة النصب تجعل المفردة مرشحة لأن تكون مفعولًا به أو عنصرًا منصوبًا آخر. لا نثبت وظيفة «مفعول به» من الحالة وحدها.";
+  if(caseCode==="G")return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
+  if(caseCode==="D")return "حالة المجرور غير المباشر تشير إلى علاقة يحددها الفعل أو الحرف أو التركيب، ولا نختزلها في معنى عربي واحد.";
+  if(caseCode==="V")return "هذه صيغة نداء، ووظيفتها مناداة المخاطب داخل الجملة.";
+  if(pos==="R")return "هذه حرف جر، ووظيفته إنشاء علاقة مع الاسم أو الضمير الذي يرتبط به.";
+  if(pos==="P")return "هذه ضمير. وظيفته الإشارة إلى شخص أو شيء آخر في السياق، ومرجعه يحتاج إلى قراءة الجملة.";
+ }
+ if(lang==="he"){
+  const code=raw.replace(/^H/,"");
+  const pos=code[0]||"";
+  if(pos==="V")return "هذه مفردة فعلية. تحديد الفاعل والمفعول والعلاقات التابعة لها يحتاج إلى قراءة بقية الجملة مع علامات الصرف.";
+  if(pos==="N"||pos==="A"){
+   if(code[4]==="c")return "هذه مفردة اسمية في حالة الإضافة، فهي مرتبطة بما يليها في تركيب إضافي. لا نحدد معنى الإضافة من الحالة وحدها.";
+   return "هذه مفردة اسمية أو وصفية. قد تكون فاعلًا أو مفعولًا أو خبرًا بحسب موقعها، ولا يثبت ذلك رمز الصرف وحده.";
+  }
+  if(pos==="P")return "هذه ضمير، ومرجعه ووظيفته داخل الجملة يحتاجان إلى مراجعة الكلمات المرتبطة به.";
+  if(pos==="R")return "هذه أداة جر أو علاقة، وتُقرأ مع الاسم أو الضمير الذي تتصل به.";
+ }
+ return "";
+}
 function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
  const token=String(word?.token||"").trim();
  const lemma=String(word?.lemma||"").trim();
@@ -130,6 +159,8 @@ function studyWordArabicDetailedExplanation(word,syntaxContext,verifiedContext){
   parts.push("الصيغة «"+token+"» هي الصورة التي نقرأها في النص اليوناني هنا.");
   if(lemma)parts.push("ترجع هذه الصيغة إلى المدخل المعجمي «"+lemma+"». هذا يحدد أصل المفردة، لكنه لا يفرض ترجمة عربية واحدة في كل موضع.");
   if(morphologyArabic)parts.push(morphologyArabic);
+ const syntacticRole=studyWordArabicSyntacticRole(word,syntaxContext);
+ if(syntacticRole)parts.push(syntacticRole);
   if(syntaxContext?.previous||syntaxContext?.next){
    const near=[];
    if(syntaxContext.previous)near.push("قبلها «"+syntaxContext.previous+"»");
