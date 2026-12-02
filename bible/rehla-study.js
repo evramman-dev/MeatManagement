@@ -587,6 +587,48 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
  .study-word-chips{max-height:108px}
  .study-word-detail{padding:9px}
 }
+
+/* Cascading Bible location picker and balanced mobile gutters */
+#study{box-sizing:border-box;width:100%;max-width:100%;padding-inline:14px!important}
+#studyPanel{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.study-location-shell{margin:8px 0 14px;padding:16px;border:1px solid #dce7dd;border-radius:20px;background:radial-gradient(circle at 95% 0%,rgba(205,224,207,.55),transparent 38%),linear-gradient(145deg,#fff 0%,#f6f9f5 100%);box-shadow:0 8px 22px rgba(31,62,43,.055);min-width:0}
+.study-location-eyebrow{margin-bottom:10px;color:#8b754c;font-size:10px;font-weight:800;letter-spacing:.04em}
+.study-location-current{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.study-location-copy{display:grid;gap:4px;min-width:0}
+.study-location-copy>span{color:#7a887d;font-size:10px}
+.study-location-copy strong{color:#203e30;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.study-location-copy small{color:#7d8a80;font-size:10px;line-height:1.6}
+.study-location-change{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:10px 12px;border:1px solid #d4e1d5;border-radius:13px;background:#edf4ed;color:#244b36;font-size:11px;font-weight:800}
+.study-location-change b{font-size:16px}
+.study-location-tip{display:flex;align-items:center;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #e7eee7;color:#758378;font-size:10px;line-height:1.7}
+.study-location-tip-mark{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:#e9f1e8;color:#8b754c}
+.study-location-dialog{width:min(440px,calc(100% - 28px));max-width:calc(100% - 28px);max-height:min(88dvh,720px);padding:0;border:1px solid #d9e4da;border-radius:22px;background:#f9fbf8;color:#294637;box-shadow:0 24px 80px rgba(15,35,23,.25);overflow:auto}
+.study-location-dialog::backdrop{background:rgba(15,30,21,.48);backdrop-filter:blur(3px)}
+.study-location-dialog-card{padding:17px}
+.study-location-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.study-location-dialog-head h3{margin:3px 0 4px;color:#203e30;font-size:19px}
+.study-location-dialog-head p{margin:0;color:#7b887e;font-size:11px;line-height:1.7}
+.study-location-close{width:34px;height:34px;flex:0 0 34px;border:1px solid #e1e8e1;border-radius:11px;background:#fff;color:#52675a;font-size:23px;line-height:1}
+.study-location-fields{display:grid;gap:11px}
+.study-location-fields label{display:grid;gap:6px;min-width:0}
+.study-location-fields label>span{color:#536b5a;font-size:11px;font-weight:800}
+.study-location-fields select{width:100%;min-width:0;min-height:45px;padding:9px 12px;border:1px solid #d8e3d9;border-radius:12px;background:#fff;color:#244634;font:inherit;font-size:13px}
+.study-location-preview{display:grid;gap:4px;margin-top:14px;padding:12px;border:1px solid #dce8dc;border-radius:13px;background:#eef5ed}
+.study-location-preview span{color:#758579;font-size:10px}
+.study-location-preview strong{color:#244b36;font-size:14px}
+.study-location-preview small{color:#7d8a80;font-size:10px}
+.study-location-dialog-actions{display:flex;gap:8px;margin-top:15px}
+.study-location-dialog-actions button{flex:1;min-height:43px;border-radius:12px}
+.study-library-detail{min-width:0;max-width:100%;margin-top:8px}
+@media(max-width:520px){
+ #study{padding-inline:11px!important}
+ #studyPanel{padding-inline:0!important}
+ .study-location-shell{margin:6px 0 12px;padding:13px;border-radius:17px}
+ .study-location-copy strong{font-size:15px}
+ .study-location-change{padding:9px 10px}
+ .study-location-dialog{width:calc(100% - 22px);max-width:calc(100% - 22px);border-radius:19px}
+ .study-location-dialog-card{padding:14px}
+}
 `;document.head.appendChild(st)}document.getElementById('studyContinue').onclick=()=>{const h=history()[0];if(h?.book)openBook(h.book,h.chapter);else if(typeof readerSelection!=='undefined'&&readerSelection.book)openBook(readerSelection.book,Number(readerSelection.chapter)||1);else showBooks()};document.getElementById('studyPick').onclick=showBooks;document.getElementById('studySynaxariumButton').onclick=()=>window.openRehlaSynaxarium?.();document.getElementById('studyAgpeyaButton').onclick=()=>window.openRehlaAgpeya?.();sec.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');panel(b.dataset.tab)});renderDaily();panel('books')}
 function renderDaily(){const el=document.getElementById('studyDaily');if(!el)return;const journeyId=localStorage.getItem('rh_journey_id')||'';const day=Math.max(1,Math.min(30,Number(localStorage.getItem('rh_journey_day')||1)));const mood=typeof moods!=='undefined'?moods.find(x=>x.id===journeyId):null;const journeyItem=journeyId&&typeof journeyDays!=='undefined'?journeyDays[day-1]:null;const d=journeyItem?.refs?.length?[journeyItem.refs[0],journeyItem.title]:dailyRefs[(new Date().getDate()-1)%dailyRefs.length];const label=journeyItem?'قراءة اليوم من رحلتك':'مقطع اليوم';const extra=journeyItem?'<p class="note">اليوم '+day+' من 30'+(mood?' · '+esc(mood.title):'')+'</p><div class="study-meta"><div><strong>سؤال اليوم</strong><br>'+esc(journeyItem.question)+'</div><div><strong>خطوة اليوم</strong><br>'+esc(journeyItem.step)+'</div></div><p class="note" style="margin-top:9px"><strong>صلاة</strong> · '+esc(journeyItem.prayer)+'</p>':'';const refsHtml=journeyItem?.refs?.length?'<div class="study-actions" style="margin-top:9px">'+journeyItem.refs.map((r,i)=>'<button class="secondary" data-daily-ref="'+esc(r)+'">'+(i?'القراءة الثانية':'ابدأ القراءة')+' · '+esc(r)+'</button>').join('')+'</div>':'<button class="secondary" id="dailyOpen">'+esc(d[0])+'</button>';el.innerHTML='<div class="study-chip">'+label+'</div><h3 style="margin:7px 0">'+esc(d[1])+'</h3><p>'+esc(d[0])+'</p>'+extra+refsHtml;document.querySelectorAll('[data-daily-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.dailyRef));const open=document.getElementById('dailyOpen');if(open)open.onclick=()=>openRef(d[0])}
 function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();if(t==='dictionary')showDict();if(t==='topics')showTopics();if(t==='maps')showMaps();if(t==='stats')showStats();if(t==='history')showHistory();if(t==='synaxarium')showSynaxarium();if(t==='agpeya')showAgpeya()}
