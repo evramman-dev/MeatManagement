@@ -49,6 +49,11 @@ import { SECOND_THESSALONIANS_STUDY } from "./2thessalonians.js";
 import { FIRST_TIMOTHY_STUDY } from "./1timothy.js";
 import { SECOND_TIMOTHY_STUDY } from "./2timothy.js";
 import { TITUS_STUDY } from "./titus.js";
+import { PHILEMON_STUDY } from "./philemon.js";
+import { HEBREWS_STUDY } from "./hebrews.js";
+import { JAMES_STUDY } from "./james.js";
+import { FIRST_PETER_STUDY } from "./1peter.js";
+import { SECOND_PETER_STUDY } from "./2peter.js";
 import { SECOND_KINGS_STUDY } from "./2kings.js";
 import { FIRST_CHRONICLES_STUDY } from "./1chronicles.js";
 import { SECOND_CHRONICLES_STUDY } from "./2chronicles.js";
@@ -112,6 +117,11 @@ export const REHLA_BOOK_STUDIES = Object.freeze({
   "1TI": FIRST_TIMOTHY_STUDY,
   "2TI": SECOND_TIMOTHY_STUDY,
   TIT: TITUS_STUDY,
+  PHM: PHILEMON_STUDY,
+  HEB: HEBREWS_STUDY,
+  JAS: JAMES_STUDY,
+  "1PE": FIRST_PETER_STUDY,
+  "2PE": SECOND_PETER_STUDY,
   "2KI": SECOND_KINGS_STUDY,
   "1CH": FIRST_CHRONICLES_STUDY,
   "2CH": SECOND_CHRONICLES_STUDY,
