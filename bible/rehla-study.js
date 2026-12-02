@@ -311,7 +311,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 
 /* Rehla study center redesign */
 #study{max-width:100%;overflow:hidden}
-#studyPanel>.card{border:0;background:transparent;box-shadow:none;padding:0}
+
 .study-book-workspace{display:grid;gap:14px;min-width:0}
 .study-book-cover{position:relative;overflow:hidden;padding:20px;border:1px solid #d9cbb0;border-radius:24px;background:linear-gradient(145deg,#f8f4e9 0%,#eaf1eb 72%,#e2ece4 100%);box-shadow:0 10px 28px rgba(29,58,43,.08)}
 .study-book-cover:after{content:"";position:absolute;left:-34px;bottom:-74px;width:190px;height:190px;border:1px solid rgba(112,132,100,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(112,132,100,.04),0 0 0 38px rgba(112,132,100,.035);pointer-events:none}
