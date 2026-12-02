@@ -287,9 +287,28 @@ function studyWordClauseInfo(list,index,lang){
  const items=Array.isArray(list)?list:[];
  const text=value=>String(value?.text||value?.surface||"").trim();
  const punctuation=lang==="grc"?/[.;·:?!·]/:lang==="he"?/[׃:;,.?!]/:/[.;:?!]/;
+ const morphAt=i=>studyWordMorphInfo({...items[i],lang});
+ const isFiniteVerb=i=>morphAt(i).pos==="V"&&!!morphAt(i).personCode;
+ const isClauseConjunction=i=>{
+  const m=morphAt(i);
+  if(lang==="grc"&&m.pos==="C"){
+   const left=items.slice(0,i).some((_,j)=>isFiniteVerb(j));
+   const right=items.slice(i+1).some((_,j)=>isFiniteVerb(i+1+j));
+   return left&&right;
+  }
+  if(lang==="he"){
+   const t=text(items[i]).replace(/[\\u0591-\\u05C7]/g,"");
+   return /^ו/.test(t)&&items.slice(0,i).some((_,j)=>isFiniteVerb(j))&&items.slice(i+1).some((_,j)=>isFiniteVerb(i+1+j));
+  }
+  return false;
+ };
  let start=0,end=items.length-1;
- for(let i=index-1;i>=0;i--){if(punctuation.test(text(items[i]))) {start=i+1;break;}}
- for(let i=index;i<items.length;i++){if(punctuation.test(text(items[i]))){end=i;break;}}
+ for(let i=index-1;i>=0;i--){
+  if(punctuation.test(text(items[i]))||isClauseConjunction(i)){start=i+1;break;}
+ }
+ for(let i=index;i<items.length;i++){
+  if(punctuation.test(text(items[i]))||isClauseConjunction(i)){end=i;break;}
+ }
  return {start,end,items:items.slice(start,end+1),index:index-start};
 }
 function studyWordClauseNearest(clause,index,predicate,limit=8,options={}){
