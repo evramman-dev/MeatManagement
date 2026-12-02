@@ -547,7 +547,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-book-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .study-book-facts>div{min-width:0;padding:12px;border:1px solid #dfe6df;border-radius:15px;background:#fff}
 .study-book-facts small{display:block;color:#78847c;font-size:10px;margin-bottom:5px}
-.study-book-facts strong{display:block;color:#294b3b;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.study-book-facts strong{display:block;color:#294b3b;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.study-guidance-list{display:grid;gap:4px}.study-guidance-list span{display:block;line-height:1.7}
 .study-book-section-title{padding:8px 2px 0;scroll-margin-top:90px}
 .study-book-section-title h3{margin:4px 0;color:#203d31;font-size:19px}
 .study-book-section-title p{margin:0;color:#718078;font-size:12px;line-height:1.8}
@@ -783,7 +783,7 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-location-preview strong{color:#244b36;font-size:14px}
 .study-location-preview small{color:#7d8a80;font-size:10px}
 .study-location-dialog-actions{display:flex;gap:8px;margin-top:15px}
-.study-location-dialog-actions button{flex:1;min-height:43px;border-radius:12px}
+.study-location-dialog-actions button{flex:1;min-height:43px;height:43px;margin-top:0;border-radius:12px}
 .study-library-detail{min-width:0;max-width:100%;margin-top:8px}
 @media(max-width:520px){
  #study{padding-inline:11px!important}
@@ -925,11 +925,12 @@ function bookDetail(id,chapterNumber=1){
  if(!b)return;
  p.dataset.bookId=id;
  const m=meta(b),n=travelNotes[id]||[m.theme,'وحدات السفر بحسب ترتيب الإصحاحات','اقرأ السفر على مراحل، وارجع إلى بطاقة السفر أثناء القراءة.'];
+ const guidanceParts=String(n[1]||'').split('؛').map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/[0-9]/g,d=>String.fromCharCode(d.charCodeAt(0)+1584)));
  p.innerHTML=
  '<div class="study-book-workspace">'+
   '<header class="study-book-cover"><div class="study-book-cover-top"><span class="study-chip">'+esc(b.group)+'</span><span class="study-book-kind">'+esc(b.testament)+'</span></div><div class="study-book-title-row"><div><span class="study-section-kicker">بطاقة السفر</span><h2>'+esc(b.name)+'</h2><p>'+esc(m.theme)+'</p></div><div class="study-book-number">'+(m.chapters||chapters[id]||'')+'<small>إصحاح</small></div></div>'+
   '<div class="study-book-actions"><button type="button" class="primary" id="startBook">ابدأ القراءة</button><button type="button" class="secondary" data-study-jump="overview">مقدمة السفر</button><button type="button" class="secondary" data-study-jump="verses">دراسة الآيات</button><button type="button" class="secondary" data-study-jump="library">تغيير مكان الدراسة</button></div></header>'+
-  '<section class="study-book-facts"><div><small>الكاتب</small><strong>'+esc(m.author)+'</strong></div><div><small>الفترة</small><strong>'+esc(m.period)+'</strong></div><div><small>الغرض</small><strong>'+esc(m.purpose)+'</strong></div><div><small>التقسيم الإرشادي</small><strong>'+esc(n[1])+'</strong></div></section>'+
+  '<section class="study-book-facts"><div><small>الكاتب</small><strong>'+esc(m.author)+'</strong></div><div><small>الفترة</small><strong>'+esc(m.period)+'</strong></div><div><small>الغرض</small><strong>'+esc(m.purpose)+'</strong></div><div><small>التقسيم الإرشادي</small><strong class="study-guidance-list">'+guidanceParts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</strong></div></section>'+
   '<nav class="study-book-main-nav" aria-label="شاشات دراسة السفر"><button type="button" class="active" data-book-main="overview"><span class="study-main-icon">01</span><strong>مقدمة السفر</strong><small>الخلاصة والسياق والتقسيم</small></button><button type="button" data-book-main="verses"><span class="study-main-icon">02</span><strong>دراسة الآيات</strong><small>المعنى واللغة والشواهد والتطبيق</small></button></nav>'+
   '<section class="study-book-main-screen" data-book-main-screen="overview"><div class="study-book-section-title" id="studyBookOverview"><span class="study-section-kicker">01 · تعرف على السفر</span><h3>مقدمة ودراسة عامة</h3><p>اختر جانبًا واحدًا من دراسة السفر للتركيز عليه.</p></div><div id="canonicalStudyContent"><div class="study-empty">جاري تحميل دراسة رِحلة لهذا السفر...</div></div></section>'+
   '<section class="study-book-main-screen" data-book-main-screen="verses" hidden><div class="study-book-section-title" id="studyBookVerses"><span class="study-section-kicker">02 · ادخل إلى النص</span><h3>دراسة الآيات</h3><p>اختر الإصحاح والآية، ثم انتقل بين طبقات الدراسة.</p></div><div id="canonicalVerseStudy" class="canonical-verse-study"></div></section>'+
