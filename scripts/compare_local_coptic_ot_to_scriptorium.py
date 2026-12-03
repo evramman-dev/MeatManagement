@@ -78,7 +78,7 @@ def local_rows():
                 row_book = str(row.get("book_id") or "").upper()
                 if row_book != book:
                     raise ValueError(f"Unexpected book_id {row_book} in active file {path}:{line_no}; expected {book}")
-                chapter = str(row.get("chapter"))
+                chapter = str(int(row.get("chapter")))
                 verse = str(row.get("verse"))
                 key = (chapter, verse)
                 if key in rows[book]:
@@ -97,7 +97,7 @@ def main():
         match = re.match(r"\d+_([^_]+)_([0-9]+)\.xml$", path.name)
         if not match:
             continue
-        source_book, chapter = match.group(1), match.group(2)
+        source_book, chapter = match.group(1), str(int(match.group(2)))
         book = SOURCE_TO_LOCAL.get(source_book)
         if not book:
             continue
