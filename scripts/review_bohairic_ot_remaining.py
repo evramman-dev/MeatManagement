@@ -121,6 +121,25 @@ def main():
     assert len(books) == 14
     assert sum(x["source_verse_records"] for x in books) == 13243
     assert all(x["empty_text_records"] == 0 and not x["missing_internal_chapters"] for x in books)
+    psalm_zero_records = [r for r in verses if r.get("source_book_id") == "pss" and str(r.get("source_verse_label")) == "0"]
+    psalm_placeholder_chapters = sorted({int(r["source_chapter_label"]) for r in psalm_zero_records if str(r.get("display_candidate_text") or "").strip() in {"[...]","..."}})
+    psalm_assessment = {
+        "source_book_id": "pss",
+        "chapter_count": len({int(r["source_chapter_label"]) for r in verses if r.get("source_book_id") == "pss"}),
+        "verse_zero_record_count": len(psalm_zero_records),
+        "non_placeholder_superscription_count": len(psalm_zero_records) - len(psalm_placeholder_chapters),
+        "placeholder_chapters": psalm_placeholder_chapters,
+        "classification": "separate_superscription_record_not_a_numbered_verse",
+        "mapping_status": "chapter_specific_many_to_many_review_required",
+        "examples": [
+            {"source": "2:0", "reference": "Greek LXX 2:1", "note": "The Coptic heading is not present in the opening Greek verse; source 2:1 begins the content corresponding to Greek 2:1."},
+            {"source": "3:0-1", "reference": "Greek LXX 3:1-2", "note": "The Coptic superscription is a separate source record; the following Coptic verse begins the content after the Greek superscription."},
+            {"source": "50:0-1", "reference": "Greek LXX 50:1-3", "note": "The Coptic source combines the heading material in record 50:0; Greek LXX presents it across 50:1-2, and the penitential text begins at Greek 50:3."},
+            {"source": "118:0-1", "reference": "Greek LXX 118:1-2", "note": "The Coptic Alleluia heading is separate at 118:0, while Greek 118:1 combines Alleluia with the opening line."},
+            {"source": "151:0-1", "reference": "Greek LXX 151:1", "note": "The source separates its heading and opening text, while Greek 151:1 combines a heading with the start of the psalm; exact textual relationship needs its own review."}
+        ],
+        "note": "Greek LXX superscriptions are variably embedded in verse 1, span more than one Greek verse, or differ from the Coptic heading. Never apply a global verse offset or convert source label 0 into verse 1."
+    }
     result = {
         "source_repository": audit["source_repository"], "source_commit": audit["source_commit"],
         "edition": "Coptic SCRIPTORIUM Bohairic OT v6.0.0", "source_version_date": "2024-10-31",
@@ -129,7 +148,7 @@ def main():
         "source_verse_records": sum(x["source_verse_records"] for x in books),
         "xml_recovery_document_count": sum(x["xml_recovery_document_count"] for x in books),
         "xml_recovery_error_count": sum(x["xml_recovery_error_count"] for x in books),
-        "books": books,
+        "books": books,\n        "psalm_superscription_assessment": psalm_assessment,
         "reference_edition": "GRC-LXX-BRENTON-1851",
         "reference_label_system": "Greek LXX source verse labels (eBible GRCBRE), not the English Brenton alignment numbering.",
         "alignment_note": "The SCRIPTORIUM TEI records also carry english_alignment_candidate from Brenton 1851. These English candidates can have different numbering from the Greek LXX corpus and are not guaranteed to align one-to-one with the Coptic text in the same source record. Numeric differences are screening signals only.",
@@ -184,8 +203,12 @@ def main():
         "- التكوين 31: السجل القبطي 31:51 يطابق مضمون 31:52؛ أما Brenton 31:50a / اليوناني 31:51 فلم نعثر على نصه في سجلات TEI المفحوصة. لا نعمم ذلك على كل الشواهد البحيرية.",
         "- التكوين 35: العبارة العبرية 35:21 موجودة في سجل المصدر 35:16 كجزء من LXX 35:16. السجلان 35:16 و35:17 يقسمان محتوى LXX 35:16، والسجلان 35:22 و35:23 يقسمان LXX 35:22 إلى جزأين.",
         "- الخريطة بحثية ولا تغيّر النص أو أرقامه الأصلية، ولا يستخدمها القارئ قبل مراجعة مستقلة.", "",
+        "## مراجعة عناوين المزامير", "",
+        f"- سجلات الرقم 0: {psalm_assessment['verse_zero_record_count']}، منها {psalm_assessment['non_placeholder_superscription_count']} عنوانًا قبطيًا فعليًا، والموضع البديل الفارغ في المزمور {', '.join(map(str, psalm_assessment['placeholder_chapters']))}.",
+        "- العنوان القبطي قد يكون منفصلًا عن متن المزمور، بينما يدمج النص اليوناني العنوان في العدد الأول أو يوزعه على أكثر من عدد. الأمثلة تشمل المزامير 2 و3 و50 و118 و151.",
+        "- لا يوجد إزاحة رقمية واحدة تصلح لكل المزامير. يجب مطابقة العنوان والمتن لكل مزمور بصورة مستقلة، مع إبقاء الرقم 0 سجل عنوان لا آية.", "",
         "## ملاحظات خاصة", "",
-        "- المزامير: يظهر العدد 0 بوصفه عنوانًا/تصديرًا. لا نحوله آليًا إلى الآية 1، ويلزم إعداد خريطة مستقلة لترقيم المزامير والعناوين.",
+        "- المزامير: 151 سجلًا عند الرقم 0؛ 150 منها عناوين قبطية فعلية، والمزمور 1 وحده يحمل علامة بديلة فارغة. تفاصيل اختلاف موضع العنوان بين المصدر القبطي وLXX محفوظة في `psalm_superscription_assessment`؛ لا نحول الرقم 0 إلى الآية 1 ولا نطبق إزاحة موحدة.",
         "- دانيال: المصدر يحتوي 19 إصحاحًا مقابل 12 في النص اليوناني المرجعي، وفهرس القانون القبطي في المشروع يذكر 14. يجب فصل الإصحاحات القانونية عن الإضافات قبل العرض.",
         "- يوئيل: المصدر يقسم السفر إلى 3 إصحاحات مقابل 4 في النص اليوناني المرجعي. يلزم جدول تحويل معتمد.",
         "- الخروج: المقياس الآلي رصد 7 فجوات رقمية خام؛ ستة أرقام في الإصحاح 40 غائبة أيضًا من ترقيم LXX، فلا تمثل نصوصًا مفقودة. أما LXX 25:5a فلم نعثر على وحدة مقابلة مستقلة في بيانات TEI المثبتة، وتظل فجوة نصية غير محسومة.",
