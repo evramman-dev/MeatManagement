@@ -1547,3 +1547,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Browser QA run 47170791375 reached 15/16. The remaining failure was another stale test block expecting the retired Deir Anba Bishoi Coptic edition and legacy font conversion. Removed those assertions and aligned the parallel-reader label with the unified Coptic edition.
+
+
+2026-12-03 — Browser QA run 47171192146 reached 15/16. The remaining failure was a stale expected parallel-reader label. The UI correctly renders the unified edition as “الكتاب المقدس القبطي الموحد · البحيري”, so the test was aligned with the current unified label.
