@@ -24,7 +24,9 @@ SOURCE_TO_LOCAL = {
 
 def clean_text(value):
     value = html.unescape(str(value or ""))
-    value = re.sub(r"</?m>", "", value)
+    # Inline TEI <m> markers in local JSONL wrap lexemes/foreign-language
+    # annotations; compare their text content, not the markup delimiters.
+    value = re.sub(r"</?m\b[^>]*>", "", value)
     value = re.sub(r"\s+", " ", value).strip()
     return unicodedata.normalize("NFC", value)
 
