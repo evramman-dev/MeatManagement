@@ -33,7 +33,7 @@ def audit_file(name):
     rows=[]
     for label,body in paragraphs:
         text=parse_words(body)
-        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"text_length":len(text),"word_count":len(re.findall(r"<w\b",body))})
+        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"text_length":len(text),"word_count":len(re.findall(r"<w\b",body)),"text_sample":text[:240]})
     labels=[r["verse"] for r in rows]
     duplicates=sorted({x for x in labels if labels.count(x)>1})
     numeric=[]
@@ -57,7 +57,7 @@ def main():
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     lines=["# رِحلة | التدقيق الكامل لآيات Coptic SCRIPTORIUM v6.3.0","","التاريخ: 2026-12-03",f"Commit: {PIN}","",f"ملفات الفصول المفحوصة: {len(files)}",f"كتل الآيات: {total}",f"ملفات بها أخطاء XML: {len(malformed)}",f"ملفات بها تكرار labels: {len(duplicates)}",f"ملفات بها نصوص فارغة: {len(empty)}",f"ملفات بها كتل بلا Unicode قبطي: {len(no_coptic)}",""]
     lines += ["## الملفات التي تحتاج مراجعة XML",""] + [f"- {r['file']} — {r['xml_parse_error']}" for r in malformed]
-    lines += ["","## ملفات بها كتل بلا نص قبطي",""] + [f"- {r['file']} — {len(r['no_coptic_blocks'])} كتل" for r in no_coptic]
+    lines += ["","## ملفات بها كتل بلا نص قبطي",""] + [f"- {r['file']} — " + "؛ ".join(f"{b['verse']}: {b['text_sample']}" for b in r['no_coptic_blocks']) for r in no_coptic]
     lines += ["","## القرار","","تم فحص جميع ملفات الفصول المتاحة في النسخة المثبتة. هذا لا يثبت اكتمال النص على مستوى الآيات ولا يبرر استبدال النص الحالي. يجب مراجعة المشكلات المسجلة وربط المصدر بكتالوج رِحلة قبل الاستيراد."]
     MD.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(json.dumps({k:result[k] for k in ["chapter_file_count","verse_block_count","files_with_xml_parse_errors","files_with_duplicate_verse_labels","files_with_empty_text","files_with_no_coptic_verse_blocks"]},ensure_ascii=False))

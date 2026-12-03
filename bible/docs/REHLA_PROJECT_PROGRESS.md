@@ -1950,3 +1950,12 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Full audit run 7 completed successfully: 637 chapter files and 14,994 verse blocks scanned. It found 19 XML parse errors, zero duplicate labels, zero empty text blocks, and 28 verse blocks without Coptic Unicode. The 19 malformed files contain recoverable verse blocks with Coptic text, but their XML structure still needs review. The 28 non-Coptic blocks are concentrated in Jeremiah, with a few in Job, Psalms, Ezekiel, and Haggai. Added a follow-up diagnostic pass to record their actual text samples rather than assuming they are missing Coptic text. No source text was imported.
+
+
+## 2026-12-03 — إصلاح تدقيق عينات الآيات غير القبطية
+
+- كشف فحص الشيفرة أن مرحلة تجميع صفوف الآيات لا تحفظ `text_sample` رغم أن التقرير التفصيلي يحاول قراءتها. كان ذلك سيؤدي إلى توقف التدقيق بخطأ KeyError.
+- تم إصلاح استخراج العينة النصية لكل كتلة، بحد أقصى 240 حرفًا.
+- تم إصلاح توليد التقرير Markdown ليعرض رقم الآية والعينة النصية بدل الاكتفاء بعدد الكتل.
+- لم يتم تعديل أو استيراد أي نص كتابي. نتيجة الفحص السابقة (637 ملفًا و14,994 كتلة) تظل مرجعًا للتشغيل السابق فقط حتى يكتمل التشغيل الجديد.
+- التغيير في فرع `fix/coptic-full-audit-text-samples` بانتظار فحوص PR ثم الدمج.
