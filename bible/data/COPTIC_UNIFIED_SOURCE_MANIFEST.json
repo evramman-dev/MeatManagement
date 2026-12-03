@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "NT_AND_PSALMS_CANDIDATES_IDENTIFIED_FULL_UNICODE_AUDIT_PENDING",
+  "status": "PSALMS_BOHAIRIC_METADATA_CORROBORATED_FULL_UNICODE_AUDIT_PENDING",
   "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
@@ -60,9 +60,9 @@
       "chapter_files": 151,
       "coverage": "Psalms 1–151 including Psalm 151",
       "word_count": 25554,
-      "language_metadata": "meta.json: Bohairic Coptic for 151/151 chapter entries; TEI headers in sampled Psalm 1 and 151 say Sahidic Coptic",
-      "license": "CC BY-SA 4.0 (meta.json and Fontes); sampled TEI headers say CC BY 4.0",
-      "import_decision": "candidate_pending_metadata_and_full_diacritic_audit",
+      "language_metadata": "Coptic SCRIPTORIUM ANNIS pages for Psalm 1 and Psalm 151 both identify corpus bohairic.ot and Bohairic Coptic; Fontes independently identifies the full 151-chapter text as Bohairic. The /sahidica/ path is a visualization route, not dialect evidence. Raw TEI header review and full 151-file audit remain pending.",
+      "license": "CC BY-SA 4.0 corroborated by Coptic SCRIPTORIUM ANNIS pages for Psalms 1 and 151 and Fontes",
+      "import_decision": "bohairic_metadata_corroborated_full_unicode_audit_pending",
       "sampled_diacritics": {
         "Psalm 1": {
           "U+0300": 52
@@ -71,7 +71,7 @@
           "U+0300": 21
         }
       },
-      "note": "Do not assume U+0305 or U+0307 occurs across the whole corpus until a full audit. Preserve the source exactly; do not synthesize marks."
+      "note": "Fontes reports 151 chapters and 25,554 words. Psalm 1 and Psalm 151 ANNIS metadata both identify Bohairic Coptic and CC-BY-SA. Prior inference of Sahidic based on /sahidica/ route naming is withdrawn. Full raw TEI, verse coverage, Unicode marks, case and normalization audits remain pending."
     }
   ],
   "non_negotiable_rules": [
@@ -83,7 +83,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Audit all 151 Psalm XML files and their Unicode marks, resolve the TEI/meta language and license conflict, compare the complete NT Horner and Deir Anba Bishoi corpora at Unicode code-point level, and select only a source that meets the requested diacritic and capitalization requirements.",
+  "next_execution": "Obtain and audit all 151 pinned TEI files at commit 6fb51458e7156dd5387c2b2dca207aac1692e4d0; enumerate combining marks and case, verify verse structure and Psalm 151, compare raw text with NFC; then compare complete Horner and Deir Anba Bishoi NT sources at Unicode code-point level.",
   "scope": {
     "oldTestament": [
       "PSA"
