@@ -187,7 +187,8 @@ jobs:
             --input build/bible-coptic-ot-research-batch-01 \
             --lxx bible/data/grc-lxx-brenton-1851.jsonl.gz \
             --output-json bible/data/cop-bohairic-ot/REMAINING_BOOKS_REVIEW.json \
-            --output-md bible/COPTIC_BOHAIRIC_REMAINING_REVIEW.md
+            --output-md bible/COPTIC_BOHAIRIC_REMAINING_REVIEW.md \
+            --output-alignment-map bible/data/cop-bohairic-ot/VERSE_ALIGNMENT_MAP.json
 
       - name: Upload complete Coptic corpus audit for review
         if: always()
@@ -204,6 +205,7 @@ jobs:
             build/bible-coptic-ot-research-batch-01/coptic_bohairic_ot_scriptorium_research/documents.jsonl
             build/bible-coptic-ot-research-batch-01/coptic_bohairic_ot_scriptorium_research/verses.jsonl
             bible/data/cop-bohairic-ot/REMAINING_BOOKS_REVIEW.json
+            bible/data/cop-bohairic-ot/VERSE_ALIGNMENT_MAP.json
             bible/COPTIC_BOHAIRIC_REMAINING_REVIEW.md
             build/bible-coptic-ot-research-batch-01/coptic_bohairic_ot_scriptorium_research/parse-issues.json
 
@@ -211,7 +213,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bible/COPTIC_BOHAIRIC_REMAINING_REVIEW.md bible/data/cop-bohairic-ot/REMAINING_BOOKS_REVIEW.json bible/data/cop-bohairic-ot/AMO.jsonl bible/data/cop-bohairic-ot/HOS.jsonl bible/data/cop-bohairic-ot/MIC.jsonl bible/data/cop-bohairic-ot/ZEC.jsonl bible/data/cop-bohairic-ot/ZEP.jsonl bible/data/cop-bohairic-ot/MAL.jsonl bible/data/cop-bohairic-ot/LEV.jsonl bible/data/cop-bohairic-ot/HAB.jsonl bible/data/cop-bohairic-ot/JON.jsonl bible/data/cop-bohairic-ot/OBA.jsonl bible/data/cop-bohairic-ot/SCRIPTORIUM_V6_SOURCE_AUDIT.json
+          git add bible/COPTIC_BOHAIRIC_REMAINING_REVIEW.md bible/data/cop-bohairic-ot/REMAINING_BOOKS_REVIEW.json bible/data/cop-bohairic-ot/VERSE_ALIGNMENT_MAP.json bible/data/cop-bohairic-ot/AMO.jsonl bible/data/cop-bohairic-ot/HOS.jsonl bible/data/cop-bohairic-ot/MIC.jsonl bible/data/cop-bohairic-ot/ZEC.jsonl bible/data/cop-bohairic-ot/ZEP.jsonl bible/data/cop-bohairic-ot/MAL.jsonl bible/data/cop-bohairic-ot/LEV.jsonl bible/data/cop-bohairic-ot/HAB.jsonl bible/data/cop-bohairic-ot/JON.jsonl bible/data/cop-bohairic-ot/OBA.jsonl bible/data/cop-bohairic-ot/SCRIPTORIUM_V6_SOURCE_AUDIT.json
           if git diff --cached --quiet; then
             echo "Verified corpus is already current."
             exit 0
