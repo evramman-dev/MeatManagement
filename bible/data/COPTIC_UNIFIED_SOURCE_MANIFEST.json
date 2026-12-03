@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "SOURCE_AUDIT_COMPLETE_LOCAL_IMPORT_PENDING",
+  "status": "SOURCE_AUDIT_COMPLETE_LOCAL_TEXT_COMPARISON_PENDING",
   "user_facing_policy": "One Coptic edition in the UI. Internal source provenance remains per book and per source document.",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "id": "CSCRIPTORIUM_BOHAIRIC_OT",
       "role": "old_testament_primary",
       "release": "v6.3.0",
-      "license": "CC BY 4.0 per TEI availability metadata; preserve document-level source and attribution",
+      "license": "CC BY 4.0",
       "machine_readable": true,
       "import_decision": "approved_candidate_after_verse_level_audit",
       "pinned_commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
@@ -55,7 +55,8 @@
         "Malachi": 4
       },
       "coverage_note": "The v6.3.0 Bohairic OT TEI directory contains 637 chapter files across 24 books. This is substantial but not a complete canonical Old Testament corpus. Chapter-file presence does not by itself prove verse-level completeness. Pinned release is v6.3.0 at commit d6332e37c7f92c737f51deb4f6e7ee872bfd603f.",
-      "license_audit": "Raw TEI metadata audit added; pending 637-file workflow confirmation"
+      "license_audit": "Confirmed across all 637 raw TEI headers: 637/637 CC-BY 4.0, zero missing license metadata.",
+      "language_metadata_audit": "Confirmed across all 637 raw TEI headers: 637/637 say Sahidic Coptic; 637/637 CTS title refs identify bohairic_ed. Preserve as source metadata conflict."
     },
     {
       "id": "COPTIC_COMPASS_2026",
@@ -79,5 +80,5 @@
     "Normalize to NFC at the display/import boundary without transliterating Coptic characters.",
     "Record exact source and license metadata for every imported book."
   ],
-  "next_execution": "Verify raw license/language metadata counts across all 637 TEI files, then audit loader/lacuna rendering and import additional mapped Bohairic witnesses with per-document provenance."
+  "next_execution": "Compare existing 12 local Bohairic OT books against pinned v6.3.0 at Unicode-character level; then audit loader/lacuna rendering and import additional mapped Bohairic witnesses with per-document provenance."
 }

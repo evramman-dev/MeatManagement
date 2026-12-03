@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/audit_coptic_scriptorium_v630.py"
+      - "scripts/compare_local_coptic_ot_to_scriptorium.py"
       - "bible/tools/qa_coptic_source_canon.py"
       - "bible/tools/qa_coptic_scriptorium_all_637.py"
   workflow_dispatch:
@@ -23,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Run pinned source audit
         run: python scripts/audit_coptic_scriptorium_v630.py
+      - name: Compare existing local Coptic OT text with pinned source
+        run: python scripts/compare_local_coptic_ot_to_scriptorium.py
       - name: Compare source coverage with canonical catalog
         run: python bible/tools/qa_coptic_source_canon.py
       - name: Run full 637-file verse audit
@@ -31,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bible/data/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.json bible/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.md bible/data/COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.json bible/COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.md bible/data/COPTIC_SOURCE_CANON_COMPARISON.json bible/COPTIC_SOURCE_CANON_COMPARISON.md
+          git add bible/data/COPTIC_LOCAL_OT_SOURCE_COMPARISON.json bible/COPTIC_LOCAL_OT_SOURCE_COMPARISON.md bible/data/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.json bible/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.md bible/data/COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.json bible/COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.md bible/data/COPTIC_SOURCE_CANON_COMPARISON.json bible/COPTIC_SOURCE_CANON_COMPARISON.md
           if git diff --cached --quiet; then
             echo "Audit report unchanged."
             exit 0
