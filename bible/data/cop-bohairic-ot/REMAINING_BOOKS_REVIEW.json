@@ -44904,19 +44904,6 @@
       "note": "Coptic source 13:18 matches Greek LXX 13:19."
     },
     {
-      "id": "DEU-14-14-RAVEN",
-      "book": "deut",
-      "source": [
-        "14:14"
-      ],
-      "mapping": [
-        "raven phrase absent from main Greek LXX text"
-      ],
-      "kind": "textual_variant",
-      "status": "confirmed_coptic_reading_pending_provenance",
-      "note": "Coptic source 14:14 contains the raven and its kind. The main Greek LXX text omits this phrase; academic discussion documents the raven's absence from major Greek witnesses. Preserve this Coptic reading."
-    },
-    {
       "id": "DEU-22-30-23-1",
       "book": "deut",
       "source": [
@@ -45042,6 +45029,22 @@
       "kind": "chapter_boundary_shift",
       "status": "confirmed_text_match",
       "note": "The 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21."
+    },
+    {
+      "id": "LEV-11-15-16-RAVEN",
+      "book": "lev",
+      "source": [
+        "11:15",
+        "11:16"
+      ],
+      "mapping": [
+        "Greek LXX Rahlfs 11:15–16",
+        "Hebrew MT 11:15",
+        "Brenton English 11:15–16"
+      ],
+      "kind": "Coptic_and_Greek_verse_order_variant",
+      "status": "confirmed_text_mapping_candidate",
+      "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
     },
     {
       "id": "DEU-14-14-RAVEN",
