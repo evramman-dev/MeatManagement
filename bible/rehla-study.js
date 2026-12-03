@@ -179,6 +179,11 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
  const info=studyWordMorphInfo(word);
  if(!info.raw)return "";
  if(info.lang==="grc"){
+  if(info.caseCode==="G"&&ctx.genitivePreposition){
+   const articleNote=ctx.genitivePrepositionArticle?" رغم وجود أداة التعريف بين حرف الجر والاسم":"";
+   const referenceNote=ref?" ويظهر «"+ref+"» كمرجع محتمل للضمير داخل التركيب نفسه":"";
+   return "قراءة الجملة: حرف الجر «"+ctx.genitivePreposition+"» يحكم «"+token+"» في حالة المضاف إليه"+articleNote+". نقرأ حرف الجر والأداة والاسم كوحدة واحدة، ولا نعامل الاسم كمضاف إليه لاسم سابق لمجرد قربه"+referenceNote+"."+meaning+".";
+  }
   if(info.pos==="V"){
    let text="هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
    if(syntaxContext?.subjectCandidate)text+=" يوجد «"+syntaxContext.subjectCandidate+"» كمرشح قريب للفاعل، مع توافق الصرف المتاح.";
@@ -200,6 +205,7 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
    return text;
   }
   if(info.caseCode==="G"){
+   if(syntaxContext?.genitivePreposition){const articleNote=syntaxContext.genitivePrepositionArticle?" مع وجود أداة التعريف بينهما":"";return "حالة المضاف إليه هنا يحكمها حرف الجر «"+syntaxContext.genitivePreposition+"»"+articleNote+". نقرأ الحرف والأداة والمفردة كوحدة جر واحدة، ولا ننشئ علاقة إضافة اسمية موازية."}
    if(syntaxContext?.genitiveHead)return "حالة المضاف إليه تربط «"+(word?.token||"هذه المفردة")+"» بتركيب قريب، ويظهر «"+syntaxContext.genitiveHead+"» كرأس محتمل للعلاقة. قد تكون ملكية أو تخصيصًا أو علاقة أخرى، لذلك نعرضها كترجيح سياقي.";
    return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
   }
@@ -427,6 +433,11 @@ function studyWordRankPronounRefs(hits,info,lang,limit=3){
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
 }
+function studyWordGreekPrepositionCases(value){
+ const prep=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘']/g,"").toLowerCase();
+ const expected={"μετα":["G","A"],"μετ":["G","A"],"δια":["G","A"],"δι":["G","A"],"εκ":["G"],"εξ":["G"],"εις":["A"],"εν":["D"],"απο":["G"],"απ":["G"],"προς":["A","G","D"],"κατα":["G","A"],"καθ":["G","A"],"υπο":["G","A"],"υπ":["G","A"],"συν":["D"],"περι":["G","A"],"παρα":["G","D","A"],"επι":["G","D","A"],"υπερ":["G","A"],"αμφι":["G","A","D"]};
+ return expected[prep]||[];
+}
 function studyWordPrepositionScore(hit,prep,allowed,lang){
  const c=studyWordMorphInfo({...hit.item,lang});
  let score=100-Math.min(40,hit.distance*8);
@@ -502,10 +513,18 @@ function studyWordSentenceContext(word,items,verseText,lang){
  const clauseIndex=clauseInfo.index;
  let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تركيبها المحلي دون افتراض علاقة لا تثبتها بيانات التحليل.";
  let subjectCandidate="",objectCandidate="",governingVerb="",governedWord="",pronounReference="";
- let subjectDistance=0,objectDistance=0,genitiveHead="";
+ let subjectDistance=0,objectDistance=0,genitiveHead="",genitivePreposition="",genitivePrepositionArticle=false;
  if(index>=0&&info.raw&&clause.length){
   if(lang==="grc"){
    const candidateInfo=item=>studyWordMorphInfo({...item,lang});
+   if(info.caseCode==="G"){
+    let governorIndex=clauseIndex-1;
+    while(governorIndex>=0&&candidateInfo(clause[governorIndex]).pos==="T")governorIndex--;
+    if(governorIndex>=0&&candidateInfo(clause[governorIndex]).pos==="R"){
+     genitivePreposition=token(clause[governorIndex]);
+     genitivePrepositionArticle=governorIndex<clauseIndex-1;
+    }
+   }
    if(info.pos==="V"){
     const subjects=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
@@ -574,17 +593,8 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.caseCode==="G"){
-    // Skip a genitive governed by a nearby preposition: it is not a free-standing noun-to-noun relation.
-    let precedingGovernor=-1;
-    for(let distance=1;distance<=3;distance++){
-     const i=clauseIndex-distance;
-     if(i<0)break;
-     const c=candidateInfo(clause[i]);
-     if(c.pos==="T")continue;
-     precedingGovernor=i;
-     break;
-    }
-    const governedByPreposition=precedingGovernor>=0&&candidateInfo(clause[precedingGovernor]).pos==="R";
+    // A genitive governed by a preposition is one prepositional unit, not a parallel noun-to-noun relation.
+    const governedByPreposition=!!genitivePreposition;
     if(!governedByPreposition){
      // Greek genitive chains may depend on a preceding noun that is itself genitive.
      // Prefer preceding heads; accept a genitive head only when immediately adjacent (through an article).
@@ -599,7 +609,7 @@ function studyWordSentenceContext(word,items,verseText,lang){
    }else if(info.pos==="R"){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
     const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
-    const allowed=expected[prep]||[];
+    const allowed=studyWordGreekPrepositionCases(token(word));
     const prepHits=[];
     for(let distance=1;distance<=6;distance++){
      const i=clauseIndex+distance;
@@ -613,11 +623,14 @@ function studyWordSentenceContext(word,items,verseText,lang){
    }
    if(info.pos==="A"&&governedWord){
     relation="تتوافق الصفة «"+token(word)+"» مع الاسم «"+governedWord+"» في العلامات الصرفية المتاحة، لذلك نقرأهما كوحدة وصفية واحدة. هذا ربط صرفي يحتاج إلى السياق الكامل للتأكيد.";
+   }else if(info.caseCode==="G"&&genitivePreposition){
+    governedWord=token(word);
+    const articleNote=genitivePrepositionArticle?" مع وجود أداة التعريف بينهما":"";
+    const referenceNote=pronounReference?" ويظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه.":"";
+    relation="يحكم حرف الجر «"+genitivePreposition+"» المفردة «"+token(word)+"» في حالة المضاف إليه"+articleNote+". نقرأ الحرف والأداة والاسم كوحدة جر واحدة، ولا ننشئ علاقة إضافة اسمية موازية."+referenceNote;
    }else if(info.pos==="P"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
     governedWord=token(word);
     relation="يأتي الضمير «"+token(word)+"» بعد حرف الجر «"+token(previous)+"»، لذلك نقرأهما كوحدة جر واحدة قبل تحديد المرجع الذي يشير إليه الضمير. المرجع الاسمي شيء آخر عن الكلمة التي يحكمها حرف الجر.";
-   }else if(info.caseCode==="G"&&clauseIndex>0&&candidateInfo(clause[clauseIndex-1]).pos==="R"){
-    relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(clause[clauseIndex-1])+"». اقرأ الحرف والمفردة كتركيب واحد.";
    }else if(info.pos==="R"&&governedWord){
     relation="حرف الجر «"+token(word)+"» يرتبط داخل التركيب المحلي بالمفردة «"+governedWord+"» وفق الحالة الإعرابية الظاهرة. العلاقة هنا مبنية على الصرف وترتيب الكلمات.";
    }else if(info.pos==="P"&&pronounReference){
@@ -689,7 +702,7 @@ function studyWordSentenceContext(word,items,verseText,lang){
   previous:token(previous),current:token(word),next:token(next),
   clause:clause.map(token).filter(Boolean).join(" "),
   clausePosition:clauseIndex>=0?("الكلمة "+(clauseIndex+1)+" من "+clause.length+" داخل التركيب المحلي"):"",
-  relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference,genitiveHead
+  relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference,genitiveHead,genitivePreposition,genitivePrepositionArticle
  };
 }
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
@@ -1719,6 +1732,9 @@ function showHistory(){const p=document.getElementById('studyPanel'),h=history()
 
 function render(){const t=document.querySelector('#study [data-tab].active')?.dataset.tab||'books';panel(t)}
 
+if(typeof window!=="undefined"&&/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)){
+ window.__REHLA_STUDY_TEST__={studyWordGreekPrepositionCases,studyWordSentenceContext,studyWordArabicSyntacticRole,studyWordArabicSentenceExplanation};
+}
 function boot(){inject();const original=window.openSelectedReader;if(typeof original==='function'&&!original.__studyWrapped){const wrapped=async function(){const r=await original.apply(this,arguments);try{if(typeof readerSelection!=='undefined')saveRead(readerSelection.book,Number(readerSelection.chapter)||1)}catch{};return r};wrapped.__studyWrapped=true;window.openSelectedReader=wrapped}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

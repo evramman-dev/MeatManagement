@@ -604,6 +604,50 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
 });
 
+
+test('Greek preposition cases normalize accents and keep genitives attached through an article', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const api = window.__REHLA_STUDY_TEST__;
+    if (!api) return null;
+    const items = [
+      { text: 'μετά', morphology: 'R' },
+      { text: 'τοῦ', morphology: 'T-GSM' },
+      { text: 'πατρός', morphology: 'N-GSM' }
+    ];
+    const genitiveWord = { ...items[2], token: 'πατρός', lemma: 'πατήρ', lexical: 'الأب', index: 2, lang: 'grc' };
+    const genitiveContext = api.studyWordSentenceContext(genitiveWord, items, 'μετά τοῦ πατρός', 'grc');
+    const prepositionWord = { ...items[0], token: 'μετά', index: 0, lang: 'grc' };
+    const prepositionContext = api.studyWordSentenceContext(prepositionWord, items, 'μετά τοῦ πατρός', 'grc');
+    return {
+      cases: {
+        meta: api.studyWordGreekPrepositionCases('μετά'),
+        elidedMeta: api.studyWordGreekPrepositionCases('μετ’'),
+        en: api.studyWordGreekPrepositionCases('ἐν'),
+        dia: api.studyWordGreekPrepositionCases('διά')
+      },
+      genitive: {
+        head: genitiveContext.genitiveHead,
+        preposition: genitiveContext.genitivePreposition,
+        article: genitiveContext.genitivePrepositionArticle,
+        relation: genitiveContext.relation,
+        role: api.studyWordArabicSyntacticRole(genitiveWord, genitiveContext),
+        explanation: api.studyWordArabicSentenceExplanation(genitiveWord, genitiveContext)
+      },
+      prepositionGoverned: prepositionContext.governedWord
+    };
+  });
+  expect(result).not.toBeNull();
+  expect(result.cases).toEqual({ meta: ['G', 'A'], elidedMeta: ['G', 'A'], en: ['D'], dia: ['G', 'A'] });
+  expect(result.genitive.head).toBe('');
+  expect(result.genitive.preposition).toBe('μετά');
+  expect(result.genitive.article).toBe(true);
+  expect(result.genitive.relation).toContain('أداة التعريف');
+  expect(result.genitive.role).toContain('حرف الجر');
+  expect(result.genitive.explanation).toContain('μετά');
+  expect(result.prepositionGoverned).toBe('πατρός');
+});
+
 test('all translation checkboxes remain selectable without an eight-item limit', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('[data-view="translations"]').click();
