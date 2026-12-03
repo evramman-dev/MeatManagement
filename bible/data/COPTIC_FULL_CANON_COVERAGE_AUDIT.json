@@ -302,6 +302,14 @@
       "markup_observation": "At least EXO-21-30.jsonl contains Coptic SCRIPTORIUM markup tags such as <m>...</m> inside the text field. The reader must strip or render these source markup tags intentionally before presenting the verse, without changing the underlying Coptic characters.",
       "source_text_must_not_be_rewritten": true
     },
-    "decision": "Do not announce the unified Coptic reader as complete. Next implementation work is to audit the loader's treatment of the 12 local OT books and source markup, then import additional Bohairic witnesses only after per-book source and redistribution checks."
+    "decision": "Do not announce the unified Coptic reader as complete. Next implementation work is to audit the loader's treatment of the 12 local OT books and source markup, then import additional Bohairic witnesses only after per-book source and redistribution checks.",
+    "loader_fix": {
+      "date": "2026-12-03",
+      "issue": "CORPUS_PATHS contained duplicate COP-BOHAIRIC-UNIFIED keys, with the later key silently selecting the legacy Deir Anba Bishoi NT gzip instead of Horner.",
+      "fix": "Removed the duplicate mapping and kept Horner 1898-1905 as the unified NT corpus. OT and NT local book paths remain in LOCAL_BOOK_CORPUS_PATHS.",
+      "source_markup_fix": "Added normalizeCopticSourceText to remove only Coptic SCRIPTORIUM <m> and </m> source tags, normalize whitespace, and apply NFC without changing Coptic letters, case, punctuation, or marks.",
+      "search_fix": "Unified Coptic search now loads all locally mapped OT and NT books instead of using only the gzip corpus.",
+      "cache": "rehla-v316"
+    }
   }
 }
