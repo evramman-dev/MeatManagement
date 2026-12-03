@@ -364,16 +364,17 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic' },
     { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou' }
   ];
+  const sourceText = await copticVerse.textContent();
+  expect(sourceText).toMatch(/[Ⲁ-⳿]/);
   for (let index = 0; index < copticFonts.length; index++) {
     const font = copticFonts[index];
     await page.locator(font.button).click();
     await expect(page.locator('#readerDisplayPreview')).toHaveClass(new RegExp(font.className));
     const rendered = await copticVerse.evaluate(el => ({
       text: el.textContent || '',
-      family: getComputedStyle(el).fontFamily,
-      unicode: el.dataset.copticUnicode || ''
+      family: getComputedStyle(el).fontFamily
     }));
-    expect(rendered.text).toBe(rendered.unicode);
+    expect(rendered.text).toBe(sourceText);
     expect(rendered.text).toMatch(/[Ⲁ-⳿]/);
     expect(rendered.family).toContain(font.family);
     const loaded = await page.evaluate(async family => {
