@@ -153,7 +153,6 @@
 - GEN-35-21 (confirmed_text_mapping): The Hebrew 35:21 journey/tower-of-Gader clause is present in Coptic source 35:16 and is placed inside LXX/Brenton 35:16 (Brenton notes that the bracketed clause forms Hebrew 35:21). Source 35:17 contains the remaining LXX 35:16 clause; records 35:18–21 correspond to LXX 35:17–20; records 35:22–23 split LXX 35:22 into two segments; records 35:24–30 correspond to LXX 35:23–29. No Coptic text is missing for Hebrew 35:21 in this location.
 - DEU-12-32-13-1 (confirmed_text_match): Coptic source 12:32 matches Greek LXX 13:1; the English alignment candidate presents it as 12:32.
 - DEU-13-18-19 (confirmed_text_match): Coptic source 13:18 matches Greek LXX 13:19.
-- DEU-14-14-RAVEN (confirmed_coptic_reading_pending_provenance): Coptic source 14:14 contains the raven and its kind. The main Greek LXX text omits this phrase; academic discussion documents the raven's absence from major Greek witnesses. Preserve this Coptic reading.
 - DEU-22-30-23-1 (confirmed_text_match): Coptic source 22:30 matches Greek LXX 23:1; the English alignment candidate presents it as 22:30.
 - DEU-23-25-26 (confirmed_text_match): Coptic source 23:25 matches Greek LXX 23:26; the English alignment candidate is absent in this record.
 - ISA-09-01-08-23 (confirmed_text_match): Coptic source 9:1 matches Isaiah 8:23; source 9:2 begins the content of 9:1.
@@ -163,7 +162,9 @@
 - EXO-25-5A (unresolved_source_coverage): The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses.
 - JOEL-02-28-32 (confirmed_text_match): Coptic source 2:28–2:32 corresponds verse-by-verse to Greek LXX Joel 3:1–3:5; the Coptic chapter 2 includes the opening five verses of Greek chapter 3.
 - JOEL-03-01-21 (confirmed_text_match): The 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21.
-مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/pdf/9789042943452.pdf#page=72.
+- DEU-14-14-RAVEN (confirmed_text_mapping_candidate): Coptic SCRIPTORIUM Deut 14:14 contains ⲁⲃⲱⲕ (raven/crow) and has no Brenton English alignment. Rahlfs LXX 14:14 preserves καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ, and Hebrew MT 14:14 contains עֹרֵב. Brenton has no separate verse here. Angelini and Nihan report the reading in some Greek witnesses and some Coptic versions, although major Greek witnesses A/B and several others omit it. The TEI has no manuscript identifier, so the exact source exemplar remains unknown.
+- LEV-11-15-16-RAVEN (confirmed_text_mapping_candidate): Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order.
+مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/download_OA.php?id=9789042943452&name=The+Text+of+Leviticus#page=58.
 
 ## خريطة المطابقة النصية متعددة المراجع
 
@@ -186,28 +187,23 @@
 - الخروج: المقياس الآلي رصد 7 فجوات رقمية خام؛ ستة أرقام في الإصحاح 40 غائبة أيضًا من ترقيم LXX، فلا تمثل نصوصًا مفقودة. أما LXX 25:5a فلم نعثر على وحدة مقابلة مستقلة في بيانات TEI المثبتة، وتظل فجوة نصية غير محسومة.
 - العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في الترقيم الإنجليزي Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.
 - التكوين: 5:31 يضم مضمون Brenton 5:31–32 في سجل قبطي واحد؛ و17:25 يضم مضمون 17:25–26، ثم 17:26 يقابل 17:27. كما أن 31:51–54 بها إزاحة بين رقم السجل والنص القبطي، وتفصيلها في خريطة المطابقة.
-- التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. في 14:14 يوجد سجل قبطي دون محاذاة إنجليزية، ويحتاج إلى مراجعة مصدرية مستقلة.
+- التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. التثنية 14:14 يحفظ الكلمة القبطية ⲁⲃⲱⲕ (غراب/زاغ)، وتوجد قراءة موازية في Greek LXX Rahlfs والعبرية الماسورية، بينما لا يقدم Brenton عددًا مستقلًا. لا نختلق محاذاة إنجليزية لهذا السجل.
 - التكوين 35: العبارة العبرية 35:21 تظهر داخل LXX 35:16؛ لا يوجد عدد مستقل 35:21 في ترقيم برنتون. أرقام سجلات المصدر 35:16–30 لا تتطابق واحدًا بواحد مع أرقام مراجع LXX بعد هذا الموضع.
 - إشعياء: سجل 9:1 يحمل محاذاة Brenton لإشعياء 8:23، وهو اختلاف حدود إصحاح. كما أن 64:12 موجود في المحاذاة الإنجليزية Brenton رغم أن النص اليوناني المرجعي يعرض 11 تسمية فقط.
 - مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.
-- بيانات المصدر غير محسومة: ترويسات TEI التي فُحصت في دانيال 13 والتثنية 14 تذكر CC BY 4.0 وتصف اللغة Sahidic Coptic، بينما مسار المجموعة وبيانات التحويل يصفانها Bohairic Coptic، وmanifest التحويل يسجل CC BY-SA 4.0. لا نعتمد ترخيصًا أو نصحح اللغة آليًا قبل مراجعة مالك المصدر. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.
-
+- بيانات المصدر: ترويسات TEI التي فُحصت في دانيال 13 والتثنية 14 تذكر CC BY 4.0 وتصف اللغة Sahidic Coptic، بينما مسار المجموعة وبيانات التحويل يصفانها Bohairic Coptic، وmanifest التحويل يسجل CC BY-SA 4.0. هذه تعارضات غير محسومة؛ لا نعتمد ترخيصًا أو نصحح اللغة آليًا. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes.
 ## قرار النشر
 
 لم تجتز الأسفار الأربعة عشر شرط تطابق التسميات الرقمية بين المصدر القبطي والنص اليوناني المرجعي في جميع الإصحاحات. هذا اختبار فرز أولي فقط؛ لا يثبت نقص النص القبطي ولا يثبت تطابق حقل المحاذاة الإنجليزية معه. تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. كل اختلاف يحتاج مراجعة نصية مستقلة باستخدام النص القبطي وحقل المحاذاة الإنجليزية ومصدر الترقيم المناسب، دون إعادة بناء النص القبطي من ترجمة أخرى.
 
 
-## قراءة الغراب في التثنية 14:14 واللاويين 11:15–16
+## مراجعة قراءة الغراب في التثنية 14:14
 
-- سجل SCRIPTORIUM البحيري في التثنية 14:14 يحتوي الكلمة `ⲁⲃⲱⲕ`، وهي اسم للغراب/الزاغ. لا يوجد مقابل إنجليزي Brenton مستقل في هذا السجل.
-- النص العبري الماسوري يذكر `עֹרֵב` في التثنية 14:14، ويضم Rahlfs LXX القراءة `καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ` في العدد نفسه. لا يقدم Brenton عددًا مستقلًا 14:14.
-- دراسة Angelini وNihan تذكر أن الغراب غائب عن الشواهد اليونانية الرئيسية A وB وعدة مخطوطات أخرى، لكنه موجود في بعض الشواهد اليونانية وبعض النسخ القبطية.
-- في اللاويين 11:15–16 يظهر الغراب في النص القبطي عند 11:15، ويوافق ترتيب Rahlfs. حقلا Brenton الإنجليزي يربطان نص الطيور الأخرى والغراب بالترتيب المعاكس، لذلك لا يصلحان محاذاة مباشرة للنص القبطي هنا.
-- لا تحدد ترويسة TEI مخطوطًا بعينه أو siglum أو موضع حفظ. لا يمكن تحديد الأصل اليوناني المباشر لهذا النص البحيري.
-- القرار: الاحتفاظ بالسجل القبطي كقراءة مصدرية بحثية، وعدم حذف الكلمة أو اختلاق محاذاة Brenton لها أو إدخالها إلى القارئ قبل اكتمال التدقيق.
+- النص القبطي في SCRIPTORIUM يحتوي الكلمة ⲁⲃⲱⲕ، وهي اسم للغراب/الزاغ، ولا يوجد مقابل إنجليزي Brenton مستقل في سجل 14:14.
+- النص العبري الماسوري يذكر עֹרֵב في تثنية 14:14. ويضم Rahlfs LXX القراءة اليونانية καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ في العدد نفسه.
+- Brenton لا يقدم عددًا مستقلًا 14:14. وتذكر دراسة Angelini وNihan أن الغراب غائب عن الشواهد اليونانية الرئيسية A وB وعدة مخطوطات أخرى، لكنه محفوظ في بعض الشواهد اليونانية وبعض النسخ القبطية.
+- في اللاويين 11:15–16 يظهر الغراب في النص القبطي عند 11:15، ويوافق ترتيب Rahlfs؛ أما حقلا Brenton الإنجليزي فيربطان نص الطيور الأخرى والغراب بالترتيب المعاكس.
+- ترويسة TEI لا تحدد مخطوطًا بعينه أو siglum أو موضع حفظ؛ لذلك لا يمكن تحديد الأصل اليوناني المباشر لهذا النص البحيري.
+- القرار: الاحتفاظ بالسجل القبطي كقراءة مصدرية بحثية، وعدم حذف الكلمة أو توليد محاذاة Brenton لها أو إدخالها إلى القارئ قبل اكتمال تدقيق الأسفار.
 
-المراجع:
-- Coptic SCRIPTORIUM: https://data.copticscriptorium.org/texts/bohairicot/05_deuteronomium_14/
-- Rahlfs LXX Deuteronomy 14: https://thekoinebible.com/text/rahlfs/deuteronomy/14.html
-- Rahlfs LXX Leviticus 11: https://thekoinebible.com/text/rahlfs/leviticus/11.html
-- Angelini & Nihan, “Unclean Birds in the Hebrew and Greek Versions of Leviticus and Deuteronomy,” 2020: https://www.peeters-leuven.be/download_OA.php?id=9789042943452&name=The+Text+of+Leviticus#page=58
+مراجع: https://data.copticscriptorium.org/texts/bohairicot/05_deuteronomium_14/ ; https://thekoinebible.com/text/rahlfs/deuteronomy/14.html ; https://thekoinebible.com/text/rahlfs/leviticus/11.html ; https://www.peeters-leuven.be/download_OA.php?id=9789042943452&name=The+Text+of+Leviticus#page=58

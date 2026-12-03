@@ -45061,7 +45061,7 @@
       "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
     }
   ],
-  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage. Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21. Deuteronomy 14:14 preserves ⲁⲃⲱⲕ (raven/crow), with a parallel in Rahlfs LXX and Hebrew MT; Brenton has no separate verse. Leviticus 11:15–16 shows a related Coptic/Rahlfs versus Brenton order difference.",
+  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage. Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21. Deuteronomy 14:14 preserves the Coptic raven lemma ⲁⲃⲱⲕ; Rahlfs LXX and Hebrew MT have a parallel reading, while Brenton has no separate verse. Leviticus 11:15–16 shows a related Coptic/Rahlfs versus Brenton order difference.",
   "chapter_boundary_assessments": [
     {
       "source_book_id": "joel",
@@ -45088,18 +45088,6 @@
       "note": "The apparent missing Greek chapter 3 is not absent from the Coptic source; its five verses are appended to Coptic source chapter 2. Coptic source chapter 3 corresponds to Greek chapter 4."
     }
   ],
-  "deuteronomy_14_14_raven_assessment": {
-    "source_verse": "DEU 14:14",
-    "coptic_lemma": "ⲁⲃⲱⲕ",
-    "lexical_gloss": "raven/crow",
-    "brenton_alignment": null,
-    "parallel_references": [
-      "Greek LXX Rahlfs 14:14",
-      "Hebrew MT 14:14"
-    ],
-    "decision": "retain_as_research_only_source_variant",
-    "manuscript_provenance": "not supplied in the TEI header"
-  },
   "source_metadata_conflicts": [
     {
       "field": "language",
@@ -45122,5 +45110,17 @@
       ],
       "status": "unresolved"
     }
-  ]
+  ],
+  "deuteronomy_14_14_raven_assessment": {
+    "source_verse": "DEU 14:14",
+    "coptic_lemma": "ⲁⲃⲱⲕ",
+    "lexical_gloss": "raven/crow",
+    "brenton_alignment": null,
+    "parallel_references": [
+      "Greek LXX Rahlfs 14:14",
+      "Hebrew MT 14:14"
+    ],
+    "decision": "retain_as_research_only_source_variant",
+    "manuscript_provenance": "not supplied in the TEI header"
+  }
 }
