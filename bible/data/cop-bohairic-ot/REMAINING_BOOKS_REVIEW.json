@@ -44708,6 +44708,15 @@
       "classification": "merged_coptic_content_across_two_reference_verses",
       "independent_source_record_for_35": false,
       "note": "Manually reviewed against pinned SCRIPTORIUM TEI and a parallel Bohairic display; preserve the source record and do not reconstruct text from Brenton."
+    },
+    {
+      "source_book_id": "exod",
+      "chapter": 25,
+      "source_label_gap": 6,
+      "reference_label": "5a",
+      "classification": "unlocated_textual_unit",
+      "status": "unresolved_source_coverage",
+      "note": "Greek LXX 25:5a has no corresponding independent SCRIPTORIUM source record; source 25:5 does not contain the oil/incense clause."
     }
   ],
   "reviewed_alignment_findings": [
@@ -44924,7 +44933,43 @@
       "kind": "verse_label_offset",
       "status": "confirmed_text_match",
       "note": "Coptic source 64:12 matches Greek LXX 64:11; the English alignment candidate presents it as 64:12."
+    },
+    {
+      "id": "EXO-25-5A",
+      "book": "exod",
+      "source": [],
+      "mapping": [
+        "Greek LXX 25:5a"
+      ],
+      "kind": "unlocated_source_textual_unit",
+      "status": "unresolved_source_coverage",
+      "note": "The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses."
     }
   ],
-  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
+  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus chapter 40's six apparent numeric gaps are also absent from the Greek LXX labels; Exodus 25:5a remains an unresolved source-coverage question.",
+  "source_gap_assessments": [
+    {
+      "source_book_id": "exod",
+      "chapter": 40,
+      "source_labels_absent": [
+        7,
+        11,
+        28,
+        30,
+        31,
+        32
+      ],
+      "classification": "shared_lxx_versification_omissions",
+      "note": "These six labels are also absent from the Greek LXX reference chapter; they are not missing source text."
+    },
+    {
+      "source_book_id": "exod",
+      "chapter": 25,
+      "source_label_gap": 6,
+      "reference_label": "5a",
+      "classification": "unlocated_textual_unit",
+      "status": "unresolved_source_coverage",
+      "note": "Greek LXX 25:5a has no corresponding independent SCRIPTORIUM source record. The Coptic 25:5 text does not contain its oil and incense clause. Do not reconstruct from another translation."
+    }
+  ]
 }
