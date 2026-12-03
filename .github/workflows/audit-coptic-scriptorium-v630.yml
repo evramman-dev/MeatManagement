@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "scripts/audit_coptic_scriptorium_v630.py"
+      - "bible/tools/qa_coptic_source_canon.py"
+      - "bible/tools/qa_coptic_scriptorium_all_637.py"
   workflow_dispatch:
 
 permissions:
