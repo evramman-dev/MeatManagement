@@ -45099,5 +45099,28 @@
     ],
     "decision": "retain_as_research_only_source_variant",
     "manuscript_provenance": "not supplied in the TEI header"
-  }
+  },
+  "source_metadata_conflicts": [
+    {
+      "field": "language",
+      "tei_header": "Sahidic Coptic",
+      "corpus_path": "bohairic.ot",
+      "conversion_manifest": "Bohairic Coptic",
+      "observed_in": [
+        "Deuteronomy 14",
+        "Daniel 13"
+      ],
+      "status": "unresolved"
+    },
+    {
+      "field": "licence",
+      "tei_header": "CC BY 4.0",
+      "conversion_manifest": "CC BY-SA 4.0",
+      "observed_in": [
+        "Deuteronomy 14",
+        "Daniel 13"
+      ],
+      "status": "unresolved"
+    }
+  ]
 }
