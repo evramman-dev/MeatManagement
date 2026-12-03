@@ -1,0 +1,106 @@
+{
+  "audit_date": "2026-12-03",
+  "edition_id": "COP-BOHAIRIC-UNIFIED",
+  "principle": "The reader presents one Bohairic Coptic edition. Availability is tracked per canonical book and is never filled by Arabic, Greek, or machine translation.",
+  "sources": [
+    {
+      "id": "CSCRIPTORIUM_V6",
+      "title": "Coptic SCRIPTORIUM Bohairic OT",
+      "version": "6.0.0",
+      "status": "primary digital research corpus",
+      "citation": "urn:cts:copticLit:ot.bohairic_ed"
+    },
+    {
+      "id": "HORNER_1898_1905",
+      "title": "The Coptic Version of the New Testament in the Northern Dialect",
+      "status": "primary historical NT edition",
+      "author": "George William Horner",
+      "years": "1898-1905"
+    },
+    {
+      "id": "BOHAIRICA_1_2",
+      "title": "Bohairica Bohairic New Testament in Standardized Form",
+      "version": "1.2",
+      "editor": "J. Warren Wells",
+      "status": "secondary standardized digital NT witness"
+    },
+    {
+      "id": "COPTOT",
+      "title": "Digital Edition of the Coptic Old Testament",
+      "status": "research reference and future source pipeline"
+    }
+  ],
+  "old_testament": {
+    "complete_extant": [
+      "Genesis",
+      "Exodus",
+      "Leviticus",
+      "Numbers",
+      "Deuteronomy",
+      "Psalms",
+      "Job",
+      "Isaiah",
+      "Jeremiah",
+      "Lamentations",
+      "Baruch",
+      "Epistle of Jeremiah",
+      "Ezekiel",
+      "Daniel with additions",
+      "Minor Prophets",
+      "Bel and the Dragon",
+      "Susanna"
+    ],
+    "partial": [
+      "Proverbs through 14:26"
+    ],
+    "liturgical_pericopes": [
+      "Joshua",
+      "Judges",
+      "1 Kingdoms",
+      "2 Kingdoms",
+      "3 Kingdoms",
+      "4 Kingdoms",
+      "1 Chronicles",
+      "2 Chronicles",
+      "Wisdom of Solomon",
+      "Sirach"
+    ],
+    "no_bohairic_manuscript_witness": [
+      "Ruth",
+      "Ezra-Nehemiah",
+      "3 Ezra",
+      "Ecclesiastes",
+      "Song of Solomon",
+      "Esther",
+      "Judith",
+      "Tobit",
+      "1 Maccabees",
+      "2 Maccabees"
+    ],
+    "status": "not a complete Bohairic OT manuscript tradition"
+  },
+  "new_testament": {
+    "complete": true,
+    "source": "Horner 1898-1905, with Bohairica standardized digital witness available for implementation review"
+  },
+  "implementation_policy": {
+    "one_ui_translation": true,
+    "no_mixed_dialect": true,
+    "no_synthetic_missing_text": true,
+    "no_cross_translation_fill": true,
+    "missing_book_behavior": "show canonical book with explicit unavailable/lacuna status instead of substituting another dialect or language",
+    "font_policy": "Unicode Coptic only",
+    "punctuation_policy": "preserve source punctuation and Coptic marks",
+    "case_policy": "preserve source Unicode case",
+    "normalization": "NFC"
+  },
+  "candidate_2026": {
+    "title": "The Holy Bible in Bohairic Coptic: Old and New Testaments According to the Canon of the Coptic Orthodox Church",
+    "editors": "St. Shenouda the Archimandrite Coptic Society and Coptic Compass",
+    "year": 2026,
+    "doi": "10.5281/zenodo.24224755",
+    "role": "candidate reference for a single-volume reader arrangement",
+    "verification": "bibliographic evidence found, but full machine-readable text and redistribution terms were not verified in this audit",
+    "import_now": false
+  }
+}
