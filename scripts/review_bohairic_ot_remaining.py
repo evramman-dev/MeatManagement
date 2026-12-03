@@ -279,6 +279,10 @@ def main():
         "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
     }
 ])
+    result["source_metadata_conflicts"] = [
+        {"field": "language", "tei_header": "Sahidic Coptic", "corpus_path": "bohairic.ot", "conversion_manifest": "Bohairic Coptic", "observed_in": ["Deuteronomy 14", "Daniel 13"], "status": "unresolved"},
+        {"field": "licence", "tei_header": "CC BY 4.0", "conversion_manifest": "CC BY-SA 4.0", "observed_in": ["Deuteronomy 14", "Daniel 13"], "status": "unresolved"}
+    ]
     result["deuteronomy_14_14_raven_assessment"] = {
         "source_verse": "DEU 14:14",
         "coptic_lemma": "ⲁⲃⲱⲕ",
@@ -350,7 +354,7 @@ def main():
         "- التكوين 35: العبارة العبرية 35:21 تظهر داخل LXX 35:16؛ لا يوجد عدد مستقل 35:21 في ترقيم برنتون. أرقام سجلات المصدر 35:16–30 لا تتطابق واحدًا بواحد مع أرقام مراجع LXX بعد هذا الموضع.",
         "- إشعياء: سجل 9:1 يحمل محاذاة Brenton لإشعياء 8:23، وهو اختلاف حدود إصحاح. كما أن 64:12 موجود في المحاذاة الإنجليزية Brenton رغم أن النص اليوناني المرجعي يعرض 11 تسمية فقط.",
         "- مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.",
-        "- كل وثائق المجموعة تحمل CC BY-SA 4.0. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن بيانات الوثائق المفحوصة رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.", "",
+        "- بيانات المصدر: ترويسات TEI التي فُحصت في دانيال 13 والتثنية 14 تذكر CC BY 4.0 وتصف اللغة Sahidic Coptic، بينما مسار المجموعة وبيانات التحويل يصفانها Bohairic Coptic، وmanifest التحويل يسجل CC BY-SA 4.0. هذه تعارضات غير محسومة؛ لا نعتمد ترخيصًا أو نصحح اللغة آليًا. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes.",
         "## قرار النشر", "",
         "لم تجتز الأسفار الأربعة عشر شرط تطابق التسميات الرقمية بين المصدر القبطي والنص اليوناني المرجعي في جميع الإصحاحات. هذا اختبار فرز أولي فقط؛ لا يثبت نقص النص القبطي ولا يثبت تطابق حقل المحاذاة الإنجليزية معه. تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. كل اختلاف يحتاج مراجعة نصية مستقلة باستخدام النص القبطي وحقل المحاذاة الإنجليزية ومصدر الترقيم المناسب، دون إعادة بناء النص القبطي من ترجمة أخرى.", ""
     ]
