@@ -1876,3 +1876,14 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 ## 2026-12-03 — تصحيح استخراج النص في الاستعادة غير التدميرية
 
 تم تعديل مسار الاستعادة ليجمع محتوى وسوم `<w>` مباشرة بدل الاعتماد على إزالة الوسوم من كتلة الإصحاح. الهدف هو منع اعتبار النص القبطي نفسه غير موجود بسبب بنية TEI المكسورة.
+
+
+## 2026-12-03 — إصلاح تطابق Regex في مُطبّع النص القبطي
+
+فشل اختبار المتصفح بعد آخر دمج بسبب وجود backslashes حرفية داخل Regex الخاص بـ `normalizeCopticSourceText` في `bible/index.html`. هذا سبّب `SyntaxError: Invalid regular expression flags` وأوقف تحميل الدوال العامة التالية مثل `loadTranslationChapter` و`loadTranslationCorpus` و`loadLocalBookCorpus` و`readerBookNames`.
+
+تم إصلاح السطر دون تغيير النص القبطي أو سياسة التطبيع. التطبيع ما زال يزيل وسم `<m>` فقط، يضغط المسافات، ثم يطبق NFC. لا يتم تحويل أي حرف قبطي.
+
+نتيجة تدقيق Coptic SCRIPTORIUM v6.3.0 بعد الإصلاح السابق: 19 ملف XML احتاجت مسار الاسترداد المتسامح، وجميعها استُعيدت دون ملفات `tolerant_recovery_issue_files`. بقي ملف واحد به فجوة ترقيم في Exodus، وتوجد lacuna/placeholder في بعض ملفات Ezekiel وJeremiah وJob وPsalms. هذه النتائج لا تعني استيراد النص.
+
+تم إنشاء فرع `fix/rehla-coptic-normalizer-regex-20261203` وإصلاح `bible/index.html`. الخطوة التالية هي تشغيل اختبارات المتصفح بعد الدمج ثم معالجة أي فشل حقيقي متبقٍ بدل تعديل الاختبارات.
