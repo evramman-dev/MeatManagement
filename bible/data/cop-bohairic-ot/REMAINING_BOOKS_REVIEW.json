@@ -3961,5 +3961,25 @@
       ]
     }
   ],
-  "method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review."
+  "method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Manual exception: Numbers 21:34 contains Coptic content corresponding to reference verse 21:35; absence of a separate source label 35 is a verse-boundary alignment issue, not proof of missing Coptic text.",
+  "numbering_exceptions": [
+    {
+      "source_book_id": "num",
+      "app_book_id": "NUM",
+      "chapter": 21,
+      "source_record_label": "34",
+      "reference_labels": [
+        "34",
+        "35"
+      ],
+      "classification": "merged_coptic_content_across_two_reference_verses",
+      "independent_source_record_for_35": false,
+      "evidence": {
+        "scriptorium_tei": "https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/04_Numeri_21.xml",
+        "parallel_display": "https://stgeorgesaman.com/coptic/coptic-bible/numbers_21/",
+        "note": "The Coptic text in source record 21:34 includes the content corresponding to Brenton 21:35; the parallel display places that Coptic text under 21:34 and shows no separate Coptic text under 21:35."
+      },
+      "publication_status": "research_only_pending_one_to_many_reference_mapping"
+    }
+  ]
 }
