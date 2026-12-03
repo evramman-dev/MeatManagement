@@ -562,6 +562,28 @@
       ],
       "relationship": "source_label_shift",
       "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "EXO-25-5A",
+      "book_id": "EXO",
+      "source_records": [],
+      "candidate_records": [
+        {
+          "chapter": 25,
+          "verse_label": "5",
+          "field": "english_alignment_candidate"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 25,
+          "verse": "5a"
+        }
+      ],
+      "relationship": "unlocated_reference",
+      "status": "unresolved_source_coverage",
+      "note": "The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses."
     }
   ]
 }
