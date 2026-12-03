@@ -96,8 +96,8 @@ def main():
         "xml_recovery_document_count": sum(x["xml_recovery_document_count"] for x in books),
         "xml_recovery_error_count": sum(x["xml_recovery_error_count"] for x in books),
         "books": books,
-        "numbering_exceptions": [{"source_book_id": "num", "chapter": 21, "source_record_label": "34", "reference_labels": ["34", "35"], "classification": "merged_coptic_content_across_two_reference_verses", "independent_source_record_for_35": false, "note": "Manually reviewed against pinned SCRIPTORIUM TEI and a parallel Bohairic display; preserve the source record and do not reconstruct text from Brenton."}],
-        method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review., "Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
+        "numbering_exceptions": [{"source_book_id": "num", "chapter": 21, "source_record_label": "34", "reference_labels": ["34", "35"], "classification": "merged_coptic_content_across_two_reference_verses", "independent_source_record_for_35": False, "note": "Manually reviewed against pinned SCRIPTORIUM TEI and a parallel Bohairic display; preserve the source record and do not reconstruct text from Brenton."}],
+        "method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
     args.output_md.parent.mkdir(parents=True, exist_ok=True)
