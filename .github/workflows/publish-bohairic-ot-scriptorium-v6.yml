@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  publish-six-books:
+  publish-verified-books:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -37,7 +37,7 @@ jobs:
             --catalog bible/data/coptic-canon-catalog.draft.json \
             --output build/bible-coptic-ot-research-batch-01
 
-      - name: Replace six complete Bohairic books and audit their provenance
+      - name: Replace ten verified Bohairic books and audit their provenance
         run: |
           python - <<'PY'
           import collections
@@ -54,6 +54,7 @@ jobs:
           expected = {
               "amo": (147, 9), "hos": (197, 14), "mic": (104, 7),
               "zec": (211, 14), "zep": (53, 3), "mal": (55, 4),
+              "lev": (859, 27), "hab": (56, 3), "jon": (48, 4), "oba": (21, 1),
           }
           output_dir = Path("bible/data/cop-bohairic-ot")
           output_dir.mkdir(parents=True, exist_ok=True)
@@ -70,6 +71,35 @@ jobs:
               "alignment_note": "English alignment candidate: Brenton Septuagint (1851). This does not make the Coptic witness a modern canonical translation.",
               "books": {},
           }
+
+          # Independently verify source verse labels for four new books against Brenton LXX.
+          # This is a numbering-only cross-check; no Greek or English text is used to create or repair Coptic text.
+          import gzip
+          lxx_refs = collections.defaultdict(set)
+          for line in gzip.open("bible/data/grc-lxx-brenton-1851.jsonl.gz", "rt", encoding="utf-8"):
+              item = json.loads(line)
+              if item.get("book_id") in {"lev", "hab", "jon", "oba"}:
+                  lxx_refs[(item["book_id"], int(item["chapter"]))].add(str(item["verse"]))
+          audit["lxx_numbering_crosscheck"] = {}
+          for source_id in ("lev", "hab", "jon", "oba"):
+              selected = [r for r in rows if r["book_id"] == source_id]
+              coptic_refs = collections.defaultdict(set)
+              for row in selected:
+                  coptic_refs[(source_id, int(row["chapter"]))].add(str(row["source_verse_label"]))
+              source_chapters = {chapter for book, chapter in coptic_refs}
+              reference_chapters = {chapter for book, chapter in lxx_refs if book == source_id}
+              if source_chapters != reference_chapters:
+                  raise SystemExit(f"{source_id}: chapter sequence differs from Brenton LXX numbering")
+              for chapter in source_chapters:
+                  if coptic_refs[(source_id, chapter)] != lxx_refs[(source_id, chapter)]:
+                      raise SystemExit(f"{source_id} {chapter}: Coptic verse labels differ from Brenton LXX numbering")
+              audit["lxx_numbering_crosscheck"][source_id.upper()] = {
+                  "reference_edition": "GRC-LXX-BRENTON-1851",
+                  "chapter_count": len(source_chapters),
+                  "verse_count": sum(len(coptic_refs[(source_id, chapter)]) for chapter in source_chapters),
+                  "exact_chapter_verse_labels": True,
+                  "scope": "numbering only; source Coptic text remains unchanged",
+              }
 
           for source_id, (expected_rows, expected_chapters) in expected.items():
               selected = [r for r in rows if r["book_id"] == source_id]
@@ -140,7 +170,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          expected = {"AMO":147,"HOS":197,"MIC":104,"ZEC":211,"ZEP":53,"MAL":55}
+          expected = {"AMO":147,"HOS":197,"MIC":104,"ZEC":211,"ZEP":53,"MAL":55,"LEV":859,"HAB":56,"JON":48,"OBA":21}
           for book, count in expected.items():
               path = Path(f"bible/data/cop-bohairic-ot/{book}.jsonl")
               rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -169,7 +199,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bible/data/cop-bohairic-ot/AMO.jsonl bible/data/cop-bohairic-ot/HOS.jsonl bible/data/cop-bohairic-ot/MIC.jsonl bible/data/cop-bohairic-ot/ZEC.jsonl bible/data/cop-bohairic-ot/ZEP.jsonl bible/data/cop-bohairic-ot/MAL.jsonl bible/data/cop-bohairic-ot/SCRIPTORIUM_V6_SOURCE_AUDIT.json
+          git add bible/data/cop-bohairic-ot/AMO.jsonl bible/data/cop-bohairic-ot/HOS.jsonl bible/data/cop-bohairic-ot/MIC.jsonl bible/data/cop-bohairic-ot/ZEC.jsonl bible/data/cop-bohairic-ot/ZEP.jsonl bible/data/cop-bohairic-ot/MAL.jsonl bible/data/cop-bohairic-ot/LEV.jsonl bible/data/cop-bohairic-ot/HAB.jsonl bible/data/cop-bohairic-ot/JON.jsonl bible/data/cop-bohairic-ot/OBA.jsonl bible/data/cop-bohairic-ot/SCRIPTORIUM_V6_SOURCE_AUDIT.json
           if git diff --cached --quiet; then
             echo "Verified corpus is already current."
             exit 0
