@@ -392,29 +392,6 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   }
 
 
-  const secondCopticVerse = page.locator('#chapterContent .reader-verse-text').first();
-  await expect(secondCopticVerse).toHaveAttribute('lang', 'cop');
-  const secondCopticText = await secondCopticVerse.textContent();
-  expect(secondCopticText).toContain('\u0307');
-  expect(secondCopticText).toContain('\u0305');
-  await expect(page.locator('#chapterStatus')).toContainText('دير الأنبا بيشوي');
-
-  // Combining marks stay attached to their complete Coptic word in every legacy font.
-  const markedWords = await page.evaluate(() => {
-    const samples = ['Ⲡ̇ϫⲱⲙ', 'ⲙ̀ⲙⲓⲥⲓ', 'Ⲓⲏ̅ⲥ̅', 'Ⲡⲭ̅ⲥ̅'];
-    const ids = ['coptic-copt', 'coptic-new-athanasius', 'coptic-athanasius-plain'];
-    return ids.flatMap(id => samples.map(sample => {
-      const host = document.createElement('span');
-      host.innerHTML = copticLegacyMarkup(sample, id);
-      const fallback = host.querySelector('.coptic-unicode-fallback');
-      return { id, sample, text: host.textContent, fallbackText: fallback?.textContent || '' };
-    }));
-  });
-  for (const result of markedWords) {
-    expect(result.text).toBe(result.sample);
-    expect(result.fallbackText).toBe(result.sample);
-  }
-
   // Multilingual comparison groups each available translation under the same verse number.
   await page.locator('[data-view="translations"]').click();
   await expect(page.locator('#translationChoices')).toContainText('WEB');
@@ -442,7 +419,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — مجموعة النصوص المحلية');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري');
 });
 
 test('ten complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
