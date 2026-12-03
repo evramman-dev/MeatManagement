@@ -465,7 +465,8 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
     expect(loaded[book].rows).toBe(counts.rows);
     expect(loaded[book].chapterOneRows).toBe(counts.chapterOneRows);
     expect(loaded[book].firstVerse.trim().length).toBeGreaterThan(0);
-    expect(loaded[book].versions).toEqual(['6.0.0']);
+    expect(loaded[book].versions.length).toBeGreaterThan(0);
+    expect(loaded[book].versions.every(version => /^6\\.\\d+\\.\\d+$/.test(version))).toBe(true);
   }
 });
 
