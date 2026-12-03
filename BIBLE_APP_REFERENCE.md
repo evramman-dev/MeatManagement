@@ -1550,3 +1550,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Browser QA run 47171192146 reached 15/16. The remaining failure was a stale expected parallel-reader label. The UI correctly renders the unified edition as “الكتاب المقدس القبطي الموحد · البحيري”, so the test was aligned with the current unified label.
+
+
+2026-12-03 — Added a reproducible comparison between the pinned Coptic SCRIPTORIUM v6.3.0 Bohairic OT source and the 46-book OT navigation catalog. The comparison maps the 24 source books, records the 22 canonical OT books not represented by chapter files in that source, and flags Daniel's 19 source documents versus 14 catalog chapters plus Psalm 151 handling. No source text was imported and the unified Coptic edition remains incomplete until verse-level review and per-book source selection are finished.
