@@ -350,6 +350,7 @@ function resolveHourSections(hourId,watch){
   }
   return addSecondLordsPrayerAfterConclusion(list,hourId);
  }
+ const configured=Array.isArray(data.order?.[hourId])?data.order[hourId]:[];
  const ids=[];
  configured.forEach(item=>{
   if(typeof item==="string")ids.push(item);
