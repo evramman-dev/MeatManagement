@@ -15,7 +15,7 @@ Malformed files without local comparison baseline: 10
 | Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Abdias | 1 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Aggaeus | 2 | 38 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Aggaeus | 2 | 38 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
 | Amos | 9 | 147 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Daniel | 19 | 623 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Deuteronomium | 34 | 959 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -38,6 +38,13 @@ Malformed files without local comparison baseline: 10
 | Psalmi | 151 | 2315 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
 | Sophonias | 3 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Zacharias | 14 | 211 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+
+## Missing verse labels
+
+These labels do not appear in the pinned source chapter file. A matching local label set does not prove that either edition contains the complete chapter.
+- 02_Exodus_25.xml: 6
+- 02_Exodus_40.xml: 7, 11, 28, 30, 31, 32
 
 
 ## Recovered verse-label comparison
