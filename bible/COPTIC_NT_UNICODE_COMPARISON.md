@@ -27,3 +27,10 @@ Full samples and per-codepoint details are in the adjacent JSON report. No norma
 
 ## Decision
 Do not select a final source until dialect and redistribution rights are verified and text differences reviewed.
+
+
+## Interpretation and provenance notes
+
+Horner is explicitly described by eBible as Bohairic and its Bohairica 1.2 notes say nomina sacra were expanded. Deir Anba Bishoi's eBible description does not state a dialect; it says the material was imported from online forum resources citing Deir Anba Bishoi. Therefore its diacritics are useful evidence, but not proof of Bohairic dialect. Exact-string differences are not automatically semantic differences: case, spacing, punctuation, abbreviation, and orthographic conventions contribute. Review samples and provenance before selection.
+
+Sources: https://ebible.org/find/details.php?id=copbhc and https://ebible.org/find/details.php?id=copcnt
