@@ -4,7 +4,7 @@ from pathlib import Path
 COMMIT="d6332e37c7f92c737f51deb4f6e7ee872bfd603f"; REPO="https://github.com/CopticScriptorium/corpora.git"
 ROOT=Path("build/coptic-scriptorium-v630"); SRC=ROOT/"bohairic.ot"/"bohairic.ot_TEI"
 OUT=Path("bible/data/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.json"); MD=Path("bible/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.md")
-EXPECTED={"Genesis":50,"Exodus":40,"Leviticus":27,"Numeri":36,"Deuteronomium":34,"Job":42,"Psalmi":151,"Isaias":66,"Ieremias":52,"Lamentationes":5,"Ezechiel":48,"Daniel":19,"Osee":14,"Ioel":3,"Amos":9,"Abdias":1,"Ionas":4,"Michaeas":7,"Nahum":3,"Habacuc":3,"Sophonias":3,"Aggaeus":2,"Zacharias":14,"Malachias":4}
+EXPECTED={"Genesis":50,"Exodus":40,"Leviticus":27,"Numeri":36,"Deuteronomium":34,"Iob":42,"Psalmi":151,"Isaias":66,"Ieremias":52,"Lamentationes":5,"Ezechiel":48,"Daniel":19,"Osee":14,"Ioel":3,"Amos":9,"Abdias":1,"Ionas":4,"Michaeas":7,"Nahum":3,"Habacuc":3,"Sophonias":3,"Aggaeus":2,"Zacharias":14,"Malachias":4}
 NS={"tei":"http://www.tei-c.org/ns/1.0"}; COPTIC_RE=re.compile(r"[\u2C80-\u2CFF\uAB00-\uAB2F]")
 def run(c): subprocess.run(c,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 def ensure_source():
