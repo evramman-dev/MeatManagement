@@ -37,4 +37,5 @@ jobs:
             exit 0
           fi
           git commit -m "Record Coptic SCRIPTORIUM v6.3.0 verse audit"
+          git pull --rebase origin main
           git push

@@ -21,6 +21,17 @@ def local_map():
             bid=x.get("book_id")
             if bid: out[bid]=out.get(bid,0)+1
     return out
+def local_chapter_map():
+    d=Path("bible/data/cop-bohairic-ot"); out=collections.defaultdict(set)
+    for p in sorted(d.glob("*.jsonl")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip(): continue
+            try: x=json.loads(line)
+            except Exception: continue
+            bid=x.get("book_id"); ch=x.get("chapter"); vs=x.get("verse")
+            if bid and isinstance(ch,int) and isinstance(vs,int): out[(bid,ch)].add(vs)
+    return out
+SOURCE_TO_LOCAL={"Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numeri":"NUM","Deuteronomium":"DEU","Iob":"JOB","Psalmi":"PSA","Ieremias":"JER"}
 def audit_file(path):
     raw_header=path.read_text(encoding="utf-8")
     title_ref_match=re.search(r"<title\s+ref=\"([^\"]+)\"",raw_header)
@@ -42,7 +53,14 @@ def audit_file(path):
             body=re.sub(r"<[^>]+>"," ",body)
             body=re.sub(r"\s+"," ",body).strip()
             recovered.append((label,body))
-        item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"issues":[],"phrase_boundary_mismatch":phrase_boundary_mismatch}
+        recovered_labels=[label for label,_ in recovered]
+        numeric_labels=[int(label) for label in recovered_labels if label.isdigit()]
+        label_counts=collections.Counter(numeric_labels)
+        gaps=[n for n in range(min(numeric_labels),max(numeric_labels)+1) if n not in label_counts] if numeric_labels else []
+        duplicates=sorted(n for n,c in label_counts.items() if c>1)
+        item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"numeric_label_count":len(numeric_labels),"min_verse":min(numeric_labels) if numeric_labels else None,"max_verse":max(numeric_labels) if numeric_labels else None,"gaps_between_min_max":gaps,"duplicate_labels":duplicates,"non_numeric_labels":[x for x in recovered_labels if not x.isdigit()],"issues":[],"phrase_boundary_mismatch":phrase_boundary_mismatch}
+        if gaps: item["tolerant_recovery"]["issues"].append("internal_verse_label_gaps")
+        if duplicates: item["tolerant_recovery"]["issues"].append("duplicate_verse_labels")
         for label,body in recovered:
             item["tolerant_recovery"]["verses"].append(label)
             if not label.isdigit(): item["tolerant_recovery"]["issues"].append("non_numeric_verse_label:"+label)
@@ -80,21 +98,36 @@ def main():
     for p in files:
         a=audit_file(p); m=re.match(r"\d+_([^_]+)_([0-9]+)\.xml$",p.name); book=m.group(1) if m else p.stem
         a["book"]=book; a["chapter"]=int(m.group(2)) if m else None; books[book].append(a)
+    local_chapters=local_chapter_map()
+    malformed_comparisons=[]
+    for book,arr in books.items():
+        local_book=SOURCE_TO_LOCAL.get(book)
+        for item in arr:
+            rec=item.get("tolerant_recovery")
+            if not rec: continue
+            local_labels=sorted(local_chapters.get((local_book,item.get("chapter")),set())) if local_book else []
+            source_labels=sorted({int(v) for v in rec["verses"] if v.isdigit()})
+            source_set=set(source_labels); local_set=set(local_labels)
+            comparison={"file":item["file"],"source_book":book,"chapter":item.get("chapter"),"source_label_count":len(rec["verses"]),"source_numeric_label_count":rec["numeric_label_count"],"source_min_verse":rec["min_verse"],"source_max_verse":rec["max_verse"],"source_internal_gaps":rec["gaps_between_min_max"],"source_duplicate_labels":rec["duplicate_labels"],"local_edition":"COP-BOHAIRIC-OT v6.0.0","local_label_count":len(local_labels),"local_missing_source_labels":sorted(local_set-source_set),"source_labels_not_in_local":sorted(source_set-local_set),"label_sets_equal":source_set==local_set and len(rec["verses"])==len(source_set)}
+            rec["local_corpus_comparison"]=comparison
+            malformed_comparisons.append(comparison)
     summary={}; issue_files=[]
     for book,arr in sorted(books.items()):
         chapters=sorted(x["chapter"] for x in arr if x["chapter"] is not None)
         issue_files += [x["file"] for x in arr if x["issues"]]
-        summary[book]={"chapter_files":len(arr),"expected_chapter_files":EXPECTED.get(book),"chapter_sequence":chapters,"chapter_sequence_complete":EXPECTED.get(book)==len(arr) and chapters==list(range(1,len(arr)+1)),"files_with_issues":sum(bool(x["issues"]) for x in arr),"verse_count_total":sum(x.get("verse_count",0) for x in arr),"verse_gap_files":sum("verse_gaps" in x["issues"] for x in arr),"duplicate_label_files":sum("duplicate_verse_labels" in x["issues"] for x in arr),"non_nfc_files":sum(any(i.startswith("non_nfc:") for i in x["issues"]) for x in arr),"empty_text_files":sum(any(i.startswith("empty_verse_text") for i in x["issues"]) for x in arr),"no_coptic_files":sum(any(i.startswith("no_coptic_unicode") for i in x["issues"]) for x in arr),"lacuna_files":sum(bool(x["placeholder_verses"]) for x in arr),"lacuna_verse_count":sum(len(x["placeholder_verses"]) for x in arr),"missing_metadata_files":sum(bool(x["missing_metadata"]) for x in arr),"tolerant_recovery_files":sum(bool(x.get("tolerant_recovery")) for x in arr),"tolerant_recovery_issue_files":sum(bool(x.get("tolerant_recovery",{}).get("issues")) for x in arr)}
+        summary[book]={"chapter_files":len(arr),"expected_chapter_files":EXPECTED.get(book),"chapter_sequence":chapters,"chapter_sequence_complete":EXPECTED.get(book)==len(arr) and chapters==list(range(1,len(arr)+1)),"files_with_issues":sum(bool(x["issues"]) for x in arr),"verse_count_total":sum(x.get("verse_count",x.get("tolerant_recovery",{}).get("verse_count",0)) for x in arr),"verse_gap_files":sum("verse_gaps" in x["issues"] or bool(x.get("tolerant_recovery",{}).get("gaps_between_min_max")) for x in arr),"duplicate_label_files":sum("duplicate_verse_labels" in x["issues"] or bool(x.get("tolerant_recovery",{}).get("duplicate_labels")) for x in arr),"non_nfc_files":sum(any(i.startswith("non_nfc:") for i in x["issues"]) for x in arr),"empty_text_files":sum(any(i.startswith("empty_verse_text") for i in x["issues"]) for x in arr),"no_coptic_files":sum(any(i.startswith("no_coptic_unicode") for i in x["issues"]) for x in arr),"lacuna_files":sum(bool(x["placeholder_verses"]) for x in arr),"lacuna_verse_count":sum(len(x["placeholder_verses"]) for x in arr),"missing_metadata_files":sum(bool(x["missing_metadata"]) for x in arr),"tolerant_recovery_files":sum(bool(x.get("tolerant_recovery")) for x in arr),"tolerant_recovery_issue_files":sum(bool(x.get("tolerant_recovery",{}).get("issues")) for x in arr)}
     lang=collections.Counter(); lic=collections.Counter(); title_refs=collections.Counter()
     for arr in books.values():
         for x in arr:
             if x.get("title_ref"): title_refs[(re.search(r"\.([^.]+_ed):",x["title_ref"]).group(1) if re.search(r"\.([^.]+_ed):",x["title_ref"]) else x["title_ref"])]+=1
             if x.get("lang"): lang[(x["lang"].get("ident"),x["lang"].get("text"))]+=1
             if x.get("license"): lic[(x["license"].get("target"),x["license"].get("text"))]+=1
-    result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"title_ref_edition_counts":[{"edition":k,"files":v} for k,v in title_refs.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"tolerant_recovery_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery")),"tolerant_recovery_issue_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery",{}).get("issues")),"phrase_boundary_mismatch_files":sum(1 for arr in books.values() for x in arr if "phrase_tag_crosses_verse_boundary" in x["issues"]),"issue_details":[x for arr in books.values() for x in arr if x["issues"]],"local_corpus_overlap_counts":local_map(),"global_metadata_finding":"TEI language labels say Sahidic Coptic, but the CTS title refs in sampled files identify the edition as bohairic_ed. The directory is bohairic.ot and the inspected text uses Bohairic forms. Treat the language label as a metadata conflict, not proof that the text is Sahidic; retain both source claims without rewriting either.","policy":"Source integrity audit only. No text is imported or synthesized."}
+    result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"title_ref_edition_counts":[{"edition":k,"files":v} for k,v in title_refs.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"tolerant_recovery_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery")),"tolerant_recovery_issue_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery",{}).get("issues")),"malformed_file_label_comparisons":malformed_comparisons,"malformed_files_with_label_set_match":sum(1 for x in malformed_comparisons if x["label_sets_equal"]),"malformed_files_with_label_set_difference":sum(1 for x in malformed_comparisons if not x["label_sets_equal"]),"phrase_boundary_mismatch_files":sum(1 for arr in books.values() for x in arr if "phrase_tag_crosses_verse_boundary" in x["issues"]),"issue_details":[x for arr in books.values() for x in arr if x["issues"]],"local_corpus_overlap_counts":local_map(),"global_metadata_finding":"TEI language labels say Sahidic Coptic, but the CTS title refs in sampled files identify the edition as bohairic_ed. The directory is bohairic.ot and the inspected text uses Bohairic forms. Treat the language label as a metadata conflict, not proof that the text is Sahidic; retain both source claims without rewriting either.","policy":"Source integrity audit only. No text is imported or synthesized."}
     OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    lines=["# Coptic SCRIPTORIUM v6.3.0 Bohairic OT verse integrity audit","","Commit: "+COMMIT,"Chapter files scanned: "+str(len(files)),"Books scanned: "+str(len(books)),"","## Result","","Files with any integrity issue: "+str(len(issue_files)),"Files with phrase tags crossing verse boundaries: "+str(result["phrase_boundary_mismatch_files"]),"","| Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines=["# Coptic SCRIPTORIUM v6.3.0 Bohairic OT verse integrity audit","","Commit: "+COMMIT,"Chapter files scanned: "+str(len(files)),"Books scanned: "+str(len(books)),"","## Result","","Files with any integrity issue: "+str(len(issue_files)),"Files with phrase tags crossing verse boundaries: "+str(result["phrase_boundary_mismatch_files"]),"Malformed files whose recovered verse-label sets match the local v6.0.0 corpus: "+str(result["malformed_files_with_label_set_match"]),"Malformed files with label-set differences: "+str(result["malformed_files_with_label_set_difference"]),"","| Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for b,s in summary.items(): lines.append("| "+b+" | "+str(s["chapter_files"])+" | "+str(s["verse_count_total"])+" | "+str(s["verse_gap_files"])+" | "+str(s["duplicate_label_files"])+" | "+str(s["non_nfc_files"])+" | "+str(s["empty_text_files"])+" | "+str(s["no_coptic_files"])+" | "+str(s["lacuna_files"])+" | "+str(s["missing_metadata_files"])+" |")
+    lines += ["","","## Recovered verse-label comparison","","Comparison baseline: COP-BOHAIRIC-OT v6.0.0 JSONL. This is a diagnostic comparison only; it does not establish which edition is authoritative or approve import.","","| File | Chapter | Source labels | Local labels | Missing in source | Extra in source | Sets match |","|---|---:|---:|---:|---|---|---|"]
+    for x in malformed_comparisons: lines.append("| "+x["file"]+" | "+str(x["chapter"])+" | "+str(x["source_label_count"])+" | "+str(x["local_label_count"])+" | "+json.dumps(x["local_missing_source_labels"])+" | "+json.dumps(x["source_labels_not_in_local"])+" | "+("yes" if x["label_sets_equal"] else "no")+" |")
     lines += ["","","## Source metadata","","Language metadata: "+json.dumps(result["language_metadata_counts"],ensure_ascii=False),"CTS title edition refs: "+json.dumps(result["title_ref_edition_counts"],ensure_ascii=False),"License metadata: "+json.dumps(result["license_metadata_counts"],ensure_ascii=False),"","The audit records source metadata exactly as encoded in the TEI.","","Global metadata finding: the language label says Sahidic Coptic, while CTS title refs identify the edition as bohairic_ed. The inspected Bohairic forms support a metadata-conflict classification; this audit does not rewrite the source label.","","## Decision","","Do not import or replace the application corpus from this audit alone. Any file with numbering, text, language metadata, or provenance concerns requires book-level review before publication."]
     MD.write_text("\n".join(lines)+"\n",encoding="utf-8"); print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
