@@ -37,12 +37,21 @@ def source_verses(path):
     raw = path.read_text(encoding="utf-8")
     try:
         root = ET.fromstring(raw)
+    except ET.ParseError:
+        # Recover only the known cross-verse <phr> boundary pattern. Other
+        # malformed XML continues through the existing tolerant text parser.
+        if re.search(r"</s>\s*</p>\s*<p\b[^>]*>\s*<s\b[^>]*>[\s\S]*?</w>\s*</phr>", raw):
+            try:
+                root = ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw))
+            except ET.ParseError:
+                root = None
+        else:
+            root = None
+    if root is not None:
         for p in root.findall(".//{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p"):
             label = p.get("n")
             yield label, clean_text("".join(p.itertext()))
         return
-    except ET.ParseError:
-        pass
     chunks = re.split(r'<p\s+n="([^"]+)"\s*>', raw)
     for i in range(1, len(chunks), 2):
         label = chunks[i]
@@ -104,11 +113,19 @@ def main():
         if not book:
             continue
         source_file_counts[book] += 1
+        raw_source = path.read_text(encoding="utf-8")
         try:
-            ET.parse(path)
+            ET.fromstring(raw_source)
             source_parse_modes["xml"] += 1
         except ET.ParseError:
-            source_parse_modes["tolerant"] += 1
+            if re.search(r"</s>\s*</p>\s*<p\b[^>]*>\s*<s\b[^>]*>[\s\S]*?</w>\s*</phr>", raw_source):
+                try:
+                    ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw_source))
+                    source_parse_modes["xml_phrase_recovered"] += 1
+                except ET.ParseError:
+                    source_parse_modes["tolerant"] += 1
+            else:
+                source_parse_modes["tolerant"] += 1
         for label, text in source_verses(path):
             if not label or not str(label).isdigit():
                 continue
