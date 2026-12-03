@@ -27,7 +27,7 @@ def audit_file(path):
     except Exception as e:
         item["issues"].append("xml_parse_error:"+str(e))
         raw=path.read_text(encoding="utf-8")
-        phrase_boundary_mismatch=bool(re.search(r"</s>\\s*</p>\\s*<p\\b[^>]*>\\s*<s\\b[^>]*>[\\s\\S]*?</w>\\s*</phr>",raw))
+        phrase_boundary_mismatch=bool(re.search(r"</s>\s*</p>\s*<p\b[^>]*>\s*<s\b[^>]*>[\s\S]*?</w>\s*</phr>",raw))
         if phrase_boundary_mismatch: item["issues"].append("phrase_tag_crosses_verse_boundary")
         chunks=re.split(r'<p\s+n="([^"]+)"\s*>',raw)
         recovered=[]
