@@ -45008,7 +45008,67 @@
       "kind": "unlocated_source_textual_unit",
       "status": "unresolved_source_coverage",
       "note": "The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses."
+    },
+    {
+      "id": "JOEL-02-28-32",
+      "book": "joel",
+      "source": [
+        "2:28",
+        "2:29",
+        "2:30",
+        "2:31",
+        "2:32"
+      ],
+      "mapping": [
+        "Greek LXX 3:1",
+        "Greek LXX 3:2",
+        "Greek LXX 3:3",
+        "Greek LXX 3:4",
+        "Greek LXX 3:5"
+      ],
+      "kind": "chapter_boundary_shift",
+      "status": "confirmed_text_match",
+      "note": "Coptic source 2:28–2:32 corresponds verse-by-verse to Greek LXX Joel 3:1–3:5; the Coptic chapter 2 includes the opening five verses of Greek chapter 3."
+    },
+    {
+      "id": "JOEL-03-01-21",
+      "book": "joel",
+      "source": [
+        "3:1–3:21"
+      ],
+      "mapping": [
+        "Greek LXX 4:1–4:21"
+      ],
+      "kind": "chapter_boundary_shift",
+      "status": "confirmed_text_match",
+      "note": "The 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21."
     }
   ],
-  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage."
+  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage. Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21.",
+  "chapter_boundary_assessments": [
+    {
+      "source_book_id": "joel",
+      "source_chapter_count": 3,
+      "reference_chapter_count": 4,
+      "classification": "confirmed_chapter_boundary_shift",
+      "mappings": [
+        {
+          "source": "2:1–2:27",
+          "reference": "Greek LXX 2:1–2:27",
+          "status": "confirmed_text_match"
+        },
+        {
+          "source": "2:28–2:32",
+          "reference": "Greek LXX 3:1–3:5",
+          "status": "confirmed_text_match"
+        },
+        {
+          "source": "3:1–3:21",
+          "reference": "Greek LXX 4:1–4:21",
+          "status": "confirmed_text_match"
+        }
+      ],
+      "note": "The apparent missing Greek chapter 3 is not absent from the Coptic source; its five verses are appended to Coptic source chapter 2. Coptic source chapter 3 corresponds to Greek chapter 4."
+    }
+  ]
 }
