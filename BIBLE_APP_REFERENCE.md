@@ -1840,3 +1840,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - المصادر: https://www.copticcompass.com/en/publications/holy-bible-coptic ، https://www.copticcompass.com/en/contact ، https://www.amazon.com/dp/B0CBSKX4CZ ، https://blog.copticscriptorium.org/2024/12/06/new-corpora-release-6-0-0/ ، https://github.com/CopticScriptorium/corpora ، https://github.com/CopticScriptorium/corpora/releases ، https://data.copticscriptorium.org/index/corpus/ ، https://adw-goe.de/la/research/research-projects-within-the-academies-programme/coptic-old-testament/ ، https://ccdl.claremont.edu/digital/api/collection/cce/id/2188/download#page=14
 - الفرع: docs/coptic-translation-review-20261203. سيتم تسجيل PR والـcommit بعد الدمج.
 - الخطوة التالية: طلب البيانات الناقصة من Coptic Compass، ومواصلة البحث عن مشروع ترجمة كنسية/أكاديمية كاملة موثقة، ثم تقرير قرار قبل اعتماد أي نص.
+
+
+## سجل الدمج والتحقق — 2026-12-03
+- تم دمج تحديث هذه المرحلة عبر PR #811: https://github.com/evramman-dev/MeatManagement/pull/811
+- merge commit على main: cff0a979308422f50ce307d8bb12efabbd8136c3
+- تم التحقق بعد الدمج من وجود تحديثات هذه المرحلة في الملفات الثلاثة على main.
+- آخر commit موثق لهذه المرحلة: cff0a979308422f50ce307d8bb12efabbd8136c3.
