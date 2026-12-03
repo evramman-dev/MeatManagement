@@ -2126,7 +2126,14 @@ function renderBibleSearchResults(translation){
   ? "عُثر على "+bibleSearchResults.length+" نتيجة · نعرض "+shown.length+" من "+bibleSearchResults.length+"."
   : "لا توجد نتائج لهذه الكلمة أو العبارة في الترجمة المختارة.";
 }
-async function loadUnifiedCopticSearchCorpus(){\n const id="COP-BOHAIRIC-UNIFIED",paths=LOCAL_BOOK_CORPUS_PATHS[id]||{},rows=[];\n for(const bookId of Object.keys(paths)){\n  const bookRows=await loadLocalBookCorpus(id,bookId);\n  rows.push(...bookRows);\n }\n return rows;\n}\nasync function runBibleSearch(){
+async function loadUnifiedCopticSearchCorpus(){
+ const id="COP-BOHAIRIC-UNIFIED",paths=LOCAL_BOOK_CORPUS_PATHS[id]||{},rows=[];
+ for(const bookId of Object.keys(paths)){
+  const bookRows=await loadLocalBookCorpus(id,bookId);
+  rows.push(...bookRows);
+ }
+ return rows;
+}\nasync function runBibleSearch(){
  const input=document.getElementById("bibleSearchInput"),status=document.getElementById("bibleSearchStatus"),results=document.getElementById("bibleSearchResults");
  const query=input.value.trim(),translation=document.getElementById("bibleSearchTranslation").value;
  if(!query){status.textContent="اكتب كلمة أو عبارة للبحث.";results.innerHTML="";return}
