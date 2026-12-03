@@ -83,7 +83,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Obtain and audit all 151 pinned TEI files at commit 6fb51458e7156dd5387c2b2dca207aac1692e4d0; enumerate combining marks and case, verify verse structure and Psalm 151, compare raw text with NFC; then compare complete Horner and Deir Anba Bishoi NT sources at Unicode code-point level.",
+  "next_execution": "Retrieve the 151 raw TEI XML files pinned to 6fb51458e7156dd5387c2b2dca207aac1692e4d0 into a local audit workspace; compute per-file and aggregate code-point counts, verse structure, casing, raw SHA-256 and NFC deltas. Then compare complete Horner and Deir Anba Bishoi NT corpora at verse/code-point level.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -119,5 +119,10 @@
     ],
     "psalm151": true,
     "excludedOldTestamentBooks": "All Old Testament books other than Psalms are outside the user-approved Coptic text scope."
+  },
+  "last_documentation_merge": {
+    "pull_request": 816,
+    "merge_commit": "b20bb41561722e00c087d0b2c43a44b446025a6e",
+    "date": "2026-12-03"
   }
 }
