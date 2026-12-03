@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "SCOPED_NT_AND_PSALMS_SOURCE_VALIDATION_PENDING",
+  "status": "NT_AND_PSALMS_CANDIDATES_IDENTIFIED_FULL_UNICODE_AUDIT_PENDING",
   "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
@@ -16,47 +16,8 @@
         "plain-text chapter files",
         "Sword module"
       ],
-      "import_decision": "approved_candidate"
-    },
-    {
-      "id": "CSCRIPTORIUM_BOHAIRIC_OT",
-      "role": "old_testament_primary",
-      "release": "v6.3.0",
-      "license": "CC BY 4.0",
-      "machine_readable": true,
-      "import_decision": "approved_candidate_after_verse_level_audit",
-      "pinned_commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
-      "source_path": "bohairic.ot/bohairic.ot_TEI",
-      "chapter_file_count": 637,
-      "books_with_chapter_files": {
-        "Genesis": 50,
-        "Exodus": 40,
-        "Leviticus": 27,
-        "Numeri": 36,
-        "Deuteronomium": 34,
-        "Job": 42,
-        "Psalms": 151,
-        "Isaiah": 66,
-        "Jeremiah": 52,
-        "Lamentations": 5,
-        "Ezekiel": 48,
-        "Daniel": 19,
-        "Hosea": 14,
-        "Joel": 3,
-        "Amos": 9,
-        "Obadiah": 1,
-        "Jonah": 4,
-        "Micah": 7,
-        "Nahum": 3,
-        "Habakkuk": 3,
-        "Zephaniah": 3,
-        "Haggai": 2,
-        "Zechariah": 14,
-        "Malachi": 4
-      },
-      "coverage_note": "The v6.3.0 Bohairic OT TEI directory contains 637 chapter files across 24 books. This is substantial but not a complete canonical Old Testament corpus. Chapter-file presence does not by itself prove verse-level completeness. Pinned release is v6.3.0 at commit d6332e37c7f92c737f51deb4f6e7ee872bfd603f.",
-      "license_audit": "Confirmed across all 637 raw TEI headers: 637/637 CC-BY 4.0, zero missing license metadata.",
-      "language_metadata_audit": "Confirmed across all 637 raw TEI headers: 637/637 say Sahidic Coptic; 637/637 CTS title refs identify bohairic_ed. Preserve as source metadata conflict."
+      "import_decision": "coverage_candidate_but_expanded_nomina_sacra",
+      "diacritic_note": "Bohairica 1.2 expands nomina sacra; does not alone satisfy the user's requirement to preserve supralinear abbreviation marks."
     },
     {
       "id": "COPTIC_COMPASS_2026",
@@ -71,6 +32,46 @@
       "full_machine_readable_text_verified": false,
       "redistribution_terms_verified": false,
       "import_decision": "do_not_import"
+    },
+    {
+      "id": "EBIBLE_COPCNT_DEIR_ANBA_BISHOI",
+      "role": "new_testament_diacritic_comparison_candidate",
+      "source": "Deir Anba Bishoi source as described by eBible.org",
+      "source_url": "https://ebible.org/find/details.php?id=copcnt",
+      "book_count": 27,
+      "chapter_count": 260,
+      "record_count": 7957,
+      "combining_marks_in_local_audit": {
+        "U+0307": 233,
+        "U+0305": 5030,
+        "U+035E": 349
+      },
+      "dialect": "not specified in inspected eBible metadata",
+      "license": "Public Domain source claim",
+      "import_decision": "do_not_label_bohairic_until_dialect_verified",
+      "note": "Preserves several combining marks in the extracted local text; compare against a confirmed Bohairic source before use."
+    },
+    {
+      "id": "CSCRIPTORIUM_BOHAIRIC_PSALMS_V6",
+      "role": "psalms_primary_candidate",
+      "release": "v6.0.0",
+      "pinned_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+      "source_path": "bohairic.ot/bohairic.ot_TEI",
+      "chapter_files": 151,
+      "coverage": "Psalms 1–151 including Psalm 151",
+      "word_count": 25554,
+      "language_metadata": "meta.json: Bohairic Coptic for 151/151 chapter entries; TEI headers in sampled Psalm 1 and 151 say Sahidic Coptic",
+      "license": "CC BY-SA 4.0 (meta.json and Fontes); sampled TEI headers say CC BY 4.0",
+      "import_decision": "candidate_pending_metadata_and_full_diacritic_audit",
+      "sampled_diacritics": {
+        "Psalm 1": {
+          "U+0300": 52
+        },
+        "Psalm 151": {
+          "U+0300": 21
+        }
+      },
+      "note": "Do not assume U+0305 or U+0307 occurs across the whole corpus until a full audit. Preserve the source exactly; do not synthesize marks."
     }
   ],
   "non_negotiable_rules": [
@@ -82,7 +83,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Audit the two complete Bohairic NT candidates at Unicode code-point level, select a source after textual and rights review, then resolve the dialect and verse-level coverage of Psalms 1–151 including Psalm 151; test Jinkim, breathing marks, overlines, case, font shaping, copy and search.",
+  "next_execution": "Audit all 151 Psalm XML files and their Unicode marks, resolve the TEI/meta language and license conflict, compare the complete NT Horner and Deir Anba Bishoi corpora at Unicode code-point level, and select only a source that meets the requested diacritic and capitalization requirements.",
   "scope": {
     "oldTestament": [
       "PSA"
