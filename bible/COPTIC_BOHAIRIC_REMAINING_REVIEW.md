@@ -161,6 +161,8 @@
 - ISA-45-25-26 (confirmed_text_match): Coptic text in source 45:25 matches Greek 45:24; source 45:26 matches Greek 45:25. The English alignment candidate on source 45:25 matches Greek 45:25, so the Coptic text and English alignment are shifted by one source record.
 - ISA-64-12-11 (confirmed_text_match): Coptic source 64:12 matches Greek LXX 64:11; the English alignment candidate presents it as 64:12.
 - EXO-25-5A (unresolved_source_coverage): The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses.
+- JOEL-02-28-32 (confirmed_text_match): Coptic source 2:28–2:32 corresponds verse-by-verse to Greek LXX Joel 3:1–3:5; the Coptic chapter 2 includes the opening five verses of Greek chapter 3.
+- JOEL-03-01-21 (confirmed_text_match): The 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21.
 مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/pdf/9789042943452.pdf#page=72.
 
 ## خريطة المطابقة النصية متعددة المراجع
@@ -193,11 +195,3 @@
 ## قرار النشر
 
 لم تجتز الأسفار الأربعة عشر شرط تطابق التسميات الرقمية بين المصدر القبطي والنص اليوناني المرجعي في جميع الإصحاحات. هذا اختبار فرز أولي فقط؛ لا يثبت نقص النص القبطي ولا يثبت تطابق حقل المحاذاة الإنجليزية معه. تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. كل اختلاف يحتاج مراجعة نصية مستقلة باستخدام النص القبطي وحقل المحاذاة الإنجليزية ومصدر الترقيم المناسب، دون إعادة بناء النص القبطي من ترجمة أخرى.
-
-
-## حسم اختلاف ترقيم سفر يوئيل — 2026-12-03
-
-- المصدر القبطي يحتوي 3 إصحاحات، بينما النص اليوناني المرجعي يحتوي 4. فحص النصوص يثبت أن الإصحاح القبطي 2 لا ينتهي عند LXX 2:27؛ بل يستمر في خمسة سجلات إضافية.
-- السجلات القبطية 2:28–2:32 تطابق بالترتيب LXX 3:1–3:5، وهي آيات «أسكب من روحي» حتى «كل من يدعو باسم الرب يخلص».
-- السجلات القبطية 3:1–3:21 تطابق بالترتيب LXX 4:1–4:21. إذن لا يوجد إصحاح يوناني ثالث مفقود من النص القبطي؛ الاختلاف في موضع حد الإصحاح.
-- أضيفت علاقتا المطابقة إلى `VERSE_ALIGNMENT_MAP.json`، وأضيف `chapter_boundary_assessments` إلى تقرير JSON ومولد التدقيق. لم يتغير نص القارئ.
