@@ -179,11 +179,6 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
  const info=studyWordMorphInfo(word);
  if(!info.raw)return "";
  if(info.lang==="grc"){
-  if(info.caseCode==="G"&&ctx.genitivePreposition){
-   const articleNote=ctx.genitivePrepositionArticle?" رغم وجود أداة التعريف بين حرف الجر والاسم":"";
-   const referenceNote=ref?" ويظهر «"+ref+"» كمرجع محتمل للضمير داخل التركيب نفسه":"";
-   return "قراءة الجملة: حرف الجر «"+ctx.genitivePreposition+"» يحكم «"+token+"» في حالة المضاف إليه"+articleNote+". نقرأ حرف الجر والأداة والاسم كوحدة واحدة، ولا نعامل الاسم كمضاف إليه لاسم سابق لمجرد قربه"+referenceNote+"."+meaning+".";
-  }
   if(info.pos==="V"){
    let text="هذه مفردة فعلية، لذلك نبحث عن فاعلها ومفعولها وبقية متعلقاتها في الجملة، ولا ننسب إليها وظيفة اسمية.";
    if(syntaxContext?.subjectCandidate)text+=" يوجد «"+syntaxContext.subjectCandidate+"» كمرشح قريب للفاعل، مع توافق الصرف المتاح.";
@@ -314,6 +309,11 @@ function studyWordArabicSentenceExplanation(word,syntaxContext){
  const info=studyWordMorphInfo(word);
  const meaning=lexical?(" والمعنى العربي المتاح لها هنا «"+lexical+"»"):"";
  if(info.lang==="grc"){
+  if(info.caseCode==="G"&&ctx.genitivePreposition){
+   const articleNote=ctx.genitivePrepositionArticle?" رغم وجود أداة التعريف بين حرف الجر والاسم":"";
+   const referenceNote=ref?" ويظهر «"+ref+"» كمرجع محتمل للضمير داخل التركيب نفسه":"";
+   return "قراءة الجملة: حرف الجر «"+ctx.genitivePreposition+"» يحكم «"+token+"» في حالة المضاف إليه"+articleNote+". نقرأ حرف الجر والأداة والاسم كوحدة واحدة، ولا نعامل الاسم كمضاف إليه لاسم سابق لمجرد قربه"+referenceNote+"."+meaning+".";
+  }
   if(info.pos==="V"){
    if(subject&&object)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في هذا التركيب، والفعل «"+token+"» هو الحدث، و«"+object+"» هو المرشح للمفعول به. لذلك نقرأ العلاقة داخل هذا التركيب نفسه ولا ننقل فاعلًا أو مفعولًا من تركيب آخر."+meaning+".";
    if(subject)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في التركيب المحلي، و«"+token+"» هو الفعل الذي يصف الحدث. لا يظهر مفعول به موثوق في البيانات الحالية، لذلك لا نضيف واحدًا بالتخمين."+meaning+".";
