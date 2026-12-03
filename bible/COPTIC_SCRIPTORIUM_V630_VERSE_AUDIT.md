@@ -49,7 +49,7 @@ These labels do not appear in the pinned source chapter file. A matching local l
 
 ## Recovered verse-label comparison
 
-Comparison baseline: COP-BOHAIRIC-OT v6.0.0 JSONL. This is a diagnostic comparison only; it does not establish which edition is authoritative or approve import.
+Comparison baseline: active COP-BOHAIRIC-OT reader JSONL files; row-level source provenance may vary. This is a diagnostic comparison only; it does not establish which edition is authoritative or approve import.
 
 | File | Chapter | Source labels | Local labels | Missing in source | Extra in source | Comparison |
 |---|---:|---:|---:|---|---|---|
