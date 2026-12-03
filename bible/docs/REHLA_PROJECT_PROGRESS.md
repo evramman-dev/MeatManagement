@@ -1947,3 +1947,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Full 637-file audit run 6 passed the pinned source audit and source-to-canon comparison, but the full audit script stopped on a literal `\n` accidentally embedded in Python source. Corrected the line break and corrected the tolerant-recovery regular expressions in the source audit so TEI `<w>` elements and whitespace are actually parsed. No Bible text was imported or changed.
+
+
+2026-12-03 — Full audit run 7 completed successfully: 637 chapter files and 14,994 verse blocks scanned. It found 19 XML parse errors, zero duplicate labels, zero empty text blocks, and 28 verse blocks without Coptic Unicode. The 19 malformed files contain recoverable verse blocks with Coptic text, but their XML structure still needs review. The 28 non-Coptic blocks are concentrated in Jeremiah, with a few in Job, Psalms, Ezekiel, and Haggai. Added a follow-up diagnostic pass to record their actual text samples rather than assuming they are missing Coptic text. No source text was imported.
