@@ -6,6 +6,49 @@ test.use({ serviceWorkers: 'block' });
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
 
+async function chooseReaderOption(page, value) {
+  const option = page.locator(`#readerPickerOptions [data-reader-option="${value}"]`);
+  if (!(await option.isVisible().catch(() => false))) {
+    const language = value.startsWith('AR-') ? 'ar'
+      : value.startsWith('HE-') ? 'he'
+      : value.startsWith('GRC-') ? 'grc'
+      : value.startsWith('COP-') ? 'cop'
+      : value.startsWith('EN-') ? 'en' : null;
+    if (language) {
+      const heading = page.locator(`#readerPickerOptions [data-language-group="${language}"]`);
+      if (await heading.count()) await heading.click();
+    }
+  }
+  await expect(option).toBeVisible();
+  await option.click();
+}
+
+async function openReaderChapter(page, { translation, covenant, section, book, chapter }) {
+  await page.locator('#readerChooseButton').click();
+  await expect(page.locator('#readerPickerModal')).toBeVisible();
+
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+  await chooseReaderOption(page, translation);
+  await chooseReaderOption(page, covenant);
+  await chooseReaderOption(page, section);
+  await chooseReaderOption(page, book);
+  await chooseReaderOption(page, String(chapter));
+  await chooseReaderOption(page, 'all');
+
+  await expect(page.locator('#readerPickerModal')).toBeHidden();
+  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
+}
+
+async function openReaderBookOptions(page, { translation, covenant, section }) {
+  await page.locator('#readerChooseButton').click();
+  await expect(page.locator('#readerPickerModal')).toBeVisible();
+  await page.locator('#readerPickerPath [data-reader-picker-field="translation"]').click();
+  await chooseReaderOption(page, translation);
+  await chooseReaderOption(page, covenant);
+  await chooseReaderOption(page, section);
+}
+
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
