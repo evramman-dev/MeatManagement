@@ -42,7 +42,7 @@ def source_verses(path):
         # wrappers cross verse boundaries. They carry no verse text; removing
         # only those wrappers restores valid XML and preserves all text nodes.
         try:
-            root = ET.fromstring(re.sub(r"</?phr\\b[^>]*>", "", raw))
+            root = ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw))
         except ET.ParseError:
             root = None
     if root is not None:
@@ -117,7 +117,7 @@ def main():
             source_parse_modes["xml"] += 1
         except ET.ParseError:
             try:
-                ET.fromstring(re.sub(r"</?phr\\b[^>]*>", "", raw_source))
+                ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw_source))
                 source_parse_modes["xml_phrase_recovered"] += 1
             except ET.ParseError:
                 source_parse_modes["tolerant"] += 1
