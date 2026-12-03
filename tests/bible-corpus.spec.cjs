@@ -498,20 +498,20 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('القبطي البحيري — مجموعة النصوص المحلية');
 });
 
-test('six complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
+test('ten complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const registered = await page.evaluate(() =>
-    ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'].map(book =>
+    ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'].map(book =>
       translationHasBook('COP-BOHAIRIC-LOCAL', book)
     )
   );
-  expect(registered).toEqual([true, true, true, true, true, true]);
+  expect(registered).toEqual([true, true, true, true, true, true, true, true, true, true]);
 });
  
 test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through the reader loader', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const loaded = await page.evaluate(async () => {
-    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL'];
+    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'];
     const result = {};
     for (const book of books) {
       const verses = await loadTranslationChapter('COP-BOHAIRIC-LOCAL', book, 1);
@@ -531,7 +531,11 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
     MIC: { rows:104, chapterOneRows:16 },
     ZEC: { rows:211, chapterOneRows:21 },
     ZEP: { rows:53, chapterOneRows:18 },
-    MAL: { rows:55, chapterOneRows:14 }
+    MAL: { rows:55, chapterOneRows:14 },
+    LEV: { rows:859, chapterOneRows:17 },
+    HAB: { rows:56, chapterOneRows:17 },
+    JON: { rows:48, chapterOneRows:16 },
+    OBA: { rows:21, chapterOneRows:21 }
   };
   for (const [book, counts] of Object.entries(expected)) {
     expect(loaded[book].rows).toBe(counts.rows);
@@ -550,6 +554,10 @@ test('local editions load chapter and verse choices from their book files', asyn
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الشريعة', book: 'LEV', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'HAB', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'JON', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'OBA', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
     { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
@@ -589,9 +597,9 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   expect(selected).toEqual(['COP-BOHAIRIC-LOCAL', 'GRC-LXX-BRENTON-1851']);
   const copticCoverage = await page.evaluate(() => {
     const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-LOCAL']);
-    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)) };
+    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)) };
   });
-  expect(copticCoverage).toEqual({ count: 36, unique: 36, oldTestament: true, newTestament: true });
+  expect(copticCoverage).toEqual({ count: 39, unique: 39, oldTestament: true, newTestament: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
 });
