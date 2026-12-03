@@ -447,18 +447,24 @@ function studyWordRankPrepositionObjects(hits,prep,allowed,lang,limit=3){
 }
 function studyWordGenitiveScore(hit,info,lang){
  const c=studyWordMorphInfo({...hit.item,lang});
- let score=100-Math.min(45,hit.distance*8);
- if(hit.direction<0)score+=12;
- if(c.pos==="N")score+=14;
- if(c.pos==="A")score+=4;
- if(c.pos==="P")score+=5;
- if(c.pos==="V"||c.pos==="R")score-=20;
+ let score=100-Math.min(48,hit.distance*9);
+ if(hit.direction<0)score+=14;
+ if(c.pos==="N")score+=18;
+ if(c.pos==="A")score+=3;
+ if(c.pos==="P")score-=4;
+ if(c.pos==="V"||c.pos==="R"||c.pos==="T")score-=40;
+ if(c.caseCode==="G")score-=35;
+ if(c.caseCode==="N"||c.caseCode==="A"||c.caseCode==="D")score+=10;
+ if(info?.numberCode&&c.numberCode&&info.numberCode===c.numberCode)score+=2;
  return score;
 }
 function studyWordRankGenitiveHeads(hits,info,lang,limit=3){
  return (Array.isArray(hits)?hits:[])
   .map(hit=>({...hit,score:studyWordGenitiveScore(hit,info,lang)}))
-  .filter(hit=>{const p=studyWordMorphInfo({...hit.item,lang}).pos;return p==="N"||p==="A"||p==="P";})
+  .filter(hit=>{
+   const c=studyWordMorphInfo({...hit.item,lang});
+   return (c.pos==="N"||c.pos==="A")&&c.caseCode!=="G";
+  })
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
 }
@@ -595,8 +601,8 @@ function studyWordSentenceContext(word,items,verseText,lang){
    }else if(info.pos==="P"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
     governedWord=token(word);
     relation="يأتي الضمير «"+token(word)+"» بعد حرف الجر «"+token(previous)+"»، لذلك نقرأهما كوحدة جر واحدة قبل تحديد المرجع الذي يشير إليه الضمير. المرجع الاسمي شيء آخر عن الكلمة التي يحكمها حرف الجر.";
-   }else if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
-    relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». اقرأ الحرف والمفردة كتركيب واحد.";
+   }else if(info.caseCode==="G"&&clauseIndex>0&&candidateInfo(clause[clauseIndex-1]).pos==="R"){
+    relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(clause[clauseIndex-1])+"». اقرأ الحرف والمفردة كتركيب واحد.";
    }else if(info.pos==="R"&&governedWord){
     relation="حرف الجر «"+token(word)+"» يرتبط داخل التركيب المحلي بالمفردة «"+governedWord+"» وفق الحالة الإعرابية الظاهرة. العلاقة هنا مبنية على الصرف وترتيب الكلمات.";
    }else if(info.pos==="P"&&pronounReference){
@@ -625,7 +631,7 @@ function studyWordSentenceContext(word,items,verseText,lang){
     }
     if(info.pos==="A"&&governedWord){
      relation="تتوافق الصفة «"+token(word)+"» مع الاسم «"+governedWord+"» في العدد والجنس وحالة الصرف المتاحة. هذا ربط صرفي داخل التركيب، وليس حكمًا نهائيًا على المعنى.";
-    }else if(info.pos==="P"&&previous&&candidateInfo(previous).pos==="R"){
+    }else if(info.pos==="P"&&clauseIndex>0&&candidateInfo(clause[clauseIndex-1]).pos==="R"){
      governedWord=token(word);
      relation="يأتي الضمير «"+token(word)+"» بعد أداة الجر «"+token(previous)+"»، لذلك نقرأ الأداة والضمير كوحدة واحدة. مرجع الضمير يحتاج إلى فحص مستقل داخل الجملة.";
     }else if(subjectCandidate)relation="داخل التركيب المحلي يظهر «"+subjectCandidate+"» كمرشح للفاعل مع توافق العدد والجنس المتاح. هذا ترشيح للمراجعة وليس حكمًا قطعيًا.";
@@ -647,12 +653,13 @@ function studyWordSentenceContext(word,items,verseText,lang){
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.pos==="R"&&next)governedWord=token(next);
    if(info.stateCode==="C"){
-    const constructNext=next&&candidateInfo(next);
-    if(constructNext&&(constructNext.pos==="N"||constructNext.pos==="A"||constructNext.pos==="P")){
-     governedWord=token(next);
-     relation="هذه مفردة في حالة الإضافة العبرية، ويتلوها «"+governedWord+"» بوصفه متمم الإضافة المرشح. نقرأهما كسلسلة إضافية واحدة، ونترك المعنى النهائي للسياق.";
+    const constructNext=clauseIndex>=0&&clauseIndex<clause.length-1?clause[clauseIndex+1]:null;
+    const constructNextInfo=constructNext&&candidateInfo(constructNext);
+    if(constructNextInfo&&(constructNextInfo.pos==="N"||constructNextInfo.pos==="A"||constructNextInfo.pos==="P")){
+     governedWord=token(constructNext);
+     relation="هذه مفردة في حالة الإضافة العبرية، ويتلوها «"+governedWord+"» بوصفه متمم الإضافة المرشح داخل التركيب المحلي نفسه. نقرأهما كسلسلة إضافية واحدة، ونترك المعنى النهائي للسياق.";
     }else{
-     relation="تظهر المفردة في حالة الإضافة العبرية، ولا تتوفر كلمة تالية مناسبة لربطها بها.";
+     relation="تظهر المفردة في حالة الإضافة العبرية، ولا تتوفر كلمة تالية مناسبة داخل التركيب المحلي لربطها بها.";
     }
    }else if(info.pos==="P"&&pronounReference){
     relation="يظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه مع توافق العدد والجنس المتاح.";
