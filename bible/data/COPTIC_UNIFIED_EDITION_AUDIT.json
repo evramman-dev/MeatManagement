@@ -1,0 +1,50 @@
+{
+  "edition_id": "COP-BOHAIRIC-UNIFIED",
+  "audit_date": "2026-12-03",
+  "policy": "one UI edition, Unicode Coptic text, no legacy glyph conversion",
+  "sources": [
+    {
+      "name": "Coptic SCRIPTORIUM",
+      "version": "v6",
+      "scope": "Bohairic Old Testament surviving corpus",
+      "license": "CC BY-SA 4.0",
+      "status": "research source"
+    },
+    {
+      "name": "George Horner",
+      "scope": "Bohairic New Testament",
+      "year": "1898-1905",
+      "status": "public-domain critical edition"
+    },
+    {
+      "name": "Noto Sans Coptic",
+      "scope": "Unicode Coptic rendering",
+      "license": "SIL OFL",
+      "status": "approved font"
+    },
+    {
+      "name": "Antinoou",
+      "scope": "Unicode Coptic rendering",
+      "status": "approved Unicode font"
+    }
+  ],
+  "reader_changes": {
+    "removed_ui_editions": [
+      "COP-BOHAIRIC-HORNER",
+      "COP-BOHAIRIC-DEIR-ANBA-BISHOI",
+      "COP-BOHAIRIC-LOCAL"
+    ],
+    "unified_id": "COP-BOHAIRIC-UNIFIED",
+    "legacy_conversion_removed": true,
+    "unicode_normalization": "NFC",
+    "case_preservation": true,
+    "punctuation_preservation": true,
+    "font_switch_changes_glyph_shape_only": true
+  },
+  "canon_status": {
+    "coptic_bohairic_complete_canon_available_as_historical_manuscript": false,
+    "reason": "Academic sources document missing or fragmentary Bohairic witnesses for several Old Testament books.",
+    "no_synthetic_translation": true
+  },
+  "reader_v146_text_change": false
+}
