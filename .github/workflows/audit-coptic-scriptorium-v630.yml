@@ -8,6 +8,7 @@ on:
       - "scripts/compare_local_coptic_ot_to_scriptorium.py"
       - "bible/tools/qa_coptic_source_canon.py"
       - "bible/tools/qa_coptic_scriptorium_all_637.py"
+      - "bible/data/cop-bohairic-ot/**"
   workflow_dispatch:
 
 permissions:
