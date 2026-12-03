@@ -404,6 +404,13 @@ function studyWordSentenceContext(word,items,verseText,lang){
      if(followingSubjects.length){subjectCandidate=token(followingSubjects[0].item);subjectDistance=followingSubjects[0].distance;}
     }
     if(objects.length){objectCandidate=token(objects[0].item);objectDistance=objects[0].distance;}
+    if(!objectCandidate){
+     const precedingObjects=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c);
+     },8,{precedingFirst:true});
+     if(precedingObjects.length){objectCandidate=token(precedingObjects[0].item);objectDistance=precedingObjects[0].distance;}
+    }
     if(subjectCandidate||objectCandidate){
      const parts=[];
      if(subjectCandidate)parts.push("«"+subjectCandidate+"» مرشح للفاعل ضمن التركيب نفسه"+(subjectDistance===1?"":" وعلى مسافة "+subjectDistance+" كلمات"));
@@ -413,6 +420,14 @@ function studyWordSentenceContext(word,items,verseText,lang){
    }else if(info.pos==="N"||info.pos==="A"){
     const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
     if(verbs.length)governingVerb=token(verbs[0].item);
+    if(!governingVerb){
+     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
+     if(followingVerbs.length)governingVerb=token(followingVerbs[0].item);
+    }
+    if(!governingVerb){
+     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
+     if(followingVerbs.length)governingVerb=token(followingVerbs[0].item);
+    }
    }else if(info.pos==="P"){
     const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
