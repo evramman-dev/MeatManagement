@@ -304,6 +304,8 @@ function studyWordArabicSentenceExplanation(word,syntaxContext){
   }
   if(info.pos==="P"&&ref)return "قراءة الجملة: «"+token+"» ضمير، ويظهر «"+ref+"» كمرجع محتمل له داخل التركيب نفسه بسبب التوافق الصرفي والسياق القريب. هذا ترجيح سياقي وليس حكمًا قطعيًا."+meaning+".";
   if(info.pos==="R"&&governed)return "قراءة الجملة: حرف الجر «"+token+"» يعمل مع «"+governed+"» في هذا الموضع. نقرأهما كوحدة واحدة، ثم نحدد المعنى العربي من الحالة الإعرابية والسياق."+meaning+".";
+  if(info.pos==="A"&&governed)return "قراءة الجملة: الصفة «"+token+"» مرتبطة بالاسم «"+governed+"» وفق التوافق الصرفي المتاح. نقرأهما كوحدة وصفية قبل تحديد المعنى العربي."+meaning+".";
+  if(info.pos==="P"&&governed)return "قراءة الجملة: الضمير «"+token+"» يأتي بعد حرف الجر «"+(previousToken||"الحرف السابق")+"»، لذلك نقرأهما كوحدة جر، ثم نبحث عن مرجع الضمير داخل الجملة."+meaning+".";
   if((info.pos==="N"||info.pos==="A")&&verb)return "قراءة الجملة: المفردة «"+token+"» ترتبط بالفعل «"+verb+"» داخل التركيب المحلي. علامة الصرف تجعلها عنصرًا يحتاج إلى تحديد الوظيفة من بقية الجملة، لذلك لا نحولها إلى فاعل أو مفعول قطعي دون قرينة إضافية."+meaning+".";
  }
  if(info.lang==="he"){
@@ -429,6 +431,25 @@ function studyWordRankPrepositionObjects(hits,prep,allowed,lang,limit=3){
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
 }
+function studyWordAdjectiveScore(hit,info,lang){
+ const c=studyWordMorphInfo({...hit.item,lang});
+ let score=100-Math.min(42,hit.distance*7);
+ if(hit.direction<0)score+=10;
+ if(c.pos==="N")score+=12;
+ if(c.pos==="A")score-=12;
+ if(c.pos==="P")score-=8;
+ if(info?.caseCode&&c.caseCode===info.caseCode)score+=8;
+ if(info?.numberCode&&c.numberCode===info.numberCode)score+=8;
+ if(info?.genderCode&&c.genderCode===info.genderCode)score+=8;
+ return score;
+}
+function studyWordRankAdjectiveNouns(hits,info,lang,limit=3){
+ return (Array.isArray(hits)?hits:[])
+  .map(hit=>({...hit,score:studyWordAdjectiveScore(hit,info,lang)}))
+  .filter(hit=>studyWordMorphInfo({...hit.item,lang}).pos==="N")
+  .sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  .slice(0,limit);
+}
 function studyWordSentenceContext(word,items,verseText,lang){
  const list=Array.isArray(items)?items:[];
  const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
@@ -485,6 +506,18 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
     const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
+    if(info.pos==="A"){
+     const nouns=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return c.pos==="N"&&studyWordMorphCompatible(info,c);
+     },6,{precedingFirst:true});
+     const followingNouns=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return c.pos==="N"&&studyWordMorphCompatible(info,c);
+     },6,{precedingFirst:false});
+     const rankedNouns=studyWordRankAdjectiveNouns(nouns.concat(followingNouns),info,lang,3);
+     if(rankedNouns.length)governedWord=token(rankedNouns[0].item);
+    }
    }else if(info.pos==="P"){
     const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
@@ -515,7 +548,12 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const rankedPrep=studyWordRankPrepositionObjects(prepHits,prep,allowed,lang,3);
     if(rankedPrep.length)governedWord=token(rankedPrep[0].item);
    }
-   if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
+   if(info.pos==="A"&&governedWord){
+    relation="تتوافق الصفة «"+token(word)+"» مع الاسم «"+governedWord+"» في العلامات الصرفية المتاحة، لذلك نقرأهما كوحدة وصفية واحدة. هذا ربط صرفي يحتاج إلى السياق الكامل للتأكيد.";
+   }else if(info.pos==="P"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
+    governedWord=token(word);
+    relation="يأتي الضمير «"+token(word)+"» بعد حرف الجر «"+token(previous)+"»، لذلك نقرأهما كوحدة جر واحدة قبل تحديد المرجع الذي يشير إليه الضمير. المرجع الاسمي شيء آخر عن الكلمة التي يحكمها حرف الجر.";
+   }else if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
     relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». اقرأ الحرف والمفردة كتركيب واحد.";
    }else if(info.pos==="R"&&governedWord){
     relation="حرف الجر «"+token(word)+"» يرتبط داخل التركيب المحلي بالمفردة «"+governedWord+"» وفق الحالة الإعرابية الظاهرة. العلاقة هنا مبنية على الصرف وترتيب الكلمات.";
@@ -541,7 +579,12 @@ function studyWordSentenceContext(word,items,verseText,lang){
      },8,{precedingFirst:false});
      if(followingSubjects.length)subjectCandidate=token(followingSubjects[0].item);
     }
-    if(subjectCandidate)relation="داخل التركيب المحلي يظهر «"+subjectCandidate+"» كمرشح للفاعل مع توافق العدد والجنس المتاح. هذا ترشيح للمراجعة وليس حكمًا قطعيًا.";
+    if(info.pos==="A"&&governedWord){
+     relation="تتوافق الصفة «"+token(word)+"» مع الاسم «"+governedWord+"» في العدد والجنس وحالة الصرف المتاحة. هذا ربط صرفي داخل التركيب، وليس حكمًا نهائيًا على المعنى.";
+    }else if(info.pos==="P"&&previous&&candidateInfo(previous).pos==="R"){
+     governedWord=token(word);
+     relation="يأتي الضمير «"+token(word)+"» بعد أداة الجر «"+token(previous)+"»، لذلك نقرأ الأداة والضمير كوحدة واحدة. مرجع الضمير يحتاج إلى فحص مستقل داخل الجملة.";
+    }else if(subjectCandidate)relation="داخل التركيب المحلي يظهر «"+subjectCandidate+"» كمرشح للفاعل مع توافق العدد والجنس المتاح. هذا ترشيح للمراجعة وليس حكمًا قطعيًا.";
    }else if(info.pos==="P"){
     const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
