@@ -1560,3 +1560,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Expanded the Coptic SCRIPTORIUM audit from a representative sample to all 637 pinned Bohairic OT chapter XML files. The audit records per-file verse blocks, XML parse errors, duplicate labels, empty text blocks, and blocks without Coptic Unicode. No source text is imported by this audit.
+
+
+2026-12-03 — Full 637-file verse audit initially failed because the new audit attempted 637 separate GitHub raw downloads and hit HTTP 403 rate limiting. The audit was corrected to reuse the pinned local source checkout created by the preceding source audit, eliminating per-file network requests. Word extraction was also corrected to use the actual TEI `<w>` elements.
