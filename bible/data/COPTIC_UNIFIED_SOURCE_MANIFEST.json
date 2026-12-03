@@ -103,7 +103,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Verify the dialect and source provenance of Deir Anba Bishoi from the original printed edition or a scholarly/Church source, and resolve rights for both NT corpora. Review text differences at word/verse level before any source selection; do not create a hybrid text.",
+  "next_execution": "Obtain primary-edition or scholarly evidence identifying the dialect of the Deir Anba Bishoi NT text and clarify its redistribution rights; request Coptic SCRIPTORIUM to resolve the Psalm TEI dialect/license metadata conflict. Do not import or synthesize text until these gates and human verse-level review are complete.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -159,5 +159,22 @@
     "workflow_result": "success",
     "workflow_merge_commit": "af9dc5df732762c154a650335a752d0efe7e3223",
     "report_commit": "e62935841886191ec99815de6765e0442408b759"
-  }
+  },
+  "last_documentation_merges": [
+    {
+      "pull_request": 818,
+      "merge_commit": "a0cbd3c545dbf0cfb449ecc8762e62e1acbd9d20",
+      "date": "2026-12-03"
+    },
+    {
+      "pull_request": 819,
+      "merge_commit": "af9dc5df732762c154a650335a752d0efe7e3223",
+      "date": "2026-12-03"
+    },
+    {
+      "pull_request": 820,
+      "merge_commit": "ea41439135ea593b636b46523b83d5758b3ad3fd",
+      "date": "2026-12-03"
+    }
+  ]
 }
