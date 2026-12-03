@@ -1532,3 +1532,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 2026-12-03 — توحيد اختبارات Corpus القبطي
 اختبارات المتصفح كانت لا تزال تستخدم معرفات قديمة COP-BOHAIRIC-LOCAL وCOP-BOHAIRIC-HORNER رغم إزالة هذه الخيارات ضمن سياسة النسخة القبطية الموحدة. تم تحديث الاختبارات إلى COP-BOHAIRIC-UNIFIED دون تغيير بيانات النص أو منطق التطبيق.
+
+2026-12-03 — مزامنة نسخة Service Worker في صفحة رِحلة
+كان index.html يسجل Service Worker بالمعامل v295 بينما ملف sw.js الحالي يحمل cache باسم rehla-v316. تم توحيد معامل التسجيل إلى v316 حتى لا تبقى نسخة قديمة من Service Worker مرتبطة بالصفحة بعد النشر. لم يتغير نص الكتاب أو منطق Corpus.
