@@ -14,8 +14,8 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 - Books without local baseline: 12
 - Source verse records: 14994
 - Local verse records: 4453
-- Exact character matches: 4408
-- Text mismatches: 45
+- Exact character matches: 4433
+- Text mismatches: 20
 - Source keys missing locally: 0
 - Local keys not in source: 0
 
@@ -24,9 +24,9 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 | AMO | PASS | 147 | 147 | 147 | 0 | 0 | 0 |
 | DAN | NO_LOCAL_BASELINE | 623 | 0 | 0 | 623 | 0 | 0 |
 | DEU | NO_LOCAL_BASELINE | 959 | 0 | 0 | 959 | 0 | 0 |
-| EXO | DIFFERENCES_FOUND | 1171 | 1171 | 1152 | 0 | 0 | 19 |
+| EXO | DIFFERENCES_FOUND | 1171 | 1171 | 1163 | 0 | 0 | 8 |
 | EZK | NO_LOCAL_BASELINE | 1274 | 0 | 0 | 1274 | 0 | 0 |
-| GEN | DIFFERENCES_FOUND | 1531 | 1531 | 1507 | 0 | 0 | 24 |
+| GEN | DIFFERENCES_FOUND | 1531 | 1531 | 1521 | 0 | 0 | 10 |
 | HAB | PASS | 56 | 56 | 56 | 0 | 0 | 0 |
 | HAG | NO_LOCAL_BASELINE | 38 | 0 | 0 | 38 | 0 | 0 |
 | HOS | PASS | 197 | 197 | 197 | 0 | 0 | 0 |
