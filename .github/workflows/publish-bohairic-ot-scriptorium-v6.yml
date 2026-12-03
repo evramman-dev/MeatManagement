@@ -150,6 +150,20 @@ jobs:
           print("Six complete Bohairic SCRIPTORIUM books passed application corpus QA.")
           PY
 
+      - name: Upload complete Coptic corpus audit for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coptic-scriptorium-v6-full-audit
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            build/bible-source-batch-01/download-manifest.json
+            build/bible-coptic-ot-research-batch-01/coptic-ot-research-audit.json
+            build/bible-coptic-ot-research-batch-01/coptic-ot-research-audit.md
+            build/bible-coptic-ot-research-batch-01/coptic_bohairic_ot_scriptorium_research/documents.jsonl
+            build/bible-coptic-ot-research-batch-01/coptic_bohairic_ot_scriptorium_research/parse-issues.json
+
       - name: Commit verified source corpus
         run: |
           git config user.name "github-actions[bot]"
