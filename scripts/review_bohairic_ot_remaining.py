@@ -79,6 +79,19 @@ def main():
             "verse_zero_records": sum(x == "0" for x in labels),
             "empty_text_records": sum(not str(r.get("display_candidate_text") or "").strip() for r in br),
             "chapter_mismatch_count": len(diffs), "chapter_mismatches": diffs,
+            "alignment_review_records": [
+                {
+                    "chapter": int(r["source_chapter_label"]),
+                    "source_verse_label": str(r.get("source_verse_label", "")),
+                    "english_alignment_candidate": str(r.get("english_alignment_candidate") or ""),
+                    "coptic_text": str(r.get("display_candidate_text") or ""),
+                    "source_file": str(r.get("source_file") or ""),
+                    "source_document_urn": str(r.get("source_document_urn") or ""),
+                }
+                for r in br
+                if str(r.get("source_chapter_label", "")).isdigit()
+                and int(r["source_chapter_label"]) in {d["chapter"] for d in diffs}
+            ],
         }
         if len(br) != int(stat["verse_records"]) or not bd or not br:
             raise SystemExit(f"{source_id}: source records do not match the research audit")
@@ -96,8 +109,11 @@ def main():
         "xml_recovery_document_count": sum(x["xml_recovery_document_count"] for x in books),
         "xml_recovery_error_count": sum(x["xml_recovery_error_count"] for x in books),
         "books": books,
+        "reference_edition": "GRC-LXX-BRENTON-1851",
+        "reference_label_system": "Greek LXX source verse labels (eBible GRCBRE), not the English Brenton alignment numbering.",
+        "alignment_note": "The SCRIPTORIUM TEI records also carry english_alignment_candidate from Brenton 1851. These English candidates can have different numbering from the Greek LXX corpus and are not guaranteed to align one-to-one with the Coptic text in the same source record. Numeric differences are screening signals only.",
         "numbering_exceptions": [{"source_book_id": "num", "chapter": 21, "source_record_label": "34", "reference_labels": ["34", "35"], "classification": "merged_coptic_content_across_two_reference_verses", "independent_source_record_for_35": False, "note": "Manually reviewed against pinned SCRIPTORIUM TEI and a parallel Bohairic display; preserve the source record and do not reconstruct text from Brenton."}],
-        "method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
+        "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
     args.output_md.parent.mkdir(parents=True, exist_ok=True)
@@ -106,14 +122,14 @@ def main():
     lines = [
         "# مراجعة الأسفار البحيرية غير المضافة إلى القارئ", "",
         "المصدر: Coptic SCRIPTORIUM Bohairic OT v6.0.0، commit " + audit["source_commit"] + ".", "",
-        "المقارنة مع Brenton 1851 تخص أرقام الإصحاحات والآيات فقط. لا نستخدم نصه لإكمال النص القبطي أو تعديله.", "",
+        "المقارنة الرقمية هنا بين تسميات مصدر SCRIPTORIUM وتسميات النص اليوناني GRC-LXX-BRENTON-1851، وليست مقارنة مباشرة مع ترقيم الترجمة الإنجليزية Brenton. يحتوي TEI أيضًا على english_alignment_candidate من Brenton 1851؛ وقد يختلف ترقيمه عن النص اليوناني، وقد لا يتطابق مع النص القبطي في السجل نفسه. لذلك اختلاف الأرقام إشارة للفحص وليس دليلًا على فقدان النص.", "",
         f"- الأسفار: {len(books)}",
         f"- وثائق الإصحاحات: {result['source_document_count']}",
         f"- سجلات الأعداد: {result['source_verse_records']}",
         f"- وثائق احتاجت XML recovery: {result['xml_recovery_document_count']}",
         f"- ملاحظات parsing: {result['xml_recovery_error_count']}",
         "- السجلات الفارغة: صفر", "- الإصحاحات الداخلية المفقودة: صفر", "",
-        "| السفر | الإصحاحات قبطي/Brenton | سجلات الأعداد قبطي/Brenton | إصحاحات تختلف أرقامها | وثائق XML recovery | فجوات داخلية في الأعداد |",
+        "| السفر | الإصحاحات قبطي/يوناني | سجلات الأعداد قبطي/يوناني | إصحاحات تختلف أرقامها | وثائق XML recovery | فجوات داخلية في الأعداد |",
         "|---|---:|---:|---:|---:|---:|"
     ]
     for x in books:
@@ -137,11 +153,14 @@ def main():
         "- دانيال: المصدر يحتوي 19 إصحاحًا مقابل 12 في Brenton، وفهرس القانون القبطي في المشروع يذكر 14. يجب فصل الإصحاحات القانونية عن الإضافات قبل العرض.",
         "- يوئيل: المصدر يقسم السفر إلى 3 إصحاحات مقابل 4 في Brenton. يلزم جدول تحويل معتمد.",
         "- الخروج: توجد 7 فجوات داخلية في تسميات الأعداد في الإصحاحين 25 و40.",
-        "- العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.",
+        "- العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في الترقيم الإنجليزي Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.",
+        "- التكوين: سجلات المحاذاة الإنجليزية والنص القبطي لا تتطابق دائمًا سجلًا بسجل. في 5:31 تظهر تتمة مضمون Brenton 5:32 داخل النص القبطي؛ وفي 17:25–26 تظهر إزاحة بين النص القبطي وحقل المحاذاة. تُحفظ النصوص كما وردت وتُراجع من alignment_review_records.",
+        "- التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. في 14:14 يوجد سجل قبطي دون محاذاة إنجليزية، ويحتاج إلى مراجعة مصدرية مستقلة.",
+        "- إشعياء: سجل 9:1 يحمل محاذاة Brenton لإشعياء 8:23، وهو اختلاف حدود إصحاح. كما أن 64:12 موجود في المحاذاة الإنجليزية Brenton رغم أن النص اليوناني المرجعي يعرض 11 تسمية فقط.",
         "- مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.",
         "- كل وثائق المجموعة تحمل CC BY-SA 4.0. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن بيانات الوثائق المفحوصة رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.", "",
         "## قرار النشر", "",
-        "لم يجتز أي من الأسفار الأربعة عشر شرط المطابقة الرقمية المباشرة في جميع الإصحاحات. هذا لا يثبت نقص النص القبطي؛ قد يعكس اختلاف نظام الترقيم أو تقسيم الإصحاح. لذلك تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. تبدأ المراجعة النصية المستقلة بسفر العدد، لأن الاختلاف الرقمي فيه محصور في إصحاح واحد، ثم التكوين والتثنية وإشعياء. لا تستخدم محاذاة Brenton لإصلاح النص القبطي.", ""
+        "لم تجتز الأسفار الأربعة عشر شرط تطابق التسميات الرقمية بين المصدر القبطي والنص اليوناني المرجعي في جميع الإصحاحات. هذا اختبار فرز أولي فقط؛ لا يثبت نقص النص القبطي ولا يثبت تطابق حقل المحاذاة الإنجليزية معه. تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. كل اختلاف يحتاج مراجعة نصية مستقلة باستخدام النص القبطي وحقل المحاذاة الإنجليزية ومصدر الترقيم المناسب، دون إعادة بناء النص القبطي من ترجمة أخرى.", ""
     ]
     args.output_md.write_text("\n".join(lines), encoding="utf-8")
     print(f"Reviewed {len(books)} books and {result['source_verse_records']} verse records; none admitted to the reader.")
