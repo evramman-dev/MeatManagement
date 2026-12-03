@@ -51,7 +51,7 @@ def audit_file(name):
     for x in labels:
         m=re.search(r"(\d+)(?::(\d+))?",x)
         if m:numeric.append(tuple(int(v) for v in m.groups() if v is not None))
-    return {"file":name,"xml_parse_error":parse_error,"xml_recovery":xml_recovery,"verse_blocks":len(rows),"duplicate_labels":duplicates,"empty_text_blocks":[r["verse"] for r in rows if r["text_length"]==0],"no_coptic_blocks":[{"verse":r["verse"],"text_sample":r["text_sample"],"is_lacuna_placeholder":r["is_lacuna_placeholder"]} for r in rows if not r["has_coptic"]],"lacuna_placeholder_blocks":[r["verse"] for r in rows if r["is_lacuna_placeholder"]],"coptic_blocks":sum(r["has_coptic"] for r in rows),"labels":labels}
+    return {"file":name,"xml_parse_error":parse_error,"xml_recovery":xml_recovery,"verse_blocks":len(rows),"duplicate_labels":duplicates,"empty_text_blocks":[r["verse"] for r in rows if r["text_length"]==0],"no_coptic_blocks":[{"verse":r["verse"],"text_sample":r["text_sample"],"is_lacuna_placeholder":r["is_lacuna_placeholder"]} for r in rows if not r["has_coptic"] and not r["is_superscription_placeholder"]],"lacuna_placeholder_blocks":[r["verse"] for r in rows if r["is_lacuna_placeholder"] and not r["is_superscription_placeholder"]],"superscription_placeholder_blocks":[r["verse"] for r in rows if r["is_superscription_placeholder"]],"coptic_blocks":sum(r["has_coptic"] for r in rows),"labels":labels}
 
 def main():
     items=json.loads(get(API).decode())
