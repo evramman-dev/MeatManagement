@@ -293,6 +293,7 @@ function studyWordArabicSentenceExplanation(word,syntaxContext){
  const verb=String(ctx.governingVerb||"").trim();
  const ref=String(ctx.pronounReference||"").trim();
  const governed=String(ctx.governedWord||"").trim();
+ const previousToken=String(ctx.previous||"").trim();
  const info=studyWordMorphInfo(word);
  const meaning=lexical?(" والمعنى العربي المتاح لها هنا «"+lexical+"»"):"";
  if(info.lang==="grc"){
