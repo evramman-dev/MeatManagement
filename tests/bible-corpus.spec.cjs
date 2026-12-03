@@ -6,6 +6,32 @@ test.use({ serviceWorkers: 'block' });
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
 
+test('Rehla runtime boot exposes the reader corpus API', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.stack || error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text() + ' ' + JSON.stringify(message.location()));
+  });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.waitForTimeout(150);
+  const state = await page.evaluate(() => ({
+    loadTranslationChapter: typeof loadTranslationChapter,
+    loadTranslationCorpus: typeof loadTranslationCorpus,
+    loadLocalBookCorpus: typeof loadLocalBookCorpus,
+    selectedTranslations: typeof selectedTranslations,
+    readerBookNames: typeof readerBookNames
+  }));
+  expect(errors, errors.join('\n')).toEqual([]);
+  expect(state).toEqual({
+    loadTranslationChapter: 'function',
+    loadTranslationCorpus: 'function',
+    loadLocalBookCorpus: 'function',
+    selectedTranslations: 'object',
+    readerBookNames: 'object'
+  });
+});
+
+
 async function chooseReaderOption(page, value) {
   const option = page.locator(`#readerPickerOptions [data-reader-option="${value}"]`);
   if (!(await option.isVisible().catch(() => false))) {
