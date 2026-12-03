@@ -168,3 +168,10 @@
 تصنيف مصدر المزامير: `BOHAIRIC_METADATA_CORROBORATED_FULL_UNICODE_AUDIT_PENDING`.
 الترخيص المرشح: CC BY-SA 4.0 مع الالتزام بالإسناد وبنشر أي تعديل مشتق وفق شروط ShareAlike.
 لا تغيير في النص القبطي داخل التطبيق.
+
+
+## سجل الدمج — تصحيح بيانات المزامير — 2026-12-03
+- دُمج PR #816: https://github.com/evramman-dev/MeatManagement/pull/816
+- merge commit: `b20bb41561722e00c087d0b2c43a44b446025a6e`.
+- شمل التحديث خمسة ملفات توثيق وسياسة وmanifest، ولم يغير نصوص التطبيق أو الواجهة.
+- تم التحقق من أن فرع PR كان متقدمًا على main بخمسة commits دون تراجع عن main، ثم نجح الدمج.
