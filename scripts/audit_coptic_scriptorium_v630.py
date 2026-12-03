@@ -100,8 +100,8 @@ def audit_file(path):
                 if not body: item["tolerant_recovery"]["issues"].append("empty_verse_text:"+label)
                 if not COPTIC_RE.search(body): item["tolerant_recovery"]["issues"].append("no_coptic_unicode:"+label)
                 if body != unicodedata.normalize("NFC",body): item["tolerant_recovery"]["issues"].append("non_nfc:"+label)
-                item["issues"].append("tolerant_recovery_available")
-                return item
+            item["issues"].append("tolerant_recovery_available")
+            return item
     lic=root.find(".//tei:availability/tei:licence",NS); lang=root.find(".//tei:langUsage/tei:language",NS)
     item["license"]={"target":lic.get("target"),"text":" ".join((lic.text or "").split())} if lic is not None else None
     if lic is None: item["missing_metadata"].append("license")
