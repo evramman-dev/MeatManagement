@@ -2283,3 +2283,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - لا تغيير في النصوص أو الواجهة. حالة المصدر: `BOHAIRIC_METADATA_CORROBORATED_FULL_UNICODE_AUDIT_PENDING`.
 - المصادر: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_01/sahidica/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_151/analytic/ ، https://fontes.page/texts/bohairic-psalms/ .
 - الخطوة التالية: الحصول على الملفات الخام المثبتة عند commit المحدد، ثم تنفيذ تدقيق Unicode شامل ومقارنة العهد الجديد.
+
+
+## سجل دمج تصحيح metadata للمزامير — 2026-12-03
+- PR #816 مدمج: https://github.com/evramman-dev/MeatManagement/pull/816
+- merge commit: `b20bb41561722e00c087d0b2c43a44b446025a6e`.
+- تم تحديث ملفات البحث والسياسة وmanifest وسجلي الاستمرارية. لم تتغير ملفات التطبيق أو النصوص.
+- المرحلة التالية لا تزال التدقيق الشامل لملفات TEI الـ151 ومقارنة نصوص العهد الجديد. لم يُعلن اجتيازها بعد.
