@@ -43,7 +43,8 @@ def audit_file(name):
     for label,body in paragraphs:
         text=parse_words(body)
         is_lacuna = text == "[...]" or text == "..." or bool(re.fullmatch(r"[.\s]+", text))
-        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"is_lacuna_placeholder":is_lacuna,"text_length":len(text),"word_count":len(re.findall(r"<w\b",body)),"text_sample":text[:240]})
+        is_superscription_placeholder = name.startswith("19_Psalmi_") and label == "0" and is_lacuna
+        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"is_lacuna_placeholder":is_lacuna,"is_superscription_placeholder":is_superscription_placeholder,"text_length":len(text),"word_count":len(re.findall(r"<w\b",body)),"text_sample":text[:240]})
     labels=[r["verse"] for r in rows]
     duplicates=sorted({x for x in labels if labels.count(x)>1})
     numeric=[]
