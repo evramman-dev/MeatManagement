@@ -24,7 +24,26 @@ def local_map():
 def audit_file(path):
     item={"file":str(path.relative_to(SRC)),"verses":[],"issues":[],"lacuna_verses":[],"missing_metadata":[],"placeholder_verses":[]}
     try: root=ET.parse(path).getroot()
-    except Exception as e: item["issues"].append("xml_parse_error:"+str(e)); return item
+    except Exception as e:
+        item["issues"].append("xml_parse_error:"+str(e))
+        raw=path.read_text(encoding="utf-8")
+        chunks=re.split(r'<p\s+n="([^"]+)"\s*>',raw)
+        recovered=[]
+        for i in range(1,len(chunks),2):
+            label=chunks[i]
+            body=chunks[i+1].split("</p>",1)[0]
+            body=re.sub(r"<[^>]+>"," ",body)
+            body=re.sub(r"\s+"," ","body").strip()
+            recovered.append((label,body))
+        item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"issues":[]}
+        for label,body in recovered:
+            item["tolerant_recovery"]["verses"].append(label)
+            if not label.isdigit(): item["tolerant_recovery"]["issues"].append("non_numeric_verse_label:"+label)
+            if not body: item["tolerant_recovery"]["issues"].append("empty_verse_text:"+label)
+            if not COPTIC_RE.search(body): item["tolerant_recovery"]["issues"].append("no_coptic_unicode:"+label)
+            if body != unicodedata.normalize("NFC",body): item["tolerant_recovery"]["issues"].append("non_nfc:"+label)
+        item["issues"].append("tolerant_recovery_available")
+        return item
     lic=root.find(".//tei:availability/tei:licence",NS); lang=root.find(".//tei:langUsage/tei:language",NS)
     item["license"]={"target":lic.get("target"),"text":" ".join((lic.text or "").split())} if lic is not None else None
     if lic is None: item["missing_metadata"].append("license")
@@ -58,13 +77,13 @@ def main():
     for book,arr in sorted(books.items()):
         chapters=sorted(x["chapter"] for x in arr if x["chapter"] is not None)
         issue_files += [x["file"] for x in arr if x["issues"]]
-        summary[book]={"chapter_files":len(arr),"expected_chapter_files":EXPECTED.get(book),"chapter_sequence":chapters,"chapter_sequence_complete":EXPECTED.get(book)==len(arr) and chapters==list(range(1,len(arr)+1)),"files_with_issues":sum(bool(x["issues"]) for x in arr),"verse_count_total":sum(x.get("verse_count",0) for x in arr),"verse_gap_files":sum("verse_gaps" in x["issues"] for x in arr),"duplicate_label_files":sum("duplicate_verse_labels" in x["issues"] for x in arr),"non_nfc_files":sum(any(i.startswith("non_nfc:") for i in x["issues"]) for x in arr),"empty_text_files":sum(any(i.startswith("empty_verse_text") for i in x["issues"]) for x in arr),"no_coptic_files":sum(any(i.startswith("no_coptic_unicode") for i in x["issues"]) for x in arr),"lacuna_files":sum(bool(x["placeholder_verses"]) for x in arr),"lacuna_verse_count":sum(len(x["placeholder_verses"]) for x in arr),"missing_metadata_files":sum(bool(x["missing_metadata"]) for x in arr)}
+        summary[book]={"chapter_files":len(arr),"expected_chapter_files":EXPECTED.get(book),"chapter_sequence":chapters,"chapter_sequence_complete":EXPECTED.get(book)==len(arr) and chapters==list(range(1,len(arr)+1)),"files_with_issues":sum(bool(x["issues"]) for x in arr),"verse_count_total":sum(x.get("verse_count",0) for x in arr),"verse_gap_files":sum("verse_gaps" in x["issues"] for x in arr),"duplicate_label_files":sum("duplicate_verse_labels" in x["issues"] for x in arr),"non_nfc_files":sum(any(i.startswith("non_nfc:") for i in x["issues"]) for x in arr),"empty_text_files":sum(any(i.startswith("empty_verse_text") for i in x["issues"]) for x in arr),"no_coptic_files":sum(any(i.startswith("no_coptic_unicode") for i in x["issues"]) for x in arr),"lacuna_files":sum(bool(x["placeholder_verses"]) for x in arr),"lacuna_verse_count":sum(len(x["placeholder_verses"]) for x in arr),"missing_metadata_files":sum(bool(x["missing_metadata"]) for x in arr),"tolerant_recovery_files":sum(bool(x.get("tolerant_recovery")) for x in arr),"tolerant_recovery_issue_files":sum(bool(x.get("tolerant_recovery",{}).get("issues")) for x in arr)}
     lang=collections.Counter(); lic=collections.Counter()
     for arr in books.values():
         for x in arr:
             if x.get("lang"): lang[(x["lang"].get("ident"),x["lang"].get("text"))]+=1
             if x.get("license"): lic[(x["license"].get("target"),x["license"].get("text"))]+=1
-    result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"issue_details":[x for arr in books.values() for x in arr if x["issues"]],"local_corpus_overlap_counts":local_map(),"global_metadata_finding":"All files carrying language metadata identify it as Sahidic Coptic, while the audited source path is bohairic.ot. This metadata discrepancy is recorded for source-level review and is not silently corrected.","policy":"Source integrity audit only. No text is imported or synthesized."}
+    result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"tolerant_recovery_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery")),"tolerant_recovery_issue_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery",{}).get("issues")),"issue_details":[x for arr in books.values() for x in arr if x["issues"]],"local_corpus_overlap_counts":local_map(),"global_metadata_finding":"All files carrying language metadata identify it as Sahidic Coptic, while the audited source path is bohairic.ot. This metadata discrepancy is recorded for source-level review and is not silently corrected.","policy":"Source integrity audit only. No text is imported or synthesized."}
     OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     lines=["# Coptic SCRIPTORIUM v6.3.0 Bohairic OT verse integrity audit","","Commit: "+COMMIT,"Chapter files scanned: "+str(len(files)),"Books scanned: "+str(len(books)),"","## Result","","Files with any integrity issue: "+str(len(issue_files)),"","| Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for b,s in summary.items(): lines.append("| "+b+" | "+str(s["chapter_files"])+" | "+str(s["verse_count_total"])+" | "+str(s["verse_gap_files"])+" | "+str(s["duplicate_label_files"])+" | "+str(s["non_nfc_files"])+" | "+str(s["empty_text_files"])+" | "+str(s["no_coptic_files"])+" | "+str(s["lacuna_files"])+" | "+str(s["missing_metadata_files"])+" |")
