@@ -9,13 +9,13 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 - Local books: 12
 - Active reader files: 19
 - Books with local baseline: 12
-- Books passed: 10
-- Books with differences: 2
+- Books passed: 12
+- Books with differences: 0
 - Books without local baseline: 12
 - Source verse records: 14994
 - Local verse records: 4453
-- Exact character matches: 4435
-- Text mismatches: 18
+- Exact character matches: 4453
+- Text mismatches: 0
 - Source keys missing locally: 0
 - Local keys not in source: 0
 
@@ -24,9 +24,9 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 | AMO | PASS | 147 | 147 | 147 | 0 | 0 | 0 |
 | DAN | NO_LOCAL_BASELINE | 623 | 0 | 0 | 623 | 0 | 0 |
 | DEU | NO_LOCAL_BASELINE | 959 | 0 | 0 | 959 | 0 | 0 |
-| EXO | DIFFERENCES_FOUND | 1171 | 1171 | 1163 | 0 | 0 | 8 |
+| EXO | PASS | 1171 | 1171 | 1171 | 0 | 0 | 0 |
 | EZK | NO_LOCAL_BASELINE | 1274 | 0 | 0 | 1274 | 0 | 0 |
-| GEN | DIFFERENCES_FOUND | 1531 | 1531 | 1521 | 0 | 0 | 10 |
+| GEN | PASS | 1531 | 1531 | 1531 | 0 | 0 | 0 |
 | HAB | PASS | 56 | 56 | 56 | 0 | 0 | 0 |
 | HAG | NO_LOCAL_BASELINE | 38 | 0 | 0 | 38 | 0 | 0 |
 | HOS | PASS | 197 | 197 | 197 | 0 | 0 | 0 |
