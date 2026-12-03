@@ -11,8 +11,8 @@
   "local_book_count": 12,
   "source_book_count": 24,
   "books_with_local_baseline": 12,
-  "books_passed": 9,
-  "books_with_differences": 3,
+  "books_passed": 10,
+  "books_with_differences": 2,
   "books_without_local_baseline": 12,
   "total_source_verse_records": 14994,
   "total_local_verse_records": 4453,
@@ -61,8 +61,8 @@
       "ZEP.jsonl"
     ]
   },
-  "total_exact_character_matches": 4433,
-  "total_text_mismatches": 20,
+  "total_exact_character_matches": 4435,
+  "total_text_mismatches": 18,
   "total_source_keys_missing_locally": 0,
   "total_local_keys_not_in_source": 0,
   "per_book": {
@@ -3640,31 +3640,18 @@
       "text_mismatches_sample": []
     },
     "LEV": {
-      "status": "DIFFERENCES_FOUND",
+      "status": "PASS",
       "source_chapter_files": 27,
       "source_verse_records": 859,
       "local_verse_records": 859,
-      "exact_character_matches_ignoring_whitespace": 857,
+      "exact_character_matches_ignoring_whitespace": 859,
       "whitespace_only_differences": 0,
       "source_keys_missing_locally": 0,
       "local_keys_not_in_source": 0,
-      "text_mismatch_count": 2,
+      "text_mismatch_count": 0,
       "missing_source_keys_sample": [],
       "extra_local_keys_sample": [],
-      "text_mismatches_sample": [
-        {
-          "chapter": 27,
-          "verse": "20",
-          "source_text": "ⲉ ϣⲱⲡ ⲇⲉ ⲛⲧⲉ ϥ ⲥⲱϯ ⲙ ⲡⲓ ⲓⲟϩⲓ ⲟⲩⲟϩ ⲛⲧⲉ ϥ ϯ ⲙ ⲡⲓ ⲓⲟϩⲓ ⲉⲃⲟⲗ ⲛ ⲕⲉ ⲥⲟⲡ ⲛ ⲕⲉ ⲣⲱⲙⲓ ⲛ ⲛⲉϥ ⲥⲉⲧ ⲡⲓ ⲓⲟϩⲓ ϫⲉ",
-          "local_text": "ⲉ ϣⲱⲡ ⲇⲉ ⲛⲧⲉ ϥ ⲥⲱϯ ⲙ ⲡⲓ ⲓⲟϩⲓ ⲟⲩⲟϩ ⲛⲧⲉ ϥ ϯ ⲙ ⲡⲓ ⲓⲟϩⲓ ⲉⲃⲟⲗ ⲛ ⲕⲉ ⲥⲟⲡ ⲛ ⲕⲉ ⲣⲱⲙⲓ ⲛ ⲛⲉϥ ⲥⲉⲧ ⲡⲓ ⲓⲟϩⲓ ϫⲉ ⲁⲗⲗⲁ ⲉ ϣⲱⲡ ⲁⲣⲉϣⲁⲛ ϯ ⲣⲟⲙⲡⲓ ⲛⲧⲉ ⲡⲓ ⲭⲱ ⲉⲃⲟⲗ ⲥⲓⲛⲓ ⲉϥⲉ ϣⲱⲡⲓ ⲉ ϥ ⲟⲩⲁⲃ ⲉⲩⲉ ⲱⲥϧ ⲙⲙⲟ ϥ ⲙ ⲡ ϭⲟⲓⲥ ⲙ ⲫ ⲣⲏϯ ⲙ ⲡⲓ ⲕⲁϩⲓ ⲉⲧ ⲁ ⲩ ⲥⲟⲧ ϥ ⲉⲃⲟⲗ ⲙ ⲡⲓ ⲟⲩⲏⲃ ⲟⲩⲟϩ ⲉϥⲉ ϣⲱⲡⲓ ⲛⲁ ϥ ⲛ ⲟⲩ ⲁⲙⲁϩⲓ"
-        },
-        {
-          "chapter": 27,
-          "verse": "21",
-          "source_text": "ⲁⲗⲗⲁ ⲉ ϣⲱⲡ ⲁⲣⲉϣⲁⲛ ϯ ⲣⲟⲙⲡⲓ ⲛⲧⲉ ⲡⲓ ⲭⲱ ⲉⲃⲟⲗ ⲥⲓⲛⲓ ⲉϥⲉ ϣⲱⲡⲓ ⲉ ϥ ⲟⲩⲁⲃ ⲉⲩⲉ ⲱⲥϧ ⲙⲙⲟ ϥ ⲙ ⲡ ϭⲟⲓⲥ ⲙ ⲫ ⲣⲏϯ ⲙ ⲡⲓ ⲕⲁϩⲓ ⲉⲧ ⲁ ⲩ ⲥⲟⲧ ϥ ⲉⲃⲟⲗ ⲙ ⲡⲓ ⲟⲩⲏⲃ ⲟⲩⲟϩ ⲉϥⲉ ϣⲱⲡⲓ ⲛⲁ ϥ ⲛ ⲟⲩ ⲁⲙⲁϩⲓ",
-          "local_text": "ⲁⲗⲗⲁ"
-        }
-      ]
+      "text_mismatches_sample": []
     },
     "MAL": {
       "status": "PASS",

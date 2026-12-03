@@ -9,13 +9,13 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 - Local books: 12
 - Active reader files: 19
 - Books with local baseline: 12
-- Books passed: 9
-- Books with differences: 3
+- Books passed: 10
+- Books with differences: 2
 - Books without local baseline: 12
 - Source verse records: 14994
 - Local verse records: 4453
-- Exact character matches: 4433
-- Text mismatches: 20
+- Exact character matches: 4435
+- Text mismatches: 18
 - Source keys missing locally: 0
 - Local keys not in source: 0
 
@@ -36,7 +36,7 @@ Method: compare NFC-normalized Unicode character sequences after removing whites
 | JOL | NO_LOCAL_BASELINE | 73 | 0 | 0 | 73 | 0 | 0 |
 | JON | PASS | 48 | 48 | 48 | 0 | 0 | 0 |
 | LAM | NO_LOCAL_BASELINE | 154 | 0 | 0 | 154 | 0 | 0 |
-| LEV | DIFFERENCES_FOUND | 859 | 859 | 857 | 0 | 0 | 2 |
+| LEV | PASS | 859 | 859 | 859 | 0 | 0 | 0 |
 | MAL | PASS | 55 | 55 | 55 | 0 | 0 | 0 |
 | MIC | PASS | 104 | 104 | 104 | 0 | 0 | 0 |
 | NAM | NO_LOCAL_BASELINE | 47 | 0 | 0 | 47 | 0 | 0 |
