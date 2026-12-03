@@ -103,7 +103,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Download and fully audit Coptic SCRIPTORIUM bohairic.nt v6.0.0 (all records, verse keys, uppercase/lowercase and U+0300/U+0305/U+0307/U+035E/U+FE24–U+FE26). Resolve permission or licensing for transferring diacritics from the Saint Shenouda printed edition. Locate and inspect the original Labib 1897 Psalter scan and compare Psalms 1–151, including Psalm 151, against the digital Bohairic text. No scripture import until source, rights and human review gates pass.",
+  "next_execution": "Request written clarification from Coptic SCRIPTORIUM for the TEI-vs-ANNIS language and license conflict in bohairic.nt v6.0.0. Do not adopt the raw TEI because five sampled chapter files contain no U+0300/U+0305/U+0307/U+035E/U+FE24–U+FE26 marks and no uppercase Coptic letters. Seek explicit permission from Saint Shenouda Society for a diacritic-only overlay, then continue full-chapter audit. Locate and inspect the original Labib 1897 scan for Psalms 1–151.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -226,13 +226,48 @@
     "dialect": "Bohairic",
     "full_unicode_audit_completed": false,
     "diacritics_transfer_rights_verified": false,
-    "status": "PRIMARY_CANDIDATE_PENDING_FULL_UNICODE_AUDIT_AND_DIACRITIC_RIGHTS",
+    "status": "HOLD_PENDING_OFFICIAL_LANGUAGE_LICENSE_CLARIFICATION_AND_DIACRITIC_LAYER",
     "references": [
       "https://github.com/CopticScriptorium/corpora/tree/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.nt",
       "https://fontes.page/texts/bohairic-matthew/",
       "https://fontes.page/texts/bohairic-john/",
       "https://fontes.page/texts/bohairic-acts/"
-    ]
+    ],
+    "sample_tei_audit": {
+      "files": [
+        "01_Matthew_01.xml",
+        "02_Mark_01.xml",
+        "03_Luke_01.xml",
+        "04_John_01.xml",
+        "05_Acts_01.xml"
+      ],
+      "coptic_uppercase_total": 0,
+      "coptic_lowercase_counts": {
+        "01_Matthew_01.xml": 3508,
+        "02_Mark_01.xml": 6646,
+        "03_Luke_01.xml": 10714,
+        "04_John_01.xml": 7393,
+        "05_Acts_01.xml": 4969
+      },
+      "mark_counts_all_zero": [
+        "U+0300",
+        "U+0305",
+        "U+0307",
+        "U+035E",
+        "U+FE24",
+        "U+FE25",
+        "U+FE26"
+      ],
+      "conclusion": "Raw TEI sample has no requested diacritics and no uppercase Coptic characters."
+    },
+    "metadata_conflict": {
+      "online_annis_fontes_language": "Bohairic Coptic",
+      "raw_tei_language": "Sahidic Coptic",
+      "online_annis_fontes_license": "CC-BY-SA 4.0",
+      "raw_tei_license": "CC-BY 4.0",
+      "resolved": false,
+      "decision": "Hold adoption until Coptic SCRIPTORIUM confirms authoritative language and license metadata."
+    }
   },
   "labib_1897_psalter_candidate": {
     "edition": "Claudius Labib, The Book of the Psalms of David the Prophet and the King with the Odes, Cairo, 1897",
