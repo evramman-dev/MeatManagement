@@ -1938,3 +1938,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 2026-12-03 — Generated the Coptic source-to-canon comparison report from the pinned v6.3.0 audit. Result: 24 of 46 OT catalog books have Coptic SCRIPTORIUM chapter files, while 22 canonical OT books are absent from that source. Daniel requires special mapping because the source has 19 chapter documents versus 14 catalog chapters. No text import was performed.
 
 2026-12-03 — Added a representative verse-level audit for the pinned Coptic SCRIPTORIUM v6.3.0 source. The audit extracts text from TEI word elements, checks verse blocks, duplicate labels, empty text, and Coptic Unicode presence across valid and previously malformed files. It is explicitly a sample audit and does not authorize text import.
+
+
+2026-12-03 — Expanded the Coptic SCRIPTORIUM audit from a representative sample to all 637 pinned Bohairic OT chapter XML files. The audit records per-file verse blocks, XML parse errors, duplicate labels, empty text blocks, and blocks without Coptic Unicode. No source text is imported by this audit.
