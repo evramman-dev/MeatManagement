@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PIN="d6332e37c7f92c737f51deb4f6e7ee872bfd603f"
 API=f"https://api.github.com/repos/CopticScriptorium/corpora/contents/bohairic.ot/bohairic.ot_TEI?ref={PIN}"
-RAW=f"https://raw.githubusercontent.com/CopticScriptorium/corpora/{PIN}/bohairic.ot/bohairic.ot_TEI/"
+SRC=Path("build/coptic-scriptorium-v630/bohairic.ot/bohairic.ot_TEI")
 OUT=ROOT/"data"/"COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.json"
 MD=ROOT/"COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.md"
 
@@ -23,7 +23,7 @@ def parse_words(body):
     return re.sub(r"\s+"," ",text).strip()
 
 def audit_file(name):
-    raw=get(RAW+name).decode("utf-8","replace")
+    raw=(SRC/name).read_text(encoding="utf-8")
     parse_error=None
     try:
         ET.fromstring(raw)
@@ -45,7 +45,7 @@ def audit_file(name):
 def main():
     items=json.loads(get(API).decode())
     files=sorted(x["name"] for x in items if x["name"].endswith(".xml"))
-    results=[audit_file(name) for name in files]
+    if not SRC.exists(): raise SystemExit("Pinned Coptic SCRIPTORIUM source is missing. Run the pinned source audit first.")\n    results=[audit_file(name) for name in files]
     malformed=[r for r in results if r["xml_parse_error"]]
     duplicates=[r for r in results if r["duplicate_labels"]]
     empty=[r for r in results if r["empty_text_blocks"]]
