@@ -45,7 +45,9 @@ def audit_file(name):
 def main():
     items=json.loads(get(API).decode())
     files=sorted(x["name"] for x in items if x["name"].endswith(".xml"))
-    if not SRC.exists(): raise SystemExit("Pinned Coptic SCRIPTORIUM source is missing. Run the pinned source audit first.")\n    results=[audit_file(name) for name in files]
+    if not SRC.exists():
+        raise SystemExit("Pinned Coptic SCRIPTORIUM source is missing. Run the pinned source audit first.")
+    results=[audit_file(name) for name in files]
     malformed=[r for r in results if r["xml_parse_error"]]
     duplicates=[r for r in results if r["duplicate_labels"]]
     empty=[r for r in results if r["empty_text_blocks"]]
