@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "PSALMS_151_RAW_SCAN_COMPLETE_DIALECT_LICENSE_AND_MARKS_BLOCK_IMPORT",
+  "status": "NT_CORPORA_EXACT_UNICODE_COMPARED_DIALECT_AND_RIGHTS_REVIEW_PENDING",
   "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
@@ -17,7 +17,11 @@
         "Sword module"
       ],
       "import_decision": "coverage_candidate_but_expanded_nomina_sacra",
-      "diacritic_note": "Bohairica 1.2 expands nomina sacra; does not alone satisfy the user's requirement to preserve supralinear abbreviation marks."
+      "diacritic_note": "Bohairica 1.2 expands nomina sacra; does not alone satisfy the user's requirement to preserve supralinear abbreviation marks.",
+      "record_count": 7956,
+      "duplicate_keys": 0,
+      "rights_status": "eBible declares Public Domain; final rights review pending",
+      "diакritic_note": "Full extracted verse corpus contains no combining marks and uses 587,808 Coptic uppercase letters and zero lowercase letters. Bohairica 1.2 explicitly expands nomina sacra; not suitable alone for the requested overline abbreviations."
     },
     {
       "id": "COPTIC_COMPASS_2026",
@@ -46,10 +50,19 @@
         "U+0305": 5030,
         "U+035E": 349
       },
-      "dialect": "not specified in inspected eBible metadata",
+      "dialect": "unverified; eBible metadata describes Coptic NT and cites forum-origin material attributed to Deir Anba Bishoi but does not identify Bohairic or Sahidic",
       "license": "Public Domain source claim",
-      "import_decision": "do_not_label_bohairic_until_dialect_verified",
-      "note": "Preserves several combining marks in the extracted local text; compare against a confirmed Bohairic source before use."
+      "import_decision": "do_not_label_bohairic_until_dialect_and_rights_verified",
+      "note": "Preserves several combining marks in the extracted local text; compare against a confirmed Bohairic source before use.",
+      "rights_status": "eBible declares Public Domain; provenance and redistribution rights review pending",
+      "comparison_unicode": {
+        "U+0305": 5030,
+        "U+0307": 233,
+        "U+035E": 349,
+        "coptic_uppercase_letters": 3617,
+        "coptic_lowercase_letters": 571659
+      },
+      "comparison_record_count": 7957
     },
     {
       "id": "CSCRIPTORIUM_BOHAIRIC_PSALMS_V6",
@@ -91,7 +104,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Compare Horner/Bohairica and Deir Anba Bishoi NT complete source files at verse and Unicode code-point level, including upper/lower Coptic letters, combining marks, nomina sacra overlines, and exact provenance/license; separately request Coptic SCRIPTORIUM clarification on Psalms dialect and license conflicts.",
+  "next_execution": "Verify the dialect and source provenance of Deir Anba Bishoi from the original printed edition or a scholarly/Church source, and resolve rights for both NT corpora. Review text differences at word/verse level before any source selection; do not create a hybrid text.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -132,5 +145,20 @@
     "pull_request": 816,
     "merge_commit": "b20bb41561722e00c087d0b2c43a44b446025a6e",
     "date": "2026-12-03"
+  },
+  "nt_comparison": {
+    "report_json": "bible/data/COPTIC_NT_UNICODE_COMPARISON.json",
+    "report_markdown": "bible/COPTIC_NT_UNICODE_COMPARISON.md",
+    "horner_records": 7956,
+    "deir_records": 7957,
+    "shared_keys": 7954,
+    "identical_verse_strings": 0,
+    "different_verse_strings": 7954,
+    "horner_only_keys": 2,
+    "deir_only_keys": 3,
+    "workflow_run_id": 47206921463,
+    "workflow_result": "success",
+    "workflow_merge_commit": "af9dc5df732762c154a650335a752d0efe7e3223",
+    "report_commit": "e62935841886191ec99815de6765e0442408b759"
   }
 }
