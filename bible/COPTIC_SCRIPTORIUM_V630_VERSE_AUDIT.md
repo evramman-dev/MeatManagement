@@ -9,7 +9,8 @@ Books scanned: 24
 Files with any integrity issue: 48
 Files with phrase tags crossing verse boundaries: 19
 Malformed files whose recovered verse-label sets match the local v6.0.0 corpus: 9
-Malformed files with label-set differences: 10
+Malformed files with label-set differences: 0
+Malformed files without local comparison baseline: 10
 
 | Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -43,27 +44,27 @@ Malformed files with label-set differences: 10
 
 Comparison baseline: COP-BOHAIRIC-OT v6.0.0 JSONL. This is a diagnostic comparison only; it does not establish which edition is authoritative or approve import.
 
-| File | Chapter | Source labels | Local labels | Missing in source | Extra in source | Sets match |
+| File | Chapter | Source labels | Local labels | Missing in source | Extra in source | Comparison |
 |---|---:|---:|---:|---|---|---|
-| 01_Genesis_09.xml | 9 | 29 | 29 | [] | [] | yes |
-| 01_Genesis_22.xml | 22 | 24 | 24 | [] | [] | yes |
-| 01_Genesis_24.xml | 24 | 67 | 67 | [] | [] | yes |
-| 01_Genesis_30.xml | 30 | 43 | 43 | [] | [] | yes |
-| 02_Exodus_05.xml | 5 | 23 | 23 | [] | [] | yes |
-| 02_Exodus_36.xml | 36 | 40 | 40 | [] | [] | yes |
-| 02_Exodus_39.xml | 39 | 23 | 23 | [] | [] | yes |
-| 02_Exodus_40.xml | 40 | 32 | 32 | [] | [] | yes |
-| 03_Leviticus_27.xml | 27 | 34 | 34 | [] | [] | yes |
-| 04_Numeri_01.xml | 1 | 54 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54] | no |
-| 04_Numeri_03.xml | 3 | 51 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51] | no |
-| 04_Numeri_08.xml | 8 | 26 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] | no |
-| 04_Numeri_11.xml | 11 | 35 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35] | no |
-| 05_Deuteronomium_13.xml | 13 | 18 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] | no |
-| 05_Deuteronomium_17.xml | 17 | 20 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] | no |
-| 05_Deuteronomium_19.xml | 19 | 21 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] | no |
-| 18_Iob_11.xml | 11 | 20 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] | no |
-| 19_Psalmi_102.xml | 102 | 20 | 0 | [] | [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] | no |
-| 24_Ieremias_24.xml | 24 | 10 | 0 | [] | [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] | no |
+| 01_Genesis_09.xml | 9 | 29 | 29 | [] | [] | match |
+| 01_Genesis_22.xml | 22 | 24 | 24 | [] | [] | match |
+| 01_Genesis_24.xml | 24 | 67 | 67 | [] | [] | match |
+| 01_Genesis_30.xml | 30 | 43 | 43 | [] | [] | match |
+| 02_Exodus_05.xml | 5 | 23 | 23 | [] | [] | match |
+| 02_Exodus_36.xml | 36 | 40 | 40 | [] | [] | match |
+| 02_Exodus_39.xml | 39 | 23 | 23 | [] | [] | match |
+| 02_Exodus_40.xml | 40 | 32 | 32 | [] | [] | match |
+| 03_Leviticus_27.xml | 27 | 34 | 34 | [] | [] | match |
+| 04_Numeri_01.xml | 1 | 54 | n/a | n/a | n/a | no local baseline |
+| 04_Numeri_03.xml | 3 | 51 | n/a | n/a | n/a | no local baseline |
+| 04_Numeri_08.xml | 8 | 26 | n/a | n/a | n/a | no local baseline |
+| 04_Numeri_11.xml | 11 | 35 | n/a | n/a | n/a | no local baseline |
+| 05_Deuteronomium_13.xml | 13 | 18 | n/a | n/a | n/a | no local baseline |
+| 05_Deuteronomium_17.xml | 17 | 20 | n/a | n/a | n/a | no local baseline |
+| 05_Deuteronomium_19.xml | 19 | 21 | n/a | n/a | n/a | no local baseline |
+| 18_Iob_11.xml | 11 | 20 | n/a | n/a | n/a | no local baseline |
+| 19_Psalmi_102.xml | 102 | 20 | n/a | n/a | n/a | no local baseline |
+| 24_Ieremias_24.xml | 24 | 10 | n/a | n/a | n/a | no local baseline |
 
 
 ## Source metadata
