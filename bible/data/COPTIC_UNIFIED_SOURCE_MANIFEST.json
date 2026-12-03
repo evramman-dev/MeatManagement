@@ -103,7 +103,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Obtain primary-edition or scholarly evidence identifying the dialect of the Deir Anba Bishoi NT text and clarify its redistribution rights; request Coptic SCRIPTORIUM to resolve the Psalm TEI dialect/license metadata conflict. Do not import or synthesize text until these gates and human verse-level review are complete.",
+  "next_execution": "Identify the exact Saint Shenouda Coptic Bible edition used for diacritics, verify its publication metadata, full NT coverage and digital reuse rights; independently locate the original Deir Anba Bishoi edition record. Keep Deir excluded from Bohairic candidates unless primary evidence establishes dialect and rights. Do not import or synthesize scripture text.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -176,5 +176,27 @@
       "merge_commit": "ea41439135ea593b636b46523b83d5758b3ad3fd",
       "date": "2026-12-03"
     }
-  ]
+  ],
+  "deir_anba_bishoi_provenance": {
+    "status": "SAHIDIC_CATALOG_CLASSIFICATION_PRIMARY_EDITION_UNLOCATED",
+    "digital_module": "COPDAB",
+    "publisher_record": "Digital Bible Society / Unbound Bible, published 2006",
+    "claimed_origin": "Deir Anba Bishoi, traced through legacy forum links",
+    "catalog_subject": "Bible. N.T. Coptic (Sahidic)",
+    "primary_edition_identified": false,
+    "redistribution_rights_verified": false,
+    "decision": "Do not classify or adopt as Bohairic; do not redistribute pending primary-source rights evidence",
+    "references": [
+      "https://arc.dbs.org/data/scripture/COPDAB/",
+      "https://ebible.org/pdf/copcnt/copcnt_ROM.pdf#page=39"
+    ]
+  },
+  "saint_shenouda_diacritics_candidate": {
+    "edition": "The Coptic Bible (Bohairic and Sahidic with diacritics)",
+    "publisher": "Saint Shenouda the Archimandrite Coptic Society",
+    "role": "Candidate source for supralinear strokes and jinkim, described by Coptic Reader as letter-by-letter overlay",
+    "coverage_verified": false,
+    "digital_reuse_rights_verified": false,
+    "reference": "https://www.smh101.com/coptic-reader/sources.html"
+  }
 }
