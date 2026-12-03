@@ -1535,3 +1535,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 2026-12-03 — مزامنة نسخة Service Worker في صفحة رِحلة
 كان index.html يسجل Service Worker بالمعامل v295 بينما ملف sw.js الحالي يحمل cache باسم rehla-v316. تم توحيد معامل التسجيل إلى v316 حتى لا تبقى نسخة قديمة من Service Worker مرتبطة بالصفحة بعد النشر. لم يتغير نص الكتاب أو منطق Corpus.
+
+
+2026-12-03 — QA correction after browser run 47140811554: Playwright reached 16 passing tests and one failure caused by stale assertions in tests/bible-corpus.spec.cjs that still referenced the removed legacy Coptic font buttons and the removed second Coptic edition. The test was updated to validate the unified COP-BOHAIRIC-UNIFIED Unicode edition with Noto Sans Coptic and Antinoou font switching, preserving source Unicode characters.
