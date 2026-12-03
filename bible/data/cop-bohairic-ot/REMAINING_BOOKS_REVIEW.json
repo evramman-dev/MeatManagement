@@ -45042,9 +45042,39 @@
       "kind": "chapter_boundary_shift",
       "status": "confirmed_text_match",
       "note": "The 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21."
+    },
+    {
+      "id": "DEU-14-14-RAVEN",
+      "book": "deut",
+      "source": [
+        "14:14"
+      ],
+      "mapping": [
+        "Greek LXX Rahlfs 14:14",
+        "Hebrew MT 14:14"
+      ],
+      "kind": "Coptic_textual_variant_without_Brenton_alignment",
+      "status": "confirmed_text_mapping_candidate",
+      "note": "Coptic SCRIPTORIUM Deut 14:14 contains ⲁⲃⲱⲕ (raven/crow) and has no Brenton English alignment. Rahlfs LXX 14:14 preserves καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ, and Hebrew MT 14:14 contains עֹרֵב. Brenton has no separate verse here. Angelini and Nihan report the reading in some Greek witnesses and some Coptic versions, although major Greek witnesses A/B and several others omit it. The TEI has no manuscript identifier, so the exact source exemplar remains unknown."
+    },
+    {
+      "id": "LEV-11-15-16-RAVEN",
+      "book": "lev",
+      "source": [
+        "11:15",
+        "11:16"
+      ],
+      "mapping": [
+        "Greek LXX Rahlfs 11:15–16",
+        "Hebrew MT 11:15",
+        "Brenton English 11:15–16"
+      ],
+      "kind": "Coptic_and_Greek_verse_order_variant",
+      "status": "confirmed_text_mapping_candidate",
+      "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
     }
   ],
-  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage. Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21.",
+  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage. Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21. Deuteronomy 14:14 preserves ⲁⲃⲱⲕ (raven/crow), with a parallel in Rahlfs LXX and Hebrew MT; Brenton has no separate verse. Leviticus 11:15–16 shows a related Coptic/Rahlfs versus Brenton order difference.",
   "chapter_boundary_assessments": [
     {
       "source_book_id": "joel",
@@ -45070,5 +45100,17 @@
       ],
       "note": "The apparent missing Greek chapter 3 is not absent from the Coptic source; its five verses are appended to Coptic source chapter 2. Coptic source chapter 3 corresponds to Greek chapter 4."
     }
-  ]
+  ],
+  "deuteronomy_14_14_raven_assessment": {
+    "source_verse": "DEU 14:14",
+    "coptic_lemma": "ⲁⲃⲱⲕ",
+    "lexical_gloss": "raven/crow",
+    "brenton_alignment": null,
+    "parallel_references": [
+      "Greek LXX Rahlfs 14:14",
+      "Hebrew MT 14:14"
+    ],
+    "decision": "retain_as_research_only_source_variant",
+    "manuscript_provenance": "not supplied in the TEI header"
+  }
 }
