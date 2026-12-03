@@ -895,7 +895,9 @@ function updateReaderOptionState(){
 }
 let readerSelection=loadReaderSelection();
 readerSelection.fontByScript=Object.assign({},readerSelectionDefaults.fontByScript,readerSelection.fontByScript||{});
-const COPTIC_UNICODE_FONTS=new Set(["coptic-noto","coptic-antinoou"]);\nif(!COPTIC_UNICODE_FONTS.has(readerSelection.fontByScript.cop))readerSelection.fontByScript.cop="coptic-noto";\nlet currentReaderVerses=[];let currentReaderLanguage="ar";
+const COPTIC_UNICODE_FONTS=new Set(["coptic-noto","coptic-antinoou"]);
+if(!COPTIC_UNICODE_FONTS.has(readerSelection.fontByScript.cop))readerSelection.fontByScript.cop="coptic-noto";
+let currentReaderVerses=[];let currentReaderLanguage="ar";
 function readerFontScriptForLanguage(lang){return lang==="en"?"en":lang==="cop"?"cop":lang==="grc"?"grc":lang==="he"?"he":"ar"}
 function applyReaderFontForLanguage(lang){const script=readerFontScriptForLanguage(lang);readerSelection.font=readerSelection.fontByScript[script]||readerSelectionDefaults.fontByScript[script];saveReaderSelection();updateReaderFontGroups(script);updateReaderOptionState()}
 function updateReaderFontGroups(script){document.querySelectorAll(".reader-font-script-group").forEach(el=>el.classList.toggle("hidden",el.dataset.fontScript!==script));document.querySelectorAll("[id^=readerFont]").forEach(el=>{if(el.tagName==="BUTTON"&&el.id!=="readerFontResetDefaults"){el.classList.toggle("filter-active",el.dataset.fontValue===readerSelection.font)}})}
