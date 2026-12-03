@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+import collections, json, re, subprocess, unicodedata, xml.etree.ElementTree as ET
+from pathlib import Path
+COMMIT="d6332e37c7f92c737f51deb4f6e7ee872bfd603f"; REPO="https://github.com/CopticScriptorium/corpora.git"
+ROOT=Path("build/coptic-scriptorium-v630"); SRC=ROOT/"bohairic.ot"/"bohairic.ot_TEI"
+OUT=Path("bible/data/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.json"); MD=Path("bible/COPTIC_SCRIPTORIUM_V630_VERSE_AUDIT.md")
+EXPECTED={"Genesis":50,"Exodus":40,"Leviticus":27,"Numeri":36,"Deuteronomium":34,"Job":42,"Psalms":151,"Isaiah":66,"Jeremiah":52,"Lamentations":5,"Ezekiel":48,"Daniel":19,"Hosea":14,"Joel":3,"Amos":9,"Obadiah":1,"Jonah":4,"Micah":7,"Nahum":3,"Habakkuk":3,"Zephaniah":3,"Haggai":2,"Zechariah":14,"Malachi":4}
+NS={"tei":"http://www.tei-c.org/ns/1.0"}; COPTIC_RE=re.compile(r"[\u2C80-\u2CFF\uAB00-\uAB2F]")
+def run(c): subprocess.run(c,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+def ensure_source():
+    ROOT.parent.mkdir(parents=True,exist_ok=True)
+    if not (ROOT/".git").exists(): run(["git","clone","--filter=blob:none","--no-checkout",REPO,str(ROOT)])
+    run(["git","-C",str(ROOT),"fetch","--depth","1","origin",COMMIT]); run(["git","-C",str(ROOT),"checkout","--force",COMMIT])
+def local_map():
+    d=Path("bible/data/cop-bohairic-ot"); out={}
+    for p in sorted(d.glob("*.jsonl")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip(): continue
+            try: x=json.loads(line)
+            except Exception: continue
+            bid=x.get("book_id")
+            if bid: out[bid]=out.get(bid,0)+1
+    return out
+def audit_file(path):
+    item={"file":str(path.relative_to(SRC)),"verses":[],"issues":[]}
+    try: root=ET.parse(path).getroot()
+    except Exception as e: item["issues"].append("xml_parse_error:"+str(e)); return item
+    lic=root.find(".//tei:availability/tei:licence",NS); lang=root.find(".//tei:langUsage/tei:language",NS)
+    item["license"]={"target":lic.get("target"),"text":" ".join((lic.text or "").split())} if lic is not None else None
+    item["lang"]={"ident":lang.get("ident"),"text":" ".join((lang.text or "").split())} if lang is not None else None
+    labels=[]
+    for p in root.findall(".//tei:body/tei:p",NS):
+        label=p.get("n"); labels.append(label); item["verses"].append(label)
+        if label is None: item["issues"].append("verse_without_n")
+        elif not label.isdigit(): item["issues"].append("non_numeric_verse_label:"+label)
+        text=re.sub(r"\s+"," ","".join(p.itertext())).strip()
+        if not text: item["issues"].append("empty_verse_text:"+str(label))
+        if not COPTIC_RE.search(text): item["issues"].append("no_coptic_unicode:"+str(label))
+        if text != unicodedata.normalize("NFC",text): item["issues"].append("non_nfc:"+str(label))
+    nums=[int(x) for x in labels if x and x.isdigit()]
+    if nums:
+        item["verse_count"]=len(labels); item["min_verse"]=min(nums); item["max_verse"]=max(nums)
+        item["gaps"]=[n for n in range(1,max(nums)+1) if n not in nums]; item["duplicates"]=[n for n,c in collections.Counter(nums).items() if c>1]
+        if item["gaps"]: item["issues"].append("verse_gaps")
+        if item["duplicates"]: item["issues"].append("duplicate_verse_labels")
+    if item["license"] and "creativecommons.org/licenses/by/4.0" not in (item["license"].get("target") or ""): item["issues"].append("unexpected_license")
+    return item
+def main():
+    ensure_source(); files=sorted(SRC.glob("*.xml")); books=collections.defaultdict(list)
+    for p in files:
+        a=audit_file(p); m=re.match(r"\d+_([^_]+)_([0-9]+)\.xml$",p.name); book=m.group(1) if m else p.stem
+        a["book"]=book; a["chapter"]=int(m.group(2)) if m else None; books[book].append(a)
+    summary={}; issue_files=[]
+    for book,arr in sorted(books.items()):
+        chapters=sorted(x["chapter"] for x in arr if x["chapter"] is not None)
+        issue_files += [x["file"] for x in arr if x["issues"]]
+        summary[book]={"chapter_files":len(arr),"expected_chapter_files":EXPECTED.get(book),"chapter_sequence":chapters,"chapter_sequence_complete":EXPECTED.get(book)==len(arr) and chapters==list(range(1,len(arr)+1)),"files_with_issues":sum(bool(x["issues"]) for x in arr),"verse_count_total":sum(x.get("verse_count",0) for x in arr),"verse_gap_files":sum("verse_gaps" in x["issues"] for x in arr),"duplicate_label_files":sum("duplicate_verse_labels" in x["issues"] for x in arr),"non_nfc_files":sum(any(i.startswith("non_nfc:") for i in x["issues"]) for x in arr),"empty_text_files":sum(any(i.startswith("empty_verse_text") for i in x["issues"]) for x in arr),"no_coptic_files":sum(any(i.startswith("no_coptic_unicode") for i in x["issues"]) for x in arr)}
+    lang=collections.Counter(); lic=collections.Counter()
+    for arr in books.values():
+        for x in arr:
+            if x.get("lang"): lang[(x["lang"].get("ident"),x["lang"].get("text"))]+=1
+            if x.get("license"): lic[(x["license"].get("target"),x["license"].get("text"))]+=1
+    result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"local_corpus_overlap_counts":local_map(),"policy":"Source integrity audit only. No text is imported or synthesized."}
+    OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    lines=["# Coptic SCRIPTORIUM v6.3.0 Bohairic OT verse integrity audit","","Commit: "+COMMIT,"Chapter files scanned: "+str(len(files)),"Books scanned: "+str(len(books)),"","## Result","","Files with any integrity issue: "+str(len(issue_files)),"","| Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files |","|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for b,s in summary.items(): lines.append("| "+b+" | "+str(s["chapter_files"])+" | "+str(s["verse_count_total"])+" | "+str(s["verse_gap_files"])+" | "+str(s["duplicate_label_files"])+" | "+str(s["non_nfc_files"])+" | "+str(s["empty_text_files"])+" | "+str(s["no_coptic_files"])+" |")
+    lines += ["","","## Source metadata","","Language metadata: "+json.dumps(result["language_metadata_counts"],ensure_ascii=False),"License metadata: "+json.dumps(result["license_metadata_counts"],ensure_ascii=False),"","The audit records source metadata exactly as encoded in the TEI.","","## Decision","","Do not import or replace the application corpus from this audit alone. Any file with numbering, text, language metadata, or provenance concerns requires book-level review before publication."]
+    MD.write_text("\n".join(lines)+"\n",encoding="utf-8"); print(json.dumps(result,ensure_ascii=False,indent=2))
+if __name__=="__main__": main()
