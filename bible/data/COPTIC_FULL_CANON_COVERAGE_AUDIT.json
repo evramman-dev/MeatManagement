@@ -311,5 +311,39 @@
       "search_fix": "Unified Coptic search now loads all locally mapped OT and NT books instead of using only the gzip corpus.",
       "cache": "rehla-v316"
     }
+  },
+  "source_research_2026_12_03": {
+    "decision": "SOURCE_REVIEW_BEFORE_LOCAL_VERSE_AUDIT",
+    "rationale": "Search for a stronger complete or unified source was prioritized before continuing the per-file local OT audit.",
+    "findings": [
+      {
+        "id": "CSCRIPTORIUM_BOHAIRIC_OT",
+        "status": "research_primary",
+        "scope": "Bohairic OT corpus with chapter-level CTS documents; does not remove historical lacunae"
+      },
+      {
+        "id": "EBIBLE_COPBHC",
+        "status": "usable_nt_candidate",
+        "scope": "Complete Bohairic NT based on Horner/Bohairica; eBible marks it Public Domain"
+      },
+      {
+        "id": "COPTIC_COMPASS_2026",
+        "status": "candidate_reader_reference",
+        "scope": "Single-volume Bohairic OT+NT arrangement with 74-book order and explicit lacunae; full text/reuse terms not verified"
+      },
+      {
+        "id": "COPTIC_COMPASS_2023",
+        "status": "bibliographic_candidate",
+        "scope": "Published Coptic Bible e-book; machine-readable text/reuse terms not verified"
+      }
+    ],
+    "priority_plan": [
+      "Keep COP-BOHAIRIC-UNIFIED as the only user-facing Coptic edition",
+      "Use a per-book source manifest internally",
+      "Prefer public-domain or explicitly redistributable Bohairic text",
+      "Do not synthesize missing Bohairic books from another dialect",
+      "Use the 2026 single-volume edition as a comparison/reference candidate until full text and reuse terms are verified"
+    ],
+    "import_now": false
   }
 }
