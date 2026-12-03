@@ -199,7 +199,10 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
    if(syntaxContext?.governingVerb)text+=" يوجد فعل قريب «"+syntaxContext.governingVerb+"» يستحق فحص علاقته بها.";
    return text;
   }
-  if(info.caseCode==="G")return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
+  if(info.caseCode==="G"){
+   if(syntaxContext?.genitiveHead)return "حالة المضاف إليه تربط «"+(word?.token||"هذه المفردة")+"» بتركيب قريب، ويظهر «"+syntaxContext.genitiveHead+"» كرأس محتمل للعلاقة. قد تكون ملكية أو تخصيصًا أو علاقة أخرى، لذلك نعرضها كترجيح سياقي.";
+   return "حالة المضاف إليه تربط المفردة بتركيب آخر، وقد تدل على الملكية أو التخصيص أو علاقة يحددها حرف الجر. لا نختار واحدة منها دون سياق.";
+  }
   if(info.caseCode==="D")return "حالة المجرور غير المباشر تشير إلى علاقة يحددها الفعل أو الحرف أو التركيب، ولا نختزلها في معنى عربي واحد.";
   if(info.caseCode==="V")return "هذه صيغة نداء، ووظيفتها مناداة المخاطب داخل الجملة.";
   if(info.pos==="R"){
@@ -315,11 +318,13 @@ function studyWordArabicSentenceExplanation(word,syntaxContext){
   if(info.pos==="R"&&governed)return "قراءة الجملة: حرف الجر «"+token+"» يعمل مع «"+governed+"» في هذا الموضع. نقرأهما كوحدة واحدة، ثم نحدد المعنى العربي من الحالة الإعرابية والسياق."+meaning+".";
   if(info.pos==="A"&&governed)return "قراءة الجملة: الصفة «"+token+"» مرتبطة بالاسم «"+governed+"» وفق التوافق الصرفي المتاح. نقرأهما كوحدة وصفية قبل تحديد المعنى العربي."+meaning+".";
   if(info.pos==="P"&&governed)return "قراءة الجملة: الضمير «"+token+"» يأتي بعد حرف الجر «"+(previousToken||"الحرف السابق")+"»، لذلك نقرأهما كوحدة جر، ثم نبحث عن مرجع الضمير داخل الجملة."+meaning+".";
+  if(info.caseCode==="G"&&ctx.genitiveHead)return "قراءة الجملة: «"+token+"» في حالة المضاف إليه، ويظهر «"+ctx.genitiveHead+"» كرأس محتمل للعلاقة داخل التركيب المحلي. قد تعبّر العلاقة عن ملكية أو تخصيص أو معنى آخر، لذلك نعرضها كقراءة سياقية."+meaning+".";
   if((info.pos==="N"||info.pos==="A")&&verb)return "قراءة الجملة: المفردة «"+token+"» ترتبط بالفعل «"+verb+"» داخل التركيب المحلي. علامة الصرف تجعلها عنصرًا يحتاج إلى تحديد الوظيفة من بقية الجملة، لذلك لا نحولها إلى فاعل أو مفعول قطعي دون قرينة إضافية."+meaning+".";
  }
  if(info.lang==="he"){
   if(info.pos==="V"&&subject)return "قراءة الجملة: «"+subject+"» هو المرشح للفاعل في التركيب المحلي، والفعل «"+token+"» يصف الحدث. هذا الربط يعتمد على توافق العدد والجنس المتاح، ولا نضيف مفعولًا غير مدعوم."+meaning+".";
   if(info.pos==="P"&&ref)return "قراءة الجملة: «"+token+"» ضمير، و«"+ref+"» هو المرجع المحتمل داخل التركيب نفسه وفق توافق العدد والجنس المتاح. هذا ترجيح سياقي."+meaning+".";
+  if(info.stateCode==="C"&&governed)return "قراءة الجملة: «"+token+"» في حالة الإضافة، ويتلوها «"+governed+"» كمتمم إضافة مرشح. نقرأ السلسلة معًا قبل تحديد المقابل العربي."+meaning+".";
   if((info.pos==="N"||info.pos==="A")&&verb)return "قراءة الجملة: «"+token+"» عنصر اسمي أو وصفي مرتبط بفعل «"+verb+"» داخل التركيب المحلي. نحتاج إلى بقية العلاقات لتحديد وظيفته النهائية."+meaning+".";
   if(info.pos==="R"&&governed)return "قراءة الجملة: الأداة «"+token+"» مرتبطة بالمفردة «"+governed+"»، لذلك لا نقرأها منفصلة عن الكلمة التي تتعلق بها."+meaning+".";
  }
@@ -440,6 +445,23 @@ function studyWordRankPrepositionObjects(hits,prep,allowed,lang,limit=3){
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
 }
+function studyWordGenitiveScore(hit,info,lang){
+ const c=studyWordMorphInfo({...hit.item,lang});
+ let score=100-Math.min(45,hit.distance*8);
+ if(hit.direction<0)score+=12;
+ if(c.pos==="N")score+=14;
+ if(c.pos==="A")score+=4;
+ if(c.pos==="P")score+=5;
+ if(c.pos==="V"||c.pos==="R")score-=20;
+ return score;
+}
+function studyWordRankGenitiveHeads(hits,info,lang,limit=3){
+ return (Array.isArray(hits)?hits:[])
+  .map(hit=>({...hit,score:studyWordGenitiveScore(hit,info,lang)}))
+  .filter(hit=>{const p=studyWordMorphInfo({...hit.item,lang}).pos;return p==="N"||p==="A"||p==="P";})
+  .sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  .slice(0,limit);
+}
 function studyWordAdjectiveScore(hit,info,lang){
  const c=studyWordMorphInfo({...hit.item,lang});
  let score=100-Math.min(42,hit.distance*7);
@@ -471,7 +493,7 @@ function studyWordSentenceContext(word,items,verseText,lang){
  const clauseIndex=clauseInfo.index;
  let relation="العلاقة النحوية في السياق لم تُراجع بعد. نعرض الكلمة داخل تركيبها المحلي دون افتراض علاقة لا تثبتها بيانات التحليل.";
  let subjectCandidate="",objectCandidate="",governingVerb="",governedWord="",pronounReference="";
- let subjectDistance=0,objectDistance=0;
+ let subjectDistance=0,objectDistance=0,genitiveHead="";
  if(index>=0&&info.raw&&clause.length){
   if(lang==="grc"){
    const candidateInfo=item=>studyWordMorphInfo({...item,lang});
@@ -542,6 +564,17 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",6,{precedingFirst:false});
     const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
+   }else if(info.caseCode==="G"){
+    const heads=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
+     return c.pos==="N"||c.pos==="A"||c.pos==="P";
+    },6,{precedingFirst:true});
+    const followingHeads=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
+     return c.pos==="N"||c.pos==="A"||c.pos==="P";
+    },6,{precedingFirst:false});
+    const rankedHeads=studyWordRankGenitiveHeads(heads.concat(followingHeads),info,lang,3);
+    if(rankedHeads.length)genitiveHead=token(rankedHeads[0].item);
    }else if(info.pos==="R"){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
     const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
@@ -570,6 +603,8 @@ function studyWordSentenceContext(word,items,verseText,lang){
     relation="يظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه، مع توافق العدد والجنس المتاح. نعرضه كمرجع محتمل وليس كحكم قطعي.";
    }else if((info.pos==="N"||info.pos==="A")&&governingVerb){
     relation="يرتبط هذا العنصر بفعل قريب «"+governingVerb+"» داخل التركيب نفسه، وتحتاج وظيفته النهائية إلى قراءة العلاقة بين الفعل وبقية العناصر.";
+   }else if(info.caseCode==="G"&&genitiveHead){
+    relation="تظهر المفردة «"+token(word)+"» في حالة المضاف إليه، ويظهر «"+genitiveHead+"» كمرشح لرأس التركيب القريب. قد تكون العلاقة ملكية أو تخصيصًا أو علاقة أخرى، لذلك نعرضها كترشيح يحتاج إلى السياق.";
    }else if(info.caseCode==="G"){
     relation="تظهر المفردة في حالة المضاف إليه داخل التركيب المحلي. لا نحدد نوع العلاقة من الصرف وحده.";
    }
@@ -612,9 +647,13 @@ function studyWordSentenceContext(word,items,verseText,lang){
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.pos==="R"&&next)governedWord=token(next);
    if(info.stateCode==="C"){
-    relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
-     ?"تظهر المفردة في حالة الإضافة العبرية، ويتلوها الاسم «"+token(next)+"». هذا تركيب إضافي محتمل، ويظل تحديد معناه مرتبطًا بالسياق الكامل."
-     :"تظهر المفردة في حالة الإضافة العبرية، ولا تتوفر كلمة تالية يمكن ربطها بها.";
+    const constructNext=next&&candidateInfo(next);
+    if(constructNext&&(constructNext.pos==="N"||constructNext.pos==="A"||constructNext.pos==="P")){
+     governedWord=token(next);
+     relation="هذه مفردة في حالة الإضافة العبرية، ويتلوها «"+governedWord+"» بوصفه متمم الإضافة المرشح. نقرأهما كسلسلة إضافية واحدة، ونترك المعنى النهائي للسياق.";
+    }else{
+     relation="تظهر المفردة في حالة الإضافة العبرية، ولا تتوفر كلمة تالية مناسبة لربطها بها.";
+    }
    }else if(info.pos==="P"&&pronounReference){
     relation="يظهر «"+pronounReference+"» كمرجع محتمل للضمير داخل التركيب نفسه مع توافق العدد والجنس المتاح.";
    }else if((info.pos==="N"||info.pos==="A")&&governingVerb){
@@ -628,7 +667,7 @@ function studyWordSentenceContext(word,items,verseText,lang){
   previous:token(previous),current:token(word),next:token(next),
   clause:clause.map(token).filter(Boolean).join(" "),
   clausePosition:clauseIndex>=0?("الكلمة "+(clauseIndex+1)+" من "+clause.length+" داخل التركيب المحلي"):"",
-  relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference
+  relation,subjectCandidate,objectCandidate,governingVerb,governedWord,pronounReference,genitiveHead
  };
 }
 function studyWordVerifiedContext(word,verse,texts,book,chapter){
