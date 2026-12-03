@@ -20,6 +20,82 @@ ALIGNMENT_MAPS = json.loads(r'''[{"mapping_id":"GEN-05-31-32","book_id":"GEN","s
 ALIGNMENT_MAPS.append({"mapping_id":"EXO-25-5A","book_id":"EXO","source_records":[],"candidate_records":[{"chapter":25,"verse_label":"5","field":"english_alignment_candidate"}],"reference_verses":[{"system":"Greek LXX","chapter":25,"verse":"5a"}],"relationship":"unlocated_reference","status":"unresolved_source_coverage","note":"The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses."})
 ALIGNMENT_MAPS.extend([{"mapping_id":"JOEL-02-28-32","book_id":"JOEL","source_records":[{"chapter":2,"verse_label":"28"},{"chapter":2,"verse_label":"29"},{"chapter":2,"verse_label":"30"},{"chapter":2,"verse_label":"31"},{"chapter":2,"verse_label":"32"}],"reference_verses":[{"system":"Greek LXX","chapter":3,"verse":"1"},{"system":"Greek LXX","chapter":3,"verse":"2"},{"system":"Greek LXX","chapter":3,"verse":"3"},{"system":"Greek LXX","chapter":3,"verse":"4"},{"system":"Greek LXX","chapter":3,"verse":"5"}],"relationship":"chapter_boundary_shift","status":"confirmed_text_match","note":"Coptic source chapter 2 continues through its records 2:28–2:32, which match Greek LXX Joel 3:1–5 respectively. The Coptic chapter boundary occurs after this material."},{"mapping_id":"JOEL-03-01-21","book_id":"JOEL","source_records":[{"chapter":3,"verse_label":"1"},{"chapter":3,"verse_label":"2"},{"chapter":3,"verse_label":"3"},{"chapter":3,"verse_label":"4"},{"chapter":3,"verse_label":"5"},{"chapter":3,"verse_label":"6"},{"chapter":3,"verse_label":"7"},{"chapter":3,"verse_label":"8"},{"chapter":3,"verse_label":"9"},{"chapter":3,"verse_label":"10"},{"chapter":3,"verse_label":"11"},{"chapter":3,"verse_label":"12"},{"chapter":3,"verse_label":"13"},{"chapter":3,"verse_label":"14"},{"chapter":3,"verse_label":"15"},{"chapter":3,"verse_label":"16"},{"chapter":3,"verse_label":"17"},{"chapter":3,"verse_label":"18"},{"chapter":3,"verse_label":"19"},{"chapter":3,"verse_label":"20"},{"chapter":3,"verse_label":"21"}],"reference_verses":[{"system":"Greek LXX","chapter":4,"verse":"1"},{"system":"Greek LXX","chapter":4,"verse":"2"},{"system":"Greek LXX","chapter":4,"verse":"3"},{"system":"Greek LXX","chapter":4,"verse":"4"},{"system":"Greek LXX","chapter":4,"verse":"5"},{"system":"Greek LXX","chapter":4,"verse":"6"},{"system":"Greek LXX","chapter":4,"verse":"7"},{"system":"Greek LXX","chapter":4,"verse":"8"},{"system":"Greek LXX","chapter":4,"verse":"9"},{"system":"Greek LXX","chapter":4,"verse":"10"},{"system":"Greek LXX","chapter":4,"verse":"11"},{"system":"Greek LXX","chapter":4,"verse":"12"},{"system":"Greek LXX","chapter":4,"verse":"13"},{"system":"Greek LXX","chapter":4,"verse":"14"},{"system":"Greek LXX","chapter":4,"verse":"15"},{"system":"Greek LXX","chapter":4,"verse":"16"},{"system":"Greek LXX","chapter":4,"verse":"17"},{"system":"Greek LXX","chapter":4,"verse":"18"},{"system":"Greek LXX","chapter":4,"verse":"19"},{"system":"Greek LXX","chapter":4,"verse":"20"},{"system":"Greek LXX","chapter":4,"verse":"21"}],"relationship":"chapter_boundary_shift","status":"confirmed_text_match","note":"All 21 records in Coptic source chapter 3 correspond in order to Greek LXX Joel chapter 4, verses 1–21. This resolves the apparent 3-chapter versus 4-chapter discrepancy."}])
 
+
+ALIGNMENT_MAPS.extend([
+    {
+        "mapping_id": "DEU-14-14-RAVEN",
+        "book_id": "DEU",
+        "source_records": [
+            {
+                "chapter": 14,
+                "verse_label": "14",
+                "role": "Coptic source contains lemma ⲁⲃⲱⲕ (raven/crow)"
+            }
+        ],
+        "reference_verses": [
+            {
+                "system": "Greek LXX Rahlfs",
+                "chapter": 14,
+                "verse": "14"
+            },
+            {
+                "system": "Hebrew MT",
+                "chapter": 14,
+                "verse": "14"
+            }
+        ],
+        "relationship": "variant_parallel",
+        "status": "confirmed_text_mapping_candidate",
+        "note": "Coptic SCRIPTORIUM Deut 14:14 contains ⲁⲃⲱⲕ (raven/crow) and has no Brenton English alignment. Rahlfs LXX 14:14 preserves καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ, and Hebrew MT 14:14 contains עֹרֵב. Brenton has no separate verse here. Angelini and Nihan report the reading in some Greek witnesses and some Coptic versions, although major Greek witnesses A/B and several others omit it. The TEI has no manuscript identifier, so the exact source exemplar remains unknown."
+    },
+    {
+        "mapping_id": "LEV-11-15-16-RAVEN",
+        "book_id": "LEV",
+        "source_records": [
+            {
+                "chapter": 11,
+                "verse_label": "15",
+                "role": "Coptic source includes ⲁⲃⲱⲕ (raven)"
+            },
+            {
+                "chapter": 11,
+                "verse_label": "16",
+                "role": "Coptic source continues with sparrow/owl/gull list"
+            }
+        ],
+        "reference_verses": [
+            {
+                "system": "Greek LXX Rahlfs",
+                "chapter": 11,
+                "verse": "15"
+            },
+            {
+                "system": "Greek LXX Rahlfs",
+                "chapter": 11,
+                "verse": "16"
+            },
+            {
+                "system": "Hebrew MT",
+                "chapter": 11,
+                "verse": "15"
+            },
+            {
+                "system": "Brenton English 1851",
+                "chapter": 11,
+                "verse": "15"
+            },
+            {
+                "system": "Brenton English 1851",
+                "chapter": 11,
+                "verse": "16"
+            }
+        ],
+        "relationship": "verse_order_variant",
+        "status": "confirmed_text_mapping_candidate",
+        "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
+    }
+])
+
 def read_jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -170,6 +246,48 @@ def main():
         "note":"The apparent missing Greek chapter 3 is not absent from the Coptic source; its five verses are appended to Coptic source chapter 2. Coptic source chapter 3 corresponds to Greek chapter 4."
     }]
     result["method_note"] += " Joel's three source chapters map to four Greek LXX chapters: source 2:28–32 is Greek 3:1–5, and source 3:1–21 is Greek 4:1–21."
+    result["reviewed_alignment_findings"].extend([
+    {
+        "id": "DEU-14-14-RAVEN",
+        "book": "deut",
+        "source": [
+            "14:14"
+        ],
+        "mapping": [
+            "Greek LXX Rahlfs 14:14",
+            "Hebrew MT 14:14"
+        ],
+        "kind": "Coptic_textual_variant_without_Brenton_alignment",
+        "status": "confirmed_text_mapping_candidate",
+        "note": "Coptic SCRIPTORIUM Deut 14:14 contains ⲁⲃⲱⲕ (raven/crow) and has no Brenton English alignment. Rahlfs LXX 14:14 preserves καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ, and Hebrew MT 14:14 contains עֹרֵב. Brenton has no separate verse here. Angelini and Nihan report the reading in some Greek witnesses and some Coptic versions, although major Greek witnesses A/B and several others omit it. The TEI has no manuscript identifier, so the exact source exemplar remains unknown."
+    },
+    {
+        "id": "LEV-11-15-16-RAVEN",
+        "book": "lev",
+        "source": [
+            "11:15",
+            "11:16"
+        ],
+        "mapping": [
+            "Greek LXX Rahlfs 11:15–16",
+            "Hebrew MT 11:15",
+            "Brenton English 11:15–16"
+        ],
+        "kind": "Coptic_and_Greek_verse_order_variant",
+        "status": "confirmed_text_mapping_candidate",
+        "note": "Coptic source 11:15 contains ⲁⲃⲱⲕ and matches Rahlfs LXX 11:15; Coptic source 11:16 contains the sparrow/owl/gull sequence and matches Rahlfs LXX 11:16. The Brenton English candidates assign the sparrow sequence to source 11:15 and the raven to source 11:16, reversing the Coptic/Rahlfs order."
+    }
+])
+    result["deuteronomy_14_14_raven_assessment"] = {
+        "source_verse": "DEU 14:14",
+        "coptic_lemma": "ⲁⲃⲱⲕ",
+        "lexical_gloss": "raven/crow",
+        "brenton_alignment": None,
+        "parallel_references": ["Greek LXX Rahlfs 14:14", "Hebrew MT 14:14"],
+        "decision": "retain_as_research_only_source_variant",
+        "manuscript_provenance": "not supplied in the TEI header"
+    }
+    result["method_note"] += " Deuteronomy 14:14 preserves the Coptic raven lemma ⲁⲃⲱⲕ; Rahlfs LXX and Hebrew MT have a parallel reading, while Brenton has no separate verse. Leviticus 11:15–16 shows a related Coptic/Rahlfs versus Brenton order difference."
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
     args.output_md.parent.mkdir(parents=True, exist_ok=True)
     args.output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -210,7 +328,7 @@ def main():
     for finding in result["reviewed_alignment_findings"]:
         lines.append(f"- {finding['id']} ({finding['status']}): {finding['note']}")
     lines += [
-        "مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/pdf/9789042943452.pdf#page=72.", "",
+        "مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/download_OA.php?id=9789042943452&name=The+Text+of+Leviticus#page=58.", "",
         "## خريطة المطابقة النصية متعددة المراجع", "",
         "- خريطة JSON مستقلة تدعم سجلًا قبطيًا واحدًا لأكثر من مرجع، وعدة سجلات لمرجع واحد، وأجزاء الآية الواحدة، وفجوة مصدرية غير محسومة.",
         "- التكوين 31: السجل القبطي 31:51 يطابق مضمون 31:52؛ أما Brenton 31:50a / اليوناني 31:51 فلم نعثر على نصه في سجلات TEI المفحوصة. لا نعمم ذلك على كل الشواهد البحيرية.",
@@ -227,13 +345,27 @@ def main():
         "- الخروج: المقياس الآلي رصد 7 فجوات رقمية خام؛ ستة أرقام في الإصحاح 40 غائبة أيضًا من ترقيم LXX، فلا تمثل نصوصًا مفقودة. أما LXX 25:5a فلم نعثر على وحدة مقابلة مستقلة في بيانات TEI المثبتة، وتظل فجوة نصية غير محسومة.",
         "- العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في الترقيم الإنجليزي Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.",
         "- التكوين: 5:31 يضم مضمون Brenton 5:31–32 في سجل قبطي واحد؛ و17:25 يضم مضمون 17:25–26، ثم 17:26 يقابل 17:27. كما أن 31:51–54 بها إزاحة بين رقم السجل والنص القبطي، وتفصيلها في خريطة المطابقة.",
-        "- التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. في 14:14 يوجد سجل قبطي دون محاذاة إنجليزية، ويحتاج إلى مراجعة مصدرية مستقلة.",
+        "- التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. التثنية 14:14 يحفظ الكلمة القبطية ⲁⲃⲱⲕ (غراب/زاغ)، وتوجد قراءة موازية في Greek LXX Rahlfs والعبرية الماسورية، بينما لا يقدم Brenton عددًا مستقلًا. لا نختلق محاذاة إنجليزية لهذا السجل.",
         "- التكوين 35: العبارة العبرية 35:21 تظهر داخل LXX 35:16؛ لا يوجد عدد مستقل 35:21 في ترقيم برنتون. أرقام سجلات المصدر 35:16–30 لا تتطابق واحدًا بواحد مع أرقام مراجع LXX بعد هذا الموضع.",
         "- إشعياء: سجل 9:1 يحمل محاذاة Brenton لإشعياء 8:23، وهو اختلاف حدود إصحاح. كما أن 64:12 موجود في المحاذاة الإنجليزية Brenton رغم أن النص اليوناني المرجعي يعرض 11 تسمية فقط.",
         "- مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.",
         "- كل وثائق المجموعة تحمل CC BY-SA 4.0. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن بيانات الوثائق المفحوصة رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.", "",
         "## قرار النشر", "",
         "لم تجتز الأسفار الأربعة عشر شرط تطابق التسميات الرقمية بين المصدر القبطي والنص اليوناني المرجعي في جميع الإصحاحات. هذا اختبار فرز أولي فقط؛ لا يثبت نقص النص القبطي ولا يثبت تطابق حقل المحاذاة الإنجليزية معه. تظل المجموعة بحثية ولا تُضاف إلى قارئ الكتاب. كل اختلاف يحتاج مراجعة نصية مستقلة باستخدام النص القبطي وحقل المحاذاة الإنجليزية ومصدر الترقيم المناسب، دون إعادة بناء النص القبطي من ترجمة أخرى.", ""
+    ]
+    lines += [
+        "",
+        "## مراجعة قراءة الغراب في التثنية 14:14",
+        "",
+        "- النص القبطي في SCRIPTORIUM يحتوي الكلمة ⲁⲃⲱⲕ، وهي اسم للغراب/الزاغ، ولا يوجد مقابل إنجليزي Brenton مستقل في سجل 14:14.",
+        "- النص العبري الماسوري يذكر עֹרֵב في تثنية 14:14. ويضم Rahlfs LXX القراءة اليونانية καὶ πάντα κόρακα καὶ τὰ ὅμοια αὐτῷ في العدد نفسه.",
+        "- Brenton لا يقدم عددًا مستقلًا 14:14. وتذكر دراسة Angelini وNihan أن الغراب غائب عن الشواهد اليونانية الرئيسية A وB وعدة مخطوطات أخرى، لكنه محفوظ في بعض الشواهد اليونانية وبعض النسخ القبطية.",
+        "- في اللاويين 11:15–16 يظهر الغراب في النص القبطي عند 11:15، ويوافق ترتيب Rahlfs؛ أما حقلا Brenton الإنجليزي فيربطان نص الطيور الأخرى والغراب بالترتيب المعاكس.",
+        "- ترويسة TEI لا تحدد مخطوطًا بعينه أو siglum أو موضع حفظ؛ لذلك لا يمكن تحديد الأصل اليوناني المباشر لهذا النص البحيري.",
+        "- القرار: الاحتفاظ بالسجل القبطي كقراءة مصدرية بحثية، وعدم حذف الكلمة أو توليد محاذاة Brenton لها أو إدخالها إلى القارئ قبل اكتمال تدقيق الأسفار.",
+        "",
+        "مراجع: https://data.copticscriptorium.org/texts/bohairicot/05_deuteronomium_14/ ; https://thekoinebible.com/text/rahlfs/deuteronomy/14.html ; https://thekoinebible.com/text/rahlfs/leviticus/11.html ; https://www.peeters-leuven.be/download_OA.php?id=9789042943452&name=The+Text+of+Leviticus#page=58",
+        ""
     ]
     args.output_md.write_text("\n".join(lines), encoding="utf-8")
     print(f"Reviewed {len(books)} books and {result['source_verse_records']} verse records; none admitted to the reader.")
