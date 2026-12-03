@@ -521,8 +521,11 @@ function studyWordSentenceContext(word,items,verseText,lang){
     let governorIndex=clauseIndex-1;
     while(governorIndex>=0&&candidateInfo(clause[governorIndex]).pos==="T")governorIndex--;
     if(governorIndex>=0&&candidateInfo(clause[governorIndex]).pos==="R"){
-     genitivePreposition=token(clause[governorIndex]);
-     genitivePrepositionArticle=governorIndex<clauseIndex-1;
+     const candidatePreposition=token(clause[governorIndex]);
+     if(studyWordGreekPrepositionCases(candidatePreposition).includes("G")){
+      genitivePreposition=candidatePreposition;
+      genitivePrepositionArticle=governorIndex<clauseIndex-1;
+     }
     }
    }
    if(info.pos==="V"){
