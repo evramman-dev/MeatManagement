@@ -33,14 +33,15 @@ def audit_file(name):
     rows=[]
     for label,body in paragraphs:
         text=parse_words(body)
-        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"text_length":len(text),"word_count":len(re.findall(r"<w\b",body)),"text_sample":text[:240]})
+        is_lacuna = text == "[...]" or text == "..." or bool(re.fullmatch(r"[.\s]+", text))
+        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"is_lacuna_placeholder":is_lacuna,"text_length":len(text),"word_count":len(re.findall(r"<w\b",body)),"text_sample":text[:240]})
     labels=[r["verse"] for r in rows]
     duplicates=sorted({x for x in labels if labels.count(x)>1})
     numeric=[]
     for x in labels:
         m=re.search(r"(\d+)(?::(\d+))?",x)
         if m:numeric.append(tuple(int(v) for v in m.groups() if v is not None))
-    return {"file":name,"xml_parse_error":parse_error,"verse_blocks":len(rows),"duplicate_labels":duplicates,"empty_text_blocks":[r["verse"] for r in rows if r["text_length"]==0],"no_coptic_blocks":[{"verse":r["verse"],"text_sample":r["text_sample"]} for r in rows if not r["has_coptic"]],"coptic_blocks":sum(r["has_coptic"] for r in rows),"labels":labels}
+    return {"file":name,"xml_parse_error":parse_error,"verse_blocks":len(rows),"duplicate_labels":duplicates,"empty_text_blocks":[r["verse"] for r in rows if r["text_length"]==0],"no_coptic_blocks":[{"verse":r["verse"],"text_sample":r["text_sample"],"is_lacuna_placeholder":r["is_lacuna_placeholder"]} for r in rows if not r["has_coptic"]],"lacuna_placeholder_blocks":[r["verse"] for r in rows if r["is_lacuna_placeholder"]],"coptic_blocks":sum(r["has_coptic"] for r in rows),"labels":labels}
 
 def main():
     items=json.loads(get(API).decode())
@@ -53,7 +54,7 @@ def main():
     empty=[r for r in results if r["empty_text_blocks"]]
     no_coptic=[r for r in results if r["no_coptic_blocks"]]
     total=sum(r["verse_blocks"] for r in results)
-    result={"audit_date":"2026-12-03","source_release":"v6.3.0","source_commit":PIN,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"verse_block_count":total,"files_with_xml_parse_errors":len(malformed),"files_with_duplicate_verse_labels":len(duplicates),"files_with_empty_text":len(empty),"files_with_no_coptic_verse_blocks":len(no_coptic),"no_coptic_verse_samples":[{"file":r["file"],"verses":r["no_coptic_blocks"]} for r in no_coptic],"tolerant_recovery_files":[r["file"] for r in malformed],"per_file":results,"decision":{"import_source_text_now":False,"reason":"This is a structural verse-level audit. Parse recovery does not prove semantic completeness or canonical alignment.","next_step":"Review all reported parse errors, empty/no-Coptic blocks, and book/chapter/verse mapping before any source import."}}
+    result={"audit_date":"2026-12-03","source_release":"v6.3.0","source_commit":PIN,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"verse_block_count":total,"files_with_xml_parse_errors":len(malformed),"files_with_duplicate_verse_labels":len(duplicates),"files_with_empty_text":len(empty),"files_with_no_coptic_verse_blocks":len(no_coptic),"lacuna_placeholder_verse_blocks":sum(len(r["lacuna_placeholder_blocks"]) for r in results),"no_coptic_verse_samples":[{"file":r["file"],"verses":r["no_coptic_blocks"]} for r in no_coptic],"tolerant_recovery_files":[r["file"] for r in malformed],"per_file":results,"decision":{"import_source_text_now":False,"reason":"This is a structural verse-level audit. Parse recovery does not prove semantic completeness or canonical alignment.","next_step":"Review all reported parse errors, empty/no-Coptic blocks, and book/chapter/verse mapping before any source import."}}
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     lines=["# رِحلة | التدقيق الكامل لآيات Coptic SCRIPTORIUM v6.3.0","","التاريخ: 2026-12-03",f"Commit: {PIN}","",f"ملفات الفصول المفحوصة: {len(files)}",f"كتل الآيات: {total}",f"ملفات بها أخطاء XML: {len(malformed)}",f"ملفات بها تكرار labels: {len(duplicates)}",f"ملفات بها نصوص فارغة: {len(empty)}",f"ملفات بها كتل بلا Unicode قبطي: {len(no_coptic)}",""]
     lines += ["## الملفات التي تحتاج مراجعة XML",""] + [f"- {r['file']} — {r['xml_parse_error']}" for r in malformed]
