@@ -2133,7 +2133,8 @@ async function loadUnifiedCopticSearchCorpus(){
   rows.push(...bookRows);
  }
  return rows;
-}\nasync function runBibleSearch(){
+}
+async function runBibleSearch(){
  const input=document.getElementById("bibleSearchInput"),status=document.getElementById("bibleSearchStatus"),results=document.getElementById("bibleSearchResults");
  const query=input.value.trim(),translation=document.getElementById("bibleSearchTranslation").value;
  if(!query){status.textContent="اكتب كلمة أو عبارة للبحث.";results.innerHTML="";return}
