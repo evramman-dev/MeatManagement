@@ -327,7 +327,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
 
   // Verify all three embedded legacy Coptic fonts against real Bohairic chapter text.
   await openReaderChapter(page, {
-    translation: 'COP-BOHAIRIC-HORNER',
+    translation: 'COP-BOHAIRIC-UNIFIED',
     covenant: 'NT',
     section: 'الأناجيل',
     book: 'JHN',
@@ -487,7 +487,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(parallelFirstVerse).toContainText('דליץ');
 
   // The Bohairic Old Testament source is selectable and renders verse-by-verse.
-  await page.locator('[data-translation-toggle="COP-BOHAIRIC-LOCAL"]').check();
+  await page.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]').check();
   await page.locator('#parallelCovenant').selectOption('OT');
   await page.locator('#parallelSection').selectOption('الشريعة');
   await page.locator('#parallelBook').selectOption('GEN');
@@ -502,7 +502,7 @@ test('ten complete Bohairic SCRIPTORIUM OT books are registered in the reader', 
   await page.goto(new URL('bible/', baseURL).toString());
   const registered = await page.evaluate(() =>
     ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'].map(book =>
-      translationHasBook('COP-BOHAIRIC-LOCAL', book)
+      translationHasBook('COP-BOHAIRIC-UNIFIED', book)
     )
   );
   expect(registered).toEqual([true, true, true, true, true, true, true, true, true, true]);
@@ -514,8 +514,8 @@ test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through t
     const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'];
     const result = {};
     for (const book of books) {
-      const verses = await loadTranslationChapter('COP-BOHAIRIC-LOCAL', book, 1);
-      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-LOCAL', book);
+      const verses = await loadTranslationChapter('COP-BOHAIRIC-UNIFIED', book, 1);
+      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', book);
       result[book] = {
         rows: rows.length,
         chapterOneRows: verses.length,
@@ -554,12 +554,12 @@ test('local editions load chapter and verse choices from their book files', asyn
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الشريعة', book: 'LEV', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'HAB', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'JON', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'OBA', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-LOCAL', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشريعة', book: 'LEV', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'HAB', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'JON', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'OBA', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
   for (const item of cases) {
     // Opening a chapter may return the app to its home view; re-enter the reader
@@ -575,7 +575,7 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   await page.addInitScript(() => {
     localStorage.setItem('rh_parallel_translations_v2', JSON.stringify([
       'COP-BOHAIRIC-OT',
-      'COP-BOHAIRIC-LOCAL',
+      'COP-BOHAIRIC-UNIFIED',
       'GRC-LXX-SWETE-1907-ECC'
     ]));
     localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
@@ -589,15 +589,15 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   });
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('[data-view="translations"]').click();
-  await expect(page.locator('[data-translation-toggle="COP-BOHAIRIC-LOCAL"]')).toBeChecked();
+  await expect(page.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]')).toBeChecked();
   await expect(page.locator('[data-translation-toggle="GRC-LXX-BRENTON-1851"]')).toBeChecked();
   await expect(page.locator('[data-translation-toggle="COP-BOHAIRIC-OT"]')).toHaveCount(0);
   await expect(page.locator('[data-translation-toggle="GRC-LXX-SWETE-1907-ECC"]')).toHaveCount(0);
   const selected = await page.evaluate(() => selectedTranslations);
-  expect(selected).toEqual(['COP-BOHAIRIC-LOCAL', 'GRC-LXX-BRENTON-1851']);
+  expect(selected).toEqual(['COP-BOHAIRIC-UNIFIED', 'GRC-LXX-BRENTON-1851']);
   const copticCoverage = await page.evaluate(() => {
-    const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-LOCAL']);
-    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-LOCAL', id)) };
+    const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-UNIFIED']);
+    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)) };
   });
   expect(copticCoverage).toEqual({ count: 39, unique: 39, oldTestament: true, newTestament: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
