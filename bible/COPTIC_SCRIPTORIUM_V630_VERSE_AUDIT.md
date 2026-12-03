@@ -76,9 +76,10 @@ Comparison baseline: COP-BOHAIRIC-OT v6.0.0 JSONL. This is a diagnostic comparis
 
 ## Source metadata
 
-Language metadata: [{"ident": "cop", "text": "Sahidic Coptic", "files": 618}]
+Raw language metadata (all files): [{"ident": "cop", "text": "Sahidic Coptic", "files": 637}]
+XML-parsed language metadata: [{"ident": "cop", "text": "Sahidic Coptic", "files": 618}]
 CTS title edition refs: [{"edition": "bohairic_ed", "files": 637}]
-License metadata: [{"target": "https://creativecommons.org/licenses/by/4.0/", "text": "CC-BY 4.0", "files": 618}]
+License metadata: [{"target": "https://creativecommons.org/licenses/by/4.0/", "text": "CC-BY 4.0", "files": 637}]
 
 The audit records source metadata exactly as encoded in the TEI.
 
