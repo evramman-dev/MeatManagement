@@ -146,9 +146,9 @@ def main():
             source_labels=sorted({int(v) for v in labels if str(v).isdigit()})
             source_set=set(source_labels); local_set=set(local_labels)
             has_local_baseline=bool(local_labels)
-            status=("no_local_book_mapping" if not local_book else "local_corpus_not_available" if not has_local_baseline else "match" if source_set==local_set and len(rec["verses"])==len(source_set) else "different")
+            status=("no_local_book_mapping" if not local_book else "local_corpus_not_available" if not has_local_baseline else "match" if source_set==local_set and len(labels)==len(source_set) else "different")
             comparison={"file":item["file"],"source_book":book,"chapter":item.get("chapter"),"source_label_count":len(labels),"source_numeric_label_count":len(source_labels),"source_min_verse":min(source_labels) if source_labels else None,"source_max_verse":max(source_labels) if source_labels else None,"source_internal_gaps":rec.get("gaps_between_min_max",[]) if rec else [],"source_duplicate_labels":rec.get("duplicate_labels",[]) if rec else [],"local_edition":"COP-BOHAIRIC-OT v6.0.0","local_label_count":len(local_labels),"local_missing_source_labels":sorted(local_set-source_set) if has_local_baseline else None,"source_labels_not_in_local":sorted(source_set-local_set) if has_local_baseline else None,"label_sets_equal":(status=="match") if has_local_baseline else None,"comparison_status":status}
-            rec["local_corpus_comparison"]=comparison
+            (rec if rec is not None else recovered_xml)["local_corpus_comparison"]=comparison
             malformed_comparisons.append(comparison)
     summary={}; issue_files=[]
     for book,arr in sorted(books.items()):
