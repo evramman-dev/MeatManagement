@@ -98,3 +98,5 @@ def main():
     lines += ["","","## Source metadata","","Language metadata: "+json.dumps(result["language_metadata_counts"],ensure_ascii=False),"CTS title edition refs: "+json.dumps(result["title_ref_edition_counts"],ensure_ascii=False),"License metadata: "+json.dumps(result["license_metadata_counts"],ensure_ascii=False),"","The audit records source metadata exactly as encoded in the TEI.","","Global metadata finding: the language label says Sahidic Coptic, while CTS title refs identify the edition as bohairic_ed. The inspected Bohairic forms support a metadata-conflict classification; this audit does not rewrite the source label.","","## Decision","","Do not import or replace the application corpus from this audit alone. Any file with numbering, text, language metadata, or provenance concerns requires book-level review before publication."]
     MD.write_text("\n".join(lines)+"\n",encoding="utf-8"); print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
+
+# Re-run audit after CTS title-ref dialect metadata classification.
