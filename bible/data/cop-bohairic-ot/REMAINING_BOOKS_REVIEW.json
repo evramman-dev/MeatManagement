@@ -44693,6 +44693,45 @@
       ]
     }
   ],
+  "psalm_superscription_assessment": {
+    "source_book_id": "pss",
+    "chapter_count": 151,
+    "verse_zero_record_count": 151,
+    "non_placeholder_superscription_count": 150,
+    "placeholder_chapters": [
+      1
+    ],
+    "classification": "separate_superscription_record_not_a_numbered_verse",
+    "mapping_status": "chapter_specific_many_to_many_review_required",
+    "examples": [
+      {
+        "source": "2:0",
+        "reference": "Greek LXX 2:1",
+        "note": "The Coptic heading is not present in the opening Greek verse; source 2:1 begins the content corresponding to Greek 2:1."
+      },
+      {
+        "source": "3:0-1",
+        "reference": "Greek LXX 3:1-2",
+        "note": "The Coptic superscription is a separate source record; the following Coptic verse begins the content after the Greek superscription."
+      },
+      {
+        "source": "50:0-1",
+        "reference": "Greek LXX 50:1-3",
+        "note": "The Coptic source combines the heading material in record 50:0; Greek LXX presents it across 50:1-2, and the penitential text begins at Greek 50:3."
+      },
+      {
+        "source": "118:0-1",
+        "reference": "Greek LXX 118:1-2",
+        "note": "The Coptic Alleluia heading is separate at 118:0, while Greek 118:1 combines Alleluia with the opening line."
+      },
+      {
+        "source": "151:0-1",
+        "reference": "Greek LXX 151:1",
+        "note": "The source separates its heading and opening text, while Greek 151:1 combines a heading with the start of the psalm; exact textual relationship needs its own review."
+      }
+    ],
+    "note": "Greek LXX superscriptions are variably embedded in verse 1, span more than one Greek verse, or differ from the Coptic heading. Never apply a global verse offset or convert source label 0 into verse 1."
+  },
   "reference_edition": "GRC-LXX-BRENTON-1851",
   "reference_label_system": "Greek LXX source verse labels (eBible GRCBRE), not the English Brenton alignment numbering.",
   "alignment_note": "The SCRIPTORIUM TEI records also carry english_alignment_candidate from Brenton 1851. These English candidates can have different numbering from the Greek LXX corpus and are not guaranteed to align one-to-one with the Coptic text in the same source record. Numeric differences are screening signals only.",
@@ -44971,44 +45010,5 @@
       "note": "The pinned SCRIPTORIUM source has no independent record for Greek LXX 25:5a. Coptic source 25:5 and its English alignment candidate cover the ram skins, blue skins, and incorruptible wood only; they do not contain the oil-for-lighting and incense/spices clause represented by Greek 25:5a. This is unresolved coverage in the pinned TEI data, not proof of absence from all Bohairic witnesses."
     }
   ],
-  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage.",
-  "psalm_superscription_assessment": {
-    "source_book_id": "pss",
-    "chapter_count": 151,
-    "verse_zero_record_count": 151,
-    "non_placeholder_superscription_count": 150,
-    "placeholder_chapters": [
-      1
-    ],
-    "classification": "separate_superscription_record_not_a_numbered_verse",
-    "mapping_status": "chapter_specific_many_to_many_review_required",
-    "examples": [
-      {
-        "source": "2:0",
-        "reference": "Greek LXX 2:1",
-        "note": "The Coptic heading is not present in the opening Greek verse; source 2:1 begins the content corresponding to Greek 2:1."
-      },
-      {
-        "source": "3:0-1",
-        "reference": "Greek LXX 3:1-2",
-        "note": "The Coptic superscription is a separate source record; the following Coptic verse begins the content after the Greek superscription."
-      },
-      {
-        "source": "50:0-1",
-        "reference": "Greek LXX 50:1-3",
-        "note": "The Coptic source combines the heading material in record 50:0; Greek LXX presents it across 50:1-2, and the penitential text begins at Greek 50:3."
-      },
-      {
-        "source": "118:0-1",
-        "reference": "Greek LXX 118:1-2",
-        "note": "The Coptic Alleluia heading is separate at 118:0, while Greek 118:1 combines Alleluia with the opening line."
-      },
-      {
-        "source": "151:0-1",
-        "reference": "Greek LXX 151:1",
-        "note": "The source separates its heading and opening text, while Greek 151:1 combines a heading with the start of the psalm; exact textual relationship needs its own review."
-      }
-    ],
-    "note": "Greek LXX superscriptions are variably embedded in verse 1, span more than one Greek verse, or differ from the Coptic heading. Never apply a global verse offset or convert source label 0 into verse 1."
-  }
+  "method_note": "This report compares Coptic SCRIPTORIUM source labels with the Greek LXX corpus labels (GRC-LXX-BRENTON-1851). The English Brenton alignment candidate embedded in SCRIPTORIUM TEI can use different verse numbering and can be misaligned with the Coptic text within a record. Numeric differences do not prove missing Coptic text. Psalm, Daniel and Joel require edition-specific versification review. Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception. Exodus 40 labels 7, 11, 28, 30, 31 and 32 are also absent from Greek LXX; Exodus 25:5a remains unresolved source coverage."
 }
