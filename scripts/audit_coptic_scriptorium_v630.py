@@ -35,8 +35,8 @@ SOURCE_TO_LOCAL={"Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numeri":"NUM"
 def audit_file(path):
     raw_header=path.read_text(encoding="utf-8")
     title_ref_match=re.search(r"<title\s+ref=\"([^\"]+)\"",raw_header)
-    license_match=re.search(r'<licence\\b([^>]*)>([\\s\\S]*?)</licence>',raw_header)
-    lang_match=re.search(r'<language\\b([^>]*)>([\\s\\S]*?)</language>',raw_header)
+    license_match=re.search(r'<licence\b([^>]*)>([\s\S]*?)</licence>',raw_header)
+    lang_match=re.search(r'<language\b([^>]*)>([\s\S]*?)</language>',raw_header)
     license_target=re.search(r'target="([^"]+)"',license_match.group(1)).group(1) if license_match and re.search(r'target="([^"]+)"',license_match.group(1)) else None
     lang_ident=re.search(r'ident="([^"]+)"',lang_match.group(1)).group(1) if lang_match and re.search(r'ident="([^"]+)"',lang_match.group(1)) else None
     raw_license={"target":license_target,"text":" ".join(re.sub(r"<[^>]+>"," ",license_match.group(2)).split())} if license_match else None
