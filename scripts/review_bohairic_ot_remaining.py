@@ -38,7 +38,7 @@ def main():
     audit = json.loads((args.input / "coptic-ot-research-audit.json").read_text(encoding="utf-8"))
     edition = audit["editions"]["coptic_bohairic_ot_scriptorium_research"]
     docs, verses = read_jsonl(root / "documents.jsonl"), read_jsonl(root / "verses.jsonl")
-    source_keys = {(str(r.get("source_book_id")), str(r.get("source_chapter_label")), str(r.get("source_verse_label"))) for r in verses}
+    source_keys = {(str(r.get("source_book_id")), str(r.get("chapter")), str(r.get("source_verse_label"))) for r in verses}
     for mapping in ALIGNMENT_MAPS:
         for source_record in mapping.get("source_records", []):
             key = (mapping["book_id"].lower(), str(source_record["chapter"]), str(source_record["verse_label"]))
