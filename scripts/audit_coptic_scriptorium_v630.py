@@ -76,32 +76,32 @@ def audit_file(path):
             item["issues"].append("xml_parse_error:"+str(e))
             if phrase_boundary_mismatch: item["issues"].append("phrase_tag_crosses_verse_boundary")
             chunks=re.split(r'<p\s+n="([^"]+)"\s*>',raw)
-        recovered=[]
-        for i in range(1,len(chunks),2):
-            label=chunks[i]
-            body=chunks[i+1].split("</p>",1)[0]
-            words=re.findall(r"<w\b[^>]*>(.*?)</w>",body,re.S)
-            if words:
-                body=" ".join(words)
-            body=re.sub(r"<[^>]+>"," ",body)
-            body=re.sub(r"\s+"," ",body).strip()
-            recovered.append((label,body))
-        recovered_labels=[label for label,_ in recovered]
-        numeric_labels=[int(label) for label in recovered_labels if label.isdigit()]
-        label_counts=collections.Counter(numeric_labels)
-        gaps=[n for n in range(1,max(numeric_labels)+1) if n not in label_counts] if numeric_labels else []
-        duplicates=sorted(n for n,c in label_counts.items() if c>1)
-        item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"numeric_label_count":len(numeric_labels),"min_verse":min(numeric_labels) if numeric_labels else None,"max_verse":max(numeric_labels) if numeric_labels else None,"gaps_between_min_max":gaps,"missing_labels_from_one":gaps,"duplicate_labels":duplicates,"non_numeric_labels":[x for x in recovered_labels if not x.isdigit()],"issues":[],"phrase_boundary_mismatch":phrase_boundary_mismatch}
-        if gaps: item["tolerant_recovery"]["issues"].append("internal_verse_label_gaps")
-        if duplicates: item["tolerant_recovery"]["issues"].append("duplicate_verse_labels")
-        for label,body in recovered:
-            item["tolerant_recovery"]["verses"].append(label)
-            if not label.isdigit(): item["tolerant_recovery"]["issues"].append("non_numeric_verse_label:"+label)
-            if not body: item["tolerant_recovery"]["issues"].append("empty_verse_text:"+label)
-            if not COPTIC_RE.search(body): item["tolerant_recovery"]["issues"].append("no_coptic_unicode:"+label)
-            if body != unicodedata.normalize("NFC",body): item["tolerant_recovery"]["issues"].append("non_nfc:"+label)
-            item["issues"].append("tolerant_recovery_available")
-            return item
+            recovered=[]
+            for i in range(1,len(chunks),2):
+                label=chunks[i]
+                body=chunks[i+1].split("</p>",1)[0]
+                words=re.findall(r"<w\b[^>]*>(.*?)</w>",body,re.S)
+                if words:
+                    body=" ".join(words)
+                body=re.sub(r"<[^>]+>"," ",body)
+                body=re.sub(r"\s+"," ",body).strip()
+                recovered.append((label,body))
+            recovered_labels=[label for label,_ in recovered]
+            numeric_labels=[int(label) for label in recovered_labels if label.isdigit()]
+            label_counts=collections.Counter(numeric_labels)
+            gaps=[n for n in range(1,max(numeric_labels)+1) if n not in label_counts] if numeric_labels else []
+            duplicates=sorted(n for n,c in label_counts.items() if c>1)
+            item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"numeric_label_count":len(numeric_labels),"min_verse":min(numeric_labels) if numeric_labels else None,"max_verse":max(numeric_labels) if numeric_labels else None,"gaps_between_min_max":gaps,"missing_labels_from_one":gaps,"duplicate_labels":duplicates,"non_numeric_labels":[x for x in recovered_labels if not x.isdigit()],"issues":[],"phrase_boundary_mismatch":phrase_boundary_mismatch}
+            if gaps: item["tolerant_recovery"]["issues"].append("internal_verse_label_gaps")
+            if duplicates: item["tolerant_recovery"]["issues"].append("duplicate_verse_labels")
+            for label,body in recovered:
+                item["tolerant_recovery"]["verses"].append(label)
+                if not label.isdigit(): item["tolerant_recovery"]["issues"].append("non_numeric_verse_label:"+label)
+                if not body: item["tolerant_recovery"]["issues"].append("empty_verse_text:"+label)
+                if not COPTIC_RE.search(body): item["tolerant_recovery"]["issues"].append("no_coptic_unicode:"+label)
+                if body != unicodedata.normalize("NFC",body): item["tolerant_recovery"]["issues"].append("non_nfc:"+label)
+                item["issues"].append("tolerant_recovery_available")
+                return item
     lic=root.find(".//tei:availability/tei:licence",NS); lang=root.find(".//tei:langUsage/tei:language",NS)
     item["license"]={"target":lic.get("target"),"text":" ".join((lic.text or "").split())} if lic is not None else None
     if lic is None: item["missing_metadata"].append("license")
