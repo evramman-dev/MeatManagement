@@ -1,0 +1,38 @@
+name: Coptic NT Unicode source comparison
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bible/tools/compare_coptic_nt_unicode.py"
+      - ".github/workflows/audit-coptic-nt-unicode.yml"
+      - "bible/data/cop-bohairic-horner-nt.jsonl.gz"
+      - "bible/data/cop-bohairic-deir-anba-bishoi-nt.jsonl.gz"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare source corpora
+        run: python bible/tools/compare_coptic_nt_unicode.py
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/COPTIC_NT_UNICODE_COMPARISON.json bible/COPTIC_NT_UNICODE_COMPARISON.md
+          if git diff --cached --quiet; then
+            echo "Comparison report unchanged"
+            exit 0
+          fi
+          git commit -m "Record Coptic NT Unicode source comparison"
+          git pull --rebase origin main
+          git push
