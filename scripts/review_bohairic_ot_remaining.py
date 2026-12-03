@@ -24,7 +24,7 @@ ALIGNMENT_MAPS.extend([{"mapping_id":"JOEL-02-28-32","book_id":"JOEL","source_re
 ALIGNMENT_MAPS.extend([
     {
         "mapping_id": "DEU-14-14-RAVEN",
-        "book_id": "DEU",
+        "book_id": "DEUT",
         "source_records": [
             {
                 "chapter": 14,
