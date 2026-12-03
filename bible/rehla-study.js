@@ -434,7 +434,7 @@ function studyWordRankPronounRefs(hits,info,lang,limit=3){
   .slice(0,limit);
 }
 function studyWordGreekPrepositionCases(value){
- const prep=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘']/g,"").toLowerCase();
+ const prep=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[᾿’‘']/g,"").toLowerCase();
  const expected={"μετα":["G","A"],"μετ":["G","A"],"δια":["G","A"],"δι":["G","A"],"εκ":["G"],"εξ":["G"],"εις":["A"],"εν":["D"],"απο":["G"],"απ":["G"],"προς":["A","G","D"],"κατα":["G","A"],"καθ":["G","A"],"υπο":["G","A"],"υπ":["G","A"],"συν":["D"],"περι":["G","A"],"παρα":["G","D","A"],"επι":["G","D","A"],"υπερ":["G","A"],"αμφι":["G","A","D"]};
  return expected[prep]||[];
 }
