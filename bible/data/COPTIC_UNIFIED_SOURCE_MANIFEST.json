@@ -1,8 +1,8 @@
 {
   "date": "2026-12-03",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "SOURCE_AUDIT_COMPLETE_LOCAL_TEXT_COMPARISON_PENDING",
-  "user_facing_policy": "One Coptic edition in the UI. Internal source provenance remains per book and per source document.",
+  "status": "SCOPED_NT_AND_PSALMS_SOURCE_VALIDATION_PENDING",
+  "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
       "id": "EBIBLE_COPBHC",
@@ -74,11 +74,49 @@
     }
   ],
   "non_negotiable_rules": [
-    "Do not synthesize missing Bohairic books from Sahidic, Arabic, Greek or machine translation.",
-    "Do not call the edition complete merely because the UI contains all canonical book names.",
-    "Preserve source punctuation, case and Coptic marks.",
-    "Normalize to NFC at the display/import boundary without transliterating Coptic characters.",
-    "Record exact source and license metadata for every imported book."
+    "The user-approved scope is the complete New Testament and Psalms 1–151 only.",
+    "Do not synthesize or machine-translate missing verses or diacritics.",
+    "Preserve Unicode Coptic, Jinkim, breathing marks, combining marks, overlines and source capitalization exactly.",
+    "Never strip combining marks during parsing, normalization, search indexing, display, or copy.",
+    "Test NFC normalization against raw source and preserve raw source text and checksums.",
+    "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
+    "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Compare existing 12 local Bohairic OT books against pinned v6.3.0 at Unicode-character level; then audit loader/lacuna rendering and import additional mapped Bohairic witnesses with per-document provenance."
+  "next_execution": "Audit the two complete Bohairic NT candidates at Unicode code-point level, select a source after textual and rights review, then resolve the dialect and verse-level coverage of Psalms 1–151 including Psalm 151; test Jinkim, breathing marks, overlines, case, font shaping, copy and search.",
+  "scope": {
+    "oldTestament": [
+      "PSA"
+    ],
+    "newTestament": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ],
+    "psalm151": true,
+    "excludedOldTestamentBooks": "All Old Testament books other than Psalms are outside the user-approved Coptic text scope."
+  }
 }
