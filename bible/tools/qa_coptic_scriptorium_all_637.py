@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full verse-level structural audit of all pinned Coptic SCRIPTORIUM v6.3.0 Bohairic OT XML files."""
+"""Reproducible full verse-level structural audit of all pinned Coptic SCRIPTORIUM v6.3.0 Bohairic OT XML files."""
 from __future__ import annotations
 import json,re,urllib.request,xml.etree.ElementTree as ET
 from pathlib import Path
