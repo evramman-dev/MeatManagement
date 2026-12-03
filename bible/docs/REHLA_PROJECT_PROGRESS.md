@@ -1944,3 +1944,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Full 637-file verse audit initially failed because the new audit attempted 637 separate GitHub raw downloads and hit HTTP 403 rate limiting. The audit was corrected to reuse the pinned local source checkout created by the preceding source audit, eliminating per-file network requests. Word extraction was also corrected to use the actual TEI `<w>` elements.
+
+
+2026-12-03 — Full 637-file audit run 6 passed the pinned source audit and source-to-canon comparison, but the full audit script stopped on a literal `\n` accidentally embedded in Python source. Corrected the line break and corrected the tolerant-recovery regular expressions in the source audit so TEI `<w>` elements and whitespace are actually parsed. No Bible text was imported or changed.
