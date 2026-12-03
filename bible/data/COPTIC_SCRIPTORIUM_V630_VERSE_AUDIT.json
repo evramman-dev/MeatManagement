@@ -6115,18 +6115,63 @@
     }
   ],
   "local_corpus_overlap_counts": {
-    "AMO": 147,
-    "EXO": 1171,
     "GEN": 1531,
+    "EXO": 1171,
+    "LEV": 859,
+    "AMO": 147,
     "HAB": 56,
     "HOS": 197,
     "JON": 48,
-    "LEV": 1718,
     "MAL": 55,
     "MIC": 104,
     "OBA": 21,
     "ZEC": 211,
     "ZEP": 53
+  },
+  "active_local_reader_files": {
+    "GEN": [
+      "GEN-01-10.jsonl",
+      "GEN-11-20.jsonl",
+      "GEN-21-30.jsonl",
+      "GEN-31-40.jsonl",
+      "GEN-41-50.jsonl"
+    ],
+    "EXO": [
+      "EXO-01-10.jsonl",
+      "EXO-11-20.jsonl",
+      "EXO-21-30.jsonl",
+      "EXO-31-40.jsonl"
+    ],
+    "LEV": [
+      "LEV.jsonl"
+    ],
+    "AMO": [
+      "AMO.jsonl"
+    ],
+    "HAB": [
+      "HAB.jsonl"
+    ],
+    "HOS": [
+      "HOS.jsonl"
+    ],
+    "JON": [
+      "JON.jsonl"
+    ],
+    "MAL": [
+      "MAL.jsonl"
+    ],
+    "MIC": [
+      "MIC.jsonl"
+    ],
+    "OBA": [
+      "OBA.jsonl"
+    ],
+    "ZEC": [
+      "ZEC.jsonl"
+    ],
+    "ZEP": [
+      "ZEP.jsonl"
+    ]
   },
   "global_metadata_finding": "Raw TEI headers from all scanned files are counted independently of XML parsing. Language labels say Sahidic Coptic while CTS title refs identify the edition as bohairic_ed; inspected text uses Bohairic forms. Treat this as a source metadata conflict, not proof that the text is Sahidic; preserve both source claims.",
   "policy": "Source integrity audit only. No text is imported or synthesized."
