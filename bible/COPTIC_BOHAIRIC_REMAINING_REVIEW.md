@@ -148,9 +148,9 @@
 - NUM-21-34-35 (confirmed): Coptic source record 21:34 includes the content corresponding to Brenton English 21:35; there is no independent Coptic record 21:35.
 - GEN-05-31-32 (confirmed): Coptic source record 5:31 continues with Noah's age and the names of his three sons, corresponding to Brenton 5:32; its English alignment candidate contains only 5:31.
 - GEN-17-25-27 (confirmed_source_content): Coptic 17:25 contains content of 17:25 and 17:26; Coptic 17:26 contains the household circumcision content of 17:27. The English alignment candidates do not map one-to-one to Coptic text.
-- GEN-31-50A (needs_source_review): The English candidate on source 31:51 corresponds to 31:50a, but the Coptic text in that record corresponds to Greek 31:52; source 31:52 Coptic text corresponds to Greek 31:53. The Coptic wording for 31:50a is not yet located. Do not infer absence.
+- GEN-31-50A (unresolved_source_coverage): Coptic source 31:51 corresponds to Greek/Brenton 31:52, while its English alignment candidate is Brenton 31:50a (Greek 31:51). The wording for 31:50a / Greek 31:51 was not located in reviewed Coptic records 31:49–54. This is a gap in the pinned TEI data, not proof of absence from all Bohairic witnesses.
 - GEN-32-32-33 (confirmed_text_match): Coptic source 32:32 matches the final Greek LXX verse 32:33.
-- GEN-35-21 (needs_raw_source_review): Coptic source 35:21 contains the wording of 35:20; source 35:22 contains the Reuben/Bilhah episode of 35:22; source 35:30 contains the death/burial content of 35:29. Brenton omits 35:21. No safe Coptic mapping for 35:21 is established.
+- GEN-35-21 (confirmed_text_mapping): The Hebrew 35:21 journey/tower-of-Gader clause is present in Coptic source 35:16 and is placed inside LXX/Brenton 35:16 (Brenton notes that the bracketed clause forms Hebrew 35:21). Source 35:17 contains the remaining LXX 35:16 clause; records 35:18–21 correspond to LXX 35:17–20; records 35:22–23 split LXX 35:22 into two segments; records 35:24–30 correspond to LXX 35:23–29. No Coptic text is missing for Hebrew 35:21 in this location.
 - DEU-12-32-13-1 (confirmed_text_match): Coptic source 12:32 matches Greek LXX 13:1; the English alignment candidate presents it as 12:32.
 - DEU-13-18-19 (confirmed_text_match): Coptic source 13:18 matches Greek LXX 13:19.
 - DEU-14-14-RAVEN (confirmed_coptic_reading_pending_provenance): Coptic source 14:14 contains the raven and its kind. The main Greek LXX text omits this phrase; academic discussion documents the raven's absence from major Greek witnesses. Preserve this Coptic reading.
@@ -162,6 +162,13 @@
 - ISA-64-12-11 (confirmed_text_match): Coptic source 64:12 matches Greek LXX 64:11; the English alignment candidate presents it as 64:12.
 مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/pdf/9789042943452.pdf#page=72.
 
+## خريطة المطابقة النصية متعددة المراجع
+
+- خريطة JSON مستقلة تدعم سجلًا قبطيًا واحدًا لأكثر من مرجع، وعدة سجلات لمرجع واحد، وأجزاء الآية الواحدة، وفجوة مصدرية غير محسومة.
+- التكوين 31: السجل القبطي 31:51 يطابق مضمون 31:52؛ أما Brenton 31:50a / اليوناني 31:51 فلم نعثر على نصه في سجلات TEI المفحوصة. لا نعمم ذلك على كل الشواهد البحيرية.
+- التكوين 35: العبارة العبرية 35:21 موجودة في سجل المصدر 35:16 كجزء من LXX 35:16. السجلان 35:16 و35:17 يقسمان محتوى LXX 35:16، والسجلان 35:22 و35:23 يقسمان LXX 35:22 إلى جزأين.
+- الخريطة بحثية ولا تغيّر النص أو أرقامه الأصلية، ولا يستخدمها القارئ قبل مراجعة مستقلة.
+
 ## ملاحظات خاصة
 
 - المزامير: يظهر العدد 0 بوصفه عنوانًا/تصديرًا. لا نحوله آليًا إلى الآية 1، ويلزم إعداد خريطة مستقلة لترقيم المزامير والعناوين.
@@ -169,8 +176,9 @@
 - يوئيل: المصدر يقسم السفر إلى 3 إصحاحات مقابل 4 في النص اليوناني المرجعي. يلزم جدول تحويل معتمد.
 - الخروج: توجد 7 فجوات داخلية في تسميات الأعداد في الإصحاحين 25 و40.
 - العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في الترقيم الإنجليزي Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.
-- التكوين: سجلات المحاذاة الإنجليزية والنص القبطي لا تتطابق دائمًا سجلًا بسجل. في 5:31 تظهر تتمة مضمون Brenton 5:32 داخل النص القبطي؛ وفي 17:25–26 تظهر إزاحة بين النص القبطي وحقل المحاذاة. تُحفظ النصوص كما وردت وتُراجع من alignment_review_records.
+- التكوين: 5:31 يضم مضمون Brenton 5:31–32 في سجل قبطي واحد؛ و17:25 يضم مضمون 17:25–26، ثم 17:26 يقابل 17:27. كما أن 31:51–54 بها إزاحة بين رقم السجل والنص القبطي، وتفصيلها في خريطة المطابقة.
 - التثنية: الترقيم اليوناني لا يطابق دائمًا الترقيم الإنجليزي Brenton؛ مثل 12:32 و13:19. في 14:14 يوجد سجل قبطي دون محاذاة إنجليزية، ويحتاج إلى مراجعة مصدرية مستقلة.
+- التكوين 35: العبارة العبرية 35:21 تظهر داخل LXX 35:16؛ لا يوجد عدد مستقل 35:21 في ترقيم برنتون. أرقام سجلات المصدر 35:16–30 لا تتطابق واحدًا بواحد مع أرقام مراجع LXX بعد هذا الموضع.
 - إشعياء: سجل 9:1 يحمل محاذاة Brenton لإشعياء 8:23، وهو اختلاف حدود إصحاح. كما أن 64:12 موجود في المحاذاة الإنجليزية Brenton رغم أن النص اليوناني المرجعي يعرض 11 تسمية فقط.
 - مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.
 - كل وثائق المجموعة تحمل CC BY-SA 4.0. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن بيانات الوثائق المفحوصة رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.

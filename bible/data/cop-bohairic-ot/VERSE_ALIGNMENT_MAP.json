@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "status": "research_only_not_consumed_by_reader",
+  "source_edition": "Coptic SCRIPTORIUM Bohairic OT v6.0.0",
+  "source_repository": "CopticScriptorium/corpora",
+  "source_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+  "relationship_model": "many_to_many_source_records_and_reference_verses",
+  "mappings": [
+    {
+      "mapping_id": "GEN-05-31-32",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 5,
+          "verse_label": "31"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Brenton English 1851",
+          "chapter": 5,
+          "verse": "31"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 5,
+          "verse": "32"
+        }
+      ],
+      "relationship": "one_to_many",
+      "status": "confirmed"
+    },
+    {
+      "mapping_id": "GEN-17-25-26",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 17,
+          "verse_label": "25"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Brenton English 1851",
+          "chapter": 17,
+          "verse": "25"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 17,
+          "verse": "26"
+        }
+      ],
+      "relationship": "one_to_many",
+      "status": "confirmed"
+    },
+    {
+      "mapping_id": "GEN-17-26-27",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 17,
+          "verse_label": "26"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Brenton English 1851",
+          "chapter": 17,
+          "verse": "27"
+        }
+      ],
+      "relationship": "one_to_one",
+      "status": "confirmed"
+    },
+    {
+      "mapping_id": "NUM-21-34-35",
+      "book_id": "NUM",
+      "source_records": [
+        {
+          "chapter": 21,
+          "verse_label": "34"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Brenton English 1851",
+          "chapter": 21,
+          "verse": "34"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 21,
+          "verse": "35"
+        }
+      ],
+      "relationship": "one_to_many",
+      "status": "confirmed"
+    },
+    {
+      "mapping_id": "GEN-31-51",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 31,
+          "verse_label": "51"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 31,
+          "verse": "52"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 31,
+          "verse": "52"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate",
+      "note": "The Coptic text in source 31:51 corresponds to 31:52; its English candidate instead points to Brenton 31:50a / Greek 31:51."
+    },
+    {
+      "mapping_id": "GEN-31-52",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 31,
+          "verse_label": "52"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 31,
+          "verse": "53"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 31,
+          "verse": "53"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-31-53",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 31,
+          "verse_label": "53"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 31,
+          "verse": "54"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 31,
+          "verse": "54"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-31-54",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 31,
+          "verse_label": "54"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 31,
+          "verse": "55"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 32,
+          "verse": "1"
+        }
+      ],
+      "relationship": "chapter_boundary_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-31-51-GAP",
+      "book_id": "GEN",
+      "source_records": [],
+      "candidate_records": [
+        {
+          "chapter": 31,
+          "verse_label": "51",
+          "field": "english_alignment_candidate"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 31,
+          "verse": "51"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 31,
+          "verse": "50a"
+        }
+      ],
+      "relationship": "unlocated_reference",
+      "status": "unresolved_source_coverage",
+      "note": "Brenton 31:50a / Greek 31:51 was not located in reviewed Coptic records 31:49–54. This is a gap in the pinned TEI data, not proof of absence from all Bohairic witnesses."
+    },
+    {
+      "mapping_id": "GEN-35-16",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "16",
+          "role": "Hebrew 35:21 phrase within LXX 35:16"
+        },
+        {
+          "chapter": 35,
+          "verse_label": "17",
+          "role": "remaining LXX 35:16 clause"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "16"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "16"
+        }
+      ],
+      "relationship": "many_to_one",
+      "status": "confirmed_split_verse_alignment"
+    },
+    {
+      "mapping_id": "GEN-35-18",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "18"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "17"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "17"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-19",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "19"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "18"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "18"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-20",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "20"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "19"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "19"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-21",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "21"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "20"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "20"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-22",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "22"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "22a"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "22a"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-23",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "23"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "22b"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "22b"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-24",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "24"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "23"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "23"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-25",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "25"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "24"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "24"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-26",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "26"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "25"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "25"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-27",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "27"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "26"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "26"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-28",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "28"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "27"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "27"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-29",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "29"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "28"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "28"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    },
+    {
+      "mapping_id": "GEN-35-30",
+      "book_id": "GEN",
+      "source_records": [
+        {
+          "chapter": 35,
+          "verse_label": "30"
+        }
+      ],
+      "reference_verses": [
+        {
+          "system": "Greek LXX",
+          "chapter": 35,
+          "verse": "29"
+        },
+        {
+          "system": "Brenton English 1851",
+          "chapter": 35,
+          "verse": "29"
+        }
+      ],
+      "relationship": "source_label_shift",
+      "status": "confirmed_text_mapping_candidate"
+    }
+  ]
+}
