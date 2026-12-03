@@ -1168,12 +1168,14 @@
   ],
   "tolerant_recovery_files": 19,
   "tolerant_recovery_issue_files": 0,
+  "phrase_boundary_mismatch_files": 19,
   "issue_details": [
     {
       "file": "01_Genesis_09.xml",
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 956, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1213,7 +1215,8 @@
           "28",
           "29"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Genesis",
       "chapter": 9
@@ -1223,6 +1226,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 1935, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1257,7 +1261,8 @@
           "23",
           "24"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Genesis",
       "chapter": 22
@@ -1267,6 +1272,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 8535, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1344,7 +1350,8 @@
           "66",
           "67"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Genesis",
       "chapter": 24
@@ -1354,6 +1361,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 4434, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1407,7 +1415,8 @@
           "42",
           "43"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Genesis",
       "chapter": 30
@@ -1417,6 +1426,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 1631, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1450,7 +1460,8 @@
           "22",
           "23"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Exodus",
       "chapter": 5
@@ -1527,6 +1538,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 1230, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1577,7 +1589,8 @@
           "39",
           "40"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Exodus",
       "chapter": 36
@@ -1587,6 +1600,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 592, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1620,7 +1634,8 @@
           "22",
           "23"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Exodus",
       "chapter": 39
@@ -1630,6 +1645,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 1805, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1672,7 +1688,8 @@
           "37",
           "38"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Exodus",
       "chapter": 40
@@ -1682,6 +1699,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 2869, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1726,7 +1744,8 @@
           "33",
           "34"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Leviticus",
       "chapter": 27
@@ -1736,6 +1755,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 3873, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1800,7 +1820,8 @@
           "53",
           "54"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Numeri",
       "chapter": 1
@@ -1810,6 +1831,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 3673, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1871,7 +1893,8 @@
           "50",
           "51"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Numeri",
       "chapter": 3
@@ -1881,6 +1904,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 3530, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1917,7 +1941,8 @@
           "25",
           "26"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Numeri",
       "chapter": 8
@@ -1927,6 +1952,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 4072, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -1972,7 +1998,8 @@
           "34",
           "35"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Numeri",
       "chapter": 11
@@ -1982,6 +2009,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 2746, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2010,7 +2038,8 @@
           "17",
           "18"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Deuteronomium",
       "chapter": 13
@@ -2020,6 +2049,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 2117, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2050,7 +2080,8 @@
           "19",
           "20"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Deuteronomium",
       "chapter": 17
@@ -2060,6 +2091,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 2745, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2091,7 +2123,8 @@
           "20",
           "21"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Deuteronomium",
       "chapter": 19
@@ -2101,6 +2134,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 125, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2131,7 +2165,8 @@
           "19",
           "20"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Iob",
       "chapter": 11
@@ -2227,6 +2262,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 1427, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2257,7 +2293,8 @@
           "18",
           "19"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Psalmi",
       "chapter": 102
@@ -2589,6 +2626,7 @@
       "verses": [],
       "issues": [
         "xml_parse_error:mismatched tag: line 279, column 2",
+        "phrase_tag_crosses_verse_boundary",
         "tolerant_recovery_available"
       ],
       "lacuna_verses": [],
@@ -2609,7 +2647,8 @@
           "9",
           "10"
         ],
-        "issues": []
+        "issues": [],
+        "phrase_boundary_mismatch": true
       },
       "book": "Ieremias",
       "chapter": 24

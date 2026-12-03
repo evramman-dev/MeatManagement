@@ -7,6 +7,7 @@ Books scanned: 24
 ## Result
 
 Files with any integrity issue: 48
+Files with phrase tags crossing verse boundaries: 19
 
 | Book | Chapters | Verse rows | Gap files | Duplicate-label files | Non-NFC files | Empty-text files | No-Coptic files | Lacuna files | Missing-metadata files |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
