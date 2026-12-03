@@ -38,12 +38,14 @@ def source_verses(path):
     try:
         root = ET.fromstring(raw)
     except ET.ParseError:
-        # The pinned corpus has a small set of files where linguistic <phr>
-        # wrappers cross verse boundaries. They carry no verse text; removing
-        # only those wrappers restores valid XML and preserves all text nodes.
-        try:
-            root = ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw))
-        except ET.ParseError:
+        # Recover only the known cross-verse <phr> boundary pattern. Other
+        # malformed XML continues through the existing tolerant text parser.
+        if re.search(r"</s>\s*</p>\s*<p\b[^>]*>\s*<s\b[^>]*>[\s\S]*?</w>\s*</phr>", raw):
+            try:
+                root = ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw))
+            except ET.ParseError:
+                root = None
+        else:
             root = None
     if root is not None:
         for p in root.findall(".//{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p"):
@@ -116,10 +118,13 @@ def main():
             ET.fromstring(raw_source)
             source_parse_modes["xml"] += 1
         except ET.ParseError:
-            try:
-                ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw_source))
-                source_parse_modes["xml_phrase_recovered"] += 1
-            except ET.ParseError:
+            if re.search(r"</s>\s*</p>\s*<p\b[^>]*>\s*<s\b[^>]*>[\s\S]*?</w>\s*</phr>", raw_source):
+                try:
+                    ET.fromstring(re.sub(r"</?phr\b[^>]*>", "", raw_source))
+                    source_parse_modes["xml_phrase_recovered"] += 1
+                except ET.ParseError:
+                    source_parse_modes["tolerant"] += 1
+            else:
                 source_parse_modes["tolerant"] += 1
         for label, text in source_verses(path):
             if not label or not str(label).isdigit():
