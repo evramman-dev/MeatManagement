@@ -96,7 +96,8 @@ def main():
         "xml_recovery_document_count": sum(x["xml_recovery_document_count"] for x in books),
         "xml_recovery_error_count": sum(x["xml_recovery_error_count"] for x in books),
         "books": books,
-        "method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review."
+        "numbering_exceptions": [{"source_book_id": "num", "chapter": 21, "source_record_label": "34", "reference_labels": ["34", "35"], "classification": "merged_coptic_content_across_two_reference_verses", "independent_source_record_for_35": false, "note": "Manually reviewed against pinned SCRIPTORIUM TEI and a parallel Bohairic display; preserve the source record and do not reconstruct text from Brenton."}],
+        method_note": "Label comparison only. Brenton is a numbering diagnostic, never a source for reconstructing or correcting Coptic text. Psalm, Daniel and Joel require edition-specific versification review., "Numbers 21:34 is a manually reviewed one-to-two verse-boundary exception."
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
     args.output_md.parent.mkdir(parents=True, exist_ok=True)
@@ -136,7 +137,7 @@ def main():
         "- دانيال: المصدر يحتوي 19 إصحاحًا مقابل 12 في Brenton، وفهرس القانون القبطي في المشروع يذكر 14. يجب فصل الإصحاحات القانونية عن الإضافات قبل العرض.",
         "- يوئيل: المصدر يقسم السفر إلى 3 إصحاحات مقابل 4 في Brenton. يلزم جدول تحويل معتمد.",
         "- الخروج: توجد 7 فجوات داخلية في تسميات الأعداد في الإصحاحين 25 و40.",
-        "- العدد: الإصحاح 21 يحتوي 34 سجلًا في المصدر مقابل 35 في Brenton. لا يوجد سجل مصدر للعدد 21:35، وسجل 21:34 لا يدمجه بحسب نص المحاذاة الإنجليزية المرافق؛ يلزم فحص الشاهد قبل أي اعتماد.",
+        "- العدد: الإصحاح 21 يحتوي 34 سجلًا قبطيًا مقابل 35 في Brenton. فحص TEI يثبت أن سجل 21:34 يضم تتمة المضمون المقابل لـ21:35، رغم غياب سجل مستقل 21:35؛ يصنف ذلك دمجًا لمحتوى عددين واختلاف حدود المحاذاة لا نقصًا مثبتًا للنص.",
         "- مراثي إرميا: يظهر العدد 0 في الإصحاحين 1 و5.",
         "- كل وثائق المجموعة تحمل CC BY-SA 4.0. المصدر المسجل Marcion وHany Takla، والتعليقات Nina Speranskaja وNicholas Wagner وAmir Zeldes. URN يحدد طبعة bohairic_ed، ولا يتضمن بيانات الوثائق المفحوصة رقم حفظ مخطوط أو siglum مستقلًا لكل فصل.", "",
         "## قرار النشر", "",
