@@ -394,6 +394,41 @@ function studyWordRankCandidates(hits,role,info,lang,token,limit=3){
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
 }
+function studyWordPronounScore(hit,info,lang){
+ const c=studyWordMorphInfo({...hit.item,lang});
+ let score=100-Math.min(40,hit.distance*6);
+ if(hit.direction<0)score+=10;
+ if(c.pos==="N")score+=7;
+ if(c.pos==="A")score+=2;
+ if(c.pos==="P")score-=4;
+ if(info?.numberCode&&c.numberCode===info.numberCode)score+=8;
+ if(info?.genderCode&&c.genderCode===info.genderCode)score+=8;
+ return score;
+}
+function studyWordRankPronounRefs(hits,info,lang,limit=3){
+ return (Array.isArray(hits)?hits:[])
+  .map(hit=>({...hit,score:studyWordPronounScore(hit,info,lang)}))
+  .sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  .slice(0,limit);
+}
+function studyWordPrepositionScore(hit,prep,allowed,lang){
+ const c=studyWordMorphInfo({...hit.item,lang});
+ let score=100-Math.min(40,hit.distance*8);
+ if(hit.direction>0)score+=14;
+ if(c.pos==="T")score-=25;
+ if(allowed.length&&allowed.includes(c.caseCode))score+=15;
+ if(c.pos==="N")score+=6;
+ if(c.pos==="A")score+=3;
+ if(c.pos==="P")score+=5;
+ if(lang==="grc"&&c.caseCode==="")score-=20;
+ return score;
+}
+function studyWordRankPrepositionObjects(hits,prep,allowed,lang,limit=3){
+ return (Array.isArray(hits)?hits:[])
+  .map(hit=>({...hit,score:studyWordPrepositionScore(hit,prep,allowed,lang)}))
+  .sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  .slice(0,limit);
+}
 function studyWordSentenceContext(word,items,verseText,lang){
  const list=Array.isArray(items)?items:[];
  const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
@@ -455,18 +490,30 @@ function studyWordSentenceContext(word,items,verseText,lang){
      const c=candidateInfo(item);
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
     },8,{precedingFirst:true});
-    if(refs.length)pronounReference=token(refs[0].item);
+    const followingRefs=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+    },8,{precedingFirst:false});
+    const rankedRefs=studyWordRankPronounRefs(refs.concat(followingRefs),info,lang,3);
+    if(rankedRefs.length)pronounReference=token(rankedRefs[0].item);
     const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",6,{precedingFirst:true});
-    if(verbs.length)governingVerb=token(verbs[0].item);
+    const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",6,{precedingFirst:false});
+    const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
+    if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.pos==="R"){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
     const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
     const allowed=expected[prep]||[];
-    let governedIndex=clauseIndex+1;
-    while(governedIndex<clause.length&&candidateInfo(clause[governedIndex]).pos==="T")governedIndex++;
-    const governed=clause[governedIndex];
-    const g=governed&&candidateInfo(governed);
-    if(governed&&(!allowed.length||allowed.includes(g.caseCode)))governedWord=token(governed);
+    const prepHits=[];
+    for(let distance=1;distance<=6;distance++){
+     const i=clauseIndex+distance;
+     if(i>=clause.length)break;
+     const c=candidateInfo(clause[i]);
+     if(c.pos==="T")continue;
+     if(c.pos==="N"||c.pos==="A"||c.pos==="P")prepHits.push({item:clause[i],index:i,distance,direction:1});
+    }
+    const rankedPrep=studyWordRankPrepositionObjects(prepHits,prep,allowed,lang,3);
+    if(rankedPrep.length)governedWord=token(rankedPrep[0].item);
    }
    if(info.caseCode==="G"&&previous&&studyWordMorphInfo({...previous,lang}).pos==="R"){
     relation="تأتي المفردة في حالة المضاف إليه بعد حرف الجر «"+token(previous)+"». اقرأ الحرف والمفردة كتركيب واحد.";
@@ -500,7 +547,12 @@ function studyWordSentenceContext(word,items,verseText,lang){
      const c=candidateInfo(item);
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
     },8,{precedingFirst:true});
-    if(refs.length)pronounReference=token(refs[0].item);
+    const followingRefs=studyWordClauseNearest(clause,clauseIndex,item=>{
+     const c=candidateInfo(item);
+     return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.numberCode===info.numberCode&&(!info.genderCode||!c.genderCode||c.genderCode===info.genderCode);
+    },8,{precedingFirst:false});
+    const rankedRefs=studyWordRankPronounRefs(refs.concat(followingRefs),info,lang,3);
+    if(rankedRefs.length)pronounReference=token(rankedRefs[0].item);
    }else if(info.pos==="N"||info.pos==="A"){
     const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
