@@ -2219,3 +2219,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - لم تتغير نصوص التطبيق أو واجهته أو الخطوط أو بياناته. النص القبطي الحالي محفوظ دون استبدال.
 - مراجع المرحلة: Coptic Compass 2023، Coptic Compass Contact، Coptic SCRIPTORIUM v6.0.0 وv6.3.0، مستودع corpus، فهرس corpora، أكاديمية غوتنغن، ودراسة Feder. الروابط التفصيلية في bible/docs/COPTIC_TRANSLATION_RESEARCH.md.
 - الخطوة التالية: تجهيز طلب معلومات رسمي إلى Coptic Compass بعد موافقة المستخدم، والبحث الموازي عن لجنة أو مؤسسة كنسية لديها مشروع ترجمة حديثة كاملة.
+
+
+## سجل الدمج والتحقق — 2026-12-03
+- تم دمج تحديث هذه المرحلة عبر PR #811: https://github.com/evramman-dev/MeatManagement/pull/811
+- merge commit على main: cff0a979308422f50ce307d8bb12efabbd8136c3
+- تم التحقق بعد الدمج من وجود تحديثات هذه المرحلة في الملفات الثلاثة على main.
+- آخر commit موثق لهذه المرحلة: cff0a979308422f50ce307d8bb12efabbd8136c3.
