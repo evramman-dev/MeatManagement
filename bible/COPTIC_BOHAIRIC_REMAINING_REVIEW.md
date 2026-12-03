@@ -143,6 +143,25 @@
 - أعداد صفرية: 0، تسميات غير رقمية: 0
 - فجوات داخلية: 0، مجموعات مراجع مكررة: 0
 
+## نتائج المطابقة النصية الأولية
+
+- NUM-21-34-35 (confirmed): Coptic source record 21:34 includes the content corresponding to Brenton English 21:35; there is no independent Coptic record 21:35.
+- GEN-05-31-32 (confirmed): Coptic source record 5:31 continues with Noah's age and the names of his three sons, corresponding to Brenton 5:32; its English alignment candidate contains only 5:31.
+- GEN-17-25-27 (confirmed_source_content): Coptic 17:25 contains content of 17:25 and 17:26; Coptic 17:26 contains the household circumcision content of 17:27. The English alignment candidates do not map one-to-one to Coptic text.
+- GEN-31-50A (needs_source_review): The English candidate on source 31:51 corresponds to 31:50a, but the Coptic text in that record corresponds to Greek 31:52; source 31:52 Coptic text corresponds to Greek 31:53. The Coptic wording for 31:50a is not yet located. Do not infer absence.
+- GEN-32-32-33 (confirmed_text_match): Coptic source 32:32 matches the final Greek LXX verse 32:33.
+- GEN-35-21 (needs_raw_source_review): Coptic source 35:21 contains the wording of 35:20; source 35:22 contains the Reuben/Bilhah episode of 35:22; source 35:30 contains the death/burial content of 35:29. Brenton omits 35:21. No safe Coptic mapping for 35:21 is established.
+- DEU-12-32-13-1 (confirmed_text_match): Coptic source 12:32 matches Greek LXX 13:1; the English alignment candidate presents it as 12:32.
+- DEU-13-18-19 (confirmed_text_match): Coptic source 13:18 matches Greek LXX 13:19.
+- DEU-14-14-RAVEN (confirmed_coptic_reading_pending_provenance): Coptic source 14:14 contains the raven and its kind. The main Greek LXX text omits this phrase; academic discussion documents the raven's absence from major Greek witnesses. Preserve this Coptic reading.
+- DEU-22-30-23-1 (confirmed_text_match): Coptic source 22:30 matches Greek LXX 23:1; the English alignment candidate presents it as 22:30.
+- DEU-23-25-26 (confirmed_text_match): Coptic source 23:25 matches Greek LXX 23:26; the English alignment candidate is absent in this record.
+- ISA-09-01-08-23 (confirmed_text_match): Coptic source 9:1 matches Isaiah 8:23; source 9:2 begins the content of 9:1.
+- ISA-09-21-20 (confirmed_text_match): Coptic source 9:21 matches Greek LXX 9:20.
+- ISA-45-25-26 (confirmed_text_match): Coptic text in source 45:25 matches Greek 45:24; source 45:26 matches Greek 45:25. The English alignment candidate on source 45:25 matches Greek 45:25, so the Coptic text and English alignment are shifted by one source record.
+- ISA-64-12-11 (confirmed_text_match): Coptic source 64:12 matches Greek LXX 64:11; the English alignment candidate presents it as 64:12.
+مرجع اختلاف الغراب في التثنية 14:14: https://www.peeters-leuven.be/pdf/9789042943452.pdf#page=72.
+
 ## ملاحظات خاصة
 
 - المزامير: يظهر العدد 0 بوصفه عنوانًا/تصديرًا. لا نحوله آليًا إلى الآية 1، ويلزم إعداد خريطة مستقلة لترقيم المزامير والعناوين.
