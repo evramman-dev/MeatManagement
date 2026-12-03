@@ -370,6 +370,30 @@ function studyWordClauseNearest(clause,index,predicate,limit=8,options={}){
  }
  return hits;
 }
+function studyWordCandidateScore(hit,role,info,lang,token){
+ const item=hit?.item;
+ const c=studyWordMorphInfo({...item,lang});
+ let score=100;
+ score-=Math.min(36,hit.distance*5);
+ if(role==="subject"&&hit.direction<0)score+=7;
+ if(role==="object"&&hit.direction>0)score+=7;
+ if(role==="governor"&&hit.direction<0)score+=6;
+ if(c.pos==="N")score+=5;
+ if(c.pos==="A")score+=2;
+ if(c.pos==="P")score-=3;
+ if(c.pos==="T"||c.pos==="C"||c.pos==="R")score-=30;
+ if(info?.numberCode&&c.numberCode===info.numberCode)score+=5;
+ if(info?.genderCode&&c.genderCode===info.genderCode)score+=5;
+ if(lang==="grc"&&role==="object"&&c.caseCode==="A")score+=4;
+ if(lang==="grc"&&role==="subject"&&c.caseCode==="N")score+=4;
+ return score;
+}
+function studyWordRankCandidates(hits,role,info,lang,token,limit=3){
+ return (Array.isArray(hits)?hits:[])
+  .map(hit=>({...hit,score:studyWordCandidateScore(hit,role,info,lang,token)}))
+  .sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  .slice(0,limit);
+}
 function studyWordSentenceContext(word,items,verseText,lang){
  const list=Array.isArray(items)?items:[];
  const index=Number.isInteger(Number(word?.index))?Number(word.index):-1;
@@ -395,22 +419,26 @@ function studyWordSentenceContext(word,items,verseText,lang){
      const c=candidateInfo(item);
      return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c);
     },8,{precedingFirst:false});
-    if(subjects.length){subjectCandidate=token(subjects[0].item);subjectDistance=subjects[0].distance;}
-    if(!subjectCandidate){
+    const allSubjects=subjects.slice();
+    if(!allSubjects.length){
      const followingSubjects=studyWordClauseNearest(clause,clauseIndex,item=>{
       const c=candidateInfo(item);
       return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="N"&&studyWordMorphCompatible(info,c);
      },8,{precedingFirst:false});
-     if(followingSubjects.length){subjectCandidate=token(followingSubjects[0].item);subjectDistance=followingSubjects[0].distance;}
+     allSubjects.push(...followingSubjects);
     }
-    if(objects.length){objectCandidate=token(objects[0].item);objectDistance=objects[0].distance;}
-    if(!objectCandidate){
+    const rankedSubjects=studyWordRankCandidates(allSubjects,"subject",info,lang,token,3);
+    const allObjects=objects.slice();
+    if(!allObjects.length){
      const precedingObjects=studyWordClauseNearest(clause,clauseIndex,item=>{
       const c=candidateInfo(item);
       return (c.pos==="N"||c.pos==="A"||c.pos==="P")&&c.caseCode==="A"&&studyWordMorphCompatible(info,c);
      },8,{precedingFirst:true});
-     if(precedingObjects.length){objectCandidate=token(precedingObjects[0].item);objectDistance=precedingObjects[0].distance;}
+     allObjects.push(...precedingObjects);
     }
+    const rankedObjects=studyWordRankCandidates(allObjects,"object",info,lang,token,3);
+    if(rankedSubjects.length){subjectCandidate=token(rankedSubjects[0].item);subjectDistance=rankedSubjects[0].distance;}
+    if(rankedObjects.length){objectCandidate=token(rankedObjects[0].item);objectDistance=rankedObjects[0].distance;}
     if(subjectCandidate||objectCandidate){
      const parts=[];
      if(subjectCandidate)parts.push("«"+subjectCandidate+"» مرشح للفاعل ضمن التركيب نفسه"+(subjectDistance===1?"":" وعلى مسافة "+subjectDistance+" كلمات"));
@@ -419,15 +447,9 @@ function studyWordSentenceContext(word,items,verseText,lang){
     }
    }else if(info.pos==="N"||info.pos==="A"){
     const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
-    if(verbs.length)governingVerb=token(verbs[0].item);
-    if(!governingVerb){
-     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
-     if(followingVerbs.length)governingVerb=token(followingVerbs[0].item);
-    }
-    if(!governingVerb){
-     const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
-     if(followingVerbs.length)governingVerb=token(followingVerbs[0].item);
-    }
+    const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
+    const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
+    if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.pos==="P"){
     const refs=studyWordClauseNearest(clause,clauseIndex,item=>{
      const c=candidateInfo(item);
@@ -481,7 +503,9 @@ function studyWordSentenceContext(word,items,verseText,lang){
     if(refs.length)pronounReference=token(refs[0].item);
    }else if(info.pos==="N"||info.pos==="A"){
     const verbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:true});
-    if(verbs.length)governingVerb=token(verbs[0].item);
+    const followingVerbs=studyWordClauseNearest(clause,clauseIndex,item=>candidateInfo(item).pos==="V",8,{precedingFirst:false});
+    const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
+    if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.pos==="R"&&next)governedWord=token(next);
    if(info.stateCode==="C"){
     relation=next&&/^(?:H)?[NA]/i.test(String(next.morphology||next.parsing||""))
