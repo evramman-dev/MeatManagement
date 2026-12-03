@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Full verse-level structural audit of all pinned Coptic SCRIPTORIUM v6.3.0 Bohairic OT XML files."""
+from __future__ import annotations
+import json,re,urllib.request,xml.etree.ElementTree as ET
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+PIN="d6332e37c7f92c737f51deb4f6e7ee872bfd603f"
+API=f"https://api.github.com/repos/CopticScriptorium/corpora/contents/bohairic.ot/bohairic.ot_TEI?ref={PIN}"
+RAW=f"https://raw.githubusercontent.com/CopticScriptorium/corpora/{PIN}/bohairic.ot/bohairic.ot_TEI/"
+OUT=ROOT/"data"/"COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.json"
+MD=ROOT/"COPTIC_SCRIPTORIUM_V630_FULL_VERSE_AUDIT.md"
+
+def get(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"Rehla-Coptic-Audit/1.0"})
+    with urllib.request.urlopen(req,timeout=60) as r:return r.read()
+
+def parse_words(body):
+    words=re.findall(r"<w\b[^>]*>(.*?)</w>",body,re.S)
+    if words:
+        text=" ".join(re.sub(r"<[^>]+>"," ",w) for w in words)
+    else:
+        text=re.sub(r"<[^>]+>"," ",body)
+    return re.sub(r"\s+"," ",text).strip()
+
+def audit_file(name):
+    raw=get(RAW+name).decode("utf-8","replace")
+    parse_error=None
+    try:
+        ET.fromstring(raw)
+    except Exception as e:
+        parse_error=str(e)
+    paragraphs=re.findall(r'<p\b[^>]*\bn="([^"]+)"[^>]*>(.*?)</p>',raw,re.S)
+    rows=[]
+    for label,body in paragraphs:
+        text=parse_words(body)
+        rows.append({"verse":label,"has_coptic":bool(re.search(r"[Ⲁ-⳿]",text)),"text_length":len(text),"word_count":len(re.findall(r"<w\b",body))})
+    labels=[r["verse"] for r in rows]
+    duplicates=sorted({x for x in labels if labels.count(x)>1})
+    numeric=[]
+    for x in labels:
+        m=re.search(r"(\d+)(?::(\d+))?",x)
+        if m:numeric.append(tuple(int(v) for v in m.groups() if v is not None))
+    return {"file":name,"xml_parse_error":parse_error,"verse_blocks":len(rows),"duplicate_labels":duplicates,"empty_text_blocks":[r["verse"] for r in rows if r["text_length"]==0],"no_coptic_blocks":[r["verse"] for r in rows if not r["has_coptic"]],"coptic_blocks":sum(r["has_coptic"] for r in rows),"labels":labels}
+
+def main():
+    items=json.loads(get(API).decode())
+    files=sorted(x["name"] for x in items if x["name"].endswith(".xml"))
+    results=[audit_file(name) for name in files]
+    malformed=[r for r in results if r["xml_parse_error"]]
+    duplicates=[r for r in results if r["duplicate_labels"]]
+    empty=[r for r in results if r["empty_text_blocks"]]
+    no_coptic=[r for r in results if r["no_coptic_blocks"]]
+    total=sum(r["verse_blocks"] for r in results)
+    result={"audit_date":"2026-12-03","source_release":"v6.3.0","source_commit":PIN,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"verse_block_count":total,"files_with_xml_parse_errors":len(malformed),"files_with_duplicate_verse_labels":len(duplicates),"files_with_empty_text":len(empty),"files_with_no_coptic_verse_blocks":len(no_coptic),"tolerant_recovery_files":[r["file"] for r in malformed],"per_file":results,"decision":{"import_source_text_now":False,"reason":"This is a structural verse-level audit. Parse recovery does not prove semantic completeness or canonical alignment.","next_step":"Review all reported parse errors, empty/no-Coptic blocks, and book/chapter/verse mapping before any source import."}}
+    OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    lines=["# رِحلة | التدقيق الكامل لآيات Coptic SCRIPTORIUM v6.3.0","","التاريخ: 2026-12-03",f"Commit: {PIN}","",f"ملفات الفصول المفحوصة: {len(files)}",f"كتل الآيات: {total}",f"ملفات بها أخطاء XML: {len(malformed)}",f"ملفات بها تكرار labels: {len(duplicates)}",f"ملفات بها نصوص فارغة: {len(empty)}",f"ملفات بها كتل بلا Unicode قبطي: {len(no_coptic)}",""]
+    lines += ["## الملفات التي تحتاج مراجعة XML",""] + [f"- {r['file']} — {r['xml_parse_error']}" for r in malformed]
+    lines += ["","## ملفات بها كتل بلا نص قبطي",""] + [f"- {r['file']} — {len(r['no_coptic_blocks'])} كتل" for r in no_coptic]
+    lines += ["","## القرار","","تم فحص جميع ملفات الفصول المتاحة في النسخة المثبتة. هذا لا يثبت اكتمال النص على مستوى الآيات ولا يبرر استبدال النص الحالي. يجب مراجعة المشكلات المسجلة وربط المصدر بكتالوج رِحلة قبل الاستيراد."]
+    MD.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    print(json.dumps({k:result[k] for k in ["chapter_file_count","verse_block_count","files_with_xml_parse_errors","files_with_duplicate_verse_labels","files_with_empty_text","files_with_no_coptic_verse_blocks"]},ensure_ascii=False))
+
+if __name__=="__main__":main()
