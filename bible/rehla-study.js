@@ -185,6 +185,10 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
    if(syntaxContext?.objectCandidate)text+=" ويوجد «"+syntaxContext.objectCandidate+"» كمرشح قريب للمفعول به، مع بقاء الحكم النهائي متعلقًا بتركيب الجملة.";
    return text;
   }
+  if(info.pos==="A"){
+   if(syntaxContext?.governedWord)return "هذه صفة، وتظهر مرتبطة بالاسم «"+syntaxContext.governedWord+"» وفق التوافق الصرفي المتاح. نقرأ الصفة مع الاسم كوحدة وصفية، ثم نحدد الوظيفة النحوية من تركيب الجملة.";
+   return "هذه صفة. نبحث عن اسم يتوافق معها في الحالة والعدد والجنس قبل تحديد وظيفتها داخل الجملة.";
+  }
   if(info.caseCode==="N"){
    let text="حالة الرفع تجعل المفردة مرشحة لأن تكون فاعلًا أو خبرًا أو عنصرًا مرفوعًا آخر. لا نثبت وظيفة «فاعل» من الحالة وحدها.";
    if(syntaxContext?.governingVerb)text+=" يرتبط بها فعل قريب «"+syntaxContext.governingVerb+"» بوصفه الفعل الذي يستحق فحص علاقتها به.";
@@ -215,9 +219,13 @@ function studyWordArabicSyntacticRole(word,syntaxContext){
    if(syntaxContext?.subjectCandidate)text+=" يوجد «"+syntaxContext.subjectCandidate+"» كمرشح قريب للفاعل مع توافق العدد والجنس المتاح.";
    return text;
   }
-  if(info.pos==="N"||info.pos==="A"){
+  if(info.pos==="A"){
+   if(syntaxContext?.governedWord)return "هذه صفة، وتظهر مرتبطة بالاسم «"+syntaxContext.governedWord+"» وفق توافق العدد والجنس والحالة المتاحة. نقرأ الصفة مع الاسم كوحدة وصفية.";
+   return "هذه صفة. نبحث عن الاسم الذي يتوافق معها في العدد والجنس والحالة قبل تحديد وظيفتها داخل الجملة.";
+  }
+  if(info.pos==="N"){
    if(info.stateCode==="C")return "هذه مفردة اسمية في حالة الإضافة، فهي مرتبطة بما يليها في تركيب إضافي. لا نحدد معنى الإضافة من الحالة وحدها.";
-   return "هذه مفردة اسمية أو وصفية. قد تكون فاعلًا أو مفعولًا أو خبرًا بحسب موقعها، ولا يثبت ذلك رمز الصرف وحده.";
+   return "هذه مفردة اسمية. قد تكون فاعلًا أو مفعولًا أو خبرًا بحسب موقعها، ولا يثبت ذلك رمز الصرف وحده.";
   }
   if(info.pos==="P"){
    return syntaxContext?.pronounReference
