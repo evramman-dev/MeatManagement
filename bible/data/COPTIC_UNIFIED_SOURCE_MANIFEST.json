@@ -103,7 +103,7 @@
     "Resolve Sahidic/Bohairic metadata conflicts before labelling Psalms as Bohairic.",
     "Record exact source, edition and license metadata for each book."
   ],
-  "next_execution": "Identify the exact Saint Shenouda Coptic Bible edition used for diacritics, verify its publication metadata, full NT coverage and digital reuse rights; independently locate the original Deir Anba Bishoi edition record. Keep Deir excluded from Bohairic candidates unless primary evidence establishes dialect and rights. Do not import or synthesize scripture text.",
+  "next_execution": "Download and fully audit Coptic SCRIPTORIUM bohairic.nt v6.0.0 (all records, verse keys, uppercase/lowercase and U+0300/U+0305/U+0307/U+035E/U+FE24–U+FE26). Resolve permission or licensing for transferring diacritics from the Saint Shenouda printed edition. Locate and inspect the original Labib 1897 Psalter scan and compare Psalms 1–151, including Psalm 151, against the digital Bohairic text. No scripture import until source, rights and human review gates pass.",
   "scope": {
     "oldTestament": [
       "PSA"
@@ -194,9 +194,64 @@
   "saint_shenouda_diacritics_candidate": {
     "edition": "The Coptic Bible (Bohairic and Sahidic with diacritics)",
     "publisher": "Saint Shenouda the Archimandrite Coptic Society",
-    "role": "Candidate source for supralinear strokes and jinkim, described by Coptic Reader as letter-by-letter overlay",
-    "coverage_verified": false,
-    "digital_reuse_rights_verified": false,
-    "reference": "https://www.smh101.com/coptic-reader/sources.html"
+    "verified_role": "Coptic Reader identifies it as the source of supralinear strokes and jinkim copied letter-by-letter onto Coptic SCRIPTORIUM text",
+    "full_nt_digital_copy_verified": false,
+    "redistribution_rights_verified": false,
+    "related_scan_found": "The Coptic New Testament – Gospels, Coptic Treasures, 15 MB",
+    "decision": "Reference candidate for diacritic collation only; do not redistribute derived marks without rights clearance",
+    "references": [
+      "https://www.smh101.com/coptic-reader/sources.html",
+      "https://ml.coptic-treasures.com/book/the-coptic-new-testament-gospels-st-shenouda-the-archimandrite-coptic-society/"
+    ]
+  },
+  "copnnt_horner_recheck": {
+    "dbs_id": "COPNNT",
+    "edition": "George William Horner, critical Bohairic NT, Oxford, 1898–1905, four volumes",
+    "license": "Public Domain",
+    "independent_from_horner": false,
+    "decision": "Not a new source; same Horner base already audited",
+    "reference": "https://arc.dbs.org/data/scripture/COPNNT/"
+  },
+  "bohairic_nt_candidate": {
+    "corpus": "Coptic SCRIPTORIUM bohairic.nt",
+    "version": "6.0.0",
+    "date": "2024-10-31",
+    "source": "Marcion; Hany Takla",
+    "annotators": [
+      "Nina Speranskaja",
+      "Nicholas Wagner",
+      "Amir Zeldes"
+    ],
+    "license": "CC BY-SA 4.0",
+    "dialect": "Bohairic",
+    "full_unicode_audit_completed": false,
+    "diacritics_transfer_rights_verified": false,
+    "status": "PRIMARY_CANDIDATE_PENDING_FULL_UNICODE_AUDIT_AND_DIACRITIC_RIGHTS",
+    "references": [
+      "https://github.com/CopticScriptorium/corpora/tree/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.nt",
+      "https://fontes.page/texts/bohairic-matthew/",
+      "https://fontes.page/texts/bohairic-john/",
+      "https://fontes.page/texts/bohairic-acts/"
+    ]
+  },
+  "labib_1897_psalter_candidate": {
+    "edition": "Claudius Labib, The Book of the Psalms of David the Prophet and the King with the Odes, Cairo, 1897",
+    "dialect": "Bohairic",
+    "coverage_claim": "Psalms 1–151 in the inspected Saint Shenouda Bible corpus",
+    "psalm151_source_attribution_verified": true,
+    "original_scan_inspected": false,
+    "digital_transcription_fidelity_verified": false,
+    "sample_page_unicode_counts": {
+      "U+0305": 66,
+      "U+0300": 56,
+      "U+FE26": 7,
+      "U+0307": 0,
+      "U+035E": 0
+    },
+    "status": "CANDIDATE_PENDING_ORIGINAL_SCAN_AND_FULL_CORPUS_AUDIT",
+    "references": [
+      "https://escholarship.org/content/qt7hn7g86z/qt7hn7g86z_noSplash_c7890ec5e9ecae32b90a56747f00fd1b.pdf#page=90",
+      "https://remnqymi.com/bible/psalms_151.html"
+    ]
   }
 }
