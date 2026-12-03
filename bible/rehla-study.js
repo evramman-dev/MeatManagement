@@ -453,7 +453,10 @@ function studyWordGenitiveScore(hit,info,lang){
  if(c.pos==="A")score+=3;
  if(c.pos==="P")score-=4;
  if(c.pos==="V"||c.pos==="R"||c.pos==="T")score-=40;
- if(c.caseCode==="G")score-=35;
+ if(c.caseCode==="G"){
+  if(hit.direction<0&&hit.distance<=2)score+=12;
+  else score-=35;
+ }
  if(c.caseCode==="N"||c.caseCode==="A"||c.caseCode==="D")score+=10;
  if(info?.numberCode&&c.numberCode&&info.numberCode===c.numberCode)score+=2;
  return score;
@@ -463,7 +466,7 @@ function studyWordRankGenitiveHeads(hits,info,lang,limit=3){
   .map(hit=>({...hit,score:studyWordGenitiveScore(hit,info,lang)}))
   .filter(hit=>{
    const c=studyWordMorphInfo({...hit.item,lang});
-   return (c.pos==="N"||c.pos==="A")&&c.caseCode!=="G";
+   return (c.pos==="N"||c.pos==="A")&&(c.caseCode!=="G"||(hit.direction<0&&hit.distance<=2));
   })
   .sort((a,b)=>b.score-a.score||a.distance-b.distance)
   .slice(0,limit);
@@ -571,16 +574,28 @@ function studyWordSentenceContext(word,items,verseText,lang){
     const rankedVerbs=studyWordRankCandidates(verbs.concat(followingVerbs),"governor",info,lang,token,3);
     if(rankedVerbs.length)governingVerb=token(rankedVerbs[0].item);
    }else if(info.caseCode==="G"){
-    const heads=studyWordClauseNearest(clause,clauseIndex,item=>{
-     const c=candidateInfo(item);
-     return c.pos==="N"||c.pos==="A"||c.pos==="P";
-    },6,{precedingFirst:true});
-    const followingHeads=studyWordClauseNearest(clause,clauseIndex,item=>{
-     const c=candidateInfo(item);
-     return c.pos==="N"||c.pos==="A"||c.pos==="P";
-    },6,{precedingFirst:false});
-    const rankedHeads=studyWordRankGenitiveHeads(heads.concat(followingHeads),info,lang,3);
-    if(rankedHeads.length)genitiveHead=token(rankedHeads[0].item);
+    // Skip a genitive governed by a nearby preposition: it is not a free-standing noun-to-noun relation.
+    let precedingGovernor=-1;
+    for(let distance=1;distance<=3;distance++){
+     const i=clauseIndex-distance;
+     if(i<0)break;
+     const c=candidateInfo(clause[i]);
+     if(c.pos==="T")continue;
+     precedingGovernor=i;
+     break;
+    }
+    const governedByPreposition=precedingGovernor>=0&&candidateInfo(clause[precedingGovernor]).pos==="R";
+    if(!governedByPreposition){
+     // Greek genitive chains may depend on a preceding noun that is itself genitive.
+     // Prefer preceding heads; accept a genitive head only when immediately adjacent (through an article).
+     const heads=studyWordClauseNearest(clause,clauseIndex,item=>{
+      const c=candidateInfo(item);
+      return c.pos==="N"||c.pos==="A";
+     },6,{precedingFirst:true});
+     const precedingHeads=heads.filter(hit=>hit.direction<0);
+     const rankedHeads=studyWordRankGenitiveHeads(precedingHeads,info,lang,3);
+     if(rankedHeads.length)genitiveHead=token(rankedHeads[0].item);
+    }
    }else if(info.pos==="R"){
     const expected={"μετά":["G","A"],"μετ":["G","A"],"διά":["G","A"],"δι":["G","A"],"ἐκ":["G"],"εἰς":["A"],"ἐν":["D"],"ἀπό":["G"],"ἀπ":["G"],"πρός":["A","G","D"],"κατά":["G","A"],"ὑπό":["G","A"],"σύν":["D"],"περί":["G","A"],"παρά":["G","D","A"],"ἐπί":["G","D","A"]};
     const prep=token(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/᾿|’|‘|'/g,"").toLowerCase();
