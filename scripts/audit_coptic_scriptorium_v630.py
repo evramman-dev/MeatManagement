@@ -32,11 +32,11 @@ def audit_file(path):
         for i in range(1,len(chunks),2):
             label=chunks[i]
             body=chunks[i+1].split("</p>",1)[0]
-            words=re.findall(r"<w\\b[^>]*>(.*?)</w>",body,re.S)
+            words=re.findall(r"<w\b[^>]*>(.*?)</w>",body,re.S)
             if words:
                 body=" ".join(words)
             body=re.sub(r"<[^>]+>"," ",body)
-            body=re.sub(r"\\s+"," ",body).strip()
+            body=re.sub(r"\s+"," ",body).strip()
             recovered.append((label,body))
         item["tolerant_recovery"]={"enabled":True,"verse_count":len(recovered),"verses":[],"issues":[]}
         for label,body in recovered:
