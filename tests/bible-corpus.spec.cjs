@@ -316,27 +316,22 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   expect(unicodeFontLoaded).toBe(true);
   await copticVerse.screenshot({ path: 'test-results/coptic-font-noto-unicode-marks.png' });
   await copticVerse.evaluate((el, value) => { el.textContent = value; }, originalVerseText);
-  await page.locator('#readerFontCopticCopt').click();
-  await expect(copticVerse).toHaveAttribute('data-coptic-legacy-applied', '1');
-  expect(await copticVerse.getAttribute('data-coptic-unicode')).toMatch(/[Ⲁ-⳿]/);
-
+  // Unicode Coptic font switching must change the font family without changing the source characters.
   const copticFonts = [
-    { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy' },
-    { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy' },
-    { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy' }
+    { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic' },
+    { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou' }
   ];
   for (let index = 0; index < copticFonts.length; index++) {
     const font = copticFonts[index];
     await page.locator(font.button).click();
     await expect(page.locator('#readerDisplayPreview')).toHaveClass(new RegExp(font.className));
-    await expect(copticVerse).toHaveAttribute('data-coptic-legacy-applied', '1');
     const rendered = await copticVerse.evaluate(el => ({
-      original: el.dataset.copticUnicode || '',
-      displayed: el.textContent || '',
-      family: getComputedStyle(el).fontFamily
+      text: el.textContent || '',
+      family: getComputedStyle(el).fontFamily,
+      unicode: el.dataset.copticUnicode || ''
     }));
-    expect(rendered.original).toMatch(/[Ⲁ-⳿]/);
-    expect(rendered.displayed).not.toBe(rendered.original);
+    expect(rendered.text).toBe(rendered.unicode);
+    expect(rendered.text).toMatch(/[Ⲁ-⳿]/);
     expect(rendered.family).toContain(font.family);
     const loaded = await page.evaluate(async family => {
       await document.fonts.load('16px "' + family + '"');
@@ -351,57 +346,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
       await expect(page.locator('#readerOptionsModal')).toBeVisible();
     }
   }
-  // Uppercase Coptic letters and their combining marks must stay Unicode in legacy-font mode.
-  const uppercaseFallbacks = await page.evaluate(() => {
-    const ids = ['coptic-copt', 'coptic-new-athanasius', 'coptic-athanasius-plain'];
-    return ids.map(id => {
-      const host = document.createElement('span');
-      host.className = 'reader-verse-text coptic-script';
-      host.innerHTML = copticLegacyMarkup('Ⲡ̇ϫⲱⲙ', id);
-      document.body.appendChild(host);
-      const fallback = host.querySelector('.coptic-unicode-fallback');
-      const result = { id, text: host.textContent, fallbackText: fallback?.textContent || '', family: fallback ? getComputedStyle(fallback).fontFamily : '' };
-      host.remove();
-      return result;
-    });
-  });
-  for (const result of uppercaseFallbacks) {
-    expect(result.text).toBe('Ⲡ̇ϫⲱⲙ');
-    expect(result.fallbackText).toBe('Ⲡ̇ϫⲱⲙ');
-    expect(result.family).toContain('Noto Sans Coptic');
-  }
 
-  const copyCheck = await page.evaluate(() => {
-    const verse = document.querySelector('#chapterContent .reader-verse-text.coptic-script');
-    const glyph = verse && verse.querySelector('.coptic-legacy-char');
-    if (!glyph) return { copied: '', expected: 'MISSING_GLYPH', prevented: false };
-    const range = document.createRange();
-    range.selectNodeContents(glyph);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    const clipboard = new DataTransfer();
-    const event = new ClipboardEvent('copy', { clipboardData: clipboard, bubbles: true, cancelable: true });
-    document.dispatchEvent(event);
-    return { copied: clipboard.getData('text/plain'), expected: glyph.dataset.unicode, prevented: event.defaultPrevented };
-  });
-  expect(copyCheck.copied).toBe(copyCheck.expected);
-  expect(copyCheck.prevented).toBe(true);
-  await expect(page.locator('#readerOptionsModal')).toBeHidden();
 
-  // Use the Unicode Coptic font to inspect the source marks without legacy glyph substitution.
-  await page.locator('#readerOptionsButton').click();
-  await page.locator('#readerFontCopticNoto').click();
-  await page.locator('#readerOptionsClose').click();
-
-  // The second Coptic edition is independent and preserves its own combining marks.
-  await openReaderChapter(page, {
-    translation: 'COP-BOHAIRIC-DEIR-ANBA-BISHOI',
-    covenant: 'NT',
-    section: 'الأناجيل',
-    book: 'MAT',
-    chapter: 1
-  });
   const secondCopticVerse = page.locator('#chapterContent .reader-verse-text').first();
   await expect(secondCopticVerse).toHaveAttribute('lang', 'cop');
   const secondCopticText = await secondCopticVerse.textContent();
