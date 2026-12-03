@@ -51,20 +51,39 @@ def source_verses(path):
         body = re.sub(r"<[^>]+>", " ", body)
         yield label, clean_text(body)
 
+# Match the file list used by the unified Coptic edition in bible/index.html.
+# Some older monolithic/chunked files remain in the directory for history; they are
+# not all active reader inputs. In particular, LEV.jsonl supersedes the older
+# LEV-01-10 / LEV-11-20 / LEV-21-27 files in the reader manifest.
+ACTIVE_LOCAL_FILES = {
+    "GEN": ["GEN-01-10.jsonl", "GEN-11-20.jsonl", "GEN-21-30.jsonl", "GEN-31-40.jsonl", "GEN-41-50.jsonl"],
+    "EXO": ["EXO-01-10.jsonl", "EXO-11-20.jsonl", "EXO-21-30.jsonl", "EXO-31-40.jsonl"],
+    "LEV": ["LEV.jsonl"],
+    "AMO": ["AMO.jsonl"], "HAB": ["HAB.jsonl"], "HOS": ["HOS.jsonl"],
+    "JON": ["JON.jsonl"], "MAL": ["MAL.jsonl"], "MIC": ["MIC.jsonl"],
+    "OBA": ["OBA.jsonl"], "ZEC": ["ZEC.jsonl"], "ZEP": ["ZEP.jsonl"],
+}
+
 def local_rows():
     rows = collections.defaultdict(dict)
-    for path in sorted(LOCAL.glob("*.jsonl")):
-        for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            book = str(row.get("book_id") or "").upper()
-            chapter = str(row.get("chapter"))
-            verse = str(row.get("verse"))
-            key = (chapter, verse)
-            if key in rows[book]:
-                raise ValueError(f"Duplicate local verse key {book} {chapter}:{verse} in {path}:{line_no}")
-            rows[book][key] = row.get("text", "")
+    for book, filenames in ACTIVE_LOCAL_FILES.items():
+        for filename in filenames:
+            path = LOCAL / filename
+            if not path.is_file():
+                raise FileNotFoundError(f"Active local Coptic reader file is missing: {path}")
+            for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                row_book = str(row.get("book_id") or "").upper()
+                if row_book != book:
+                    raise ValueError(f"Unexpected book_id {row_book} in active file {path}:{line_no}; expected {book}")
+                chapter = str(row.get("chapter"))
+                verse = str(row.get("verse"))
+                key = (chapter, verse)
+                if key in rows[book]:
+                    raise ValueError(f"Duplicate active local verse key {book} {chapter}:{verse} in {path}:{line_no}")
+                rows[book][key] = row.get("text", "")
     return rows
 
 def main():
@@ -153,6 +172,7 @@ def main():
         "books_without_local_baseline":sum(x["status"]=="NO_LOCAL_BASELINE" for x in per_book.values()),
         "total_source_verse_records":sum(len(x) for x in source.values()),
         "total_local_verse_records":sum(len(x) for x in local.values()),
+        "active_local_files":{book:files for book,files in ACTIVE_LOCAL_FILES.items()},
         "total_exact_character_matches":sum(x["exact_character_matches_ignoring_whitespace"] for x in compared),
         "total_text_mismatches":sum(x["text_mismatch_count"] for x in compared),
         "total_source_keys_missing_locally":sum(x["source_keys_missing_locally"] for x in compared),
@@ -163,6 +183,7 @@ def main():
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     lines=["# Local Bohairic OT corpus comparison against Coptic SCRIPTORIUM v6.3.0","","Pinned commit: d6332e37c7f92c737f51deb4f6e7ee872bfd603f","","Method: compare NFC-normalized Unicode character sequences after removing whitespace and only source <m> markup. No source text is modified.","","## Summary","","- Local books: "+str(result["local_book_count"]),
+            "- Active reader files: "+str(sum(len(files) for files in ACTIVE_LOCAL_FILES.values())),
             "- Books with local baseline: "+str(result["books_with_local_baseline"]),
             "- Books passed: "+str(result["books_passed"]),
             "- Books with differences: "+str(result["books_with_differences"]),
