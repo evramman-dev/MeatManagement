@@ -344,6 +344,16 @@
       "Do not synthesize missing Bohairic books from another dialect",
       "Use the 2026 single-volume edition as a comparison/reference candidate until full text and reuse terms are verified"
     ],
-    "import_now": false
+    "import_now": false,
+    "verification_pass_2": {
+      "date": "2026-12-03",
+      "status": "VERIFIED_SOURCE_BOUNDARY",
+      "coptic_compass_2026": "Bibliographic record and sample confirmed. Public evidence describes a single-volume 74-book reader arrangement with lacuna markers, but full machine-readable text and redistribution terms were not verified. It remains a comparison/reference source, not an import source.",
+      "coptic_compass_2023": "Coptic Compass confirms a published 2023 digital Coptic Bible e-book, but the public publication page does not establish a machine-readable redistributable corpus. No import.",
+      "ebible_bohairic_nt": "Confirmed Public Domain. The page identifies Bohairica 1.2, based on Horner, and provides machine-readable formats including USFM, USFX, plain-text chapter files and Sword module.",
+      "coptic_scriptorium_bohairic_ot": "Confirmed public machine-readable corpus. Repository documentation states corpus data are licensed CC-BY 3.0 or 4.0 unless otherwise indicated. Individual Bohairic OT documents expose document-level licensing metadata, so each imported document must retain its exact license metadata.",
+      "release_update": "Coptic SCRIPTORIUM has a newer v6.3.0 release than the v6.0.0 source previously pinned in the project. Before replacing the current pinned source, the project will pin an exact commit and rerun the book-level coverage audit."
+    },
+    "recommended_next_source": "COPTIC_SCRIPTORIUM_V6_3_PLUS_EBIBLE_COPBHC"
   }
 }
