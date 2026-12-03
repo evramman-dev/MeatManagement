@@ -23,7 +23,7 @@ def local_map():
     return out
 def audit_file(path):
     raw_header=path.read_text(encoding="utf-8")
-    title_ref_match=re.search(r"<title\\s+ref=\"([^\"]+)\"",raw_header)
+    title_ref_match=re.search(r"<title\s+ref=\"([^\"]+)\"",raw_header)
     item={"file":str(path.relative_to(SRC)),"title_ref":title_ref_match.group(1) if title_ref_match else None,"verses":[],"issues":[],"lacuna_verses":[],"missing_metadata":[],"placeholder_verses":[]}
     try: root=ET.parse(path).getroot()
     except Exception as e:
@@ -88,7 +88,7 @@ def main():
     lang=collections.Counter(); lic=collections.Counter(); title_refs=collections.Counter()
     for arr in books.values():
         for x in arr:
-            if x.get("title_ref"): title_refs[x["title_ref"].split(":")[-2] if ":" in x["title_ref"] else x["title_ref"]]+=1
+            if x.get("title_ref"): title_refs[(re.search(r"\.([^.]+_ed):",x["title_ref"]).group(1) if re.search(r"\.([^.]+_ed):",x["title_ref"]) else x["title_ref"])]+=1
             if x.get("lang"): lang[(x["lang"].get("ident"),x["lang"].get("text"))]+=1
             if x.get("license"): lic[(x["license"].get("target"),x["license"].get("text"))]+=1
     result={"audit_date":"2026-12-03","source":"Coptic SCRIPTORIUM corpora","release":"v6.3.0","pinned_commit":COMMIT,"source_path":"bohairic.ot/bohairic.ot_TEI","chapter_file_count":len(files),"book_count":len(books),"books":summary,"language_metadata_counts":[{"ident":k[0],"text":k[1],"files":v} for k,v in lang.items()],"title_ref_edition_counts":[{"edition":k,"files":v} for k,v in title_refs.items()],"license_metadata_counts":[{"target":k[0],"text":k[1],"files":v} for k,v in lic.items()],"files_with_any_issue":len(issue_files),"issue_files":issue_files,"tolerant_recovery_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery")),"tolerant_recovery_issue_files":sum(1 for arr in books.values() for x in arr if x.get("tolerant_recovery",{}).get("issues")),"phrase_boundary_mismatch_files":sum(1 for arr in books.values() for x in arr if "phrase_tag_crosses_verse_boundary" in x["issues"]),"issue_details":[x for arr in books.values() for x in arr if x["issues"]],"local_corpus_overlap_counts":local_map(),"global_metadata_finding":"TEI language labels say Sahidic Coptic, but the CTS title refs in sampled files identify the edition as bohairic_ed. The directory is bohairic.ot and the inspected text uses Bohairic forms. Treat the language label as a metadata conflict, not proof that the text is Sahidic; retain both source claims without rewriting either.","policy":"Source integrity audit only. No text is imported or synthesized."}
