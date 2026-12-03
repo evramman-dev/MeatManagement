@@ -1541,3 +1541,6 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 
 2026-12-03 — Browser QA run 47142331361 exposed six test failures caused by missing Playwright helper functions chooseReaderOption, openReaderChapter, and openReaderBookOptions. The application runtime itself was not the cause. Restored the shared reader test helpers from the last known-good test revision.
+
+
+2026-12-03 — Browser QA run 47170460822 reached 15/16 passing tests. The remaining failure came from the QA assertion itself: it compared rendered Coptic text with a non-existent dataset attribute. Replaced that assertion with a direct source-text preservation check across Noto Sans Coptic and Antinoou font switches.
