@@ -7,7 +7,7 @@ Books scanned: 24
 ## Result
 
 Files with any integrity issue: 48
-Files with phrase tags crossing verse boundaries: 19
+Files with phrase tags crossing verse boundaries (recovered or requiring tolerant fallback): 19
 Malformed files whose recovered verse-label sets match the local v6.0.0 corpus: 9
 Malformed files with label-set differences: 0
 Malformed files without local comparison baseline: 10
@@ -77,7 +77,7 @@ Comparison baseline: COP-BOHAIRIC-OT v6.0.0 JSONL. This is a diagnostic comparis
 ## Source metadata
 
 Raw language metadata (all files): [{"ident": "cop", "text": "Sahidic Coptic", "files": 637}]
-XML-parsed language metadata: [{"ident": "cop", "text": "Sahidic Coptic", "files": 618}]
+XML-parsed language metadata: [{"ident": "cop", "text": "Sahidic Coptic", "files": 637}]
 CTS title edition refs: [{"edition": "bohairic_ed", "files": 637}]
 License metadata: [{"target": "https://creativecommons.org/licenses/by/4.0/", "text": "CC-BY 4.0", "files": 637}]
 
