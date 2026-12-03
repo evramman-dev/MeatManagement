@@ -5,12 +5,13 @@ Commit: d6332e37c7f92c737f51deb4f6e7ee872bfd603f
 
 ملفات الفصول المفحوصة: 637
 كتل الآيات: 14994
-ملفات بها أخطاء XML: 19
+ملفات بها أخطاء XML غير قابلة للاستعادة: 0
+ملفات عولجت فيها وسوم phr العابرة للآيات: 19
 ملفات بها تكرار labels: 0
 ملفات بها نصوص فارغة: 0
 ملفات بها كتل بلا Unicode قبطي: 28
 
-## الملفات التي تحتاج مراجعة XML
+## ملفات تم تحليلها بعد استعادة وسوم phr
 
 - 01_Genesis_09.xml — mismatched tag: line 956, column 2
 - 01_Genesis_22.xml — mismatched tag: line 1935, column 2
@@ -31,6 +32,9 @@ Commit: d6332e37c7f92c737f51deb4f6e7ee872bfd603f
 - 18_Iob_11.xml — mismatched tag: line 125, column 2
 - 19_Psalmi_102.xml — mismatched tag: line 1427, column 2
 - 24_Ieremias_24.xml — mismatched tag: line 279, column 2
+
+## الملفات التي ما زالت تحتاج مراجعة XML
+
 
 ## ملفات بها كتل بلا نص قبطي
 
