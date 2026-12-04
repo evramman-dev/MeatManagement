@@ -31,7 +31,7 @@ jobs:
           assert d['coverage']['files']==151, d['coverage']
           assert d['coverage']['psalms']==151, d['coverage']
           assert d['coverage']['complete'] is True, d['coverage']
-          assert d['brenton_verse_index']['indexed_psalms']==150, d['brenton_verse_index']
+          assert d['lxx_verse_index']['indexed_psalms']==151, d['lxx_verse_index']
           assert len(d['verse_count_comparison'])==151, len(d['verse_count_comparison'])
           p1c=next(x for x in d['verse_count_comparison'] if x['psalm']==1)
           p151c=next(x for x in d['verse_count_comparison'] if x['psalm']==151)
