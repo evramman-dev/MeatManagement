@@ -46,7 +46,7 @@ class ParserTests(unittest.TestCase):
 
     def test_unicode_audit_counts_coptic_case_and_combining_marks(self):
         from stgeorge_coptic_source import unicode_metrics
-        metrics = unicode_metrics([{"verses": [{"text": "Ⲁ\\u0305ⲁ\\u0307"}]}])
+        metrics = unicode_metrics([{"verses": [{"text": "Ⲁ" + chr(0x0305) + "ⲁ" + chr(0x0307)}]}])
         self.assertEqual(metrics["coptic_character_count"], 2)
         self.assertEqual(metrics["coptic_uppercase_count"], 1)
         self.assertEqual(metrics["coptic_lowercase_count"], 1)
