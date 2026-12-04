@@ -33,6 +33,7 @@ jobs:
           assert d['coverage']['complete'] is True, d['coverage']
           assert d['totals']['placeholder_blocks']==1, d['totals']
           assert d['totals']['translation_placeholder_blocks'] >= 2, d['totals']
+          assert d['totals']['translation_placeholder_verse_blocks'] >= 2, d['totals']
           p1=next(x for x in d['psalms'] if x['psalm']==1)
           p151=next(x for x in d['psalms'] if x['psalm']==151)
           assert '7' in p1['translation_placeholder_labels'], p1
