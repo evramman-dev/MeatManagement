@@ -236,3 +236,43 @@ Normalized comparison against COPBHC (NFD, remove combining marks and U+2CFF, re
 Earlier counts incorrectly classified Coptic letters by broad code-point ranges. Coptic uppercase and lowercase letters are interleaved, so case must be determined with Unicode case mapping. Correct counts: COPCNT has 3,616 uppercase, 653,032 lowercase and 699 uncased Coptic characters; Horner COPBHC has 670,138 uppercase and no lowercase. The sampled Coptic SCRIPTORIUM NT and Psalms files, and the Saint Shenouda/Labib raw input files, use lowercase Coptic only. The manifest now contains corrected values.
 
 See `bible/docs/COPTIC_NT_COPCNT_QA.md` and `bible/data/research/bohairic-nt-copcnt/`.
+
+
+## 2.5 Coptic Reader / Labib 1897 — full Psalter data inspection (2026-12-04)
+
+Pinned public repository inspected: `pishoyg/coptic`, commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`.
+
+Primary source files inspected:
+- `bible/stshenouda_org/data/input/Psalms.json` — the pipeline input used by `bible/stshenouda_org/main.py`.
+- `bible/stshenouda_org/data/raw/Psalms.json` — a second stored representation in the same pinned repository.
+- `bible/stshenouda_org/data/raw/Sources/Psalms_Sources.json` — per-language bibliography and editorial notes.
+- `bible/stshenouda_org/main.py` — confirms the application pipeline reads `data/input`; its Bohairic normalization maps U+FE26 to U+0305 and collapses whitespace.
+
+The Psalms source note explicitly identifies Labib, E. 1897, *The Book of the Psalms of David the Prophet and the King and the Odes*, Cairo, and states: “Diacritical signs modified by editor for grammatical accuracy.” This is decisive evidence that the digital Coptic Reader text is not a character-for-character diplomatic transcription of Labib's printed diacritics. The source note is retained as provenance, not as permission to redistribute the raw input.
+
+### Exact input-file inventory
+
+The pinned `data/input/Psalms.json` contains:
+- 152 sections representing Psalms 1–151 because Psalm 115 is divided into 115a and 115b.
+- 2,634 data rows: 2,461 verse-numbered rows, 172 title/heading rows, and 1 empty placeholder.
+- Psalm 151 is present with verses 1–7.
+- 160,208 Coptic lowercase letters and zero Coptic uppercase letters in the Bohairic field.
+- Combining marks in the source input: U+0300 = 10,403; U+0305 = 2,366; U+FE26 = 3,556.
+- No U+0307, U+035E, U+2CF0, U+2CF1 or U+2CFF was found in this Bohairic field.
+- The previous audit's count of 2,462 verse rows and 160,207 lowercase letters is corrected here to 2,461 and 160,208 respectively. The empty placeholder is not a verse.
+
+### Input versus raw representation
+
+The two stored JSON files have the same 152 section labels and the same reference coverage when repeated stanza labels are aligned by occurrence. They are not byte-identical:
+- The raw representation has one additional row because Psalm 118's first acrostic letter is stored as a separate stanza row there, while the input representation appends that first letter to the Psalm 118 heading.
+- The Psalm 118 acrostic must therefore be parsed as a structured heading plus 22 alphabetic stanzas, not as ordinary numbered verses.
+- Eight other exact Bohairic text differences occur in the aligned records, including lexical spelling differences and one verse-boundary distribution difference around Psalm 54:13–14. These require printed-page collation; neither JSON representation should be silently selected as the definitive reading.
+- The source pipeline normalizes U+FE26 to U+0305 for rendered output. That changes the original code point and is not acceptable as the sole preservation layer for the user's requirement to retain exact source marks. Keep raw code points and a separate display normalization layer.
+
+### NT source notes in the same repository
+
+The Matthew, Acts and Apocalypse source-note files were inspected. They identify Horner 1898–1905 as the Bohairic source for those books and explicitly state that the editor modified diacritical signs for grammatical accuracy. The existing project audit records the same statement across all 27 Bohairic NT source metadata files. Consequently, this is a valuable parallel reading and source map, but it cannot by itself prove the exact placement of marks in Horner's printed volumes.
+
+### Decision
+
+Retain the Coptic Reader input and raw files as separate research witnesses. Use them to identify readings, verse divisions, overline patterns and places requiring inspection. Do not import either as the final reader text until the printed Labib pages are collated, the editor's mark modifications are mapped, the source-data redistribution terms are confirmed, and the original Unicode code points can be preserved without lossy normalization. Psalm 151 remains in scope and must not be dropped.

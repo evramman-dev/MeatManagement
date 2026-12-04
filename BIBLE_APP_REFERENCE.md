@@ -2211,3 +2211,13 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - تم تحديث `bible/sw.js` إلى `rehla-v317` وإضافة ملفات الدراسة والمعجم إلى التخزين المسبق.
 - اجتاز PR فحص JavaScript واختبارات المتصفح قبل تصحيح توثيقي أخير لأعداد البطاقات والمداخل. لم يتغير نص الكتاب أو Supabase.
 - ما زال corpus القبطي المستخرج من COPCNT بحثيًا فقط، مع مرجعين فارغين هما أعمال 8:40 ورؤيا 12:18. وملف Labib/Saint Shenouda شاهد مقابلة لا مصدر استيراد نهائيًا حتى إثبات الحقوق ومطابقة العلامات بالطبعة المطبوعة.
+
+
+## 2026-12-04 — Coptic Reader / Labib Psalter audit
+- Inspected pinned Coptic Reader source commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`.
+- The Psalms source metadata identifies Labib 1897 and explicitly says the editor modified diacritical signs for grammatical accuracy.
+- The input Psalter has 152 sections for Psalms 1–151 because Psalm 115 is split into 115a/115b; 2,634 rows include 2,461 numbered verses, 172 heading rows and one empty placeholder. Psalm 151:1–7 is present.
+- Input Unicode audit: 160,208 lowercase Coptic letters, no uppercase; U+0300 10,403; U+0305 2,366; U+FE26 3,556; no U+0307, U+035E, U+2CF0, U+2CF1 or U+2CFF.
+- Corrected previous project counts from 2,462 to 2,461 numbered verse rows and from 160,207 to 160,208 lowercase letters.
+- Input and raw JSON differ in Psalm 118 acrostic structure and eight additional aligned text records. The source build normalizes U+FE26 to U+0305, so the exact source code points must remain stored separately from display normalization.
+- Added `bible/docs/COPTIC_READER_PSALMS_DATA_AUDIT.md`. No reader text or Supabase data changed.
