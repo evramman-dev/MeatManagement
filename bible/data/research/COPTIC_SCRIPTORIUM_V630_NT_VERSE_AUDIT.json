@@ -3,9 +3,19 @@
   "status": "STRUCTURAL_RESEARCH_AUDIT_NOT_TEXTUAL_APPROVAL",
   "source": {
     "repository": "CopticScriptorium/corpora",
-    "release": "v6.3.0",
-    "commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
+    "repository_snapshot_commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
     "path": "bohairic.nt/bohairic.nt_TEI",
+    "corpus_metadata_version_counts": [
+      {
+        "corpus": "bohairic.nt",
+        "language": "Bohairic Coptic",
+        "license": "CC-BY-SA",
+        "version": "6.0.0",
+        "version_date": "2024-10-31",
+        "source": "Marcion, Hany Takla",
+        "files": 260
+      }
+    ],
     "annotation": "Segmentation, tagging and parsing are automatic."
   },
   "coverage": {
@@ -42,6 +52,10 @@
       "files": 260
     }
   ],
+  "metadata_conflicts_between_root_meta_and_tei_headers": {
+    "language": 260,
+    "license": 260
+  },
   "parse_errors": [],
   "books": {
     "Acts": {
