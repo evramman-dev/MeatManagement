@@ -107,3 +107,17 @@ No candidate text is approved for import yet. The NT track requires collation ag
 3. Study: work through the user's grammar, reading primer, dictionaries, Matthew parallel text, Coptic-Arabic NT, Greek textbook and map indexes as their contents become accessible; use the accessible scholarly and church references in parallel.
 4. Lexicon: expand the research-only Bohairic seed from exact CDO entries and compare with Crum/Labib.
 5. Do not modify the reader, UI, Service Worker or import candidate text until source, dialect, rights, verse mapping and diacritics are verified.
+
+### Original links supplied by the user
+
+- Matthew Greek–Coptic–English–Arabic PDF: [source PDF](https://copticarabicbible.wordpress.com/wp-content/uploads/2014/08/the-gospel-of-matthew-greek-coptic-english-arabic-d8a5d986d8acd98ad984-d985d8aad989-4-d984d8bad8a7d8aa.pdf)
+- Complete Coptic–Arabic New Testament PDF: [source PDF](https://stantony.ae/wp-content/uploads/2021/02/العهد-الجديد-قبطي-عربي-دار-الكتاب-المقدس.pdf)
+- Bohairic dialect textbook: [source PDF](https://copticbook.wordpress.com/wp-content/uploads/2023/05/coptic-ar-bahiri-dialect.pdf)
+- Learn and read Coptic: [source PDF](https://copticbook.wordpress.com/wp-content/uploads/2023/05/coptic-language-ar-learn-and-read.pdf)
+- Bohairic Coptic–Arabic dictionary: [source PDF](https://copticbook.wordpress.com/wp-content/uploads/2023/05/coptic-arabic-dictionary-ar-bohairic-dialect-words.pdf)
+- Greek textbook: [source PDF](https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf)
+- St-Takla OT map index: [Old Testament maps](https://st-takla.org/Coptic-Bible-Maps/Holy-Bible-Map-index-01-Old-Testament.html)
+- St-Takla NT map index: [New Testament maps](https://st-takla.org/Coptic-Bible-Maps/Holy-Bible-Map-index-02-New-Testament.html)
+
+The links above are preserved as research inputs. Direct PDF access failed for the user-supplied WordPress and St Antony endpoints in the previous retrieval attempts; the official catalogue records cited above are not treated as proof that the supplied PDF bytes are identical.
+
