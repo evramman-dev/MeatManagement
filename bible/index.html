@@ -1896,11 +1896,10 @@ const READER_STUDY_BOOK_NAMES=Object.fromEntries(EBIBLE_BOOK_CODES.map((code,i)=
 const READER_STUDY_ATTRIBUTION="الشواهد المختارة: Midvash Bible Cross References، بترخيص CC BY 4.0. تم تضمين البيانات داخل التطبيق.";
 function getVerseStudyData(key){const item=READER_STUDY_DATA[key];return item&&typeof item==="object"?item:{}}
 function readerStudyLabel(type){return type==="crossReferences"?"الشواهد":type==="wordMeanings"?"معاني الكلمات":"تفسير"}
-function readerStudyTargetLabel(ref){
+function readerStudyTargetLabel(ref,translationId){
  const name=ref.book==="PSA"?"المزمور":(READER_STUDY_BOOK_NAMES[ref.book]||ref.book);
- const start=toArabicDigits(ref.chapter)+":"+toArabicDigits(ref.verse);
- const end=ref.endVerse!=null?"-"+toArabicDigits(ref.endVerse):"";
- return name+" "+start+end;
+ const lang=parallelTranslationLanguage(translationId||readerSelection.translation||"AR-SVD-1865");
+ return name+" "+scripturalReferenceText(ref.chapter,ref.verse,lang,ref.endVerse);
 }
 async function loadVerseCrossReferences(key){
  const parts=String(key).split("|"),bookCode=parts[1],chapter=Number(parts[2]),verse=Number(parts[3]);
@@ -1936,8 +1935,12 @@ async function loadVerseCrossReferences(key){
 }
 async function ensureVerseCrossReferences(key){
  const refs=await loadVerseCrossReferences(key);
- const item=READER_STUDY_DATA[key]||{};
- item.crossReferences=refs.map(ref=>({reference:readerStudyTargetLabel(ref),score:ref.score}));
+ const item=READER_STUDY_DATA[key]||{},translationId=String(key).split("|")[0];
+ item.crossReferences=refs.map(ref=>({
+  reference:(READER_STUDY_BOOK_NAMES[ref.book]||ref.book)+" "+ref.chapter+":"+ref.verse+(ref.endVerse!=null?"-"+ref.endVerse:""),
+  displayReference:readerStudyTargetLabel(ref,translationId),
+  score:ref.score
+ }));
  READER_STUDY_DATA[key]=item;
  return item.crossReferences;
 }
@@ -1946,8 +1949,8 @@ function readerStudyPanelHtml(type,key){
  if(!items.length)return "<div class='verse-study-content'><div class='verse-study-title'>"+title+"</div><p class='verse-study-empty'>لا توجد بيانات لهذه الآية في مصدر الدراسة المرتبط بالتطبيق حتى الآن.</p></div>";
  const body=items.map((item,index)=>{
   if(typeof item==="string")return "<button type='button' class='verse-study-item' data-study-ref='"+escapeHtml(item)+"'><strong>"+escapeHtml(item)+"</strong></button>";
-  const ref=item.reference||item.ref||"",word=item.word||item.term||"",meaning=item.meaning||item.text||"";
-  if(type==="crossReferences")return "<button type='button' class='verse-study-item' data-study-ref='"+escapeHtml(ref)+"'><strong>"+escapeHtml(ref||String(index+1))+"</strong>"+(item.note?"<small>"+escapeHtml(item.note)+"</small>":"")+"</button>";
+  const ref=item.reference||item.ref||"",displayRef=item.displayReference||ref,word=item.word||item.term||"",meaning=item.meaning||item.text||"";
+  if(type==="crossReferences")return "<button type='button' class='verse-study-item' data-study-ref='"+escapeHtml(ref)+"'><strong>"+escapeHtml(displayRef||String(index+1))+"</strong>"+(item.note?"<small>"+escapeHtml(item.note)+"</small>":"")+"</button>";
   return "<div class='verse-study-item'><strong>"+escapeHtml(word||("عنصر "+(index+1)))+"</strong>"+(meaning?"<small>"+escapeHtml(meaning)+"</small>":"")+"</div>";
  }).join("");
  return "<div class='verse-study-content'><div class='verse-study-title'>"+title+"</div><div class='verse-study-list'>"+body+"</div></div>";
