@@ -447,6 +447,7 @@ test('all 151 Bohairic Psalms load as verse records', async ({ page }) => {
     const rows = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', 'PSA');
     return {
       rows: rows.length,
+      sourceKind: rows[0]?.source_kind,
       chapters: [...new Set(rows.map(row => Number(row.chapter)))].sort((a,b) => a-b),
       selected: [1,113,114,115,151].map(chapter => ({
         chapter,
@@ -456,6 +457,7 @@ test('all 151 Bohairic Psalms load as verse records', async ({ page }) => {
     };
   });
   expect(result.rows).toBe(2458);
+  expect(result.sourceKind).toBe('verse');
   expect(result.chapters).toHaveLength(151);
   expect(result.chapters[0]).toBe(1);
   expect(result.chapters[150]).toBe(151);
