@@ -24,14 +24,14 @@ class PrepareTests(unittest.TestCase):
             ],
         }
         with tempfile.TemporaryDirectory() as tmp:
-            manifest = prepare(corpus, tmp)
+            manifest = prepare(corpus, tmp, allow_partial=True)
             import json
             mat = json.load(open(tmp + "/MAT.json", encoding="utf-8"))
             psa = json.load(open(tmp + "/PSA.json", encoding="utf-8"))
             self.assertEqual(mat["verses"][0]["status"], "present")
             self.assertEqual(mat["missing_verses"][0]["status"], "source_placeholder")
             self.assertEqual(psa["verses"][0]["verse"], "1")
-            self.assertEqual(len(manifest["book_files"]), 28)
+            self.assertEqual(len(manifest["book_files"]), 2)
 
 if __name__ == "__main__":
     unittest.main()
