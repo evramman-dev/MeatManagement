@@ -2,11 +2,12 @@ name: Build St George Bohairic NT and Psalms corpus
 on:
   pull_request:
     paths:
-      - 'bible/tools/stgeorge_coptic_source.py'
       - 'bible/tools/run_stgeorge_target_corpus.py'
-      - 'bible/tools/test_stgeorge_coptic_source.py'
       - '.github/workflows/stgeorge-coptic-target-corpus.yml'
   workflow_dispatch:
+concurrency:
+  group: stgeorge-target-corpus-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
