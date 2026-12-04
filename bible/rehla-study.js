@@ -1679,7 +1679,7 @@ function bookDetail(id,chapterNumber=1){
 }
 function showDict(){
  const p=document.getElementById('studyPanel');
- p.innerHTML='<div class="card"><div class="eyebrow">معاجم وفهارس</div><h2>قاموس رِحلة</h2><p class="note">تعريفات عربية وشواهد من اللغات الأصلية. أضيفت مفردات بحيرية موثقة بأرقام معجمية، مع تمييز الصيغ اللهجية وحالة المراجعة.</p><div class="study-search"><input id="dictQ" type="search" placeholder="ابحث عن كلمة أو مفهوم أو صيغة قبطية"><button id="dictGo" class="primary">بحث</button></div><div id="dictRows" class="study-list" style="margin-top:12px"></div></div>';
+ p.innerHTML='<div class="card"><div class="eyebrow">معاجم وفهارس</div><h2>قاموس رِحلة</h2><p class="note">تعريفات عربية وشواهد من اللغات الأصلية. ابحث عن كلمة عربية أو قبطية أو رقم Strong’s أو النطق.</p><div class="study-search"><input id="dictQ" type="search" placeholder="ابحث عن كلمة أو مفهوم أو صيغة قبطية"><button id="dictGo" class="primary">بحث</button></div><div id="dictRows" class="study-list" style="margin-top:12px"></div></div>';
  const originalLinks={
   'نعمة':[{id:'G5485',ref:'أف 2:8'}],'إيمان':[{id:'G4102',ref:'عب 11:1'}],
   'عهد':[{id:'H1285',ref:'خر 24:7'},{id:'G1242',ref:'لو 22:20'}],
@@ -1706,7 +1706,10 @@ function showDict(){
   }).join('');
   const copticEntries=(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||searchKey(e.lemma).includes(q)||searchKey(e.arabic_gloss).includes(q)||searchKey(e.english_gloss).includes(q)||forms.some(f=>searchKey(f).includes(q))||String(e.id).toLowerCase().includes(q)});
   const copticHtml=copticEntries.length?'<section class="study-card"><h3>المفردات القبطية البحيرية</h3><p class="note">قاعدة بحثية قابلة للتتبع، وليست معجمًا كاملًا. تظهر الصيغ البحيرية المسجلة في المصدر فقط.</p>'+copticEntries.map(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B');return'<article class="study-card"><h3 dir="ltr">'+esc(e.lemma)+'</h3><p><b>الصيغة البحيرية:</b> '+forms.map(f=>'<span dir="ltr">'+esc(f.form)+'</span>').join('، ')+'</p><p><b>المعنى:</b> '+esc(e.arabic_gloss||'لم يثبت بعد')+'</p><small>رقم المدخل '+esc(e.id)+' · '+esc(e.part_of_speech||'النوع قيد المراجعة')+'</small>'+(e.notes?'<p class="note">'+esc(e.notes)+'</p>':'')+'<p><a href="'+esc(e.source_url||'https://coptic-dictionary.org')+'" target="_blank" rel="noopener">مصدر المدخل في المعجم القبطي</a></p></article>'}).join('')+'</section>':'';
-  document.getElementById('dictRows').innerHTML=(arabicHtml||copticHtml)?arabicHtml+copticHtml:'<div class="study-empty">لا توجد نتيجة محلية.</div>';
+  const strongMatches=q?Object.entries(lex||{}).filter(([id,e])=>/^([GH])\\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning&&searchKey([id,e.meaning,e.pronunciation,(e.arabic||[]).join(' '),e.source].join(' ')).includes(q)).slice(0,40):[];
+  const strongHtml=strongMatches.length?'<section class="study-card"><h3>معجم Strong’s بالعربية</h3><p class="note">نتائج من القاموس المحلي: 449 مدخلًا يونانيًا و40 مدخلًا عبريًا. تظهر هنا النتائج المطابقة لبحثك.</p>'+strongMatches.map(([id,e])=>'<article class="study-card"><h3>'+esc(id)+' · '+(e.language==='greek'?'يوناني':'عبري')+'</h3>'+(e.pronunciation?'<p><b>النطق:</b> '+esc(e.pronunciation)+'</p>':'')+'<p>'+esc(e.meaning)+'</p>'+(e.arabic?.length?'<p><b>المقابلات العربية:</b> '+esc(e.arabic.join('، '))+'</p>':'')+(e.source?'<small>المصدر: '+esc(e.source)+'</small>':'')+'</article>').join('')+'</section>':'';
+
+  document.getElementById('dictRows').innerHTML=(arabicHtml||copticHtml||strongHtml)?arabicHtml+copticHtml+strongHtml:'<div class="study-empty">لا توجد نتيجة محلية.</div>';
   document.querySelectorAll('#dictRows [data-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.ref));
   document.querySelectorAll('#dictRows [data-original-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.originalRef));
  };
