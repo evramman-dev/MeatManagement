@@ -419,11 +419,11 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(parallelFirstVerse).toContainText('WEB');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
-  // The Bohairic Old Testament source is selectable and renders verse-by-verse.
+  // The Bohairic Psalter is selectable and renders source paragraphs.
   await page.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]').check();
   await page.locator('#parallelCovenant').selectOption('OT');
   await page.locator('#parallelSection').selectOption('الشريعة');
-  await page.locator('#parallelBook').selectOption('GEN');
+  await page.locator('#parallelBook').selectOption('PSA');
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
@@ -559,9 +559,9 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   expect(selected).toEqual(['COP-BOHAIRIC-UNIFIED', 'GRC-LXX-BRENTON-1851']);
   const copticCoverage = await page.evaluate(() => {
     const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-UNIFIED']);
-    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), psalter: translationHasBook('COP-BOHAIRIC-UNIFIED', 'PSA') };
+    return { count: ids.length, unique: new Set(ids).size, noExtraOldTestament: !['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].some(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), psalter: translationHasBook('COP-BOHAIRIC-UNIFIED', 'PSA') };
   });
-  expect(copticCoverage).toEqual({ count: 40, unique: 40, oldTestament: true, newTestament: true, psalter: true });
+  expect(copticCoverage).toEqual({ count: 28, unique: 28, noExtraOldTestament: true, newTestament: true, psalter: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
 });
