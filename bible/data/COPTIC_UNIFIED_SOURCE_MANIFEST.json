@@ -398,6 +398,60 @@
       "U+0301": "Combining acute; may mark stress in some modern editions",
       "normalization_policy": "Do not normalize or replace these marks without source-specific collation."
     },
-    "pronunciation_policy": "Distinguish modern ecclesiastical Bohairic from older Bohairic readings and from Sahidic; name the pronunciation system explicitly."
+    "pronunciation_policy": "Distinguish modern ecclesiastical Bohairic from older Bohairic readings and from Sahidic; name the pronunciation system explicitly.",
+    "lexical_study": {
+      "andreas_dictionary": {
+        "author": "الراهب أندرياس المقاري",
+        "source_catalog": "Qenshrin",
+        "description": "Bohairic Coptic-Arabic dictionary including Greek-derived words used in church prayers and patristic texts",
+        "listed_size_mb": 16,
+        "status": "CATALOGUED_FILE_NOT_RETRIEVED"
+      },
+      "open_lexicon": {
+        "name": "Coptic Dictionary Online",
+        "url": "https://coptic-dictionary.org",
+        "data_license": "CC BY-SA 4.0",
+        "interface_license": "Apache 2.0",
+        "sample_lemmas": [
+          {
+            "form": "ⲣⲱⲙⲉ / ⲣⲱⲙⲓ",
+            "gloss": "human being; man; kinsman/friend/serving-man",
+            "dialect": "Bohairic attested"
+          },
+          {
+            "form": "ⲛⲏⲃ",
+            "gloss": "lord; master; owner",
+            "lemma": "C2417",
+            "dialect": "Bohairic"
+          },
+          {
+            "form": "ⲙⲟⲟⲩ",
+            "gloss": "water",
+            "lemma": "C2165",
+            "dialect": "Bohairic attested"
+          },
+          {
+            "form": "ⲁⲛⲟⲕ",
+            "gloss": "I",
+            "lemma": "C135",
+            "dialect": "Bohairic attested"
+          }
+        ]
+      },
+      "pronunciation": {
+        "systems": [
+          "Old Bohairic church reading",
+          "Modern reformed Bohairic church reading (Cairo, c. 1858)"
+        ],
+        "policy": "Name the pronunciation system on every transliteration; preserve source spelling and do not normalize jinkim."
+      },
+      "marks": {
+        "U0300": "Bohairic syllabicity marker/jinkim in documented conventions",
+        "U0307": "Bohairic superlinear dot/jinkim",
+        "U0305": "abbreviation overline",
+        "U0301": "stress mark in some modern editions",
+        "policy": "Keep original code points and attach source-specific functional annotation."
+      }
+    }
   }
 }
