@@ -35,8 +35,8 @@ jobs:
           assert len(d['verse_count_comparison'])==151, len(d['verse_count_comparison'])
           p1c=next(x for x in d['verse_count_comparison'] if x['psalm']==1)
           p151c=next(x for x in d['verse_count_comparison'] if x['psalm']==151)
-          assert (p1c['expected_brenton_verses'],p1c['tei_numbered_p_blocks'])==(6,7), p1c
-          assert (p151c['expected_brenton_verses'],p151c['tei_numbered_p_blocks'])==(7,8), p151c
+          assert (p1c['expected_lxx_verses'],p1c['tei_numbered_p_blocks'])==(6,7), p1c
+          assert (p151c['expected_lxx_verses'],p151c['tei_numbered_p_blocks'])==(7,8), p151c
           assert d['totals']['placeholder_blocks']==1, d['totals']
           assert d['totals']['translation_placeholder_blocks'] >= 2, d['totals']
           assert d['totals']['translation_placeholder_verse_blocks'] >= 2, d['totals']
