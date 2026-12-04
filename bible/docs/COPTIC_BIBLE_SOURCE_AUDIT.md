@@ -290,3 +290,7 @@ The eBible COPBHC edition is Bohairica 1.2 (2006-12-14), translated by Horner an
 ## 1.4 Coptic SCRIPTORIUM Bohairic NT — Revelation 12–13
 
 Coptic SCRIPTORIUM's `bohairic.nt` corpus contains chapter documents for Revelation 12 and 13. The chapter 13 view begins with the Coptic clause corresponding to the Greek RP2018 phrase `και εσταθην επι την αμμον της θαλασσης`. Metadata: source Marcion, Hany Takla; version 6.0.0, 2024-10-31; CC-BY-SA; automatic segmentation, tagging and parsing. This is a third textual witness supporting the chapter 13 placement. Its automatically generated annotation is not treated as independent proof of verse numbering. URN: `urn:cts:copticLit:nt.rev.bohairic:13`. Chapter view: https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_13/sahidica/.
+
+## 1.5 Coptic SCRIPTORIUM Bohairic NT — Acts 8:40
+
+The TEI XML for `urn:cts:copticLit:nt.acts.bohairic:08` contains paragraph `n="40"`, confirming Acts 8:40 in the separate Bohairic NT v6 corpus. The TEI marks words and morphemes with `<w>` and `<m>` elements; some grammatical units are segmented separately. Preserve the raw token sequence for collation and do not infer final orthographic spacing from automatic segmentation. The source is Marcion, Hany Takla; version 6.0.0, 2024-10-31; CC-BY-SA; segmentation/tagging/parsing automatic. Raw TEI: https://raw.githubusercontent.com/CopticScriptorium/corpora/master/bohairic.nt/bohairic.nt_TEI/05_Acts_08.xml.
