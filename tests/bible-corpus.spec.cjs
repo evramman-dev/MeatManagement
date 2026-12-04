@@ -824,3 +824,64 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(detail).toContainText('معنى الكلمة في هذه الآية');
   await expect(detail).toContainText('حرف الجر μετά');
 });
+
+test('verse numbers follow each script direction and references keep chapter:verse order', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+
+  const cases = [
+    { translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
+    { translation: 'HE-WLC-2017', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
+    { translation: 'GRC-LXX-BRENTON-1851', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
+    { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'NT', section: 'الأناجيل', book: 'JHN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' }
+  ];
+
+  for (const item of cases) {
+    await openReaderChapter(page, item);
+    const unit = page.locator('#chapterContent').locator(item.selector).first();
+    await expect(unit).toBeVisible();
+    const layout = await unit.evaluate(el => {
+      const number = el.querySelector('.reader-verse-number');
+      const text = el.querySelector('.reader-verse-text');
+      const n = number.getBoundingClientRect(), t = text.getBoundingClientRect();
+      return { direction: getComputedStyle(el).direction, display: getComputedStyle(el).display,
+        numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
+    });
+    expect(layout.direction).toBe(item.direction);
+    expect(layout.display).toBe('inline-flex');
+    if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
+    else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
+  }
+
+  await page.locator('.nav button[data-view="translations"]').click();
+  await page.locator('[data-translation-toggle="AR-SVD-1865"]').check();
+  const hebrewGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'עִבְרִית' });
+  const hebrewToggle = hebrewGroup.locator('[data-translation-toggle="HE-WLC-2017"]');
+  if (!(await hebrewToggle.isVisible())) await hebrewGroup.locator('summary').click();
+  await hebrewToggle.check();
+  const englishGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'English' });
+  const englishToggle = englishGroup.locator('[data-translation-toggle="EN-WEB"]');
+  if (!(await englishToggle.isVisible())) await englishGroup.locator('summary').click();
+  await englishToggle.check();
+  await page.locator('#parallelCovenant').selectOption('OT');
+  await page.locator('#parallelSection').selectOption('الشريعة');
+  await page.locator('#parallelBook').selectOption('GEN');
+  await page.locator('#parallelChapter').selectOption('1');
+  await page.locator('#parallelVerse').selectOption('1');
+  await page.locator('#parallelLoadButton').click();
+  const expectedRefs = {
+    'AR-SVD-1865': '١:١',
+    'HE-WLC-2017': 'א׳:א׳',
+    'EN-WEB': '1:1'
+  };
+  for (const [id, expected] of Object.entries(expectedRefs)) {
+    const item = page.locator('#parallelTranslations .parallel-language-item[data-parallel-key^="' + id + '|"]');
+    await expect(item).toHaveCount(1);
+    const ref = item.locator('.parallel-language-reference');
+    await expect(ref).toHaveAttribute('dir', 'ltr');
+    await expect(ref).toHaveText(expected);
+  }
+});
