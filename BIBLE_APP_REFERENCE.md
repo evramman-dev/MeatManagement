@@ -2264,3 +2264,11 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Eccles examples remain explicitly labeled as Latin transliteration and are not auto-converted into Coptic Unicode.
 - Added both references to the source manifest. Their redistribution licenses are not stated in the PDFs, so Rehla stores original Arabic summaries and short examples rather than republishing source content.
 - Service Worker cache bumped to `rehla-v320`. No Bible verse text or Supabase data changed.
+
+
+## 2026-12-04 — Language-study source registry completion
+- Registered all remaining source IDs used by the Greek and Bohairic study cards: Mallon, Tasbeha pronunciation/alphabet, Unicode 17, Coptic Dictionary Online, and STEP Bible TBESG.
+- Every card source ID now resolves to a source record.
+- Documented the difference between Coptic pronunciation traditions, orthographic witnesses and Unicode encoding.
+- Recorded source licenses separately: CDO lexicon data CC BY-SA 4.0, CDO interface Apache 2.0, STEP TBESG CC BY 4.0. Unlicensed PDFs remain paraphrase-only references.
+- Source registry version is now 19.
