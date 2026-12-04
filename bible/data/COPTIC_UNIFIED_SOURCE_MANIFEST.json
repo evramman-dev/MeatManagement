@@ -996,5 +996,40 @@
       "total_strongs_entries": 489,
       "search_ui": "bible/rehla-study.js — showDict searches ID, Arabic glosses, pronunciation and source"
     }
+  },
+  "coptic_reader_psalms_audit": {
+    "source_repository": "https://github.com/pishoyg/coptic",
+    "source_commit": "7b01dfdf2d86fa33c95982480b755b31adda5eeb",
+    "input_path": "bible/stshenouda_org/data/input/Psalms.json",
+    "raw_path": "bible/stshenouda_org/data/raw/Psalms.json",
+    "declared_print_source": "Labib 1897, Cairo",
+    "editorial_note": "Diacritical signs modified by editor for grammatical accuracy",
+    "section_count": 152,
+    "psalm_count": 151,
+    "psalm_115_sections": [
+      "115a",
+      "115b"
+    ],
+    "rows": 2634,
+    "numbered_verse_rows": 2461,
+    "heading_rows": 172,
+    "empty_placeholders": 1,
+    "psalm_151_verses": 7,
+    "coptic_lowercase_letters": 160208,
+    "coptic_uppercase_letters": 0,
+    "unicode_marks": {
+      "U+0300": 10403,
+      "U+0305": 2366,
+      "U+FE26": 3556,
+      "U+0307": 0,
+      "U+035E": 0,
+      "U+2CF0": 0,
+      "U+2CF1": 0,
+      "U+2CFF": 0
+    },
+    "input_vs_raw": "Psalm 118 acrostic structure differs; eight additional aligned text differences; raw has one extra row for first acrostic stanza representation",
+    "build_normalization": "main.py maps U+FE26 to U+0305 and collapses whitespace",
+    "decision": "RESEARCH_WITNESS_ONLY_NOT_FINAL_TEXT",
+    "rights": "Software GPL-3.0 does not establish rights for raw Bible text; verify text redistribution terms separately"
   }
 }
