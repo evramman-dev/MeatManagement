@@ -61,7 +61,8 @@
     "Preserve all source Unicode marks, including U+2CFF morphological divider.",
     "Verify New Athena Unicode and current Rehla font stack before display.",
     "Research only; not yet imported into the app.",
-    "Do not duplicate the opening clause of REV 13:1 as REV 12:18; the RP2018 and Bohairic source verse alignment groups it at REV 13:1."
+    "Do not duplicate the opening clause of REV 13:1 as REV 12:18; the RP2018 and Bohairic source verse alignment groups it at REV 13:1.",
+    "Use Coptic SCRIPTORIUM Bohairic NT v6 as a third textual witness for the REV 13:1 opening clause; do not treat its automatic annotation as a manually verified verse boundary."
   ],
   "gap_resolution": {
     "ACT 8:40": {
@@ -75,7 +76,8 @@
       "evidence": {
         "copcnt": "bible/data/research/bohairic-nt-copcnt/REV.json",
         "horner": "https://ebible.org/copbhc/REV13.htm",
-        "rp2018": "bible/data/word-study/rp2018/REV.csv"
+        "rp2018": "bible/data/word-study/rp2018/REV.csv",
+        "coptic_scriptorium": "urn:cts:copticLit:nt.rev.bohairic:13; chapter 13 view opens with the same clause; automatic segmentation/tagging."
       },
       "decision": "Do not create a duplicate verse text; preserve source versification."
     }
