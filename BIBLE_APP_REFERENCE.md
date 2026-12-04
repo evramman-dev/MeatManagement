@@ -2505,3 +2505,14 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://catalogue.bnf.fr/ark:/12148/cb33260999r
 - https://catalogue.bnf.fr/ark:/12148/cb320262064
 - https://escholarship.org/uc/item/7hn7g86z
+
+
+## تحقق النشر النهائي لخريطة المزامير — 2026-12-04
+
+- دُمج PR #864 بالـ commit `432322933a6ae623d00ffa8351625e14ee1ea6c1`.
+- أحدث main commit وقت التحقق `d7568786c5b30d52da1fe0b0cd3ad3b0ca35472e`.
+- GitHub Pages build/deployment run `47347219939` نجح؛ وظائف build وreport-build-status وdeploy كلها نجحت.
+- Rehla Bible corpus browser QA run `47347221720` نجح.
+- Service Worker `rehla-v326`، وبطاقات الدراسة 15 قبطية و7 يونانية.
+- اختبار MeatManagement cloud browser كان قيد التشغيل وقت التحقق؛ Rehla Bible corpus QA اكتمل بنجاح.
+- لم نستورد نص Coptic Reader إلى القارئ، ولم نغير نص الكتاب أو ترقيمه. خريطة المقابلة أداة بحث حتى مراجعة الطبعة النقدية والشواهد.
