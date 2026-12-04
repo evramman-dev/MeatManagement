@@ -2992,3 +2992,21 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Service Worker `rehla-v326`، بطاقات القبطية 15، واليونانية 7.
 
 اختبار MeatManagement cloud browser كان قيد التشغيل عند تسجيل هذا التحديث. لم نستورد نص الشاهد الموازي ولم نعدل نص الكتاب.
+
+
+## تدقيق الموضع منخفض التشابه في المزمور 52 — 2026-12-04
+
+تمت مقابلة TEI p=6 من ملف المزمور 52 مع الشاهد البحيري المستقل لأغراض البحث:
+- الملف الأساسي من Coptic SCRIPTORIUM عند commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`: `bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml`، مع ملف CONLLU الموازي.
+- المقطع p=6 لا يمثل آية واحدة متجانسة؛ يبدأ بعبارة `ⲁⲩϭⲓϣⲓⲡⲓ ...` التي تظهر في نهاية كتلة Psalm 52:5 في الشاهد المستقل، ثم ينتقل إلى `ⲛⲓⲙ ⲡⲉⲑⲛⲁϣϯ ...` التي تبدأ كتلة Psalm 52:6 وعلامتها اليونانية 7. ويكمل p=7 بقية Psalm 52:6.
+- لذلك فدرجة التشابه المنخفضة 0.3681 تفسرها مجاورة حد الآيتين، ولا تعني وحدها خطأ المطابقة.
+- أضيفت مراجعة يدوية إلى JSON: p=6 يقابل نهايتي Psalm 52:5 وبداية Psalm 52:6، وp=7 يكمل Psalm 52:6. بقيت الدرجة الآلية وعلامة التداخل كما هما.
+- ترويسة TEI تصف اللغة بأنها Sahidic، بينما مسار الملف ضمن corpus البحيري ومحتواه يقابل الشاهد البحيري. سجلنا ذلك كتعارض metadata يحتاج توضيحًا من المصدر، دون تعديل الملف الأصلي.
+- الشاهد المستقل من `pishoyg/coptic` يذكر Labib 1897 ويصرح بأن المحرر عدّل علامات الضبط. استخدمناه لتفسير حدود المقاطع فقط، ولم ننقل نصه أو علامات ضبطه إلى التطبيق.
+
+لا تغيير في نصوص التطبيق أو ترقيم الأسفار أو علامات الضبط أو Service Worker.
+
+المصادر:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_052.conllu
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
