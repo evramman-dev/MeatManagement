@@ -874,7 +874,7 @@ test('verse numbers follow each script direction and references preserve chapter
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('2');
   await page.locator('#parallelLoadButton').click();
-  const copticGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'Coptic' });
+  const copticGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'قبطي' });
   const copticToggle = copticGroup.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]');
   if (!(await copticToggle.isVisible())) await copticGroup.locator('summary').click();
   await copticToggle.check();
