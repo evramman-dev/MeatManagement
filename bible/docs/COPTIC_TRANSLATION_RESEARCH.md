@@ -494,3 +494,6 @@
 - رؤيا 12:18 ليست فقدًا في محتوى العبارة. بداية رؤيا 13:1 في COPCNT وفي شاهد هورنر تحتوي «وقفت على رمل البحر»، وهي تقابل بداية اليونانية RP2018 في رؤيا 13:1: και εσταθην επι την αμμον της θαλασσης. لذلك يصنف الموضع اختلاف تقسيم آيات، لا آية نصية ناقصة. لا نكرر العبارة في 12:18.
 - ملف الشاهد المنفصل: `bible/data/research/bohairic-nt-horner-witness.json`. يظل بحثيًا ولا يدخل القارئ.
 - مصدر وصف الطبعة: https://ebible.org/Scriptures/details.php?id=copbhc. أعمال 8:40: https://ebible.org/copbhc/ACT08.htm. رؤيا 13:1: https://ebible.org/copbhc/REV13.htm.
+
+- أُضيفت مقابلة ثالثة من Coptic SCRIPTORIUM، corpus `bohairic.nt`، الفصلان 12 و13 من الرؤيا. يبدأ عرض الفصل 13 بالعبارة نفسها. بيانات المصدر: Marcion وHany Takla، الإصدار 6.0.0 بتاريخ 2024-10-31، ترخيص CC-BY-SA. التقسيم والوسم والتحليل آلي، لذلك نستخدمه شاهدًا نصيًا إضافيًا ولا نعتمد التعليقات الآلية وحدها لإثبات حد الآية.
+- URN: `urn:cts:copticLit:nt.rev.bohairic:13`، وصفحة النص: https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_13/sahidica/.
