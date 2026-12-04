@@ -335,5 +335,68 @@
       ],
       "reuse_policy": "Use as catalogue/reference; do not copy map images or design without permission; prefer original map data linked to passage references."
     }
+  },
+  "coptic_study_sources": {
+    "authority_order": [
+      "Mallon Bohairic grammar",
+      "Stern grammar",
+      "Crum and Coptic Dictionary Online for lexical meaning and dialect attestation",
+      "primary Coptic texts",
+      "early printed grammars",
+      "modern courses and church-school materials for reading instruction"
+    ],
+    "grammar_references": [
+      {
+        "title": "Grammaire copte",
+        "author": "Alexis Mallon",
+        "editions": [
+          1904,
+          1907,
+          1926
+        ],
+        "role": "Primary older scholarly Bohairic grammar"
+      },
+      {
+        "title": "Koptische Grammatik",
+        "author": "Ludwig Stern",
+        "year": 1880,
+        "role": "Scholarly grammar and historical church reading evidence"
+      },
+      {
+        "title": "A Coptic Dictionary",
+        "author": "W. E. Crum",
+        "year": 1939,
+        "role": "Lexical meaning and dialect forms"
+      },
+      {
+        "title": "Coptic Dictionary Online",
+        "role": "Searchable lexical forms, Greek etymologies and text attestations",
+        "url": "https://coptic-dictionary.org"
+      },
+      {
+        "title": "Outline of Bohairic Coptic Morphology",
+        "author": "Lance Eccles",
+        "role": "Auxiliary morphology tables",
+        "url": "https://www.coptic.org/language/bohairic.pdf"
+      }
+    ],
+    "andreas_almaqari_dictionary": {
+      "title": "قاموس قبطي عربي لكلمات اللهجة البحيرية",
+      "author": "الراهب أندرياس المقاري",
+      "edition": 2,
+      "year": 2010,
+      "pages": 297,
+      "isbn": "9772402661",
+      "status": "BIBLIOGRAPHIC_MATCH_PENDING_FILE_COMPARISON",
+      "url": "https://www.qenshrin.com/downloads/قاموس-قبطي-عربي"
+    },
+    "unicode_marks": {
+      "U+0305": "Overline abbreviation/contraction; do not label as jinkim",
+      "U+0307": "Combining dot above; used as jinkim in Bohairic contexts",
+      "U+0300": "Combining grave; also used for syllabic consonants/jinkim in some Bohairic conventions",
+      "U+0301": "Combining acute; may mark stress in some modern editions",
+      "normalization_policy": "Do not normalize or replace these marks without source-specific collation."
+    },
+    "pronunciation_policy": "Distinguish modern ecclesiastical Bohairic from older Bohairic readings and from Sahidic; name the pronunciation system explicitly."
   }
 }
