@@ -872,18 +872,17 @@ test('verse numbers follow each script direction and references keep chapter:ver
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
-  const refs = page.locator('#parallelTranslations .parallel-language-reference');
-  await expect(refs).toHaveCount(3);
-  const parallelItems = page.locator('#parallelTranslations .parallel-language-item');
-  for (let i = 0; i < await parallelItems.count(); i++) {
-    const item = parallelItems.nth(i);
-    const key = (await item.getAttribute('data-parallel-key')).split('|')[0];
+  const expectedRefs = {
+    'AR-SVD-1865': '١:١',
+    'HE-WLC-2017': 'א׳:א׳',
+    'EN-WEB': '1:1'
+  };
+  for (const [id, expected] of Object.entries(expectedRefs)) {
+    const item = page.locator('#parallelTranslations .parallel-language-item')
+      .filter({ has: page.locator('[data-parallel-key^="' + id + '|"]') });
+    await expect(item).toHaveCount(1);
     const ref = item.locator('.parallel-language-reference');
     await expect(ref).toHaveAttribute('dir', 'ltr');
-    const expected = key === 'AR-SVD-1865' ? '١:١'
-      : key === 'HE-WLC-2017' ? 'א׳:א׳'
-      : key === 'EN-WEB' ? '1:1' : null;
-    expect(expected).not.toBeNull();
     await expect(ref).toHaveText(expected);
   }
 });
