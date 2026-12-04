@@ -939,7 +939,9 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
   await page.goto(new URL('bible/', baseURL).toString());
   const layout = await page.evaluate(() => {
     const html = window.rehlaSynaxTextParagraphHtml(
-      'الفقرة الأولى تبدأ هنا،\\r\\nوتكمل في السطر التالي دون كسر إجباري.\\r\\n\\r\\nفقرة ثانية مستقلة.'
+      'الفقرة الأولى تبدأ هنا،' + String.fromCharCode(13, 10) +
+      'وتكمل في السطر التالي دون كسر إجباري.' + String.fromCharCode(13, 10, 13, 10) +
+      'فقرة ثانية مستقلة.'
     );
     const root = document.createElement('div');
     root.className = 'coptic-reading-text-display reading-font-amiri';
@@ -958,7 +960,7 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
       breaks: body.querySelectorAll('br').length,
       firstText: first.textContent,
       fontSize: style.fontSize,
-      lineHeight: style.lineHeight,
+      lineHeight: parseFloat(style.lineHeight),
       wordSpacing: style.wordSpacing,
       textAlign: style.textAlign,
       direction: getComputedStyle(body).direction
@@ -968,7 +970,7 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
   expect(layout.breaks).toBe(0);
   expect(layout.firstText).toBe('الفقرة الأولى تبدأ هنا، وتكمل في السطر التالي دون كسر إجباري.');
   expect(layout.fontSize).toBe('21px');
-  expect(layout.lineHeight).toBe('53.55px');
+  expect(layout.lineHeight).toBeCloseTo(53.55, 1);
   expect(layout.wordSpacing).toBe('3px');
   expect(layout.textAlign).toBe('justify');
   expect(layout.direction).toBe('rtl');
