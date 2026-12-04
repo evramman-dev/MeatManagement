@@ -215,7 +215,7 @@
   },
   "manual_reviewed_candidates": {
     "1": {
-      "status": "previously_reviewed_candidate",
+      "status": "manually_reviewed_candidate",
       "mapping": {
         "1": [
           "Psalm 1:1"
@@ -239,10 +239,72 @@
         "7": [
           "Psalm 1:6"
         ]
-      }
+      },
+      "evidence": "Independent Coptic Reader witness supports p2 crossing the end of reference 1 and the beginning of reference 2; p3 and p4 are segments of reference 3."
+    },
+    "13": {
+      "status": "manually_reviewed_reference_block_segments",
+      "mapping": {
+        "1": [
+          "Psalm 13:1"
+        ],
+        "2": [
+          "Psalm 13:2"
+        ],
+        "3": [
+          "Psalm 13:3"
+        ],
+        "4": [
+          "Psalm 13:4"
+        ],
+        "5": [
+          "Psalm 13:4"
+        ],
+        "6": [
+          "Psalm 13:4"
+        ],
+        "7": [
+          "Psalm 13:4"
+        ],
+        "8": [
+          "Psalm 13:4"
+        ],
+        "9": [
+          "Psalm 13:5"
+        ],
+        "10": [
+          "Psalm 13:6"
+        ],
+        "11": [
+          "Psalm 13:7"
+        ],
+        "12": [
+          "Psalm 13:7"
+        ]
+      },
+      "evidence": "The independent reference block Psalm 13:4 contains internal Coptic markers 5–9 and Greek marker 4. TEI p4–p8 are segments of that one reference block; do not count them as five independent LXX verses."
+    },
+    "21": {
+      "status": "manually_reviewed_boundary_overlap_candidate",
+      "mapping": {
+        "16": [
+          "Psalm 21:16",
+          "Psalm 21:17"
+        ]
+      },
+      "evidence": "The independent blocks Psalm 21:16 and 21:17 share internal Coptic marker 16 and carry Greek markers 17 and 18. TEI p16 aligns best with block 17 but overlaps the preceding block; preserve both references as a boundary candidate."
+    },
+    "65": {
+      "status": "manually_reviewed_short_fragment_candidate",
+      "mapping": {
+        "16": [
+          "Psalm 65:8"
+        ]
+      },
+      "evidence": "TEI p16 is a very short Coptic fragment matching the phrase about our God in the independent Psalm 65:8 block, whose internal Greek marker is 8. The low similarity score reflects the fragment length; Psalm 65:18 is the weaker alternative."
     },
     "151": {
-      "status": "previously_reviewed_candidate",
+      "status": "manually_reviewed_candidate",
       "mapping": {
         "1": [
           "Psalm 151:1"
@@ -268,7 +330,8 @@
         "8": [
           "Psalm 151:7"
         ]
-      }
+      },
+      "evidence": "Independent Coptic Reader witness has seven reference blocks; TEI p7 and p8 both align with reference 7."
     }
   },
   "reader_reference_block_index": [
