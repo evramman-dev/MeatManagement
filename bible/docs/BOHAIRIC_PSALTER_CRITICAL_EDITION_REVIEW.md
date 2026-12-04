@@ -178,3 +178,24 @@ Sources:
 - Independent Bohairic reader witness, commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`: https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
 
 No app text, canonical numbering, diacritics, or Service Worker changed.
+
+
+## Psalm 104 p=9: four-reference span — 2026-12-04
+
+A manual review of TEI paragraph p=9 shows that the paragraph is a multi-reference unit, not a single verse. The independent Bohairic reader separates its clauses across Psalm 104:16–19:
+
+- The opening clause about calling a famine upon the land and breaking the provision of bread corresponds to Psalm 104:16.
+- The clause about sending a man ahead and Joseph being sold as a servant corresponds to Psalm 104:17.
+- The clause about fetters on Joseph's feet and iron passing through his soul corresponds to Psalm 104:18.
+- The closing clause about waiting until his word came and the word of the Lord testing him corresponds to Psalm 104:19.
+
+The reader repeats internal Bohairic marker (9) across all four Greek/LXX reference blocks. The automated crosswalk's best single-block candidate, Psalm 104:16 (0.4513), and second candidate, Psalm 104:18 (0.4178), therefore do not express the paragraph's full extent. The manual map records p=9 against Psalm 104:16–19 while preserving automated scores and raw source data. The TEI English style gloss at p=9 describes different content and is not used as evidence for the Coptic boundaries.
+
+The independent reader remains an alignment witness only. No reader wording or diacritics are imported; canonical numbering and app text remain unchanged.
+
+Sources:
+- Coptic SCRIPTORIUM TEI, commit 6fb51458e7156dd5387c2b2dca207aac1692e4d0: https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_104.xml
+- Coptic SCRIPTORIUM CONLLU: https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_104.conllu
+- Independent Bohairic reader witness, commit 7b01dfdf2d86fa33c95982480b755b31adda5eeb: https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+No app text, canonical numbering, diacritics, or Service Worker changed.
