@@ -431,51 +431,37 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي · البحيري');
 });
 
-test('ten complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
+test('partial Bohairic Old Testament books are excluded from the practical unified edition', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const registered = await page.evaluate(() =>
-    ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'].map(book =>
+    ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].map(book =>
       translationHasBook('COP-BOHAIRIC-UNIFIED', book)
     )
   );
-  expect(registered).toEqual([true, true, true, true, true, true, true, true, true, true]);
+  expect(registered).toEqual([false, false, false, false, false, false, false, false, false, false, false, false]);
 });
- 
-test('published SCRIPTORIUM v6 Bohairic books load actual chapter text through the reader loader', async ({ page }) => {
+
+test('all 151 Bohairic Psalms load as source paragraphs', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  const loaded = await page.evaluate(async () => {
-    const books = ['AMO', 'HOS', 'MIC', 'ZEC', 'ZEP', 'MAL', 'LEV', 'HAB', 'JON', 'OBA'];
-    const result = {};
-    for (const book of books) {
-      const verses = await loadTranslationChapter('COP-BOHAIRIC-UNIFIED', book, 1);
-      const rows = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', book);
-      result[book] = {
-        rows: rows.length,
-        chapterOneRows: verses.length,
-        firstVerse: verses[0]?.text || '',
-        versions: [...new Set(rows.map(row => row.source_version))]
-      };
-    }
-    return result;
+  const result = await page.evaluate(async () => {
+    const rows = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', 'PSA');
+    return {
+      rows: rows.length,
+      chapters: [...new Set(rows.map(row => Number(row.chapter)))].sort((a,b) => a-b),
+      selected: [1,113,114,115,151].map(chapter => ({
+        chapter,
+        count: rows.filter(row => Number(row.chapter) === chapter).length,
+        first: rows.find(row => Number(row.chapter) === chapter)?.text || ''
+      }))
+    };
   });
-  const expected = {
-    AMO: { rows:147, chapterOneRows:15 },
-    HOS: { rows:197, chapterOneRows:11 },
-    MIC: { rows:104, chapterOneRows:16 },
-    ZEC: { rows:211, chapterOneRows:21 },
-    ZEP: { rows:53, chapterOneRows:18 },
-    MAL: { rows:55, chapterOneRows:14 },
-    LEV: { rows:859, chapterOneRows:17 },
-    HAB: { rows:56, chapterOneRows:17 },
-    JON: { rows:48, chapterOneRows:16 },
-    OBA: { rows:21, chapterOneRows:21 }
-  };
-  for (const [book, counts] of Object.entries(expected)) {
-    expect(loaded[book].rows).toBe(counts.rows);
-    expect(loaded[book].chapterOneRows).toBe(counts.chapterOneRows);
-    expect(loaded[book].firstVerse.trim().length).toBeGreaterThan(0);
-    expect(loaded[book].versions.length).toBeGreaterThan(0);
-    expect(loaded[book].versions.every(version => /^6\.\d+\.\d+$/.test(version))).toBe(true);
+  expect(result.rows).toBe(2482);
+  expect(result.chapters).toHaveLength(151);
+  expect(result.chapters[0]).toBe(1);
+  expect(result.chapters[150]).toBe(151);
+  for (const psalm of result.selected) {
+    expect(psalm.count).toBeGreaterThan(0);
+    expect(psalm.first.length).toBeGreaterThan(0);
   }
 });
 
@@ -488,11 +474,11 @@ test('local editions load chapter and verse choices from their book files', asyn
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'EN-MSB-2024', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1 },
     { translation: 'HE-DELITZSCH-1885', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشريعة', book: 'LEV', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'HAB', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'JON', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'OBA', chapter: 1 },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الأنبياء الصغار', book: 'AMO', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشعرية والحكمية', book: 'PSA', chapter: 1 },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشعرية والحكمية', book: 'PSA', chapter: 151 },
+    
+    
+    
     { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1 }
   ];
   for (const item of cases) {
