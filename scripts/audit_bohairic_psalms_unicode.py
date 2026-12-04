@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 import collections,hashlib,json,re,subprocess,unicodedata,xml.etree.ElementTree as ET
+from urllib.request import urlopen
 from pathlib import Path
 PIN="d6332e37c7f92c737f51deb4f6e7ee872bfd603f"
 REPO="https://github.com/CopticScriptorium/corpora.git"
-EBIBLE_REPO="https://github.com/BibleNLP/ebible.git"
 EBIBLE_PIN="2bde52b4c2cfd7056cf4ed07c48969647df79744"
-EBIBLE_ROOT=Path("build/ebible-brenton")
 ROOT=Path("build/coptic-scriptorium")
 SRC=ROOT/"bohairic.ot"/"bohairic.ot_TEI"
 NS={"t":"http://www.tei-c.org/ns/1.0"}
@@ -21,16 +20,15 @@ def source():
  run(["git","-C",str(ROOT),"sparse-checkout","set","bohairic.ot/bohairic.ot_TEI","meta.json"])
  run(["git","-C",str(ROOT),"checkout","--force",PIN])
 def brenton_verse_counts():
- if not (EBIBLE_ROOT/".git").exists():run(["git","clone","--filter=blob:none","--no-checkout","--sparse",EBIBLE_REPO,str(EBIBLE_ROOT)])
- run(["git","-C",str(EBIBLE_ROOT),"fetch","--depth","1","origin",EBIBLE_PIN])
- run(["git","-C",str(EBIBLE_ROOT),"sparse-checkout","set","corpus/eng-eng_Brenton.txt","metadata/vref.txt"])
- run(["git","-C",str(EBIBLE_ROOT),"checkout","--force",EBIBLE_PIN])
- refs=(EBIBLE_ROOT/"metadata/vref.txt").read_text(encoding="utf-8").splitlines()
- texts=(EBIBLE_ROOT/"corpus/eng-eng_Brenton.txt").read_text(encoding="utf-8").splitlines()
+ base=f"https://raw.githubusercontent.com/BibleNLP/ebible/{EBIBLE_PIN}/"
+ def fetch(path):
+  with urlopen(base+path,timeout=90) as response:return response.read().decode("utf-8")
+ refs=fetch("metadata/vref.txt").splitlines()
+ texts=fetch("corpus/eng-eng_Brenton.txt").splitlines()
  if len(refs)!=len(texts):raise ValueError(f"Brenton verse index/text line mismatch: {len(refs)} != {len(texts)}")
  counts=collections.Counter()
  for ref in refs:
-  m=re.fullmatch(r"PSA (\d+):(\d+[a-z]?)",ref.strip())
+  m=re.fullmatch(r"PSA (\\d+):(\\d+[a-z]?)",ref.strip())
   if m and int(m.group(1))<=150:counts[int(m.group(1))]+=1
  if len(counts)!=150:raise ValueError(f"Brenton index covers {len(counts)} Psalms, expected 150")
  return counts
