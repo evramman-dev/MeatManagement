@@ -157,3 +157,24 @@ No app code, canonical text, diacritics, or Service Worker changed.
 Source:
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## Psalm 72 p=13: multi-reference span — 2026-12-04
+
+A manual review of the low-scoring TEI paragraph p=13 shows that it is not a one-verse unit. In the SCRIPTORIUM TEI it is one paragraph, but its Bohairic content runs across several Greek/LXX reference blocks in the independent reader:
+
+- The opening clause `ϩⲏⲡⲡⲉ ... ⲛⲉⲕϣⲏⲣⲓ ...` continues the end of reader Psalm 72:15.
+- `ⲁⲓⲭⲁⲥ ϧⲉⲛ ⲡⲁϩⲏⲧ ...` corresponds to reader Psalm 72:16.
+- `ϣⲁ ϯϣⲉ ⲛⲏⲓ ...` corresponds to reader Psalm 72:17.
+- `ⲡ̀ⲗⲏⲛ ⲉⲑⲃⲉ ...` begins reader Psalm 72:18.
+
+The independent reader repeats internal Bohairic marker (13) across these reference blocks, while Greek/LXX markers advance from 15 to 18. This explains why the automated crosswalk's best single-block match is Psalm 72:16 at 0.4352, with Psalm 72:17 close behind at 0.4308 and an adjacent-overlap flag: the TEI paragraph is a multi-reference span. The manual map records TEI p=13 against Psalm 72:15–18, preserving all automated scores and raw source data.
+
+The TEI paragraph's `style` English gloss reads as a single Brenton verse and does not represent the full Coptic paragraph's multi-reference extent. Treat that attribute as a gloss/annotation field, not proof of one-to-one verse boundaries. The independent reader is used only to establish the alignment structure; no Labib-derived text or diacritics are imported.
+
+Sources:
+- Coptic SCRIPTORIUM TEI, commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`: https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_072.xml
+- Coptic SCRIPTORIUM CONLLU: https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_072.conllu
+- Independent Bohairic reader witness, commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`: https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+No app text, canonical numbering, diacritics, or Service Worker changed.
