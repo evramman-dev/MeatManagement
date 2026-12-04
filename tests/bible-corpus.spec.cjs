@@ -848,14 +848,18 @@ test('verse numbers follow each script direction and references preserve chapter
     const layout = await unit.evaluate(el => {
       const number = el.querySelector('.reader-verse-number');
       const text = el.querySelector('.reader-verse-text');
-      const n = number.getBoundingClientRect(), t = text.getBoundingClientRect();
+      const n = number.getBoundingClientRect(), range = document.createRange();
+      const node = text.firstChild;
+      range.setStart(node, 0);
+      range.setEnd(node, Math.min(1, node.length));
+      const firstGlyph = range.getBoundingClientRect();
       return { direction: getComputedStyle(el).direction, display: getComputedStyle(el).display,
-        numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
+        numberLeft: n.left, numberRight: n.right, firstGlyphLeft: firstGlyph.left, firstGlyphRight: firstGlyph.right };
     });
     expect(layout.direction).toBe(item.direction);
     expect(layout.display).toBe('block');
-    if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
-    else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
+    if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.firstGlyphRight - 1);
+    else expect(layout.numberRight).toBeLessThanOrEqual(layout.firstGlyphLeft + 1);
   }
 
   await page.locator('.nav button[data-view="translations"]').click();
