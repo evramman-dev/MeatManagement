@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'bible/tools/probe_stgeorge_coptic_html.py'
+      - 'bible/tools/stgeorge_coptic_source.py'
+      - 'bible/tools/test_stgeorge_coptic_source.py'
       - '.github/workflows/probe-stgeorge-coptic-source.yml'
   workflow_dispatch:
 permissions:
