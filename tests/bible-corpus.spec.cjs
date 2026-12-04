@@ -428,7 +428,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي · البحيري');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
 });
 
 test('partial Bohairic Old Testament books are excluded from the practical unified edition', async ({ page }) => {
@@ -853,7 +853,7 @@ test('verse numbers follow each script direction and references preserve chapter
         numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
     });
     expect(layout.direction).toBe(item.direction);
-    expect(layout.display).toBe('block');
+    expect(layout.display).toBe('flex');
     if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
     else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
   }
@@ -925,7 +925,8 @@ test('paragraph mode keeps verses in continuous text flow without added indentat
     const textRect = text.getBoundingClientRect();
     return {
       unitDisplay: getComputedStyle(unit).display,
-      paragraphIndent: getComputedStyle(el).textIndent,
+      paragraphIndent: parseFloat(getComputedStyle(el).textIndent),
+      fontSize: parseFloat(getComputedStyle(el).fontSize),
       numberLeft: numberRect.left,
       numberRight: numberRect.right,
       textLeft: textRect.left,
@@ -934,7 +935,7 @@ test('paragraph mode keeps verses in continuous text flow without added indentat
     };
   });
   expect(flow.unitDisplay).toBe('inline');
-  expect(flow.paragraphIndent).toBe('17.5px');
+  expect(flow.paragraphIndent).toBeCloseTo(flow.fontSize * 1.25, 1);
   expect(flow.unitWidth).toBeLessThan(390);
   expect(flow.numberRight).toBeLessThanOrEqual(flow.textLeft + 1);
 });
