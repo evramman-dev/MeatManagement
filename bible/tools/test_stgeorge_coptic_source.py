@@ -24,11 +24,14 @@ class ParserTests(unittest.TestCase):
         <script id="sgs-bible-chapter-data">
         window.SGS_BIBLE_CHAPTER = {"book_slug":"psalms","chapter":1,"book_name_ar":"سفر المزامير","book_name_cop":"Ⲛⲓⲯⲁⲗⲙⲟⲥ"};
         </script>
+        <div id="verse-0" class="verse-row"><div class="v-col col-coptic"><div class="v-text">ⲧⲓⲧⲓⲧⲗⲟⲥ</div></div></div>
         <div id="verse-1" class="verse-row"><div class="v-col col-coptic"><div class="v-text">ⲁ</div></div></div>
         <div id="verse-3" class="verse-row"><div class="v-col col-coptic"><div class="v-text">ⲅ</div></div></div>
         """
         result = extract_chapter(html, "https://example.test/psalms_1/")
         self.assertEqual(result["book_slug"], "psalms")
+        self.assertEqual(result["source_heading_rows"], [{"verse": 0, "text": "ⲧⲓⲧⲓⲧⲗⲟⲥ"}])
+        self.assertEqual([row["verse"] for row in result["verses"]], [1, 3])
         self.assertEqual(result["missing_verses_between_observed"], [2])
 
 if __name__ == "__main__":
