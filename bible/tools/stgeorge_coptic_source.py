@@ -114,7 +114,7 @@ def main():
     samples = {
         "psalms_1": "psalms_1/",
         "psalms_151": "psalms_151/",
-        "genesis_1": "genesis_1/?view=full",
+        "genesis_1": "genesis_1/",
         "matthew_1": "matthew_1/",
     }
     for label, path in samples.items():
