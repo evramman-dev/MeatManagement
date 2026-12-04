@@ -4,7 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 import json
 import re
 import time
@@ -13,6 +13,44 @@ BASE = "https://stgeorgesaman.com/coptic/coptic-bible/"
 VERSE_ID = re.compile(r"^verse-(\d+)$")
 CHAPTER_DATA = re.compile(r"window\.SGS_BIBLE_CHAPTER\s*=\s*(\{.*?\})\s*;", re.S)
 COPTIC = re.compile(r"[\u2C80-\u2CFF]")
+
+class AnchorParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.current = {"href": attrs["href"], "text": ""}
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += data
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.links.append(self.current)
+            self.current = None
+
+def discover_chapters(index_html: str) -> list[dict]:
+    parser = AnchorParser()
+    parser.feed(index_html)
+    chapters = {}
+    for link in parser.links:
+        absolute = urljoin(BASE, link["href"])
+        path = urlparse(absolute).path.rstrip("/")
+        prefix = BASE.rstrip("/")
+        if not path.startswith(prefix + "/"):
+            continue
+        slug_chapter = path[len(prefix) + 1:]
+        match = re.fullmatch(r"(.+)_([0-9]+)", slug_chapter)
+        if not match:
+            continue
+        slug, chapter = match.group(1), int(match.group(2))
+        chapters[(slug, chapter)] = absolute
+    return [
+        {"book_slug": slug, "chapter": chapter, "source_url": url}
+        for (slug, chapter), url in sorted(chapters.items())
+    ]
 
 class ChapterParser(HTMLParser):
     def __init__(self):
@@ -114,6 +152,16 @@ def extract_chapter_url(url: str) -> dict:
     return extract_chapter(fetch(url), url)
 
 def main():
+    index_html = fetch(BASE)
+    chapter_pages = discover_chapters(index_html)
+    book_counts = {}
+    for item in chapter_pages:
+        book_counts[item["book_slug"]] = max(book_counts.get(item["book_slug"], 0), item["chapter"])
+    print(json.dumps({
+        "index_book_count": len(book_counts),
+        "index_chapter_page_count": len(chapter_pages),
+        "books": book_counts,
+    }, ensure_ascii=False))
     samples = {
         "psalms_1": "psalms_1/",
         "psalms_151": "psalms_151/",
