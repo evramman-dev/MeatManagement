@@ -887,10 +887,14 @@ test('verse numbers follow each script direction and references preserve chapter
     await expect(ref).toHaveText(expected);
   }
 
+  await page.locator('.nav button[data-view="read"]').click();
   await openReaderChapter(page, {
     translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1
   });
+  await page.locator('#readerOptionsButton').click();
+  await expect(page.locator('#readerOptionsModal')).toBeVisible();
   await page.locator('#readerModeParagraphs').click();
+  await page.locator('#readerOptionsClose').click();
   const paragraph = page.locator('#chapterContent .reader-paragraph').first();
   await expect(paragraph).toBeVisible();
   const paragraphLayout = await paragraph.evaluate(el => ({
