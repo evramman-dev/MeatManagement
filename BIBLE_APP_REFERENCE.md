@@ -2264,3 +2264,13 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - عدد المفردات العربية المحلية الحالي: 490 (450 يونانية و40 عبرية).
 
 - أضيف شاهد Coptic SCRIPTORIUM البحيري v6 لأعمال 8:40 أيضًا. ملف TEI يحتوي الفقرة 40، لكنه يقسم بعض الكلمات إلى مورفيمات بعلامات `<w>` و`<m>`. احتفظنا بالتسلسل الخام ولم نخترع مسافات أو ندمجه في النص الأساسي.
+
+
+## 2026-12-04 — Original-language study center expansion
+- Reviewed the 103-page Arabic reference `مدخل إلى يونانية العهد الجديد 2` by حنين فاروق سامح and Lance Eccles's 18-page `Outline of Bohairic Coptic Morphology`.
+- Greek study center expanded from 6 to 10 cards; Bohairic study center expanded from 9 to 16 cards.
+- Added lessons on Greek vowels/diphthongs, breathing and iota subscript, article/gender, prepositions/case; and Bohairic verb forms, negation, relative clauses, conditionals, pronoun systems, prepositions and adjectives.
+- Eccles examples remain explicitly labeled as Latin transliteration and are not auto-converted into Coptic Unicode.
+- Registered Mallon, Tasbeha pronunciation/alphabet, Unicode 17, Coptic Dictionary Online and STEP Bible TBESG. Every study-card source ID now resolves to a source record.
+- Source licenses are distinguished: CDO lexicon data CC BY-SA 4.0, CDO interface Apache 2.0, STEP TBESG CC BY 4.0. Unlicensed PDFs remain paraphrase-only references.
+- Source registry version 19; Service Worker cache `rehla-v320`. No Bible verse text or Supabase data changed.
