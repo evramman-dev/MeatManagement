@@ -61,7 +61,7 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 18, "original-language metadata version");
+assert.equal(metadata._meta.version, 19, "original-language metadata version");
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
 assert.ok(cacheVersion >= 124, "Rehla service worker cache must be refreshed after reader changes");
