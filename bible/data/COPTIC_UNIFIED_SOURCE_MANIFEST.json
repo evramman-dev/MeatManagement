@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "HORNER_CRITICAL_NT_EDITION_IDENTIFIED; DIGITAL_NT_AND_PSALTER_CANDIDATES_HELD_FOR_DIACRITIC_AND_METADATA_COLLATION",
+  "status": "COPCNT_NT_RESEARCH_CORPUS_EXTRACTED; PSALTER_SOURCE_AUDIT_CONTINUES",
   "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
@@ -51,7 +51,7 @@
       },
       "dialect": "Bohairic strongly indicated by textual forms; eBible metadata is generic and an older catalog subject conflicts",
       "license": "Public Domain source claim",
-      "import_decision": "STRONG_PUBLIC_DOMAIN_BOHAIRIC_NT_CANDIDATE; COMPLETE_VERSE_LEVEL_QA_REQUIRED",
+      "import_decision": "PUBLIC_DOMAIN_BOHAIRIC_NT_RESEARCH_CORPUS_EXTRACTED; REVIEW_GAPS_AND_VARIANTS_BEFORE_APP_IMPORT",
       "note": "The older Digital Bible Society catalog subject says Sahidic, while eBible's content sample and an independent public-domain edition catalogue support Bohairic. Keep the conflict visible and do not claim the upstream printed edition is fully identified.",
       "rights_status": "eBible declares Public Domain; provenance and redistribution rights review pending",
       "comparison_unicode": {
@@ -75,12 +75,19 @@
         "Romans_8_28": "https://ebible.org/Scriptures/details.php?id=copcnt"
       },
       "orthographic_features": {
-        "U0307": "jinkim dot above, visibly used",
-        "U0305": "abbreviation overline, visibly used on Ⲓⲏ̅ⲥ̅ and Ⲡⲭ̅ⲥ̅",
-        "U035E": "combining double macron, 349 occurrences in the previous full extraction; usage not yet classified",
-        "U2CFF": "Coptic morphological divider, visibly used; not a breathing mark"
+        "U0307": "jinkim dot above, e.g. Ⲡ̇ϫⲱⲙ",
+        "U0305": "abbreviation overline, e.g. Ⲓⲏ̅ⲥ̅ and Ⲡⲭ̅ⲥ̅",
+        "U035E": "combining double macron in ⲡ͞ⲛⲁ̅; preserve and review exact span",
+        "U2CFF": "Coptic morphological divider, not breathing",
+        "U2CF0_U2CF1": "absent from full corpus"
       },
-      "casing": "Both uppercase and lowercase Coptic letters are present; previous full extraction recorded 3,617 uppercase and 571,659 lowercase Coptic letters.",
+      "casing": {
+        "coptic_characters": 657347,
+        "uppercase": 3616,
+        "lowercase": 653032,
+        "uncased": 699,
+        "method": "Unicode case mapping"
+      },
       "font_requirement": "eBible states that New Athena Unicode is needed to view this text properly; verify current font rendering before import.",
       "sampled_books": [
         "Matthew 1",
@@ -107,7 +114,24 @@
         "U035E": "combining double macron in the abbreviated form ⲡ͞ⲛⲁ̅; retain as a separate mark pending exact span/rendering review",
         "U2CFF": "Coptic morphological divider ⳿; not a breathing mark",
         "U2CF0_U2CF1": "not observed in the sampled chapter pages"
-      }
+      },
+      "reference_rows": 7957,
+      "populated_verses": 7955,
+      "missing_references": [
+        "ACT 8:40",
+        "REV 12:18"
+      ],
+      "present_but_absent_in_horner": [
+        "ACT 24:7"
+      ],
+      "alignment_report": {
+        "baseline": "COPBHC Horner-based text",
+        "comparable_pairs": 7949,
+        "normalized_same": 4069,
+        "normalized_different": 3880,
+        "method": "NFD; remove combining marks and U+2CFF; remove punctuation/spacing; uppercase"
+      },
+      "research_data_path": "bible/data/research/bohairic-nt-copcnt/"
     },
     {
       "id": "CSCRIPTORIUM_BOHAIRIC_PSALMS_V6",
@@ -325,7 +349,7 @@
     "catalog_subject": "Bible. N.T. Coptic (Sahidic)",
     "primary_edition_identified": false,
     "redistribution_rights_verified": false,
-    "decision": "Treat the actual eBible copcnt text as a Bohairic candidate based on its linguistic forms and independent repository classification. Do not label it Sahidic solely from the older catalog subject. Complete verse-level comparison and source review before final import.",
+    "decision": "Bohairic textual evidence is confirmed across Matthew, Mark, Luke, John, Acts, Romans and Revelation samples. The older catalog subject conflict remains documented. The verse-aligned public-domain candidate is extracted into bible/data/research/bohairic-nt-copcnt/; it remains research-only until the two missing verses and textual variants are reviewed.",
     "references": [
       "https://arc.dbs.org/data/scripture/COPDAB/",
       "https://ebible.org/pdf/copcnt/copcnt_ROM.pdf#page=39"
@@ -338,6 +362,42 @@
       "John_3_16": "ⲫϯ ... ⲛⲓⲃⲉⲛ ...",
       "Romans_8_28": "... ϧⲉⲛ ... ⲛⲉⲙ ...",
       "interpretation": "The use of Bohairic Khei ϧ, the preposition ϧⲉⲛ, and conjunction ⲛⲉⲙ strongly indicates Bohairic rather than Sahidic. A catalog subject record previously associated with the Deir Anba Bishoi provenance labels it Sahidic; retain this conflict for expert review."
+    },
+    "case_and_verse_audit": {
+      "source_id": "COPCNT",
+      "repository": "BibleNLP/ebible",
+      "pinned_commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+      "canonical_nt_reference_rows": 7957,
+      "populated_verse_texts": 7955,
+      "book_count": 27,
+      "chapter_count": 260,
+      "missing_references": [
+        "ACT 8:40",
+        "REV 12:18"
+      ],
+      "present_but_absent_in_horner": [
+        "ACT 24:7"
+      ],
+      "normalized_comparison_with_horner": {
+        "comparable_pairs": 7949,
+        "same": 4069,
+        "different": 3880,
+        "normalization": "NFD; remove combining marks and U+2CFF; remove punctuation/spacing; uppercase"
+      },
+      "unicode": {
+        "coptic_characters": 657347,
+        "uppercase": 3616,
+        "lowercase": 653032,
+        "uncased": 699,
+        "U0305": 5024,
+        "U0307": 233,
+        "U035E": 349,
+        "U2CFF": 60594,
+        "U0300": 0,
+        "U2CF0": 0,
+        "U2CF1": 0
+      },
+      "case_method": "Unicode case mapping, not broad code-point ranges"
     }
   },
   "saint_shenouda_diacritics_candidate": {
@@ -391,18 +451,18 @@
         "05_Acts_01.xml"
       ],
       "coptic_uppercase_counts": {
-        "01_Matthew_01.xml": 3508,
-        "02_Mark_01.xml": 6646,
-        "03_Luke_01.xml": 10714,
-        "04_John_01.xml": 7393,
-        "05_Acts_01.xml": 4969
-      },
-      "coptic_lowercase_counts": {
         "01_Matthew_01.xml": 0,
         "02_Mark_01.xml": 0,
         "03_Luke_01.xml": 0,
         "04_John_01.xml": 0,
         "05_Acts_01.xml": 0
+      },
+      "coptic_lowercase_counts": {
+        "01_Matthew_01.xml": 3895,
+        "02_Mark_01.xml": 7631,
+        "03_Luke_01.xml": 12205,
+        "04_John_01.xml": 8407,
+        "05_Acts_01.xml": 5532
       },
       "mark_counts_all_zero": [
         "U+0300",
@@ -418,7 +478,7 @@
       ],
       "raw_tei_license": "CC-BY 4.0",
       "raw_tei_language": "Sahidic Coptic",
-      "conclusion": "Five sampled NT TEI chapters contain uppercase Coptic letters only, no lowercase Coptic letters, and none of the requested jinkim, abbreviation-overline, or Coptic breathing marks. The corpus metadata file identifies the dialect as Bohairic and the license as CC-BY-SA; the raw TEI headers conflict."
+      "conclusion": "Five sampled NT TEI chapters contain lowercase Coptic letters only, no uppercase Coptic letters, and none of the requested jinkim, abbreviation-overline, or Coptic breathing marks. The corpus metadata identifies the text as Bohairic; the raw TEI headers conflict."
     },
     "metadata_conflict": {
       "online_annis_meta_json_language": "Bohairic Coptic",
@@ -441,8 +501,9 @@
         "Matthew": {
           "sections": 28,
           "records": 1073,
-          "uppercase_coptic": 75406,
-          "lowercase_coptic": 0,
+          "coptic_characters": 86167,
+          "uppercase_coptic": 0,
+          "lowercase_coptic": 86167,
           "U0300": 5244,
           "U0305": 764,
           "UFE26": 1797
@@ -450,11 +511,22 @@
         "Revelation": {
           "sections": 22,
           "records": 406,
-          "uppercase_coptic": 37962,
-          "lowercase_coptic": 0,
+          "coptic_characters": 43290,
+          "uppercase_coptic": 0,
+          "lowercase_coptic": 43290,
           "U0300": 2918,
           "U0305": 397,
           "UFE26": 580
+        },
+        "Acts": {
+          "sections": 28,
+          "records": 1009,
+          "coptic_characters": 90911,
+          "uppercase_coptic": 0,
+          "lowercase_coptic": 90911,
+          "U0300": 5806,
+          "U0305": 859,
+          "UFE26": 1672
         }
       },
       "coptic_breathing_marks": "U+2CF0 and U+2CF1 were absent in the sampled Matthew, Acts, Revelation and Psalms files. Do not claim that this source supplies those marks."
@@ -486,9 +558,10 @@
     "source_statement": "Labib, E. 1897, Book of the Psalms of David the Prophet and the King and the Odes; editor states diacritical signs were modified for grammatical accuracy.",
     "coverage_verified": "151 psalms; 152 sections including title row; 2,634 records including headings; last verse Psalm 151:7",
     "full_file_unicode_audit": {
-      "coptic_characters": 229336,
-      "uppercase_coptic": 139199,
-      "lowercase_coptic": 0,
+      "coptic_characters": 160207,
+      "uppercase_coptic": 0,
+      "lowercase_coptic": 160207,
+      "uncased_coptic": 0,
       "raw_file_counts": {
         "U0300": 10402,
         "U0305": 2366,
@@ -499,10 +572,11 @@
         "U0300": 10045,
         "U0305": 2000
       },
-      "UFE26_usage": "All 3,556 occurrences are in verse-number labels; none remain in verse body after stripping labels.",
+      "UFE26_usage": "All 3,556 occurrences are in Coptic verse-number labels; none remain in verse body after stripping labels.",
       "U0307": 0,
       "U2CF0": 0,
-      "U2CF1": 0
+      "U2CF1": 0,
+      "case_method": "Unicode case mapping"
     },
     "rights_status": "Raw input rights not explicit; use as a research witness only. Coptic Reader's separately generated Bohairic OT output is stated to be CC BY-SA 4.0."
   },
@@ -687,7 +761,8 @@
     "U+2CF0": "Coptic spiritus asper, analogous to Greek rough breathing; rare, typically over ⲏ for Greek conjunction 'or'.",
     "U+2CF1": "Coptic spiritus lenis, analogous to Greek smooth breathing; rare, typically over ⲏ for Greek conjunction 'or'.",
     "U+0304": "Sahidic syllabicity mark; not a substitute for Bohairic jinkim.",
-    "policy": "Preserve exact code points, attachment, order, span and source case. Do not invent missing marks. Separate verse-numbering marks from word-level diacritics."
+    "policy": "Preserve exact code points, attachment, order, span and source case. Do not invent missing marks. Separate verse-numbering marks from word-level diacritics.",
+    "case_policy": "Use Unicode case mapping for QA. Coptic capital and small letters are interleaved in the Unicode block; do not infer case from broad code-point ranges. Preserve the source case without automatic conversion."
   },
   "study_materials_audit": {
     "date": "2026-12-04",
@@ -799,9 +874,9 @@
     "orthography_audit": {
       "jinkim": "The Psalms file uses U+0300 in the text body; U+0307 does not occur in the audited file. Unicode recognizes both U+0300 and U+0307 as Bohairic jinkim forms.",
       "abbreviation_overline": "U+0305 occurs 2,000 times in Psalm verse bodies after excluding title rows. Examples include abbreviated sacred forms ⲡϭ̅ⲥ̅ and ⲡⲭ̅ⲥ̅.",
-      "verse_numbering": "U+FE26 occurs 3,556 times in the file, all in Coptic verse-number labels. It must not be counted as word-level abbreviation overline.",
+      "verse_numbering": "U+FE26 occurs only in Coptic verse-number labels in the audited Psalms input; it is not a word-level abbreviation mark.",
       "breathing": "U+2CF0 and U+2CF1 do not occur in the audited Psalms body or sampled Matthew/Acts/Revelation/1 Peter bodies. Unicode says they are rare and typically occur over ⲏ for the borrowed Greek conjunction 'or'.",
-      "casing": "The full Psalms file and sampled NT files contain uppercase Coptic letters only; no lowercase Coptic letters were found in those samples. Preserve source case rather than converting."
+      "casing": "The raw Psalms file and sampled NT input files use lowercase Coptic only; no uppercase Coptic letters were found in those files. Preserve the exact source case."
     }
   },
   "coptic_glyph_render_test": {
@@ -875,5 +950,24 @@
       "Preserve mixed uppercase/lowercase source forms",
       "Do not synthesize U+2CF0/U+2CF1 without a primary witness"
     ]
+  },
+  "copcnt_research_corpus": {
+    "status": "RESEARCH_CANDIDATE_NOT_APP_DATA",
+    "root": "bible/data/research/bohairic-nt-copcnt/",
+    "index": "bible/data/research/bohairic-nt-copcnt/index.json",
+    "qa_report": "bible/data/research/bohairic-nt-copcnt/QA_REPORT.json",
+    "readme": "bible/data/research/bohairic-nt-copcnt/README.md",
+    "book_files": 27,
+    "reference_rows": 7957,
+    "populated_verses": 7955,
+    "missing_references": [
+      "ACT 8:40",
+      "REV 12:18"
+    ],
+    "variant_references": [
+      "ACT 24:7"
+    ],
+    "source_license": "Public Domain",
+    "source_commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744"
   }
 }
