@@ -992,3 +992,36 @@ test('inline Synaxarium preamble keeps the shared reading-preamble typography', 
   expect(style.preambleLineHeight).toBe('25.2px');
   expect(style.bodySize).not.toBe(style.preambleSize);
 });
+
+
+test('Bohairic research lexicon keeps unique source-traceable entries and study cards', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const [lexiconResponse, cardsResponse] = await Promise.all([
+      fetch('data/BOHAIRIC_LEXICON_SEED.json'),
+      fetch('data/LANGUAGE_STUDY_CARDS.json')
+    ]);
+    const lexicon = await lexiconResponse.json();
+    const cards = await cardsResponse.json();
+    const bohairic = cards.languages.find(language => language.id === 'bohairic');
+    return {
+      lexiconStatus: lexiconResponse.status,
+      cardsStatus: cardsResponse.status,
+      count: lexicon.entries.length,
+      idsUnique: new Set(lexicon.entries.map(entry => entry.id)).size === lexicon.entries.length,
+      allHaveBohairicForm: lexicon.entries.every(entry => entry.forms.some(form => form.dialect === 'B')),
+      newEntryIds: ['C1633', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076'].filter(id => lexicon.entries.some(entry => entry.id === id)),
+      prefixCard: bohairic.cards.find(card => card.id === 'boh-nominal-prefixes')?.source_ids,
+      updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details
+    };
+  });
+  expect(result.lexiconStatus).toBe(200);
+  expect(result.cardsStatus).toBe(200);
+  expect(result.count).toBe(26);
+  expect(result.idsUnique).toBe(true);
+  expect(result.allHaveBohairicForm).toBe(true);
+  expect(result.newEntryIds).toHaveLength(9);
+  expect(result.prefixCard).toContain('coptic-dictionary-online');
+  expect(result.updatedDiacritics).toContain('50,976');
+  expect(result.updatedDiacritics).toContain('7,209');
+});
