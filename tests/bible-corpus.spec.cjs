@@ -530,7 +530,7 @@ test('practical Bohairic edition loads marked New Testament text and all 151 Psa
   expect(sample.psalm151First).not.toBe('');
   expect(sample.psalm151SourceRef).toContain('Psalm 151');
   expect(sample.psalmChapterAvailable).toBe(true);
-  expect(sample.paragraphLabel).toBe('مقطع 1');
+  expect(sample.paragraphLabel).toBe('مقطع ١');
 });
 
 test('legacy Swete and Bohairic selections migrate into their combined entries', async ({ page }) => {
