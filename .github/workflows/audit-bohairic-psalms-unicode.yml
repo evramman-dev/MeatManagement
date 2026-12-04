@@ -2,7 +2,7 @@ name: Audit Bohairic Psalter Unicode and verse coverage
 
 on:
   push:
-    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2]
+    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment]
     paths:
       - "scripts/audit_bohairic_psalms_unicode.py"
       - ".github/workflows/audit-bohairic-psalms-unicode.yml"
@@ -32,6 +32,12 @@ jobs:
           assert d['coverage']['psalms']==151, d['coverage']
           assert d['coverage']['complete'] is True, d['coverage']
           assert d['totals']['placeholder_blocks']==1, d['totals']
+          assert d['totals']['translation_placeholder_blocks'] >= 2, d['totals']
+          p1=next(x for x in d['psalms'] if x['psalm']==1)
+          p151=next(x for x in d['psalms'] if x['psalm']==151)
+          assert '7' in p1['translation_placeholder_labels'], p1
+          assert '8' in p151['translation_placeholder_labels'], p151
+          assert d['source']['metadata_reconciliation']['official_document_metadata']['psalm_1']['language']=='Bohairic Coptic'
           assert d['totals']['empty_blocks']==0, d['totals']
           assert not d['xml_errors'], d['xml_errors']
           print('Bohairic Psalter Unicode report validated')
@@ -46,5 +52,5 @@ jobs:
             exit 0
           fi
           git commit -m "Record Bohairic Psalter Unicode audit"
-          git pull --rebase origin audit/bohairic-psalms-unicode
-          git push origin HEAD:audit/bohairic-psalms-unicode
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
