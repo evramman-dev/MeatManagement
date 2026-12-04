@@ -138,3 +138,22 @@ Sources:
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_077.xml
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_094.xml
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## Psalm 22: verified boundary overlap — 2026-12-04
+
+The low-scoring paragraph was checked against the TEI source and independent Bohairic reader witness.
+- Source: `bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml` at Coptic SCRIPTORIUM commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`.
+- TEI p n=3 contains the opening portion of Psalm 22:4.
+- TEI p n=4 continues the final clause of Psalm 22:4 (the rod and staff comforting the speaker) and then begins Psalm 22:5 with the prepared table.
+- TEI p n=5 continues Psalm 22:5 with the table before adversaries and the anointing; p n=6 contains the cup clause, still within Psalm 22:5.
+- The independent reader's Psalm 22:4 and 22:5 blocks, including Coptic internal markers 3–6, support this segmentation.
+- The low score 0.4512 for p=4 is explained by the paragraph crossing the 22:4–22:5 boundary. The English support is partial and does not negate the Coptic overlap.
+
+The manual candidate map is recorded without changing automated scores or canonical numbering. The independent Labib-derived witness remains research-only; no text or diacritics were imported.
+
+No app code, canonical text, diacritics, or Service Worker changed.
+
+Source:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
