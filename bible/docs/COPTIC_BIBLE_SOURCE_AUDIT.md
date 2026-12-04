@@ -299,3 +299,16 @@ The TEI XML for `urn:cts:copticLit:nt.acts.bohairic:08` contains paragraph `n="4
 ## 1.6 Coptic SCRIPTORIUM Bohairic NT v6 — full chapter inventory
 
 A pinned Git tree audit of `CopticScriptorium/corpora` commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0` found 260 TEI XML chapter files under `bohairic.nt/bohairic.nt_TEI/`. Parsing filenames with book names that may contain underscores yields 27 distinct canonical NT book codes (01–27); the sum of the chapter files is 260. This confirms all 27 NT books and their chapter files are represented. It does not prove every verse is populated: verse-level extraction and placeholder counts remain open. Inventory: `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json`. The corpus is version 6.0.0, dated 2024-10-31, attributed to Marcion and Hany Takla, licensed CC-BY-SA 4.0; segmentation, tagging and parsing are automatic.
+
+
+## تدقيق العهد الجديد القبطي — نتيجة TEI v6.0.0 وبيانات الترخيص
+
+تم فحص 260 ملف فصل في `bohairic.nt/bohairic.nt_TEI` عند commit المستودع `d6332e37c7f92c737f51deb4f6e7ee872bfd603f`. بيانات meta.json الجذري تصف المجموعة بأنها Bohairic Coptic، المصدر Marcion وHany Takla، الترخيص CC-BY-SA، الإصدار 6.0.0 بتاريخ 2024-10-31.
+
+لكن ترويسات TEI الـ260 نفسها تصف اللغة بأنها Sahidic Coptic والترخيص CC-BY 4.0. هذا التعارض ثابت في الملفات كلها، ويمنع اعتماد اللهجة أو تقرير الترخيص النهائي من metadata وحدها. يجب طلب توضيح أو الرجوع إلى بيانات PAULA/relANNIS/TT الأصلية قبل أي نشر مشتق.
+
+التدقيق البنيوي سجل 7,957 كتلة، منها 7,950 نصًا قبطيًا و7 placeholders. لا توجد كتل فارغة أو أخطاء XML غير معالجة أو تسميات مكررة. جميع أرقام الآيات تطابقت مع فهرس COPCNT في مستوى الفصل، لكن هذا لا يثبت التطابق النصي.
+
+مواضع placeholder: MRK 9:44, 9:46; LUK 17:36; ACT 8:37, 24:7, 28:29; REV 12:18. نص ACT 8:40 موجود في TEI، مع تقطيع آلي للمورفيمات. REV 12:18 تظل فجوة في هذا الشاهد، والعبارة المقابلة عند REV 13:1.
+
+النتيجة التفصيلية في `bible/data/research/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.json`. هذا المصدر يبقى شاهد مقابلة، لا نصًا معتمدًا للاستيراد.
