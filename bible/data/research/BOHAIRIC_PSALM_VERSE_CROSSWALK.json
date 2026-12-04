@@ -363,6 +363,41 @@
       },
       "evidence": "TEI p n=6 begins with the Coptic clause ⲁⲩϭⲓϣⲓⲡⲓ ... corresponding to the ending carried in the independent reader's Psalm 52:5 block (marked 6), then continues with ⲛⲓⲙ ⲡⲉⲑⲛⲁϣϯ ... corresponding to Psalm 52:6 (Greek marker 7). TEI p n=7 continues the latter block with ϧⲉⲛ ⲡϫⲓⲛⲑⲣⲉ ... . This explains the low similarity score (0.3681) as a verse-boundary overlap, not evidence of a wrong candidate. Preserve the automated score and overlap flag; do not rewrite the verse numbering or source text."
     }
+  ,
+    "77": {
+      "status": "manually_reviewed_boundary_overlap_candidate",
+      "mapping": {
+        "23": [
+          "Psalm 77:29",
+          "Psalm 77:30"
+        ],
+        "24": [
+          "Psalm 77:30",
+          "Psalm 77:31"
+        ],
+        "25": [
+          "Psalm 77:31"
+        ]
+      },
+      "evidence": "TEI p n=23 contains the complete Psalm 77:29 wording and the opening tail of Psalm 77:30 (the clause about not being deprived of their desire). TEI p n=24 begins with the remainder of Psalm 77:30 (food still in their mouths) and continues into Psalm 77:31 (God's anger came upon them); p n=25 continues Psalm 77:31. The independent reader's Coptic internal markers 23, 24, and 25 support these boundaries. The low p=24 similarity score (0.4222) reflects the split across references 30 and 31. TEI style English snippets at p n=23–25 do not align with the Coptic paragraphs and are not used as evidence."
+    },
+    "94": {
+      "status": "manually_reviewed_boundary_overlap_candidate",
+      "mapping": {
+        "4": [
+          "Psalm 94:6",
+          "Psalm 94:7"
+        ],
+        "5": [
+          "Psalm 94:7",
+          "Psalm 94:8"
+        ],
+        "6": [
+          "Psalm 94:9"
+        ]
+      },
+      "evidence": "TEI p n=4 contains the worship/fall passage of Psalm 94:6 and continues into the 'he is our God / people of his pasture' passage of Psalm 94:7. TEI p n=5 begins with the 'today, if you hear his voice' ending in Psalm 94:7 and continues into Psalm 94:8 ('do not harden your hearts'). TEI p n=6 corresponds to Psalm 94:9. The independent reader's Coptic markers 4, 5, and 6 support the sequence. The low p=5 similarity score (0.4252) is explained by the paragraph crossing the 94:7–94:8 boundary. TEI style English snippets at p n=4–6 do not align with the Coptic paragraphs and are not used as evidence."
+    }
   },
   "reader_reference_block_index": [
     {
