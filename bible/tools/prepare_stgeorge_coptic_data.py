@@ -86,13 +86,20 @@ def prepare(corpus: dict, output_dir: str | Path, allow_partial: bool = False) -
         files.append({"path": str(path), "book_id": code, "chapters": chapter_counts[slug],
                       "verses": len(verses), "missing": len(data["missing_verses"])})
 
+    audit = dict(corpus["audit"])
+    unicode_audit = dict(audit.get("unicode", {}))
+    combining = dict(unicode_audit.get("combining_mark_counts", {}))
+    unicode_audit["U+0300_jinkim_count"] = combining.get("U+0300", 0)
+    unicode_audit["U+0307_dot_above_count"] = combining.get("U+0307", 0)
+    unicode_audit.pop("U+0307_jinkim_count", None)
+    audit["unicode"] = unicode_audit
     manifest = {
         "schema_version": "1.0.0",
         "edition_id": "COP-BOHAIRIC-UNIFIED",
         "source": corpus["source"],
         "source_index_url": corpus["source_index_url"],
         "scope": corpus["scope"],
-        "audit": corpus["audit"],
+        "audit": audit,
         "book_files": files,
         "text_policy": corpus["text_policy"],
         "note": "Only source-present verses are in verses[]. Source placeholders and missing numbers remain in missing_verses[]; no text is invented or borrowed from another edition.",
