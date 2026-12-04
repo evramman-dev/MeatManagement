@@ -2262,3 +2262,13 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - تمت مقابلة رؤيا 12:18 مع رؤيا 13:1 في COPCNT وHorner وRP2018، وأضيف شاهد Coptic SCRIPTORIUM البحيري v6. العبارة المقابلة موجودة في بداية 13:1؛ الفجوة ناتجة عن تقسيم الآيات، وليست نصًا ينبغي تكراره.
 - لم نضف نصًا إلى corpus الأصلي، ولم نكرر العبارة في 12:18. أضفنا سجل محاذاة يميز بين النص المفقود فعلًا واختلاف ترقيم الآيات.
 - عدد المفردات العربية المحلية الحالي: 490 (450 يونانية و40 عبرية).
+
+
+## 2026-12-04 — Original-language study center expansion
+- Reviewed the 103-page Arabic reference `مدخل إلى يونانية العهد الجديد 2` by حنين فاروق سامح and Lance Eccles's 18-page `Outline of Bohairic Coptic Morphology`.
+- Greek study center expanded from 6 to 10 cards; Bohairic study center expanded from 9 to 16 cards.
+- Added lessons on Greek vowels/diphthongs, breathing and iota subscript, article/gender, prepositions/case; and Bohairic verb forms, negation, relative clauses, conditionals, pronoun systems, prepositions and adjectives.
+- Eccles examples remain explicitly labeled as Latin transliteration and are not auto-converted into Coptic Unicode.
+- Registered Mallon, Tasbeha pronunciation/alphabet, Unicode 17, Coptic Dictionary Online and STEP Bible TBESG. Every study-card source ID now resolves to a source record.
+- Source licenses are distinguished: CDO lexicon data CC BY-SA 4.0, CDO interface Apache 2.0, STEP TBESG CC BY 4.0. Unlicensed PDFs remain paraphrase-only references.
+- Source registry version 19; Service Worker cache `rehla-v320`. No Bible verse text or Supabase data changed.
