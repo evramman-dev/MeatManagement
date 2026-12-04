@@ -228,6 +228,16 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "CC BY 4.0 with attribution"
   },
   {
+    id: "st-george-bohairic-bible",
+    name: "St George Church, Nazlet El-Saman — Coptic Bible",
+    type: "primary-text-witness",
+    language: "cop-boh",
+    url: "https://stgeorgesaman.com/coptic/coptic-bible/",
+    scope: "Bohairic New Testament and Psalms 1–151; source verse records and original Unicode spelling",
+    access: "web-reference",
+    reuse: "research-and-synthesis; preserve source attribution and verify text reuse terms before redistribution"
+  },
+  {
     id: "unicode-17-coptic",
     name: "Unicode Standard 17.0",
     type: "orthography-standard",
