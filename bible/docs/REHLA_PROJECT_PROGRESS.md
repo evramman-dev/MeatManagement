@@ -2804,3 +2804,17 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 أضيفت بطاقة عن الجنكم والشرطة العلوية والاختصارات وعلامات التنفس. بطاقات دراسة القبطية أصبحت 11، والكاش `rehla-v321`.
 
 تعارض اللهجة والترخيص في metadata لم يُحسم، لذلك لم نستورد نصًا إلى القارئ.
+
+
+## تحقق النشر بعد PR #859 — 2026-12-04
+
+تم دمج PR #859 في main بالـ commit `e5e3af4e91b1584b87c4afbffef5a1d9f82bf398`.
+
+نتائج الفحص والنشر:
+- Bohairic Psalter Unicode audit run 47334721510 — success.
+- Rehla Bible corpus browser QA run 47334721466 — success، بما في ذلك فحص القانون القبطي، ومطابقة النصوص مع الأرشيفات المصدرية، وفحص الترجمات العربية.
+- GitHub Pages build/deployment run 47334719958 — success، والوظائف الثلاث build وreport-build-status وdeploy نجحت.
+- بطاقات الدراسة القبطية: 11.
+- Service Worker: `rehla-v321`.
+
+التقرير يحافظ على الفرق بين مقاطع TEI المرقمة وحدود الآيات الكنسية. لا يتم استيراد النص إلى القارئ قبل حسم تعارض metadata ومراجعة الشواهد.
