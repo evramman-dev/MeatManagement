@@ -992,3 +992,20 @@ test('inline Synaxarium preamble keeps the shared reading-preamble typography', 
   expect(style.preambleLineHeight).toBe('25.2px');
   expect(style.bodySize).not.toBe(style.preambleSize);
 });
+
+
+test('St George Bohairic Psalter source numbering is explicitly audited before LXX migration', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const audit = await page.evaluate(async () => {
+    const response = await fetch('data/research/bohairic-stgeorge/PSALM_NUMBERING_AUDIT.json');
+    return { status: response.status, data: await response.json() };
+  });
+  expect(audit.status).toBe(200);
+  expect(audit.data.status).toBe('confirmed_source_uses_masoretic_hebrew_psalm_numbering');
+  expect(audit.data.standard_chapter_rules).toEqual(expect.arrayContaining([
+    expect.objectContaining({ source: 'MT 114–115', target: 'LXX 113' }),
+    expect.objectContaining({ source: 'MT 116:10–19', target: 'LXX 115:1–10' }),
+    expect.objectContaining({ source: 'MT 147:12–20', target: 'LXX 147:1–9' })
+  ]));
+  expect(audit.data.placeholder_handling).toContain('Do not fill a gap using a same-numbered LXX verse');
+});
