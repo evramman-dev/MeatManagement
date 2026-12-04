@@ -2564,3 +2564,19 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_104.xml
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_104.conllu
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+## تنفيذ النسخة القبطية العملية — 2026-12-04
+
+- بدأ إدخال نص العهد الجديد البحيري من COPCNT بدل نص Horner المجرّد من علامات الضبط. القارئ يقرأ ملفات الأسفار الـ27 الموجودة بالفعل في `bible/data/research/bohairic-nt-copcnt/` مباشرة، مع حفظ Unicode الأصلي دون NFC أو حذف علامات أو تغيير حالة الأحرف.
+- أُضيف `bible/data/cop-bohairic-psalms-151.json` من بيانات Coptic Reader الخام المثبتة على commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`. يغطي 151 مزمورًا بما فيها 151. حُفظت فقرات المصدر كما هي، مع الإبقاء على مرجع المصدر لكل فقرة. الوحدة المعروضة «مقطع» وليست ادعاءً بأن كل فقرة آية قانونية منفردة.
+- جُمعت متابعة القسم 114 داخل المزمور 113، وحُوّل 115a إلى 114 و115b إلى 115 وفق فهرس السبعينية؛ لم تُنشأ آيات أو حدود غير موجودة في المصدر.
+- أُزيل تطبيع NFC من مسار حفظ النص القبطي في القارئ حتى لا تتغير مواضع العلامات المركبة أو تسلسلها.
+- نطاق النسخة العملية في واجهة القارئ: 27 سفرًا للعهد الجديد و151 مزمورًا. لا تُملأ بقية الأسفار بنصوص من لهجات أخرى.
+- لا يدّعي هذا الإدخال اكتمال علامات التنفس U+2CF0/U+2CF1 التي لا تظهر في شاهد العهد الجديد، ولا اكتمال المطابقة النقدية لكل آية.
+
+## إغلاق مراجعة Psalm 104 — 2026-12-04
+
+- دُمج PR #875 بعد نجاح GitHub Actions run `47353185401`.
+- Merge commit: `967158262f872915a413ff4660f23a64970c68dd`.
+- سجلت مراجعة TEI p=9 من Psalm 104 بوصفها فقرة ممتدة عبر 104:16–19، دون تعديل نص التطبيق أو الترقيم.
+
