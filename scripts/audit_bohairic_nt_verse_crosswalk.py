@@ -120,7 +120,7 @@ def monotonic_path(matrix):
     return list(reversed(path))
 
 def parse_reader_book(reader_file):
-    url = READER_BASE + "bible/stshenouda_org/data/raw/" + urllib.parse.quote(reader_file + ".json")
+    url = READER_BASE + urllib.parse.quote(reader_file + ".json")
     raw = fetch(url)
     sections = json.loads(raw.decode("utf-8"))
     by_chapter = collections.defaultdict(list)
@@ -266,7 +266,7 @@ def main():
         code = book["code"]
         source_name = book["source_name"]
         reader_file = READER_FILES[source_name]
-        reader_base = READER_BASE + "bible/stshenouda_org/data/raw/"
+        reader_base = READER_BASE
         reader_raw, reader_sections, reader_by_chapter, reader_anomalies = parse_reader_book(reader_file)
 
         sources_url = reader_base + "Sources/" + urllib.parse.quote(reader_file + "_Sources.json")
@@ -287,11 +287,13 @@ def main():
             mapped, multi, unmapped_reader, reader_populated = align_chapter(tei_blocks, reader_blocks)
 
             tei_by_label = {x["label"]: x for x in tei_blocks}
-            reader_by_verse = {x["verse"]: x for x in reader_blocks}
+            reader_by_verse = collections.defaultdict(list)
+            for item in reader_blocks:
+                reader_by_verse[item["verse"]].append(item)
             for label, block in tei_by_label.items():
                 all_tei_refs[(code, chapter, label)] = block
-            for verse, block in reader_by_verse.items():
-                all_reader_refs[(code, chapter, verse)] = block
+            for verse, blocks_for_verse in reader_by_verse.items():
+                all_reader_refs[(code, chapter, verse)] = blocks_for_verse
 
             band_counts = collections.Counter(x["similarity_band"] for x in mapped)
             global_bands.update(band_counts)
@@ -352,6 +354,7 @@ def main():
             "reader_chapter_count": len(reader_chapters),
             "reader_source_statement": source_lines,
             "reader_source_metadata_sha256": source_sha,
+            "reader_chapter_reference_anomalies": reader_anomalies,
             "reader_raw_file_sha256": hashlib.sha256(reader_raw).hexdigest(),
             "summary": dict(book_summary),
             "chapters": chapter_reports
@@ -372,13 +375,17 @@ def main():
     checks = []
     for code, book_label, chapter, verse, copcnt_ref in known:
         tei = all_tei_refs.get((code, chapter, str(verse)))
-        reader = all_reader_refs.get((code, chapter, verse))
-        copcnt_status = "MISSING" if copcnt_ref in copcnt_missing else "PRESENT_VARIANT" if copcnt_ref in copcnt_extra else "HORNER_PLACEHOLDER" if copcnt_ref in copcnt_placeholders else "NOT_LISTED_AS_GAP"
+        reader_rows = all_reader_refs.get((code, chapter, verse), [])
+        reader = reader_rows[0] if reader_rows else None
+        copcnt_status = "MISSING" if copcnt_ref in copcnt_missing else "PRESENT_VARIANT" if copcnt_ref in copcnt_extra else "PRESENT"
+        horner_status = "MISSING_REFERENCE" if not reader_rows else "PLACEHOLDER" if not any(x["has_coptic"] for x in reader_rows) else "POPULATED"
         checks.append({
             "reference": f"{book_label} {chapter}:{verse}",
             "tei_status": reference_status(tei),
             "reader_status": reference_status(reader),
+            "horner_status": horner_status,
             "copcnt_status": copcnt_status,
+            "reader_duplicate_rows": len(reader_rows),
             "tei_p_label": str(verse) if tei else None,
             "reader_ref": reader["ref"] if reader else None
         })
@@ -417,7 +424,7 @@ def main():
             "reader_path": "bible/stshenouda_org/data/raw",
             "reader_nt_source": "Horner, The Coptic Version of the New Testament in the Northern Dialect, Oxford 1898-1905",
             "reader_editing_note": "The digital editor states that diacritical signs were modified for grammatical accuracy.",
-            "source_relation": "Both digital corpora point to Horner's printed Bohairic New Testament. This is a parallel digital transcription comparison, not an independent manuscript or edition witness.",
+            "source_relation": "Coptic Reader metadata explicitly cites Horner. Coptic SCRIPTORIUM TEI credits Marcion and Hany Takla; this compares digital Coptic text blocks, not proof of identical printed provenance or an independent manuscript witness.",
             "reader_digital_text_rights": "No separate text redistribution license is stated in the per-book source metadata. No Coptic Reader text is copied into this report or the Rehla reader.",
             "tei_metadata_conflict": "The repository/root metadata and official corpus description identify Bohairic Coptic / CC-BY-SA 4.0, while individual TEI headers say Sahidic Coptic / CC-BY 4.0. Apply CC-BY-SA conservatively and retain the header anomaly."
         },
