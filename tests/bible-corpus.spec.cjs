@@ -224,7 +224,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#bibleSearchInput').fill('السماوات');
   await page.locator('#bibleSearchButton').click();
   await expect(page.locator('#bibleSearchStatus')).toContainText('عُثر على');
-  await expect(page.locator('#bibleSearchResults')).toContainText('التكوين 1:1');
+  await expect(page.locator('#bibleSearchResults')).toContainText('التكوين ١:١');
 
   await page.locator('.nav button[data-view="read"]').click();
   await openReaderBookOptions(page, {
