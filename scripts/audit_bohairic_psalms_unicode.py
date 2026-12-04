@@ -30,7 +30,7 @@ def parse(path):
 def main():
  source();meta=json.loads((ROOT/"meta.json").read_text(encoding="utf-8"))
  files=sorted(SRC.glob("19_Psalmi_*.xml"));allchars=collections.Counter();markcounts=collections.Counter();rowsout=[];errors=[]
- totals=collections.Counter();rootmeta=collections.Counter();headermeta=collections.Counter()
+ totals=collections.Counter({"blocks":0,"coptic_blocks":0,"placeholder_blocks":0,"superscriptions":0,"verse_blocks":0,"empty_blocks":0,"non_coptic_nonplaceholder_blocks":0,"non_nfc_blocks":0,"duplicate_labels":0});rootmeta=collections.Counter();headermeta=collections.Counter()
  for path in files:
   try:rows,recovered,root=parse(path)
   except Exception as e:errors.append({"file":path.name,"error":str(e)});continue
