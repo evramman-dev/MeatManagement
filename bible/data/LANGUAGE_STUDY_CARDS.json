@@ -183,6 +183,32 @@
             "https://coptic-dictionary.org/entry.py?tla=C9737"
           ],
           "review": "reviewed"
+        },
+        {
+          "id": "boh-lexicon-lemma-form",
+          "title": "رأس المدخل والصيغة البحيرية",
+          "summary": "قد يعرض المعجم رأسًا من لهجة وصيغة مقابلة من البحيرية. لا تخلط بينهما.",
+          "details": "في CDO قد يكون رأس المدخل هو الصيغة السهيدية، بينما يعرض جدول الصيغ شكلًا بحيريًا مستقلًا. مثل C2663: الرأس ⲛⲟⲩϩⲙ، والصيغة البحيرية ⲛⲁϩⲙⲉ. وفي C3376 يرد الفعل البحيري ⲥⲉⲥⲃⲟϩ بمعنى تقديم كفارة. بعض المداخل تحمل اختلافًا بين التصنيف المعجمي ووسم المتن، مثل C2914؛ لذلك نعرض التعارض ولا نحسمه بالتخمين.",
+          "examples": [
+            "C2663: ⲛⲟⲩϩⲙ ← ⲛⲁϩⲙⲉ (B)",
+            "C3376: ⲥⲉⲥⲃⲟϩ (B) — يقدّم كفارة",
+            "C2914: ⲁⲧⲫⲓⲥⲓ (B) — الصنف الصرفي غير محسوم"
+          ],
+          "learning_points": [
+            "اقرأ رأس المدخل وجدول الصيغ كلًا على حدة.",
+            "تأكد من رمز اللهجة قبل اعتماد الصيغة.",
+            "لا تحول وسم Scriptorium إلى حكم صرفي نهائي إذا خالف جدول الصيغ.",
+            "احتفظ بالمصدر ورقم TLA مع كل معنى."
+          ],
+          "source_ids": [
+            "coptic-dictionary-online"
+          ],
+          "source_urls": [
+            "https://coptic-dictionary.org/entry.py?tla=C2663",
+            "https://coptic-dictionary.org/entry.cgi?tla=C3376",
+            "https://coptic-dictionary.org/entry.py?tla=C2914"
+          ],
+          "review": "reviewed_with_explicit_pos_conflict"
         }
       ]
     },

@@ -2221,3 +2221,9 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Corrected previous project counts from 2,462 to 2,461 numbered verse rows and from 160,207 to 160,208 lowercase letters.
 - Input and raw JSON differ in Psalm 118 acrostic structure and eight additional aligned text records. The source build normalizes U+FE26 to U+0305, so the exact source code points must remain stored separately from display normalization.
 - Added `bible/docs/COPTIC_READER_PSALMS_DATA_AUDIT.md`. No reader text or Supabase data changed.
+
+
+## 2026-12-04 — Bohairic lexicon expansion
+- Expanded the research seed from 11 to 14 traceable entries using CDO: C2663 (Bohairic form ⲛⲁϩⲙⲉ, safety), C3376 (ⲥⲉⲥⲃⲟϩ, make atonement), and C2914 (ⲁⲧⲫⲓⲥⲓ, unmolten).
+- Preserved lemma/form distinctions and marked C2914's adjective-versus-Scriptorium-N conflict as unresolved.
+- The lexicon remains a research seed and is not imported into the Bible text.
