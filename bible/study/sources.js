@@ -156,6 +156,86 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Topics and emotional-state references",
     access: "web-reference",
     reuse: "research-and-synthesis"
+  },
+
+  {
+    id: "coptic-dictionary-online",
+    name: "Coptic Dictionary Online — Comprehensive Coptic Lexicon",
+    type: "lexicon",
+    language: "cop-en",
+    url: "https://coptic-dictionary.org",
+    scope: "Coptic lemmas, dialect forms, morphology, Greek loanword origins and attestations",
+    access: "open-data",
+    reuse: "CC BY-SA 4.0 with attribution and share-alike"
+  },
+  {
+    id: "mallon-bohairic-grammar",
+    name: "Alexis Mallon — Grammaire copte",
+    type: "grammar",
+    language: "fr-cop",
+    url: "https://tasbeha.org/learn-coptic/sources",
+    scope: "Standard scholarly Bohairic grammar",
+    access: "research",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "lance-eccles-bohairic-morphology",
+    name: "Lance Eccles — Outline of Bohairic Coptic Morphology",
+    type: "grammar",
+    language: "en-cop",
+    url: "https://www.coptic.org/language/bohairic.pdf",
+    scope: "Bohairic pronouns, converters, conjugation and phonological rules",
+    access: "open-reference",
+    reuse: "original educational synthesis with citation"
+  },
+  {
+    id: "tasbeha-pronunciation",
+    name: "Tasbeha — Bohairic pronunciation",
+    type: "pronunciation",
+    language: "en-cop",
+    url: "https://tasbeha.org/hymn_library/pronunciation",
+    scope: "Modern church pronunciation and historical comparison",
+    access: "web-reference",
+    reuse: "research-and-synthesis"
+  },
+  {
+    id: "tasbeha-alphabet",
+    name: "Tasbeha — Coptic alphabet and diacritics",
+    type: "orthography",
+    language: "en-cop",
+    url: "https://tasbeha.org/hymn_library/alphabet",
+    scope: "Letters, jinkim, abbreviation marks and reading",
+    access: "web-reference",
+    reuse: "research-and-synthesis"
+  },
+  {
+    id: "greek-new-testament-intro-2",
+    name: "مدخل إلى يونانية العهد الجديد 2",
+    type: "grammar",
+    language: "ar-grc",
+    url: "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf",
+    scope: "Koine Greek cases, verbs, adjectives, contractions, accents and word formation",
+    access: "user-supplied-reference",
+    reuse: "original educational synthesis; no long copying"
+  },
+  {
+    id: "stepbible-tbesg",
+    name: "STEPBible TBESG Greek lexicon",
+    type: "lexicon",
+    language: "en-grc",
+    scope: "Greek lemmas, glosses, definitions and morphology",
+    access: "local-project-data",
+    reuse: "CC BY 4.0 with attribution"
+  },
+  {
+    id: "unicode-17-coptic",
+    name: "Unicode Standard 17.0",
+    type: "orthography-standard",
+    language: "en",
+    url: "https://www.unicode.org/versions/Unicode17.0.0/UnicodeStandard-17.0.pdf",
+    scope: "Coptic characters and combining marks",
+    access: "open-standard",
+    reuse: "reference"
   }
 ];
 
