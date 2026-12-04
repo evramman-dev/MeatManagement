@@ -45,7 +45,7 @@ The eBible COPBHC edition page identifies the text as Bohairic, Public Domain, t
 
 ### Acts 8:40
 
-The Horner-based witness supplies the following text, while COPCNT has no populated verse at this reference:
+The Horner-based witness supplies the following text, while COPCNT has no populated verse at this reference. Coptic SCRIPTORIUM's Bohairic NT v6 TEI also contains Acts 8:40, but its `<w>` and `<m>` segmentation splits morphemes. The raw token sequence is retained separately and is not normalized into reader text:
 
 `ⲪⲒⲖⲒⲠⲠⲞⲤ ⲆⲈ ⲀⲨϪⲈⲘϤ ϦⲈⲚⲀⲌⲰⲦⲞⲤ ⲚⲀϤⲔⲰϮ ⲠⲈ ⲈϤϨⲒϢⲈⲚⲚⲞⲨϤⲒ ϦⲈⲚⲚⲒⲠⲞⲖⲒⲤ ⲦⲎⲢⲞⲨ ϢⲀⲦⲈϤⲒ ⲈϨⲢⲎⲒ ⲈⲔⲈⲤⲀⲢⲒⲀ.`
 
@@ -71,3 +71,6 @@ The three sources group this clause at Revelation 13:1. Do not copy it into a se
 ### Additional check — Coptic SCRIPTORIUM Bohairic NT
 
 Coptic SCRIPTORIUM provides a separate Bohairic NT corpus (`bohairic.nt`) with Revelation chapters 12 and 13. The chapter 13 view opens with the same clause, `ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⲛⲧⲉ ⲫⲓⲟⲙ`. Its metadata identifies source Marcion, Hany Takla; version 6.0.0 dated 2024-10-31; license CC-BY-SA; and automatic segmentation, tagging and parsing. This is a third textual witness for the opening clause at chapter 13. Because its annotation is automatic, we do not use it alone to define the verse boundary. URNs: `urn:cts:copticLit:nt.rev.bohairic:12` and `urn:cts:copticLit:nt.rev.bohairic:13`.
+
+
+The Coptic SCRIPTORIUM Acts 8 chapter is available under `urn:cts:copticLit:nt.acts.bohairic:08` (version 6.0.0, CC-BY-SA, automatic segmentation/tagging/parsing). Its TEI `p n="40"` confirms that the verse is present. Preserve the tokenized sequence as a separate research witness; do not infer canonical word spacing from automatic morpheme segmentation.
