@@ -7,7 +7,7 @@ import re
 PAGES = {
     "psalm_1": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_1/",
     "psalm_151": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_151/",
-    "genesis_1": "https://stgeorgesaman.com/coptic/coptic-bible/genesis_1/?view=full",
+    "genesis_1": "https://stgeorgesaman.com/coptic/coptic-bible/genesis_1/",
     "matthew_1": "https://stgeorgesaman.com/coptic/coptic-bible/matthew_1/",
 }
 COP = re.compile(r"[\u2C80-\u2CFF]")
@@ -72,6 +72,25 @@ class Probe(HTMLParser):
             self.trace.append(("TEXT", data.strip()[:180], {}))
 
 def main():
+    index_req = Request("https://stgeorgesaman.com/coptic/coptic-bible/", headers={"User-Agent":"Mozilla/5.0 RehlaCorpusResearch/1.0"})
+    with urlopen(index_req, timeout=45) as response:
+        index_html = response.read().decode("utf-8", "replace")
+    links = Links()
+    links.feed(index_html)
+    bible_links, seen = [], set()
+    for item in links.links:
+        href = item["href"]
+        if "/coptic/coptic-bible/" not in href:
+            continue
+        absolute = href if href.startswith("http") else "https://stgeorgesaman.com" + href
+        if absolute in seen:
+            continue
+        seen.add(absolute)
+        bible_links.append({"href": absolute, "text": item["text"]})
+    print("INDEX_LINK_COUNT", len(bible_links))
+    for item in bible_links[:120]:
+        print("INDEX_LINK", item)
+
     for name, url in PAGES.items():
         req = Request(url, headers={"User-Agent":"Mozilla/5.0 RehlaCorpusResearch/1.0"})
         with urlopen(req, timeout=45) as response:
