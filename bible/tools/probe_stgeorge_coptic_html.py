@@ -87,9 +87,18 @@ def main():
             continue
         seen.add(absolute)
         bible_links.append({"href": absolute, "text": item["text"]})
+    chapter_groups = {}
+    for item in bible_links:
+        match = re.search(r"/coptic-bible/(.+)_([0-9]+)/?$", item["href"])
+        if not match:
+            continue
+        slug, chapter = match.group(1), int(match.group(2))
+        chapter_groups[slug] = max(chapter_groups.get(slug, 0), chapter)
     print("INDEX_LINK_COUNT", len(bible_links))
-    for item in bible_links[:120]:
-        print("INDEX_LINK", item)
+    print("BOOK_SLUG_COUNT", len(chapter_groups))
+    print("CHAPTER_PAGE_COUNT", sum(chapter_groups.values()))
+    for slug, chapters in sorted(chapter_groups.items()):
+        print("BOOK_CHAPTERS", slug, chapters)
 
     for name, url in PAGES.items():
         req = Request(url, headers={"User-Agent":"Mozilla/5.0 RehlaCorpusResearch/1.0"})
