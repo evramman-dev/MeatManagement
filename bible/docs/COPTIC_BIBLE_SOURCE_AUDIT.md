@@ -121,3 +121,31 @@ No candidate text is approved for import yet. The NT track requires collation ag
 
 The links above are preserved as research inputs. Direct PDF access failed for the user-supplied WordPress and St Antony endpoints in the previous retrieval attempts; the official catalogue records cited above are not treated as proof that the supplied PDF bytes are identical.
 
+
+## 2.4 Coptic Reader / Saint Shenouda diacritic witness — strongest current candidate
+
+The Coptic Reader bibliography gives an explicit source chain: the Bohairic NT/OT base is Coptic SCRIPTORIUM; the Bohairic New Testament text was contributed to Marcion by Hany N. Takla; and the Saint Shenouda the Archimandrite Coptic Society edition, The Coptic Bible (Bohairic and Sahidic with diacritics), supplies supralinear strokes and jinkim. The bibliography says these marks are copied letter-by-letter onto the SCRIPTORIUM text. It also says expanded nomina sacra with no matching letters are left unmarked in the derived output.
+
+The same bibliography states that generated Bohairic and Old Testament data files under data/texts/boh are CC BY-SA 4.0. This is a license for the generated data, not a blanket license for the raw Saint Shenouda input files or for the repository's code. The repository root LICENSE is GPL-3.0 for software; it must not be used as the license for text data.
+
+Repository pinned for this audit: [pishoyg/coptic at 7b01dfdf2d86fa33c95982480b755b31adda5eeb](https://github.com/pishoyg/coptic/tree/7b01dfdf2d86fa33c95982480b755b31adda5eeb). The raw source inputs are under bible/stshenouda_org/data/input/ and the source notes are under bible/stshenouda_org/data/input/Sources/. The generated data/texts/boh directory described by the bibliography is not present in the current GitHub tree, and the site's Google Drive ebook downloads were inaccessible in this pass.
+
+### New Testament coverage and source notes
+
+All 27 Bohairic NT source metadata files were inspected. Every book is marked “All chapters” or “Complete” and cites Horner's 1898–1905 edition. The source notes map Matthew/Mark to volume 1, Luke/John to volume 2, the Pauline epistles to volume 3, and James through Apocalypse plus Acts to volume 4. All 27 source notes state that diacritical signs were modified by the editor for grammatical accuracy.
+
+Sample raw input files were checked for Matthew, Acts and Revelation. They contain Bohairic text with U+0300, U+0305 and U+FE26 supralinear marks. The checked files contain uppercase Coptic letters and no lowercase Coptic letters. Matthew sample counts: U+0300 5,244; U+0305 764; U+FE26 1,797. Revelation sample counts: U+0300 2,918; U+0305 397; U+FE26 580.
+
+### Psalms 1–151 coverage and Unicode audit
+
+The raw Psalms input identifies Labib 1897 as its Bohairic source and states that diacritical signs were modified by the editor for grammatical accuracy. It contains 151 psalms, 152 sections including the title row, 2,634 records including headings, and ends at Psalm 151:7.
+
+Full-file Bohairic character audit of that Psalms input: 229,336 Coptic characters; 139,199 uppercase Coptic letters; zero lowercase Coptic letters; U+0300 = 10,402; U+0305 = 2,366; U+FE26 = 3,556; U+0307 = 0; U+2CF0 = 0; U+2CF1 = 0.
+
+These counts establish the presence of jinkim and supralinear/overline marks in the input. They do not establish the presence of Coptic spiritus asper/lenis breathing marks. Those marks were absent from the sampled Matthew, Acts, Revelation and Psalms files. Do not add them by inference.
+
+### Rights and import decision
+
+Use the Coptic Reader's published derived CC BY-SA 4.0 output if it can be retrieved, with attribution and share-alike. Do not import the raw Saint Shenouda input files or archived APK assets solely on the strength of the repository's GPL-3.0 code license; their separate text-data rights are not explicitly stated. The raw input is a strong comparison witness, not yet an approved import source.
+
+References: [Coptic Reader sources and bibliography](https://www.smh101.com/coptic-reader/sources.html), [Coptic Reader repository](https://github.com/pishoyg/coptic), [Bohairic Bible ebook landing page](https://remnqymi.com/).
