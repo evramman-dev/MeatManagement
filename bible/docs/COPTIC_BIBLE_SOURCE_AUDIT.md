@@ -199,3 +199,17 @@ Browser text samples were checked across Matthew, Mark, Luke, John, Acts, Romans
 U+035E occurs in the abbreviation pattern ⲡ͞ⲛⲁ̅ and must be rendered distinctly from U+0305. U+2CFF is a morphological divider, not a diacritic for breathing. U+FE26 appears in verse-number labels in the Labib Psalms input, not in word bodies. These distinctions should be included in font testing.
 
 The eBible COPCNT source page says New Athena Unicode is required for proper display. Rehla must test its selected Coptic fonts against all strings above before importing this edition.
+
+## 1.7 Corpus extraction and corrected case audit
+
+The public-domain COPCNT source has been extracted from BibleNLP/ebible at commit 2bde52b4c2cfd7056cf4ed07c48969647df79744 into 27 research-only JSON files under bible/data/research/bohairic-nt-copcnt/. The folder includes index.json, QA_REPORT.json and README.md. Every canonical NT reference is retained; absent source verses remain null.
+
+The vref sequence contains 7,957 NT references. COPCNT provides 7,955 verse texts. The two blanks are Acts 8:40 and Revelation 12:18. Acts 24:7 is present in COPCNT but blank in Horner COPBHC. Horner has six placeholders at Mark 9:44, Mark 9:46, Luke 17:36, Acts 8:37, Acts 28:29 and Revelation 12:18; COPCNT supplies text for five and is blank at Revelation 12:18.
+
+Normalized comparison against COPBHC (NFD, remove combining marks and U+2CFF, remove punctuation/spacing, uppercase) compared 7,949 pairs: 4,069 normalize identically and 3,880 differ. This is a heuristic only; the editions remain separate witnesses.
+
+### Correction: Coptic case mapping
+
+Earlier counts incorrectly classified Coptic letters by broad code-point ranges. Coptic uppercase and lowercase letters are interleaved, so case must be determined with Unicode case mapping. Correct counts: COPCNT has 3,616 uppercase, 653,032 lowercase and 699 uncased Coptic characters; Horner COPBHC has 670,138 uppercase and no lowercase. The sampled Coptic SCRIPTORIUM NT and Psalms files, and the Saint Shenouda/Labib raw input files, use lowercase Coptic only. The manifest now contains corrected values.
+
+See `bible/docs/COPTIC_NT_COPCNT_QA.md` and `bible/data/research/bohairic-nt-copcnt/`.
