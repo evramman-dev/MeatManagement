@@ -9,7 +9,7 @@ class PrepareTests(unittest.TestCase):
             "source_index_url": "https://example.test/",
             "scope": {"total_chapters": 2},
             "text_policy": "preserve",
-            "audit": {"source_placeholder_count": 1},
+            "audit": {"source_placeholder_count": 1, "unicode": {"combining_mark_counts": {"U+0300": 3, "U+0307": 1}}},
             "chapters": [
                 {"book_slug":"matthew","chapter":1,"book_name_ar":"متى",
                  "source_url":"https://example.test/matthew_1/",
@@ -32,6 +32,9 @@ class PrepareTests(unittest.TestCase):
             self.assertEqual(mat["missing_verses"][0]["status"], "source_placeholder")
             self.assertEqual(psa["verses"][0]["verse"], "1")
             self.assertEqual(len(manifest["book_files"]), 2)
+            self.assertEqual(manifest["audit"]["unicode"]["U+0300_jinkim_count"], 3)
+            self.assertEqual(manifest["audit"]["unicode"]["U+0307_dot_above_count"], 1)
+            self.assertNotIn("U+0307_jinkim_count", manifest["audit"]["unicode"])
 
 if __name__ == "__main__":
     unittest.main()
