@@ -35,11 +35,11 @@ jobs:
           assert d['coverage']['psalms']==151, d['coverage']
           assert d['coverage']['complete'] is True, d['coverage']
           assert d['lxx_verse_index']['indexed_psalms']==151, d['lxx_verse_index']
-          assert len(d['verse_count_comparison'])==151, len(d['verse_count_comparison'])
+          assert len(d['tei_p_block_vs_lxx_max_index_comparison'])==151, len(d['verse_count_comparison'])
           p1c=next(x for x in d['verse_count_comparison'] if x['psalm']==1)
           p151c=next(x for x in d['verse_count_comparison'] if x['psalm']==151)
-          assert (p1c['expected_lxx_verses'],p1c['tei_numbered_p_blocks'])==(6,7), p1c
-          assert (p151c['expected_lxx_verses'],p151c['tei_numbered_p_blocks'])==(7,8), p151c
+          assert (p1c['lxx_max_indexed_number'],p1c['tei_numbered_p_blocks'])==(6,7), p1c
+          assert (p151c['lxx_max_indexed_number'],p151c['tei_numbered_p_blocks'])==(7,8), p151c
           assert d['totals']['placeholder_blocks']==1, d['totals']
           assert d['totals']['translation_placeholder_blocks'] >= 2, d['totals']
           assert d['totals']['translation_placeholder_verse_blocks'] >= 2, d['totals']
