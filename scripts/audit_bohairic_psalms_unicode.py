@@ -98,8 +98,8 @@ def main():
  expected=list(range(1,152));seen=sorted(x["psalm"] for x in rowsout)
  verse_count_comparison=[]
  for row in rowsout:
-  ps=row["psalm"];tei_count=len(row["numbered_p_labels"]);expected_count=brenton_counts.get(ps,7 if ps==151 else None)
-  verse_count_comparison.append({"psalm":ps,"expected_brenton_verses":expected_count,"tei_numbered_p_blocks":tei_count,"delta_tei_minus_brenton":tei_count-expected_count if expected_count is not None else None,"reference_source":"eBible eng-eng_Brenton at pinned commit" if ps<=150 else "Brenton PSA151.htm (Psalm 151 is outside the eBible vref corpus)","translation_placeholder_labels":row["translation_placeholder_labels"],"status":"COUNT_MATCH_REQUIRES_BOUNDARY_REVIEW" if tei_count==expected_count else "COUNT_MISMATCH_REQUIRES_BOUNDARY_MAP"})
+  ps=row["psalm"];tei_count=len(row["numbered_p_labels"]);expected_count=lxx_counts.get(ps,7 if ps==151 else None)
+  verse_count_comparison.append({"psalm":ps,"expected_lxx_verses":expected_count,"original_versification_verse_count":original_counts.get(ps) if ps<=150 else None,"tei_numbered_p_blocks":tei_count,"delta_tei_paragraphs_minus_lxx_verses":tei_count-expected_count if expected_count is not None else None,"reference_source":"eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit" if ps<=150 else "Brenton PSA151.htm (Psalm 151 is outside the eBible vref corpus)","translation_placeholder_labels":row["translation_placeholder_labels"],"status":"PARAGRAPH_COUNT_MATCH" if tei_count==expected_count else "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"})
  mark_report=[{"codepoint":"U+"+format(cp,"04X"),"name":unicodedata.name(chr(cp),"UNKNOWN"),"description":MARKS.get("U+"+format(cp,"04X"),""),"count":count} for cp,count in sorted(allchars.items()) if cp in [int(x[2:],16) for x in MARKS]]
  allmarks=[{"codepoint":"U+"+format(cp,"04X"),"name":unicodedata.name(chr(cp),"UNKNOWN"),"count":count} for cp,count in sorted(markcounts.items())]
  rm=[{"language":k[0],"license":k[1],"version":k[2],"version_date":k[3],"files":v} for k,v in rootmeta.items()]
