@@ -18,14 +18,25 @@ class Probe(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.stack = []
         self.hits = []
+        self.trace = []
+        self.row_depth = 0
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "div" and str(attrs.get("id", "")).startswith("verse-"):
+            self.row_depth = 1
+        elif self.row_depth:
+            self.row_depth += 1
+        if self.row_depth:
+            self.trace.append(("START", tag, {k:v for k,v in attrs.items() if k in ("id","class","dir","lang")}))
         if tag not in VOID:
             self.stack.append((tag, attrs))
         self._record("")
     def handle_startendtag(self, tag, attrs):
         self._record("")
     def handle_endtag(self, tag):
+        if self.row_depth:
+            self.trace.append(("END", tag, {}))
+            self.row_depth -= 1
         for i in range(len(self.stack)-1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
@@ -40,6 +51,8 @@ class Probe(HTMLParser):
             clean = {k:v for k,v in attrs.items() if k in ("id","class","dir","lang","data-verse","data-chapter")}
             chain.append({"tag":tag,"attrs":clean})
         self.hits.append({"text":data.strip()[:180],"ancestors":chain})
+        if self.row_depth:
+            self.trace.append(("TEXT", data.strip()[:180], {}))
 
 def main():
     for name, url in PAGES.items():
@@ -50,8 +63,11 @@ def main():
         parser = Probe()
         parser.feed(raw)
         print(f"PAGE {name} status={status} bytes={len(raw.encode('utf-8'))} coptic_hits={len(parser.hits)}")
-        for hit in parser.hits[:18]:
-            print("HIT", hit)
+        for hit in parser.hits[:10]:
+            if any(a["attrs"].get("class", "").find("col-coptic") >= 0 for a in hit["ancestors"]):
+                print("HIT", hit)
+        for event in parser.trace[:80]:
+            print("ROW", event)
         print("END_PAGE", name)
 
 if __name__ == "__main__":
