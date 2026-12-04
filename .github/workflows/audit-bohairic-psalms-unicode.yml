@@ -5,6 +5,7 @@ on:
     branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment]
     paths:
       - "scripts/audit_bohairic_psalms_unicode.py"
+      - "scripts/audit_bohairic_psalm_verse_alignment.py"
       - ".github/workflows/audit-bohairic-psalms-unicode.yml"
   workflow_dispatch:
 
@@ -22,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Audit all 151 Bohairic Psalm files
         run: python scripts/audit_bohairic_psalms_unicode.py
+      - name: Generate candidate verse alignment for all 151 Psalms
+        run: python scripts/audit_bohairic_psalm_verse_alignment.py
       - name: Validate report
         run: |
           python - <<'PY'
@@ -47,7 +50,24 @@ jobs:
           assert d['source']['metadata_reconciliation']['official_document_metadata']['psalm_1']['language']=='Bohairic Coptic'
           assert d['totals']['empty_blocks']==0, d['totals']
           assert not d['xml_errors'], d['xml_errors']
-          print('Bohairic Psalter Unicode report validated')
+          a=json.load(open('bible/data/research/BOHAIRIC_PSALMS_VERSE_ALIGNMENT.json',encoding='utf-8'))
+          assert a['source']['coptic_commit']=='6fb51458e7156dd5387c2b2dca207aac1692e4d0'
+          assert len(a['psalms'])==151
+          p1=next(x for x in a['psalms'] if x['psalm']==1)
+          p1map={x['p_label']:x for x in p1['paragraphs']}
+          assert p1map['1']['lxx_verses']==['PSA 1:1'] and p1map['1']['status']=='EXACT', p1map['1']
+          assert p1map['6']['lxx_verses']==['PSA 1:6'] and p1map['6']['status']=='EXACT', p1map['6']
+          assert p1map['7']['status']=='NO_ENGLISH_WITNESS', p1map['7']
+          p2=next(x for x in a['psalms'] if x['psalm']==2)
+          assert p2['unmapped_lxx_verses']==[10,11,12], p2['unmapped_lxx_verses']
+          p3=next(x for x in a['psalms'] if x['psalm']==3)
+          p3map={x['p_label']:x for x in p3['paragraphs']}
+          assert p3map['7']['status']=='PARTIAL' and p3map['7']['lxx_verses']==['PSA 3:9'], p3map['7']
+          p151=next(x for x in a['psalms'] if x['psalm']==151)
+          p151map={x['p_label']:x for x in p151['paragraphs']}
+          assert all(p151map[str(v)]['status']=='SEQUENTIAL_CANDIDATE' for v in range(1,8)), p151map
+          assert p151map['8']['status']=='NO_ENGLISH_WITNESS', p151map['8']
+          print('Bohairic Psalter Unicode and candidate verse alignment reports validated')
           PY
       - name: Commit audit report
         run: |
