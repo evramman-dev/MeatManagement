@@ -31,6 +31,7 @@ jobs:
           d=json.load(open(p,encoding='utf-8'))
           assert d['coverage']['chapter_files']==260, d['coverage']
           assert d['coverage']['books']==27, d['coverage']
+          assert d['coverage']['complete'] is True, d['coverage']
           assert len(d['chapters'])==260
           print('NT TEI verse audit report validated')
           PY
