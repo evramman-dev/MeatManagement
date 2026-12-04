@@ -293,5 +293,18 @@
       ],
       "path": "bible/data/research/bohairic-nt-copcnt/REV.json"
     }
-  ]
+  ],
+  "gap_classification": {
+    "ACT 8:40": {
+      "type": "missing_in_copcnt_separate_witness_available",
+      "supplement": "bible/data/research/bohairic-nt-horner-witness.json",
+      "note": "Present in the separate Horner-based COPBHC digital witness; do not merge automatically."
+    },
+    "REV 12:18": {
+      "type": "verse_boundary_shift",
+      "mapped_to": "REV 13:1 opening clause",
+      "note": "The clause is already present at the beginning of COPCNT REV 13:1 and RP2018 REV 13:1; do not duplicate."
+    }
+  },
+  "note": "The missing_references array records empty source-aligned slots. See gap_classification for the distinction between a genuine source gap and a versification shift."
 }
