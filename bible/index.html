@@ -1332,7 +1332,7 @@ function renderVerseMarkup(verses,language,mode){
   };
   const appendVerse=(v,clean,showNumber=true)=>{
    const mark=getVerseMark(readerVerseKey(v)),key=readerVerseKey(v);
-   const number=showNumber?"<bdi class='reader-verse-number' dir='ltr'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>":"";
+   const number=showNumber?"<bdi class='reader-verse-number' dir='"+(lang==="he"?"rtl":"ltr")+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>":"";
    const text="<span class='reader-verse-text"+scriptClass+(mark.highlight?" reader-highlight-"+mark.highlight:"")+"' lang='"+lang+"' dir='"+dir+"'>"+escapeHtml(clean)+"</span>";
    current+="<span class='reader-verse-unit' dir='"+dir+"' tabindex='0' role='button' data-reader-verse='"+escapeHtml(key)+"' aria-label='الآية "+escapeHtml(readerVerseNumberText(v.verse))+"'>"+number+text+"</span> ";
   };
@@ -1349,7 +1349,7 @@ function renderVerseMarkup(verses,language,mode){
   pushParagraph();
   return paragraphs.join("");
  }
- return verses.map(v=>{const mark=getVerseMark(readerVerseKey(v)),number="<bdi class='reader-verse-number' dir='ltr'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>",text="<span class='reader-verse-text"+scriptClass+(mark.highlight?" reader-highlight-"+mark.highlight:"")+"' lang='"+lang+"' dir='"+dir+"'>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g,"<br>")+"</span>",controls=readerVerseControls(v);return "<div class='reader-verse' data-reader-verse='"+escapeHtml(readerVerseKey(v))+"'><span class='reader-verse-content' dir='"+dir+"'>"+number+text+"</span>"+controls+"</div>"}).join("")
+ return verses.map(v=>{const mark=getVerseMark(readerVerseKey(v)),number="<bdi class='reader-verse-number' dir='"+(lang==="he"?"rtl":"ltr")+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>",text="<span class='reader-verse-text"+scriptClass+(mark.highlight?" reader-highlight-"+mark.highlight:"")+"' lang='"+lang+"' dir='"+dir+"'>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g,"<br>")+"</span>",controls=readerVerseControls(v);return "<div class='reader-verse' data-reader-verse='"+escapeHtml(readerVerseKey(v))+"'><span class='reader-verse-content' dir='"+dir+"'>"+number+text+"</span>"+controls+"</div>"}).join("")
 }
 function bindReaderVerseActions(){
  const root=document.getElementById("chapterContent");if(!root)return;
