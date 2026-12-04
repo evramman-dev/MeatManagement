@@ -1,0 +1,54 @@
+name: Audit Bohairic Psalm verse alignment
+
+on:
+  push:
+    branches: [main, audit/bohairic-psalms-verse-map]
+    paths:
+      - "scripts/audit_bohairic_psalms_verse_alignment.py"
+      - ".github/workflows/audit-bohairic-psalms-verse-alignment.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build verse-anchor audit
+        run: python scripts/audit_bohairic_psalms_verse_alignment.py
+      - name: Validate audit output
+        run: |
+          python - <<'PY'
+          import json
+          p='bible/data/research/BOHAIRIC_PSALMS_VERSE_ALIGNMENT.json'
+          d=json.load(open(p,encoding='utf-8'))
+          assert d['coverage']['psalms']==151, d['coverage']
+          assert d['coverage']['lxx_verse_indexed_psalms']==151, d['coverage']
+          assert d['source']['commit']=='6fb51458e7156dd5387c2b2dca207aac1692e4d0'
+          assert d['alignment_reference']['commit']=='2bde52b4c2cfd7056cf4ed07c48969647df79744'
+          by={x['psalm']:x for x in d['psalms']}
+          assert by[2]['missing_translation_anchors']==[10,11,12], by[2]
+          assert by[3]['missing_translation_anchors']==[8,9], by[3]
+          assert by[151]['classification']=='NO_INDEPENDENT_BRENTON_CORPUS_REFERENCE_FOR_PSALM_151'
+          print('151-Psalm Brenton alignment audit validated')
+          PY
+      - name: Commit generated reports
+        run: |
+          if git diff --quiet -- bible/data/research/BOHAIRIC_PSALMS_VERSE_ALIGNMENT.json bible/docs/BOHAIRIC_PSALMS_VERSE_ALIGNMENT_AUDIT.md; then
+            echo "No report changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/research/BOHAIRIC_PSALMS_VERSE_ALIGNMENT.json bible/docs/BOHAIRIC_PSALMS_VERSE_ALIGNMENT_AUDIT.md
+          git commit -m "Record Bohairic Psalm verse alignment audit"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
