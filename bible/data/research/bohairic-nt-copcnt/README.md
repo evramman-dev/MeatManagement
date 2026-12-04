@@ -1,0 +1,13 @@
+# Bohairic NT — COPCNT research candidate
+
+Status: research-only candidate, not app data.
+
+This folder contains a verse-aligned extraction of the public-domain eBible COPCNT text. The 27 books are stored separately as JSON. Each file includes every canonical NT reference in the eBible vref sequence; missing source verses remain null and are not filled from another edition.
+
+Source: [eBible COPCNT](https://ebible.org/find/details.php?id=copcnt), [BibleNLP/ebible](https://github.com/BibleNLP/ebible), pinned commit `2bde52b4c2cfd7056cf4ed07c48969647df79744`. The source notice declares Public Domain and traces the text to Deir Anba Bishoi. The exact printed edition remains unidentified. The text shows Bohairic forms such as ϧⲉⲛ, ⲛⲉⲙ and ⲫϯ; an independent catalogue labels it Bohairic narrative form. A conflicting older subject heading is retained in the audit record.
+
+The extraction has 7,957 reference rows, 7,955 populated texts, and two gaps: Acts 8:40 and Revelation 12:18. Acts 24:7 is present here but absent from the Horner-based COPBHC baseline. Six Horner baseline references are placeholders rather than verse text. See `index.json` and `QA_REPORT.json`.
+
+Unicode in the source: U+0307 jinkim, U+0305 abbreviation overline, U+035E double macron in abbreviation patterns, and U+2CFF morphological divider. U+2CF0/U+2CF1 breathing signs are absent from this corpus. Do not treat U+2CFF as a breathing mark. eBible says New Athena Unicode is required for proper display.
+
+The normalized comparison against COPBHC is a heuristic only: 4,069 of 7,949 comparable verses normalize identically; 3,880 differ. Keep the editions as separate witnesses. Do not import this candidate into the reader until the verse gaps, variants, dialect and font rendering are reviewed.
