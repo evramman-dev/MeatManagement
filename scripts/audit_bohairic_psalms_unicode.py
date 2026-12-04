@@ -25,13 +25,27 @@ def brenton_verse_counts():
   with urlopen(base+path,timeout=90) as response:return response.read().decode("utf-8")
  refs=fetch("metadata/vref.txt").splitlines()
  texts=fetch("corpus/eng-eng_Brenton.txt").splitlines()
+ diffs=fetch("code/python/vrs_diffs.yaml")
  if len(refs)!=len(texts):raise ValueError(f"Brenton verse index/text line mismatch: {len(refs)} != {len(texts)}")
- counts=collections.Counter()
+ original_counts=collections.Counter()
  for ref in refs:
   m=re.fullmatch(r"PSA (\d+):(\d+[a-z]?)",ref.strip())
-  if m and int(m.group(1))<=150:counts[int(m.group(1))]+=1
- if len(counts)!=150:raise ValueError(f"Brenton index covers {len(counts)} Psalms, expected 150")
- return counts
+  if m and int(m.group(1))<=150:original_counts[int(m.group(1))]+=1
+ if len(original_counts)!=150:raise ValueError(f"Brenton original index covers {len(original_counts)} Psalms, expected 150")
+ lines=diffs.splitlines();start=lines.index("PSA:");end=next((i for i in range(start+1,len(lines)) if re.fullmatch(r"[A-Z0-9]{3}:",lines[i])),len(lines))
+ lxx_overrides={};chapter=None;verse=None;lxx_psalm_count=None
+ for line in lines[start+1:end]:
+  m=re.match(r"^  (\d+):\s*$",line)
+  if m:chapter=int(m.group(1));verse=None;continue
+  if line=="  last_chapter:":chapter=None;verse=None;continue
+  m=re.match(r"^    (\d+):\s*$",line)
+  if m:verse=int(m.group(1));continue
+  if line.strip()=="- Septuagint":
+   if chapter is not None and verse is not None:lxx_overrides[chapter]=max(lxx_overrides.get(chapter,0),verse)
+   elif chapter is None and verse is not None:lxx_psalm_count=verse
+ lxx_counts={ps:lxx_overrides.get(ps,original_counts[ps]) for ps in range(1,151)}
+ if lxx_psalm_count!=151:raise ValueError(f"Septuagint Psalm count from vrs_diffs is {lxx_psalm_count}, expected 151")
+ return lxx_counts,original_counts,lxx_psalm_count
 def parse(path):
  raw=path.read_text(encoding="utf-8");recovered=False
  try:root=ET.fromstring(raw)
@@ -43,7 +57,7 @@ def parse(path):
   styles=[(s.get("style") or "").strip() for s in p.findall(".//t:s",NS) if (s.get("style") or "").strip()];rows.append({"label":label,"text":text,"plain":plain,"translation_styles":styles,"translation_text":" ".join(x for x in styles if x not in {"...","[...]"}).strip()})
  return rows,recovered,root
 def main():
- source();meta=json.loads((ROOT/"meta.json").read_text(encoding="utf-8"));brenton_counts=brenton_verse_counts()
+ source();meta=json.loads((ROOT/"meta.json").read_text(encoding="utf-8"));lxx_counts,original_counts,lxx_psalm_count=brenton_verse_counts()
  files=sorted(SRC.glob("19_Psalmi_*.xml"));allchars=collections.Counter();markcounts=collections.Counter();rowsout=[];errors=[];overline_contexts=[]
  totals=collections.Counter({"blocks":0,"coptic_blocks":0,"placeholder_blocks":0,"superscriptions":0,"numbered_p_blocks":0,"empty_blocks":0,"non_coptic_nonplaceholder_blocks":0,"non_nfc_blocks":0,"duplicate_labels":0,"translation_placeholder_blocks":0,"translation_placeholder_verse_blocks":0,"translation_placeholder_superscriptions":0,"translation_missing_blocks":0});rootmeta=collections.Counter();headermeta=collections.Counter()
  for path in files:
