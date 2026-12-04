@@ -2247,3 +2247,11 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - بُني الدرس على كتاب «مدخل إلى يونانية العهد الجديد 2» وعلى بيانات دراسة النص اليوناني RP2018، مع مقابلة التحليل الصرفي بمصدر نصي إضافي. لا تغيير في نص الكتاب أو Supabase.
 
 - استُكملت بطاقة النبر والتنفس اليونانية بعد مراجعة فصلها في الكتاب المرسل: المقاطع، الحادة والبطيئة والملتفة، انتقال النبرة مع التصريف، التنفس الخشن والناعم، واليوتا التحتية. أصبحت البطاقة مراجعة، مع إبقاء قواعدها وصفًا تعليميًا وعدم استخدامها لتعديل نص الشاهد.
+
+
+## 2026-12-04 — Coptic Unicode font loading
+- Fixed the Antinoou option: the reader previously referenced the font family but did not load a font file, so it silently fell back to Noto Sans Coptic.
+- Added the Antinoou webfont from Coptic SCRIPTORIUM `coptic-nlp`, pinned at commit `30e02f9e2d6a64386eaf788ec5d6ccb467daca4b`, with Apache 2.0 attribution.
+- Added preview styling and Service Worker caching; cache version is now `rehla-v319`.
+- Strengthened the browser test to require a successful Antinoou WOFF response and a loaded FontFace while confirming that source Unicode text is unchanged.
+- St-Takla Copt / New Athanasius / Athanasuis Plain legacy fonts remain excluded from direct Unicode rendering until a complete per-font conversion map is verified.
