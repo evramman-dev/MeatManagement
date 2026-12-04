@@ -149,3 +149,17 @@ These counts establish the presence of jinkim and supralinear/overline marks in 
 Use the Coptic Reader's published derived CC BY-SA 4.0 output if it can be retrieved, with attribution and share-alike. Do not import the raw Saint Shenouda input files or archived APK assets solely on the strength of the repository's GPL-3.0 code license; their separate text-data rights are not explicitly stated. The raw input is a strong comparison witness, not yet an approved import source.
 
 References: [Coptic Reader sources and bibliography](https://www.smh101.com/coptic-reader/sources.html), [Coptic Reader repository](https://github.com/pishoyg/coptic), [Bohairic Bible ebook landing page](https://remnqymi.com/).
+
+## 7. Exact Unicode interpretation — correction and implementation rule
+
+Unicode 17 distinguishes three separate classes that must not be merged:
+
+1. Bohairic jinkim: U+0300 or U+0307. The Labib 1897 Psalms input uses U+0300 in the text body; U+0307 was not found in the audited file.
+2. Abbreviation overline: U+0305 after each letter in the abbreviated form. Examples in the Psalms include ⲡϭ̅ⲥ̅ and ⲡⲭ̅ⲥ̅. The full Psalms file has 2,000 U+0305 marks in verse bodies after title rows are excluded.
+3. Other supralineation: U+FE24/U+FE25/U+FE26 mark the start/end/middle of a line used for certain common words or names. In this Psalms file, all 3,556 U+FE26 marks occur in Coptic verse-number labels, not in the verse body. Do not treat them as abbreviation marks.
+
+Unicode assigns U+2CF0 and U+2CF1 to Coptic spiritus asper/lenis. They are rare, typically placed over ⲏ when it represents the borrowed Greek conjunction “or”. They are not a general breathing system for every Coptic vowel. They were absent from the audited Psalms body and the sampled Matthew, Acts, Revelation and 1 Peter text.
+
+Unicode also describes Coptic as a bicameral script in modern encoding, while noting that historical Coptic was caseless and acquired case through later typographic development. The audited source uses uppercase Coptic in the checked books; preserve the source's casing rather than automatically generating lowercase forms.
+
+Primary reference: [Unicode 17, section 7.3, Coptic](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/), especially paragraphs on casing and supralineation.

@@ -434,9 +434,17 @@
       "coptic_characters": 229336,
       "uppercase_coptic": 139199,
       "lowercase_coptic": 0,
-      "U0300_jinkim": 10402,
-      "U0305_overline": 2366,
-      "UFE26_conjoining_macron": 3556,
+      "raw_file_counts": {
+        "U0300": 10402,
+        "U0305": 2366,
+        "UFE26": 3556
+      },
+      "body_after_excluding_title_rows": {
+        "title_rows": 172,
+        "U0300": 10045,
+        "U0305": 2000
+      },
+      "UFE26_usage": "All 3,556 occurrences are in verse-number labels; none remain in verse body after stripping labels.",
       "U0307": 0,
       "U2CF0": 0,
       "U2CF1": 0
@@ -615,13 +623,16 @@
     }
   },
   "orthography_requirements": {
-    "U+0300": "Combining grave; may represent Bohairic syllabicity/jinkim in documented editions.",
-    "U+0307": "Combining dot above; also used as Bohairic jinkim in documented editions.",
-    "U+0305": "Combining overline; abbreviation/contraction, not jinkim.",
-    "U+2CF0": "Coptic combining spiritus asper; analogue of rough breathing, rare in Coptic.",
-    "U+2CF1": "Coptic combining spiritus lenis; analogue of smooth breathing, rare in Coptic.",
-    "U+0301": "Combining acute; stress mark in some modern editions, not jinkim.",
-    "policy": "Preserve exact code points and source placement. Do not synthesize marks or normalize one mark into another. Retain upper/lowercase as printed in the witness."
+    "U+0300": "Bohairic jinkim form; syllabic consonant marker.",
+    "U+0307": "Alternative Bohairic jinkim form; do not normalize to U+0300 without source evidence.",
+    "U+0305": "Word-abbreviation overline. Follow each letter in the abbreviated form so the marks render as one connected line.",
+    "U+FE24": "Combining macron left half; first letter in a supralinear sequence used to distinguish certain words or mark divine/proper names.",
+    "U+FE25": "Combining macron right half; final letter in that supralinear sequence.",
+    "U+FE26": "Combining conjoining macron; intermediate letter(s) in that supralinear sequence. In the audited Labib Psalms file it appears only in verse-number labels.",
+    "U+2CF0": "Coptic spiritus asper, analogous to Greek rough breathing; rare, typically over ⲏ for Greek conjunction 'or'.",
+    "U+2CF1": "Coptic spiritus lenis, analogous to Greek smooth breathing; rare, typically over ⲏ for Greek conjunction 'or'.",
+    "U+0304": "Sahidic syllabicity mark; not a substitute for Bohairic jinkim.",
+    "policy": "Preserve exact code points, attachment, order, span and source case. Do not invent missing marks. Separate verse-numbering marks from word-level diacritics."
   },
   "study_materials_audit": {
     "date": "2026-12-04",
@@ -720,9 +731,22 @@
       "bible/stshenouda_org/data/input/",
       "bible/stshenouda_org/data/input/Sources/"
     ],
-    "raw_input_rights": "The raw Saint Shenouda input files are not explicitly licensed in the source page. Do not redistribute or import these raw inputs solely on the strength of the repository's GPL-3.0 code license.",
+    "raw_input_rights": "The raw Saint Shenouda input files are not explicitly licensed in the source page. The repository root LICENSE is GPL-3.0, while the Coptic Reader sources page says the site's code is MIT; this code-license discrepancy does not license the raw text. The generated Bohairic/Old Testament data is separately and explicitly CC BY-SA 4.0.",
     "derived_output_rights": "The source page explicitly states CC BY-SA 4.0 for the generated Bohairic and Old Testament data files. Use only that declared derived output, with attribution and share-alike, once the actual output is retrieved.",
     "status": "STRONG_TEXT_AND_DIACRITIC_REFERENCE; DERIVED_OUTPUT_RETRIEVAL_AND_RIGHTS_SCOPE_MUST_BE_CONFIRMED",
-    "notes": "The raw input and the derived SCRIPTORIUM-plus-diacritic output are different datasets. The raw input contains expanded nomina sacra with overlines; the derived SCRIPTORIUM output leaves expanded nomina sacra unmarked where no letter-by-letter counterpart exists."
+    "notes": "The raw input and the derived SCRIPTORIUM-plus-diacritic output are different datasets. The raw input contains expanded nomina sacra with overlines; the derived SCRIPTORIUM output leaves expanded nomina sacra unmarked where no letter-by-letter counterpart exists.",
+    "code_license_discrepancy": {
+      "repository_root_license": "GPL-3.0",
+      "sources_page_code_license": "MIT",
+      "data_license": "CC BY-SA 4.0 for generated Bohairic and Old Testament text files",
+      "impact": "Use only the explicit data license for text; do not infer text rights from either code license."
+    },
+    "orthography_audit": {
+      "jinkim": "The Psalms file uses U+0300 in the text body; U+0307 does not occur in the audited file. Unicode recognizes both U+0300 and U+0307 as Bohairic jinkim forms.",
+      "abbreviation_overline": "U+0305 occurs 2,000 times in Psalm verse bodies after excluding title rows. Examples include abbreviated sacred forms ⲡϭ̅ⲥ̅ and ⲡⲭ̅ⲥ̅.",
+      "verse_numbering": "U+FE26 occurs 3,556 times in the file, all in Coptic verse-number labels. It must not be counted as word-level abbreviation overline.",
+      "breathing": "U+2CF0 and U+2CF1 do not occur in the audited Psalms body or sampled Matthew/Acts/Revelation/1 Peter bodies. Unicode says they are rare and typically occur over ⲏ for the borrowed Greek conjunction 'or'.",
+      "casing": "The full Psalms file and sampled NT files contain uppercase Coptic letters only; no lowercase Coptic letters were found in those samples. Preserve source case rather than converting."
+    }
   }
 }
