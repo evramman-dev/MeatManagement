@@ -824,3 +824,50 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(detail).toContainText('معنى الكلمة في هذه الآية');
   await expect(detail).toContainText('حرف الجر μετά');
 });
+
+test('verse numbers follow each script direction and references keep chapter:verse order', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  const cases = [
+    { translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
+    { translation: 'HE-WLC-2017', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
+    { translation: 'GRC-LXX-BRENTON-1851', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
+    { translation: 'EN-WEB', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشعرية والحكمية', book: 'PSA', chapter: 1, selector: '.reader-verse-unit', direction: 'ltr', numberSide: 'left' }
+  ];
+
+  for (const item of cases) {
+    await openReaderChapter(page, item);
+    const unit = page.locator('#chapterContent').locator(item.selector).first();
+    await expect(unit).toBeVisible();
+    const layout = await unit.evaluate(el => {
+      const number = el.querySelector('.reader-verse-number');
+      const text = el.querySelector('.reader-verse-text');
+      const n = number.getBoundingClientRect(), t = text.getBoundingClientRect();
+      return { direction: getComputedStyle(el).direction, display: getComputedStyle(el).display,
+        numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
+    });
+    expect(layout.direction).toBe(item.direction);
+    expect(layout.display).toBe('inline-flex');
+    if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
+    else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
+  }
+
+  await page.locator('.nav button[data-view="translations"]').click();
+  await page.locator('[data-translation-toggle="AR-SVD-1865"]').check();
+  await page.locator('[data-translation-toggle="HE-WLC-2017"]').check();
+  await page.locator('[data-translation-toggle="EN-WEB"]').check();
+  await page.locator('#parallelCovenant').selectOption('NT');
+  await page.locator('#parallelSection').selectOption('الأناجيل');
+  await page.locator('#parallelBook').selectOption('MAT');
+  await page.locator('#parallelChapter').selectOption('1');
+  await page.locator('#parallelVerse').selectOption('1');
+  await page.locator('#parallelLoadButton').click();
+  const refs = page.locator('#parallelTranslations .parallel-language-reference');
+  await expect(refs).toHaveCount(3);
+  for (const ref of await refs.all()) {
+    await expect(ref).toHaveAttribute('dir', 'ltr');
+    await expect(ref).toHaveText('1:1');
+  }
+});
