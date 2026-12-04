@@ -833,8 +833,8 @@ test('verse numbers follow each script direction and references keep chapter:ver
     { translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
     { translation: 'HE-WLC-2017', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
     { translation: 'GRC-LXX-BRENTON-1851', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
-    { translation: 'EN-WEB', covenant: 'NT', section: 'الأناجيل', book: 'MAT', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
-    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'OT', section: 'الشعرية والحكمية', book: 'PSA', chapter: 1, selector: '.reader-verse-unit', direction: 'ltr', numberSide: 'left' }
+    { translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' },
+    { translation: 'COP-BOHAIRIC-UNIFIED', covenant: 'NT', section: 'الأناجيل', book: 'JHN', chapter: 1, selector: '.reader-verse-content', direction: 'ltr', numberSide: 'left' }
   ];
 
   for (const item of cases) {
