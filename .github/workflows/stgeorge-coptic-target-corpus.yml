@@ -1,0 +1,30 @@
+name: Build St George Bohairic NT and Psalms corpus
+on:
+  pull_request:
+    paths:
+      - 'bible/tools/stgeorge_coptic_source.py'
+      - 'bible/tools/run_stgeorge_target_corpus.py'
+      - '.github/workflows/stgeorge-coptic-target-corpus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract-target-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test source parser
+        run: python -m unittest discover -s bible/tools -p 'test_stgeorge_coptic_source.py'
+      - name: Extract all 27 New Testament books and Psalms 1–151
+        run: python bible/tools/run_stgeorge_target_corpus.py --output /tmp/stgeorge-coptic-nt-psalms.json --workers 3
+      - name: Upload review corpus
+        uses: actions/upload-artifact@v6
+        with:
+          name: stgeorge-coptic-nt-psalms-review
+          path: /tmp/stgeorge-coptic-nt-psalms.json
+          retention-days: 14
+          compression-level: 9
