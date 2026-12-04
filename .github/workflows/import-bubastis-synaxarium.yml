@@ -42,7 +42,7 @@ jobs:
               if entry.get('status') == 'source_biography_not_yet_added'
           ]
           Path('/tmp/synaxarium-source-metadata.json').write_text(
-              json.dumps(audit, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8'
+              json.dumps(audit, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8'
           )
           PY
       - name: Open corpus replacement pull request
@@ -91,7 +91,7 @@ jobs:
                   '',
                   'The existing local file is replaced only in this pull request, after the 366-day audit.',
                   'The app continues to read the same local JSON schema.'
-                ].join('\\n')
+                ].join(String.fromCharCode(10))
               });
               core.info('Opened corpus replacement PR #' + pr.data.number);
             }
