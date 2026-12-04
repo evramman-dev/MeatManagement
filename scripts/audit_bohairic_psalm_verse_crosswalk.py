@@ -138,7 +138,9 @@ def reader_index(data):
                 "has_coptic_text": bool(words),
                 "greek_sha256": hashlib.sha256((row.get("Greek") or "").encode("utf-8")).hexdigest(),
                 "english_sha256": hashlib.sha256((row.get("English") or "").encode("utf-8")).hexdigest(),
-                "english": row.get("English", "")
+                "english": row.get("English", ""),
+                "internal_coptic_numeric_markers": [int(x) for x in re.findall(r"\((\d+)\)", row.get("Bohairic", ""))],
+                "internal_greek_numeric_markers": [int(x) for x in re.findall(r"\((\d+)\)", row.get("Greek", ""))]
             }
             all_rows.append(record)
             if words:
@@ -171,13 +173,13 @@ def monotonic_path(matrix):
         path.append(end)
     return list(reversed(path))
 
-def align_psalm(psalm, tei_blocks, reader_verses):
+def align_psalm(psalm, tei_blocks, reader_blocks):
     candidates = []
     matrix = []
     for block in tei_blocks:
         ranked = []
         row_scores = []
-        for verse in reader_verses:
+        for verse in reader_blocks:
             cscore = coptic_similarity(block["words"], verse["words"])
             escore = english_similarity(block["translation_text"], verse["english"])
             ranked.append((cscore, escore, verse))
@@ -193,17 +195,17 @@ def align_psalm(psalm, tei_blocks, reader_verses):
         ranked = candidates[i]
         primary = ranked[0] if ranked else (0.0, 0.0, None)
         second = ranked[1] if len(ranked) > 1 else (0.0, 0.0, None)
-        path_verse = reader_verses[path[i]] if path else None
+        path_verse = reader_blocks[path[i]] if path else None
         raw_best_score = primary[0]
         margin = raw_best_score - second[0]
         if raw_best_score >= 0.80 and margin >= 0.10:
-            confidence = "high"
+            similarity_band = "high"
         elif raw_best_score >= 0.55 and margin >= 0.08:
-            confidence = "medium"
+            similarity_band = "medium"
         elif raw_best_score >= 0.35:
-            confidence = "low"
+            similarity_band = "low"
         else:
-            confidence = "manual_review"
+            similarity_band = "manual_review"
         secondary = []
         if primary[2] and second[2] and abs(primary[2]["lxx_refs"][0]["verse"] - second[2]["lxx_refs"][0]["verse"]) == 1 and second[0] >= 0.30:
             secondary.append(second[2]["ref"])
@@ -211,32 +213,32 @@ def align_psalm(psalm, tei_blocks, reader_verses):
             used[path[i]].append(block["label"])
         out_blocks.append({
             "tei_p": block["label"],
-            "monotonic_candidate_ref": path_verse["ref"] if path_verse else None,
+            "monotonic_candidate_block_ref": path_verse["ref"] if path_verse else None,
             "monotonic_candidate_lxx_refs": path_verse["lxx_refs"] if path_verse else [],
             "monotonic_candidate_score": round(coptic_similarity(block["words"], path_verse["words"]), 4) if path_verse else 0,
             "monotonic_matches_best": bool(path_verse and primary[2] and path_verse["ref"] == primary[2]["ref"]),
-            "best_coptic_candidate": primary[2]["ref"] if primary[2] else None,
+            "best_coptic_block_candidate": primary[2]["ref"] if primary[2] else None,
             "best_coptic_score": round(raw_best_score, 4),
-            "second_coptic_candidate": second[2]["ref"] if second[2] else None,
+            "second_coptic_block_candidate": second[2]["ref"] if second[2] else None,
             "second_coptic_score": round(second[0], 4),
             "english_support_score": round(primary[1], 4),
-            "confidence": confidence,
-            "possible_adjacent_overlap": secondary,
+            "similarity_band": similarity_band,
+            "possible_adjacent_block_overlap": secondary,
             "translation_placeholder": block["translation_placeholder"],
             "translation_missing": block["translation_missing"],
             "coptic_text_sha256": block["coptic_sha256"]
         })
 
-    unmapped = [v["ref"] for i, v in enumerate(reader_verses) if not used[i]]
-    multi = [{"ref": reader_verses[i]["ref"], "tei_p_blocks": labels} for i, labels in used.items() if len(labels) > 1]
+    unmapped = [v["ref"] for i, v in enumerate(reader_blocks) if not used[i]]
+    multi = [{"ref": reader_blocks[i]["ref"], "tei_p_blocks": labels} for i, labels in used.items() if len(labels) > 1]
     return {
         "psalm": psalm,
         "tei_numbered_p_blocks": len(tei_blocks),
-        "reader_reference_verses": len(reader_verses),
-        "delta_p_blocks_minus_reader_verses": len(tei_blocks) - len(reader_verses),
-        "candidate_confidence_counts": dict(collections.Counter(x["confidence"] for x in out_blocks)),
-        "unmapped_reader_refs_on_monotonic_path": unmapped,
-        "multiple_tei_blocks_for_one_reader_ref": multi,
+        "reader_reference_blocks": len(reader_blocks),
+        "delta_p_blocks_minus_reader_blocks": len(tei_blocks) - len(reader_blocks),
+        "similarity_band_counts": dict(collections.Counter(x["similarity_band"] for x in out_blocks)),
+        "unmapped_reader_blocks_on_monotonic_path": unmapped,
+        "multiple_tei_blocks_for_one_reader_block": multi,
         "blocks": out_blocks
     }
 
@@ -274,7 +276,7 @@ def main():
                     mark_counts[ord(ch)] += 1
 
     verse_rows = [x for x in all_rows if x["has_coptic_text"]]
-    empty_verse_rows = [x for x in all_rows if not x["has_coptic_text"]]
+    empty_reference_blocks = [x for x in all_rows if not x["has_coptic_text"]]
     duplicate_counts = collections.Counter(x["ref"] for x in all_rows)
     duplicate_refs = {k: v for k, v in duplicate_counts.items() if v > 1}
     manual = {
@@ -291,31 +293,37 @@ def main():
         "reader_structure": {
             "sections": len(reader_data),
             "rows": sum(len(x.get("data", [])) for x in reader_data),
-            "verse_rows_including_empty": len(all_rows),
-            "verse_rows_with_coptic_text": len(verse_rows),
-            "empty_verse_rows": [{"ref": x["ref"], "section": x["section"]} for x in empty_verse_rows],
+            "reference_blocks_including_empty": len(all_rows),
+            "reference_blocks_with_coptic_text": len(verse_rows),
+            "empty_reference_blocks": [{"ref": x["ref"], "section": x["section"]} for x in empty_reference_blocks],
             "heading_rows": sum(1 for sec in reader_data for row in sec.get("data", []) if re.fullmatch(r"Psalm \d+[ab]?", row.get("verseNumber", ""))),
             "other_nonverse_rows": sum(1 for sec in reader_data for row in sec.get("data", []) if not VERSE_REF.fullmatch(row.get("verseNumber", "")) and not re.fullmatch(r"Psalm \d+[ab]?", row.get("verseNumber", ""))),
             "duplicate_references": duplicate_refs,
+            "rows_with_internal_coptic_numeric_markers": sum(bool(x["internal_coptic_numeric_markers"]) for x in all_rows),
+            "rows_with_multiple_internal_coptic_numeric_markers": sum(len(x["internal_coptic_numeric_markers"]) > 1 for x in all_rows),
+            "internal_coptic_numeric_marker_total": sum(len(x["internal_coptic_numeric_markers"]) for x in all_rows),
+            "rows_with_internal_greek_numeric_markers": sum(bool(x["internal_greek_numeric_markers"]) for x in all_rows),
+            "rows_with_multiple_internal_greek_numeric_markers": sum(len(x["internal_greek_numeric_markers"]) > 1 for x in all_rows),
+            "internal_greek_numeric_marker_total": sum(len(x["internal_greek_numeric_markers"]) for x in all_rows),
             "coptic_letters": coptic_letters,
             "coptic_uppercase": uppercase,
             "coptic_lowercase": lowercase,
             "non_nfc_rows": non_nfc_rows,
             "unicode_marks": {f"U+{cp:04X}": mark_counts[cp] for cp in [0x0300, 0x0305, 0xFE24, 0xFE25, 0xFE26, 0x0307, 0x0304, 0x0308, 0x2CF0, 0x2CF1]},
             "lxx_psalm_coverage": len(verses),
-            "lxx_reference_verse_rows": len(all_refs),
+            "lxx_reference_blocks": len(all_refs),
             "section_to_lxx_psalm": section_psalm
         },
         "manual_reviewed_candidates": manual,
-        "reader_verse_index": [{"ref": x["ref"], "section": x["section"], "lxx_psalm": x["lxx_psalm"], "lxx_refs": x["lxx_refs"], "coptic_sha256": x["coptic_sha256"], "has_coptic_text": x["has_coptic_text"]} for x in all_rows],
+        "reader_reference_block_index": [{"ref": x["ref"], "section": x["section"], "lxx_psalm": x["lxx_psalm"], "lxx_refs": x["lxx_refs"], "coptic_sha256": x["coptic_sha256"], "has_coptic_text": x["has_coptic_text"], "internal_coptic_numeric_markers": x["internal_coptic_numeric_markers"], "internal_greek_numeric_markers": x["internal_greek_numeric_markers"]} for x in all_rows],
         "psalm_summary": [{
             "psalm": x["psalm"],
             "tei_numbered_p_blocks": x["tei_numbered_p_blocks"],
-            "reader_reference_verses": x["reader_reference_verses"],
-            "delta": x["delta_p_blocks_minus_reader_verses"],
-            "confidence_counts": x["candidate_confidence_counts"],
-            "unmapped_reader_refs": len(x["unmapped_reader_refs_on_monotonic_path"]),
-            "multi_block_refs": len(x["multiple_tei_blocks_for_one_reader_ref"])
+            "reader_reference_blocks": x["reader_reference_blocks"],
+            "delta": x["delta_p_blocks_minus_reader_blocks"],
+            "similarity_band_counts": x["similarity_band_counts"],
+            "unmapped_reader_refs": len(x["unmapped_reader_blocks_on_monotonic_path"]),
+            "multi_block_refs": len(x["multiple_tei_blocks_for_one_reader_block"])
         } for x in crosswalk],
         "crosswalk": crosswalk
     }
@@ -324,13 +332,13 @@ def main():
 
     totals = collections.Counter()
     for x in crosswalk:
-        totals.update(x["candidate_confidence_counts"])
+        totals.update(x["similarity_band_counts"])
     lines = [
         "# خريطة المقابلة الآلية لآيات المزامير البحيرية",
         "",
         "التاريخ: 2026-12-04",
         "",
-        "الحالة: مرشحات آلية للمراجعة، وليست ترقيمًا نهائيًا أو نصًا مستوردًا.",
+        "الحالة: مرشحات آلية لمقابلة فقرات TEI بكتل الشاهد، وليست ترقيمًا نهائيًا أو نصًا مستوردًا.",
         "",
         "## الشواهد",
         "",
@@ -339,42 +347,42 @@ def main():
         "- بيانات المصدر تنسب النص البحيري إلى لبيب 1897، وتذكر أن المحرر عدّل علامات الضبط لأسباب نحوية.",
         "- لا تُنقل بيانات الشاهد الموازي إلى التطبيق. حقوق النص الرقمي غير منفصلة بوضوح عن رخصة المستودع.",
         "",
-        "## فهرس الشاهد الموازي",
+        "## كتل الشاهد الموازي",
         "",
         f"- الأقسام: {len(reader_data)}، بسبب تقسيم 115 إلى 115a و115b.",
-        f"- صفوف المراجع المرقمة: {len(all_rows)}، منها {len(verse_rows)} صفًا يحتوي نصًا قبطيًا.",
-        f"- الصفوف الفارغة: {len(empty_verse_rows)}.",
-        f"- التغطية بعد تحويل أرقام الأقسام إلى أرقام السبعينية: {len(verses)} مزمورًا، و{len(all_refs)} صف آية.",
+        f"- كتل تحمل مرجع آية: {len(all_rows)}، منها {len(verse_rows)} كتلة تحتوي نصًا قبطيًا. هذه ليست بالضرورة آيات منفردة.",
+        f"- الصفوف الفارغة: {len(empty_reference_blocks)}.",
+        f"- التغطية بعد تحويل أرقام الأقسام إلى أرقام السبعينية: {len(verses)} مزمورًا، و{len(all_refs)} كتلة نصية مرجعية.",
         f"- الحروف القبطية: {coptic_letters:,}، منها {lowercase:,} صغيرة و{uppercase:,} كبيرة.",
         f"- U+0300: {mark_counts[0x0300]:,}، U+0305: {mark_counts[0x0305]:,}، U+FE26: {mark_counts[0xFE26]:,}، U+0308: {mark_counts[0x0308]:,}.",
         f"- الصفوف غير المطابقة لـ NFC: {non_nfc_rows}.",
         "",
-        "## طريقة المقابلة",
+        "## طريقة المقابلة بين الكتل",
         "",
         "تُزال علامات الترقيم وعلامات الضبط والأرقام من نسخة المقارنة فقط، ثم تقارن سلاسل الحروف القبطية بعد تطبيع NFD باستخدام تشابه ثلاثيات الحروف. تبقى النصوص الأصلية محفوظة ببصمات SHA-256 ولا تُعدّل.",
         "",
-        "المسار الرتيب يفرض أن تتحرك المقابلة إلى الأمام أو تبقى في الآية نفسها. قد تقابل عدة فقرات TEI آية واحدة، وقد تحتوي الفقرة على جزء من آية مجاورة. لذلك تُعرض أفضل المرشحات وثاني أفضل مرشح ولا يُحسم التداخل آليًا.",
+        "المسار الرتيب يفرض أن تتحرك المقابلة إلى الأمام أو تبقى في الآية نفسها. قد تقابل عدة فقرات TEI كتلة شاهد واحدة، وقد تحتوي كتلة الشاهد نفسها على أكثر من علامة رقمية داخل النص. الرقم الموجود في verseNumber يحدد مرجع بداية الكتلة ولا يثبت أنها آية واحدة. لذلك تُعرض أفضل المرشحات وثاني أفضل مرشح ولا يُحسم التداخل آليًا.",
         "",
-        f"- كتل بثقة عالية: {totals['high']}.",
-        f"- كتل بثقة متوسطة: {totals['medium']}.",
-        f"- كتل بثقة منخفضة: {totals['low']}.",
-        f"- كتل تحتاج مراجعة يدوية: {totals['manual_review']}.",
+        f"- كتل بتشابه مرتفع: {totals['high']}.",
+        f"- كتل بتشابه متوسط: {totals['medium']}.",
+        f"- كتل بتشابه منخفض: {totals['low']}.",
+        f"- كتل ذات تشابه ضعيف جدًا: {totals['manual_review']}.",
         "",
         "## المواضع التي سبق فحصها يدويًا",
         "",
         "- المزمور 1: p1→1، p2→1–2، p3 وp4→3، p5→4، p6→5، p7→6.",
         "- المزمور 151: p1–p6→1–6، وp7 وp8→7.",
         "",
-        "هذه الخريطة تحفظ كطبقة إحالة مستقلة. لا تُدمج الفقرات أو يعاد تقسيم النص الأصلي بناءً على نتيجة التشابه وحدها.",
+        "هذه الخريطة تحفظ كطبقة إحالة مستقلة بين الفقرات والكتل. لا تُدمج الفقرات أو يعاد تقسيم النص الأصلي بناءً على نتيجة التشابه وحدها. لا تُعامل مراجع الكتل على أنها حدود آيات نهائية.",
         "",
-        "## ملخص كل مزمور",
+        "## ملخص كتل كل مزمور",
         "",
-        "| المزمور | مقاطع TEI | صفوف الشاهد | الفرق | ثقة عالية | متوسطة | منخفضة | مراجعة يدوية |",
+        "| المزمور | مقاطع TEI | كتل الشاهد | الفرق | ثقة عالية | متوسطة | منخفضة | مراجعة يدوية |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|"
     ]
     for x in crosswalk:
-        c = x["candidate_confidence_counts"]
-        lines.append(f"| {x['psalm']} | {x['tei_numbered_p_blocks']} | {x['reader_reference_verses']} | {x['delta_p_blocks_minus_reader_verses']} | {c.get('high',0)} | {c.get('medium',0)} | {c.get('low',0)} | {c.get('manual_review',0)} |")
+        c = x["similarity_band_counts"]
+        lines.append(f"| {x['psalm']} | {x['tei_numbered_p_blocks']} | {x['reader_reference_blocks']} | {x['delta_p_blocks_minus_reader_blocks']} | {c.get('high',0)} | {c.get('medium',0)} | {c.get('low',0)} | {c.get('manual_review',0)} |")
     MD.parent.mkdir(parents=True, exist_ok=True)
     MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
