@@ -497,3 +497,5 @@
 
 - أُضيفت مقابلة ثالثة من Coptic SCRIPTORIUM، corpus `bohairic.nt`، الفصلان 12 و13 من الرؤيا. يبدأ عرض الفصل 13 بالعبارة نفسها. بيانات المصدر: Marcion وHany Takla، الإصدار 6.0.0 بتاريخ 2024-10-31، ترخيص CC-BY-SA. التقسيم والوسم والتحليل آلي، لذلك نستخدمه شاهدًا نصيًا إضافيًا ولا نعتمد التعليقات الآلية وحدها لإثبات حد الآية.
 - URN: `urn:cts:copticLit:nt.rev.bohairic:13`، وصفحة النص: https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_13/sahidica/.
+
+- أظهرت مراجعة TEI من Coptic SCRIPTORIUM أن أعمال 8:40 موجود أيضًا في corpus البحيري v6، ضمن `urn:cts:copticLit:nt.acts.bohairic:08`. لكن TEI يقسم الكلمات إلى وحدات صرفية `<w>` و`<m>`، ولذلك احتفظنا بالتسلسل المقطّع كما هو ولم نعد بناء مسافات النص النهائي تلقائيًا.
