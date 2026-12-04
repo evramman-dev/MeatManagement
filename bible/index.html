@@ -1937,7 +1937,7 @@ async function ensureVerseCrossReferences(key){
  const refs=await loadVerseCrossReferences(key);
  const item=READER_STUDY_DATA[key]||{},translationId=String(key).split("|")[0];
  item.crossReferences=refs.map(ref=>({
-  reference:(READER_STUDY_BOOK_NAMES[ref.book]||ref.book)+" "+ref.chapter+":"+ref.verse+(ref.endVerse!=null?"-"+ref.endVerse:""),
+  reference:(ref.book==="PSA"?"المزمور":(READER_STUDY_BOOK_NAMES[ref.book]||ref.book))+" "+ref.chapter+":"+ref.verse+(ref.endVerse!=null?"-"+ref.endVerse:""),
   displayReference:readerStudyTargetLabel(ref,translationId),
   score:ref.score
  }));
