@@ -799,10 +799,15 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     if(typeof window.rehlaGetCanonicalStudyWords==='function')original=await window.rehlaGetCanonicalStudyWords(code,activeChapter,Number(verse.verse)||1);
    }catch(error){console.warn('Canonical original-language study unavailable',error)}
    if(!wordHost.isConnected)return;
+   let strongLexicon={};
+   try{strongLexicon=await getStudyLexicon()}catch(error){console.warn('Arabic Strong lexicon unavailable',error)}
+   if(!wordHost.isConnected)return;
    const normalizeLemma=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u0591-\u05C7]/g,'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[־ـ]/g,'').replace(/[ךםןףץ]/g,ch=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[ch])).toLowerCase();
+   const normalizeStrongId=value=>{const m=String(value||'').trim().toUpperCase().match(/^([HG])0*(\\d+)$/);return m?m[1]+m[2].padStart(4,'0'):''};
+   const strongEntryFor=w=>{const id=normalizeStrongId(w.strongs||w.strongId||w.strongNumber);return id?strongLexicon?.[id]||null:null};
    const termFor=w=>terms.find(t=>{
-    const strong=String(t.strongId||t.strongNumber||t.strong||'').toUpperCase();
-    if(strong&&w.strongs&&strong.replace(/^([HG])0+/,'$1')===String(w.strongs).toUpperCase().replace(/^([HG])0+/,'$1'))return true;
+    const strong=normalizeStrongId(t.strongId||t.strongNumber||t.strong);
+    if(strong&&strong===normalizeStrongId(w.strongs||w.strongId||w.strongNumber))return true;
     const candidates=[t.hebrew,t.greek,t.lemma,t.root].filter(Boolean).map(normalizeLemma);
     return candidates.includes(normalizeLemma(w.lemma))||candidates.includes(normalizeLemma(w.text));
    })||null;
@@ -812,11 +817,11 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     {label:'اليونانية',lang:'grc',items:(original.greek||[]).map((w,index)=>({...w,index,lang:'grc',text:w.text||w.surface||''}))}
    ];
    const words=rows.flatMap(group=>group.items.map(w=>{
-    const term=termFor(w);
+    const term=termFor(w),strongEntry=strongEntryFor(w);
     const arabic=Array.isArray(w.arabicValues)?w.arabicValues.filter(Boolean):[];
-    const lexical=[...new Set([...arabic,...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[])].filter(Boolean))].join('، ');
-    const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||'';
-    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter),sentenceArabicExplanation:studyWordArabicSentenceExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang)),detailedArabicExplanation:studyWordArabicDetailedExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter))};
+    const lexical=[...new Set([...arabic,...(strongEntry?.arabic||[]),...(term?.meanings||[]),...(term?.meaning?[term.meaning]:[]),...(strongEntry?.meaning?[strongEntry.meaning]:[])].filter(Boolean))].join('، ');
+    const contextual=term?.contextMeaning||term?.contextualMeaning||term?.context||term?.note||strongEntry?.context||'';
+    return {...w,label:group.label,lang:group.lang,token:w.text,syntaxContext:studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),strongId:w.strongs||'',pronunciation:w.arabicPronunciation||term?.pronunciation||strongEntry?.pronunciation||'',lexical,gloss:w.gloss||'',definition:w.definition||'',lemma:w.lemma||'',transliteration:w.transliteration||'',morphology:w.morphology||w.parsing||'',contextual,verseContext:verse.meaning||verse.summary||'',source:w.source||term?.source||strongEntry?.source||'',occurrences:term?.occurrences||[],morphologyArabic:studyWordArabicMorphology({...w,lang:group.lang}),contextGuidance:studyWordArabicContextGuidance({...w,lang:group.lang}),lemmaArabic:studyWordArabicLexicalExplanation({...w,lang:group.lang,token:w.text}),verifiedContext:studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter),sentenceArabicExplanation:studyWordArabicSentenceExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang)),detailedArabicExplanation:studyWordArabicDetailedExplanation({...w,lang:group.lang,token:w.text},studyWordSentenceContext({...w,lang:group.lang},group.items,group.lang==='he'?texts.hebrew:texts.greek,group.lang),studyWordVerifiedContext({...w,lang:group.lang,token:w.text},verse,texts,code,activeChapter))};
    }));
    if(!words.length){wordHost.innerHTML='<div class="study-empty">لا تتوفر بيانات الكلمات لهذه الآية في المصادر المحلية الحالية.</div>';return;}
    const groups=rows.map(group=>({label:group.label,lang:group.lang,items:words.map((w,i)=>({...w,globalIndex:i})).filter(w=>w.lang===group.lang)})).filter(group=>group.items.length);
