@@ -1,0 +1,19 @@
+name: Probe St George Coptic Bible source markup
+on:
+  pull_request:
+    paths:
+      - 'bible/tools/probe_stgeorge_coptic_html.py'
+      - '.github/workflows/probe-stgeorge-coptic-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-source-markup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect representative chapter HTML
+        run: python bible/tools/probe_stgeorge_coptic_html.py
