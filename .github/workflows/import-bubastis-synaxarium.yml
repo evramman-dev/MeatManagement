@@ -1,0 +1,35 @@
+name: Audit Bubastis Holy Synod Synaxarium
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bible/scripts/import_bubastis_synaxarium.py"
+      - ".github/workflows/import-bubastis-synaxarium.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Fetch and validate all 366 Coptic days
+        run: |
+          python bible/scripts/import_bubastis_synaxarium.py \
+            --output /tmp/synaxarium-holy-synod.json \
+            --audit /tmp/synaxarium-import-audit.json \
+            --workers 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bubastis-holy-synod-synaxarium-audit
+          path: |
+            /tmp/synaxarium-holy-synod.json
+            /tmp/synaxarium-import-audit.json
+          if-no-files-found: error
+          retention-days: 7
