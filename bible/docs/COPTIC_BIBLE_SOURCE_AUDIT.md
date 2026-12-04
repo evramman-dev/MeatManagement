@@ -394,3 +394,8 @@ https://fontes.page/texts/bohairic-psalms/
 - لم يُنسخ نص Coptic Reader إلى القارئ. حقوق النص الرقمي المنسوب إلى لبيب تحتاج توثيقًا مستقلًا عن رخصة برنامج Coptic Reader.
 
 الملفات: `bible/data/research/BOHAIRIC_PSALM_VERSE_CROSSWALK.json` و`bible/docs/BOHAIRIC_PSALM_VERSE_CROSSWALK.md`.
+
+
+## توضيح صفوف شاهد لبيب — 2026-12-04
+
+العدد 2,461 في بيانات Coptic Reader هو عدد كتل مرجعية تحتوي نصًا قبطيًا، وليس عدد الآيات الكنسية. فحص النصوص الداخلية وجد 321 كتلة فيها أكثر من علامة رقمية قبطية و43 كتلة فيها أكثر من علامة رقمية يونانية. لذلك لا تستخدم حقول verseNumber وحدها لتحديد حدود الآيات.
