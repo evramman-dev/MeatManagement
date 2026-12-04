@@ -51,5 +51,7 @@ jobs:
         run: node --check bible/rehla-study.js
       - name: Validate Rehla Hebrew Arabic lexicon
         run: node bible/tools/test_hebrew_arabic_lexicon.cjs
+      - name: Validate multilingual scriptural numerals
+        run: node bible/tools/test_scriptural_numerals.cjs
       - name: Validate Coptic Orthodox canon and reader catalog
         run: python bible/tools/qa_coptic_catalog.py
