@@ -323,6 +323,40 @@
             "https://coptic-dictionary.org/results.py?quick_search=%E2%B2%9F%E2%B2%A9%E2%B2%9B"
           ],
           "review": "reviewed_bohairic_forms_and_grammatical_distinction"
+        },
+        {
+          "id": "boh-psalm-verse-crosswalk",
+          "title": "ترقيم الآيات في شواهد المزامير",
+          "summary": "فقرة TEI لا تساوي دائمًا آية واحدة. يجب مقابلة حدود الفقرات مع شاهد قبطي مستقل.",
+          "details": "ملفات Coptic SCRIPTORIUM تقسم النص إلى عناصر p مرقمة. هذا الرقم يحدد المقطع في ملف TEI، وليس بالضرورة رقم الآية في النص الكنسي. في المزمور الأول يبدأ p1 الآية الأولى، ويكمل p2 نهايتها ثم يبدأ مادة الآية الثانية، ويقسم p3 وp4 مادة الآية الثالثة. وفي المزمور 151 يقسم p7 وp8 مادة الآية السابعة؛ لا توجد آية ثامنة في الشاهد الموازي. استخدمنا بيانات Coptic Reader كشاهد مقابلة منسوب إلى طبعة إقلاديوس لبيب 1897، وتحتوي 2461 صف آية قبطيًا بعد تحويل أرقام الأقسام إلى أرقام السبعينية. يذكر المصدر أن المحرر عدّل علامات الضبط لأسباب نحوية، لذلك لا تعد هذه البيانات تفريغًا حرفيًا مضمونًا للطبعة. لا ننقل نصها إلى القارئ قبل فحص الطبعة وحقوق النص الرقمي. صفحة Fontes تصف شاهد SCRIPTORIUM بأنه بحيري وترخيصه CC BY-SA 4.0، وتوضح أن التقسيم والتحليل الصرفي آليان ولم تنشر دقة أدوات البحيرية لهذا النص. لذلك لا تعتمد التحليل الصرفي الآلي وحده في الدراسة. حافظ على U+0305 وU+FE26 كما وردا في الشاهد، ولا تحولهما في طبقة التخزين.",
+          "examples": [
+            "المزمور 1: p2 قد يحمل نهاية الآية 1 وبداية مادة الآية 2",
+            "المزمور 1: p3 وp4 يقابلان معًا مادة الآية 3",
+            "المزمور 151: p7 وp8 يقابلان الآية 7",
+            "Coptic Reader: 115a يقابل السبعينية 114، و115b يقابل السبعينية 115",
+            "U+0305 وU+FE26 علامتان مختلفتان يجب حفظهما كما هما"
+          ],
+          "learning_points": [
+            "لا تحول p/@n مباشرة إلى رقم آية.",
+            "قارن النص القبطي مع شاهد مستقل قبل اعتماد خريطة الآيات.",
+            "افصل بين عنوان المزمور ونص الآيات.",
+            "لا تعتبر علامة الحذف في الترجمة الإنجليزية فقدًا في النص القبطي.",
+            "لا تطبع U+FE26 إلى U+0305 داخل النص المصدر.",
+            "تعامل مع نتائج التشابه الآلي كمرشحات تحتاج مراجعة."
+          ],
+          "source_ids": [
+            "Coptic SCRIPTORIUM bohairic.ot v6.0.0",
+            "Fontes Psalms Bohairic metadata",
+            "Labib 1897 Psalter via Coptic Reader raw dataset",
+            "Remnqymi Bohairic Psalms 151 comparison"
+          ],
+          "source_urls": [
+            "https://fontes.page/texts/bohairic-psalms/",
+            "https://github.com/pishoyg/coptic/tree/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw",
+            "https://remnqymi.com/bible/psalms_151.html",
+            "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_01/sahidica/"
+          ],
+          "review": "reviewed_source_metadata_and_automated_verse_crosswalk"
         }
       ]
     },
