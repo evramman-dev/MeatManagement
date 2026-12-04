@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Download and validate the 366 daily entries of the Holy Synod edition.
+
+This is an audit/import tool. It never overwrites the production corpus directly.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+BASE = "https://bubastis.deltamultisys.com"
+MONTHS = ["Tout", "Baba", "Hator", "Kiahk", "Toba", "Amshir", "Baramhat",
+          "Baramouda", "Bashans", "Paona", "Epep", "Mesra", "Nasie"]
+MONTH_DAYS = [30] * 12 + [6]
+EDITION_NAME = "طبعة المجمع المقدس"
+HEADERS = {
+    "User-Agent": "RehlaSynaxariumResearch/1.0 (Coptic Orthodox calendar text source audit)",
+    "Accept": "text/html,application/xhtml+xml",
+}
+
+
+def clean_text(node) -> str:
+    return " ".join(node.stripped_strings).strip()
+
+
+def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    page_text = soup.get_text(" ", strip=True)
+    if EDITION_NAME not in page_text:
+        raise ValueError(f"edition label missing for {day_no}/{month_no}")
+    heading = None
+    expected = None
+    for candidate in soup.find_all(["h1", "h2", "h3", "h4"]):
+        text = clean_text(candidate)
+        match = re.search(r"التذكارات\s*\((\d+)\)", text)
+        if match:
+            heading, expected = candidate, int(match.group(1))
+            break
+    if heading is None:
+        raise ValueError(f"commemorations heading missing for {day_no}/{month_no}")
+
+    headings = []
+    for candidate in heading.find_all_next(["h1", "h2", "h3", "h4"]):
+        if candidate.name in ("h1", "h2"):
+            break
+        if candidate.name in ("h3", "h4") and clean_text(candidate):
+            headings.append(candidate)
+            if len(headings) == expected:
+                break
+    if len(headings) != expected:
+        raise ValueError(
+            f"expected {expected} commemoration headings, found {len(headings)} "
+            f"for {day_no}/{month_no}"
+        )
+
+    page_url = f"{BASE}/Synaxarium/Day/{day_no}/{month_no}"
+    records = []
+    for index, title_node in enumerate(headings, 1):
+        title = clean_text(title_node)
+        body_parts = []
+        for node in title_node.find_all_next(["h1", "h2", "h3", "h4", "p"]):
+            if node.name in ("h1", "h2", "h3", "h4"):
+                break
+            paragraph = clean_text(node)
+            if paragraph and paragraph != title:
+                body_parts.append(paragraph)
+        # Some entries use divs rather than p tags. Use the immediate content
+        # wrapper only as a fallback, never the entire page/footer.
+        if not body_parts:
+            wrapper = title_node.parent
+            for _ in range(3):
+                if wrapper is None:
+                    break
+                candidate_text = clean_text(wrapper)
+                if candidate_text and len(candidate_text) > len(title):
+                    candidate_text = candidate_text.replace(title, "", 1).strip()
+                    if candidate_text:
+                        body_parts = [candidate_text]
+                        break
+                wrapper = wrapper.parent
+        body = "\n\n".join(body_parts).strip()
+        if not title or not body:
+            raise ValueError(f"empty title/body for entry {index} on {day_no}/{month_no}")
+        records.append({
+            "url": page_url,
+            "name": title,
+            "text": body,
+            "id": f"bubastis-holy-synod-{month_no}-{day_no}-{index}",
+        })
+    return records
+
+
+def fetch_one(session: requests.Session, month_no: int, day_no: int):
+    url = f"{BASE}/Synaxarium/Day/{day_no}/{month_no}"
+    last_error = None
+    for attempt in range(4):
+        try:
+            response = session.get(url, headers=HEADERS, timeout=35)
+            response.raise_for_status()
+            entries = parse_day(month_no, day_no, response.text)
+            return (f"{day_no} {MONTHS[month_no - 1]}", entries, None)
+        except Exception as exc:
+            last_error = str(exc)
+            time.sleep(1.5 * (attempt + 1))
+    return (f"{day_no} {MONTHS[month_no - 1]}", None, last_error)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default="synaxarium.ar.json")
+    parser.add_argument("--audit", default="synaxarium-import-audit.json")
+    parser.add_argument("--workers", type=int, default=3)
+    args = parser.parse_args()
+
+    tasks = [(m, d) for m, total in enumerate(MONTH_DAYS, 1) for d in range(1, total + 1)]
+    results = {}
+    failures = []
+    with requests.Session() as session:
+        # Keep request volume modest for the source website.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 4))) as pool:
+            futures = [pool.submit(fetch_one, session, m, d) for m, d in tasks]
+            for future in concurrent.futures.as_completed(futures):
+                key, entries, error = future.result()
+                if error:
+                    failures.append({"day": key, "error": error})
+                else:
+                    results[key] = entries
+
+    results = {key: results[key] for _, key in sorted(
+        (MONTHS.index(key.split(" ", 1)[1]), key) for key in results
+    , key=lambda item: (item[0], int(item[1].split(" ", 1)[0])))}
+
+    total_entries = sum(len(entries) for entries in results.values())
+    empty_days = [key for key, entries in results.items() if not entries]
+    audit = {
+        "source": BASE + "/Synaxarium/Day/{day}/{month}",
+        "edition": EDITION_NAME,
+        "publisher": "اللجنة الطقسية بالمجمع المقدس",
+        "edition_year": 2012,
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "expected_days": len(tasks),
+        "retrieved_days": len(results),
+        "total_entries": total_entries,
+        "failed_days": failures,
+        "empty_days": empty_days,
+    }
+    Path(args.audit).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if failures or empty_days or len(results) != len(tasks) or total_entries == 0:
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return 1
+
+    Path(args.output).write_text(json.dumps(results, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(json.dumps(audit, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
