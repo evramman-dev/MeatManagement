@@ -37,9 +37,11 @@ def discover_chapters(index_html: str) -> list[dict]:
     chapters = {}
     for link in parser.links:
         absolute = urljoin(BASE, link["href"])
-        path = urlparse(absolute).path.rstrip("/")
-        prefix = BASE.rstrip("/")
-        if not path.startswith(prefix + "/"):
+        parsed = urlparse(absolute)
+        path = parsed.path.rstrip("/")
+        base = urlparse(BASE)
+        prefix = base.path.rstrip("/")
+        if parsed.netloc != base.netloc or not path.startswith(prefix + "/"):
             continue
         slug_chapter = path[len(prefix) + 1:]
         match = re.fullmatch(r"(.+)_([0-9]+)", slug_chapter)
