@@ -13,6 +13,23 @@ PAGES = {
 COP = re.compile(r"[\u2C80-\u2CFF]")
 VOID = {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.current = {"href": attrs["href"], "text": ""}
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += data
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.links.append({"href": self.current["href"], "text": self.current["text"].strip()})
+            self.current = None
+
 class Probe(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
