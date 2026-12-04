@@ -2,7 +2,7 @@ name: Audit Bohairic Psalter Unicode and verse coverage
 
 on:
   push:
-    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment]
+    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment, audit/bohairic-verse-map-20261204]
     paths:
       - "scripts/audit_bohairic_psalms_unicode.py"
       - "scripts/audit_bohairic_psalm_verse_alignment.py"
