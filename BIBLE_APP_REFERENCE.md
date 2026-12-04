@@ -2505,3 +2505,12 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://catalogue.bnf.fr/ark:/12148/cb33260999r
 - https://catalogue.bnf.fr/ark:/12148/cb320262064
 - https://escholarship.org/uc/item/7hn7g86z
+
+
+## متابعة تدقيق المزامير — المزمور 52 — 2026-12-04
+
+فُحص الموضع منخفض التشابه TEI p=6 في المزمور 52 مقابل ملف Coptic SCRIPTORIUM والشاهد البحيري المستقل. اتضح أنه يعبر حدًا بين Psalm 52:5 وPsalm 52:6: بدايته `ⲁⲩϭⲓϣⲓⲡⲓ ...` تكمل الكتلة السابقة، ثم ينتقل إلى `ⲛⲓⲙ ⲡⲉⲑⲛⲁϣϯ ...`، ويكمل p=7 بقية Psalm 52:6. تم تسجيل المطابقة اليدوية في خريطة البحث دون تغيير الدرجة الآلية 0.3681.
+
+كما رُصد تعارض في ترويسة TEI: وسم اللغة Sahidic داخل مسار corpus بحيري، بينما النص يقابل الشاهد البحيري. يحتاج الأمر إلى استيضاح upstream. لا تغيير في نص التطبيق أو علامات الضبط.
+
+المصادر: Coptic SCRIPTORIUM TEI/CONLLU وpishoyg/coptic Psalms.json؛ الروابط الكاملة في `bible/docs/BOHAIRIC_PSALTER_CRITICAL_EDITION_REVIEW.md`.
