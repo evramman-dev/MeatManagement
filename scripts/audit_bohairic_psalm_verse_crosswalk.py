@@ -280,8 +280,31 @@ def main():
     duplicate_counts = collections.Counter(x["ref"] for x in all_rows)
     duplicate_refs = {k: v for k, v in duplicate_counts.items() if v > 1}
     manual = {
-        "1": {"status": "previously_reviewed_candidate", "mapping": {"1": ["Psalm 1:1"], "2": ["Psalm 1:1", "Psalm 1:2"], "3": ["Psalm 1:3"], "4": ["Psalm 1:3"], "5": ["Psalm 1:4"], "6": ["Psalm 1:5"], "7": ["Psalm 1:6"]}},
-        "151": {"status": "previously_reviewed_candidate", "mapping": {"1": ["Psalm 151:1"], "2": ["Psalm 151:2"], "3": ["Psalm 151:3"], "4": ["Psalm 151:4"], "5": ["Psalm 151:5"], "6": ["Psalm 151:6"], "7": ["Psalm 151:7"], "8": ["Psalm 151:7"]}}
+        "1": {
+            "status": "manually_reviewed_candidate",
+            "mapping": {"1": ["Psalm 1:1"], "2": ["Psalm 1:1", "Psalm 1:2"], "3": ["Psalm 1:3"], "4": ["Psalm 1:3"], "5": ["Psalm 1:4"], "6": ["Psalm 1:5"], "7": ["Psalm 1:6"]},
+            "evidence": "Independent Coptic Reader witness supports p2 crossing the end of reference 1 and the beginning of reference 2; p3 and p4 are segments of reference 3."
+        },
+        "13": {
+            "status": "manually_reviewed_reference_block_segments",
+            "mapping": {"1": ["Psalm 13:1"], "2": ["Psalm 13:2"], "3": ["Psalm 13:3"], "4": ["Psalm 13:4"], "5": ["Psalm 13:4"], "6": ["Psalm 13:4"], "7": ["Psalm 13:4"], "8": ["Psalm 13:4"], "9": ["Psalm 13:5"], "10": ["Psalm 13:6"], "11": ["Psalm 13:7"], "12": ["Psalm 13:7"]},
+            "evidence": "The independent reference block Psalm 13:4 contains internal Coptic markers 5–9 and Greek marker 4. TEI p4–p8 are segments of that one reference block; do not count them as five independent LXX verses."
+        },
+        "21": {
+            "status": "manually_reviewed_boundary_overlap_candidate",
+            "mapping": {"16": ["Psalm 21:16", "Psalm 21:17"]},
+            "evidence": "The independent blocks Psalm 21:16 and 21:17 share internal Coptic marker 16 and carry Greek markers 17 and 18. TEI p16 aligns best with block 17 but overlaps the preceding block; preserve both references as a boundary candidate."
+        },
+        "65": {
+            "status": "manually_reviewed_short_fragment_candidate",
+            "mapping": {"16": ["Psalm 65:8"]},
+            "evidence": "TEI p16 is a very short Coptic fragment matching the phrase about our God in the independent Psalm 65:8 block, whose internal Greek marker is 8. The low similarity score reflects the fragment length; Psalm 65:18 is the weaker alternative."
+        },
+        "151": {
+            "status": "manually_reviewed_candidate",
+            "mapping": {"1": ["Psalm 151:1"], "2": ["Psalm 151:2"], "3": ["Psalm 151:3"], "4": ["Psalm 151:4"], "5": ["Psalm 151:5"], "6": ["Psalm 151:6"], "7": ["Psalm 151:7"], "8": ["Psalm 151:7"]},
+            "evidence": "Independent Coptic Reader witness has seven reference blocks; TEI p7 and p8 both align with reference 7."
+        }
     }
     result = {
         "audit_date": "2026-12-04",
@@ -374,7 +397,10 @@ def main():
         "",
         "## المواضع التي سبق فحصها يدويًا",
         "",
-        "- المزمور 1: p1→1، p2→1–2، p3 وp4→3، p5→4، p6→5، p7→6.",
+        "- المزمور 1: p2 يعبر بين المرجعين 1 و2، وp3/p4 يقسمان مادة المرجع 3.",
+        "- المزمور 13: p4–p8 أجزاء من كتلة المرجع 13:4، التي تحمل علامات قبطية داخلية 5–9 وعلامة يونانية 4.",
+        "- المزمور 21: p16 مرشح لتداخل حدود المرجعين 16 و17؛ لا يحسم في آية واحدة.",
+        "- المزمور 65: p16 جزء قصير يرجح اتصاله بالمرجع 65:8، مع بقاءه مرشحًا منخفض التشابه.",
         "- المزمور 151: p1–p6→1–6، وp7 وp8→7.",
         "",
         "هذه الخريطة تحفظ كطبقة إحالة مستقلة بين الفقرات والكتل. لا تُدمج الفقرات أو يعاد تقسيم النص الأصلي بناءً على نتيجة التشابه وحدها. لا تُعامل مراجع الكتل على أنها حدود آيات نهائية.",
