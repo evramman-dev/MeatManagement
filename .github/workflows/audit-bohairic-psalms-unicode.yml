@@ -2,7 +2,7 @@ name: Audit Bohairic Psalter Unicode and verse coverage
 
 on:
   push:
-    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment]
+    branches: [main, audit/bohairic-psalms-unicode, audit/bohairic-psalms-unicode-v2, audit/bohairic-psalm-verse-alignment, audit/bohairic-psalm118-gap]
     paths:
       - "scripts/audit_bohairic_psalms_unicode.py"
       - ".github/workflows/audit-bohairic-psalms-unicode.yml"
@@ -37,6 +37,10 @@ jobs:
           p151c=next(x for x in d['verse_count_comparison'] if x['psalm']==151)
           assert (p1c['expected_lxx_verses'],p1c['tei_numbered_p_blocks'])==(6,7), p1c
           assert (p151c['expected_lxx_verses'],p151c['tei_numbered_p_blocks'])==(7,8), p151c
+          p118c=next(x for x in d['verse_count_comparison'] if x['psalm']==118)
+          assert (p118c['expected_lxx_verses'],p118c['tei_numbered_p_blocks'])==(176,138), p118c
+          gap=next(x for x in d['reference_witness_comparison'] if x['psalm']==118)
+          assert gap['missing_range']=={'first':139,'last':176,'count':38}, gap
           assert d['totals']['placeholder_blocks']==1, d['totals']
           assert d['totals']['translation_placeholder_blocks'] >= 2, d['totals']
           assert d['totals']['translation_placeholder_verse_blocks'] >= 2, d['totals']
