@@ -107,3 +107,34 @@ Source paths:
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_052.conllu
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## Psalms 77 and 94: verified multi-verse paragraph boundaries — 2026-12-04
+
+Two further low/overlap cases were checked against the Coptic SCRIPTORIUM TEI and the independent Bohairic reader witness.
+
+Psalm 77:
+- Source: `19_Psalmi_077.xml` at Coptic SCRIPTORIUM commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`.
+- TEI p n=23 contains Psalm 77:29 and the opening tail of Psalm 77:30 (the desire clause).
+- TEI p n=24 continues Psalm 77:30 (food still in their mouths) and begins Psalm 77:31 (God's anger came upon them).
+- TEI p n=25 continues Psalm 77:31.
+- The independent reader's internal Coptic markers 23, 24, and 25 support the boundaries. The low similarity score for p=24 (0.4222) reflects a paragraph crossing references 30 and 31.
+
+Psalm 94:
+- Source: `19_Psalmi_094.xml` at the same Coptic SCRIPTORIUM commit.
+- TEI p n=4 contains Psalm 94:6 and continues into Psalm 94:7.
+- TEI p n=5 contains the end of Psalm 94:7 (today, if you hear his voice) and continues into Psalm 94:8 (do not harden your hearts).
+- TEI p n=6 corresponds to Psalm 94:9.
+- Independent Coptic markers 4, 5, and 6 support the sequence. The low p=5 similarity score (0.4252) reflects the 94:7–94:8 boundary.
+
+Important source-quality finding:
+- In both files, the TEI `<s style="...">` English snippets at the reviewed paragraph numbers do not align with the Coptic text in those same paragraph elements. The English support score is zero in these cases; we do not use those snippets to establish Coptic verse boundaries.
+- These are paragraph segmentation/alignment notes, not revised canonical verse numbering. The automated scores remain unchanged.
+- The independent reader is still a research alignment witness only. Its Labib 1897 attribution and warning about editor-modified diacritics remain in force; no wording or diacritics were imported into the app.
+
+No app text, canon data, diacritics, or Service Worker was changed.
+
+Sources:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_077.xml
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_094.xml
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
