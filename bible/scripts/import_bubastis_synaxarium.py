@@ -100,12 +100,12 @@ def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
     return records
 
 
-def fetch_one(session: requests.Session, month_no: int, day_no: int):
+def fetch_one(month_no: int, day_no: int):
     url = f"{BASE}/Synaxarium/Day/{day_no}/{month_no}"
     last_error = None
     for attempt in range(4):
         try:
-            response = session.get(url, headers=HEADERS, timeout=35)
+            response = requests.get(url, headers=HEADERS, timeout=35)
             response.raise_for_status()
             entries = parse_day(month_no, day_no, response.text)
             return (f"{day_no} {MONTHS[month_no - 1]}", entries, None)
@@ -125,20 +125,22 @@ def main():
     tasks = [(m, d) for m, total in enumerate(MONTH_DAYS, 1) for d in range(1, total + 1)]
     results = {}
     failures = []
-    with requests.Session() as session:
-        # Keep request volume modest for the source website.
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 4))) as pool:
-            futures = [pool.submit(fetch_one, session, m, d) for m, d in tasks]
-            for future in concurrent.futures.as_completed(futures):
-                key, entries, error = future.result()
-                if error:
-                    failures.append({"day": key, "error": error})
-                else:
-                    results[key] = entries
+    # Keep request volume modest for the source website. Each task uses a
+    # separate request context to avoid sharing mutable sessions across threads.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 4))) as pool:
+        futures = [pool.submit(fetch_one, m, d) for m, d in tasks]
+        for future in concurrent.futures.as_completed(futures):
+            key, entries, error = future.result()
+            if error:
+                failures.append({"day": key, "error": error})
+            else:
+                results[key] = entries
 
-    results = {key: results[key] for _, key in sorted(
-        (MONTHS.index(key.split(" ", 1)[1]), key) for key in results
-    , key=lambda item: (item[0], int(item[1].split(" ", 1)[0])))}
+    ordered_keys = sorted(
+        ((MONTHS.index(key.split(" ", 1)[1]), int(key.split(" ", 1)[0]), key) for key in results),
+        key=lambda item: (item[0], item[1]),
+    )
+    results = {key: results[key] for _, _, key in ordered_keys}
 
     total_entries = sum(len(entries) for entries in results.values())
     empty_days = [key for key, entries in results.items() if not entries]
