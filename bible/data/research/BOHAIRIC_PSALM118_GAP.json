@@ -1,0 +1,51 @@
+{
+  "audit_date": "2026-12-04",
+  "source_corpus": {
+    "name": "Coptic SCRIPTORIUM Bohairic Psalter",
+    "corpus": "bohairic.ot",
+    "version": "6.0.0",
+    "commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
+    "tei_file": "19_Psalmi_118.xml",
+    "urn": "urn:cts:copticLit:ot.pss.bohairic_ed:118"
+  },
+  "lxx_reference": {
+    "repository": "BibleNLP/ebible",
+    "commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+    "file": "metadata/lxx.vrs",
+    "psalm": 118,
+    "verse_count": 176
+  },
+  "observed_tei": {
+    "first_numbered_p": 1,
+    "last_numbered_p": 138,
+    "numbered_p_count": 138,
+    "final_embedded_translation": "Thou has commanded righteousness and perfect truth, as thy testimonies."
+  },
+  "comparison_witness": {
+    "name": "St George's Aman Coptic Bible",
+    "url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_119/",
+    "displayed_numbering": "Hebrew Psalm 119, corresponding to Septuagint Psalm 118",
+    "verse_count": 176,
+    "bohairic_text_at_verse_139": true,
+    "bohairic_text_at_verse_176": true,
+    "checked_boundaries": [
+      1,
+      138,
+      139,
+      176
+    ]
+  },
+  "gap": {
+    "first_missing_verse": 139,
+    "last_missing_verse": 176,
+    "missing_verse_count": 38,
+    "status": "confirmed_tei_coverage_gap"
+  },
+  "reuse": {
+    "comparison_only": true,
+    "license": "not_verified",
+    "import_allowed": false,
+    "action": "Do not copy or import text from the comparison witness until its reuse terms are established."
+  },
+  "conclusion": "The pinned Bohairic TEI file stops at p138. The independent Bohairic witness continues through 176 numbered verses. The first and final existing TEI boundary were checked against the comparison witness; the gap 139-176 is recorded as missing from this TEI file, not as proof that all Bohairic editions omit it."
+}
