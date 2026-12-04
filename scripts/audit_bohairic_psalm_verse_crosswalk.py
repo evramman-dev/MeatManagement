@@ -243,8 +243,10 @@ def align_psalm(psalm, tei_blocks, reader_verses):
     }
 
 def main():
-    reader_data = json.loads(get(READER_URL).decode("utf-8"))
-    source_data = json.loads(get(SOURCES_URL).decode("utf-8"))
+    reader_bytes = get(READER_URL)
+    source_bytes = get(SOURCES_URL)
+    reader_data = json.loads(reader_bytes.decode("utf-8"))
+    source_data = json.loads(source_bytes.decode("utf-8"))
     verses, all_rows, section_psalm = reader_index(reader_data)
 
     tei_psalms = {}
@@ -286,7 +288,7 @@ def main():
         "status": "RESEARCH_CROSSWALK_CANDIDATES_NOT_FINAL_VERSE_ASSIGNMENT",
         "sources": {
             "tei": {"repository": "CopticScriptorium/corpora", "commit": TEI_PIN, "path": "bohairic.ot/bohairic.ot_TEI/19_Psalmi_*.xml", "edition": "Bohairic Coptic Psalter, v6.0.0"},
-            "reader": {"repository": "pishoyg/coptic", "commit": READER_PIN, "path": "bible/stshenouda_org/data/raw/Psalms.json", "source_statement": source_data.get("Bohairic", ""), "text_rights": "The source metadata names Labib 1897 and says diacritical signs were modified by the editor. The repository GPL-3.0 licence does not by itself establish a separate licence for the Bible text. Research comparison only; do not redistribute this data without confirming text rights."}
+            "reader": {"repository": "pishoyg/coptic", "commit": READER_PIN, "path": "bible/stshenouda_org/data/raw/Psalms.json", "file_sha256": hashlib.sha256(reader_bytes).hexdigest(), "source_metadata_sha256": hashlib.sha256(source_bytes).hexdigest(), "source_statement": source_data.get("Bohairic", ""), "text_rights": "The source metadata names Labib 1897 and says diacritical signs were modified by the editor. The repository GPL-3.0 licence does not by itself establish a separate licence for the Bible text. Research comparison only; do not redistribute this data without confirming text rights."}
         },
         "reader_structure": {
             "sections": len(reader_data),
@@ -307,6 +309,7 @@ def main():
             "section_to_lxx_psalm": section_psalm
         },
         "manual_reviewed_candidates": manual,
+        "reader_verse_index": [{"ref": x["ref"], "section": x["section"], "lxx_psalm": x["lxx_psalm"], "lxx_refs": x["lxx_refs"], "coptic_sha256": x["coptic_sha256"], "has_coptic_text": x["has_coptic_text"]} for x in all_rows],
         "psalm_summary": [{
             "psalm": x["psalm"],
             "tei_numbered_p_blocks": x["tei_numbered_p_blocks"],
