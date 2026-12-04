@@ -17,8 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test verse-level extractor
-        run: python -m unittest discover -s bible/tools -p 'test_stgeorge_coptic_source.py'
+      - name: Test verse-level extractor and per-book converter
+        run: |
+          python -m unittest discover -s bible/tools -p 'test_stgeorge_coptic_source.py'
+          python -m unittest discover -s bible/tools -p 'test_prepare_stgeorge_coptic_data.py'
       - name: Inspect representative chapter HTML
         run: python bible/tools/stgeorge_coptic_source.py
       - name: Inspect source markup details
