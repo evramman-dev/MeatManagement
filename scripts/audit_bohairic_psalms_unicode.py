@@ -54,7 +54,7 @@ def main():
    for pos,ch in enumerate(text):
     cp=ord(ch)
     allchars[cp]+=1;ps[cp]+=1
-    if cp==0x305:overline_contexts.append({"psalm":psalm_no,"verse":r["label"],"context":text[max(0,pos-12):min(len(text),pos+13)]})
+    if cp==0x305:overline_contexts.append({"psalm":psalm_no,"verse":r["label"],"context":" ".join(text[max(0,pos-12):min(len(text),pos+13)].split())})
     if unicodedata.category(ch)=="Lu":upper+=1
     elif unicodedata.category(ch)=="Ll":lower+=1
     if unicodedata.category(ch).startswith("M"):markcounts[cp]+=1
