@@ -62,25 +62,20 @@
     "translation_placeholder_superscriptions": 151,
     "translation_missing_blocks": 0
   },
-  "brenton_verse_index": {
+  "lxx_verse_index": {
     "repository": "BibleNLP/ebible",
     "commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
-    "vref_path": "metadata/vref.txt",
-    "text_path": "corpus/eng-eng_Brenton.txt",
-    "versification_map_path": "code/python/vrs_diffs.yaml",
-    "indexed_psalms": 150,
-    "lxx_psalm_count": 151,
-    "psalm_151_source": "https://ebible.org/eng-Brenton/PSA151.htm",
-    "note": "vref.txt follows the Original versification; vrs_diffs.yaml supplies Septuagint verse-count differences. Paragraph count differences do not establish missing Coptic verses."
+    "verse_index_path": "metadata/lxx.vrs",
+    "indexed_psalms": 151,
+    "note": "The pinned eBible Septuagint versification file lists the maximum verse number for all 151 Psalms. Paragraph count differences do not establish missing Coptic verses."
   },
   "verse_count_comparison": [
     {
       "psalm": 1,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7"
       ],
@@ -89,30 +84,27 @@
     {
       "psalm": 2,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 3,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 4,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9"
       ],
@@ -121,10 +113,9 @@
     {
       "psalm": 5,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "13"
       ],
@@ -133,20 +124,18 @@
     {
       "psalm": 6,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 7,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "18",
         "19"
@@ -156,40 +145,36 @@
     {
       "psalm": 8,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 9,
       "expected_lxx_verses": 39,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 31,
       "delta_tei_paragraphs_minus_lxx_verses": -8,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 10,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 11,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10"
@@ -199,20 +184,18 @@
     {
       "psalm": 12,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 13,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": 5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8",
         "9",
@@ -225,10 +208,9 @@
     {
       "psalm": 14,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "6",
         "7"
@@ -238,30 +220,27 @@
     {
       "psalm": 15,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 16,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 17,
       "expected_lxx_verses": 51,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 51,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "51"
       ],
@@ -270,10 +249,9 @@
     {
       "psalm": 18,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 51,
       "tei_numbered_p_blocks": 16,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "15",
         "16"
@@ -283,10 +261,9 @@
     {
       "psalm": 19,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "10"
       ],
@@ -295,30 +272,27 @@
     {
       "psalm": 20,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 21,
       "expected_lxx_verses": 32,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 31,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 22,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 32,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7"
       ],
@@ -327,40 +301,36 @@
     {
       "psalm": 23,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 24,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 25,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 26,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": 3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "15",
         "16",
@@ -371,10 +341,9 @@
     {
       "psalm": 27,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "10"
       ],
@@ -383,30 +352,27 @@
     {
       "psalm": 28,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 29,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 30,
       "expected_lxx_verses": 25,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": 3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "25",
         "26",
@@ -418,10 +384,9 @@
     {
       "psalm": 31,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 25,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "12"
       ],
@@ -430,30 +395,27 @@
     {
       "psalm": 32,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 33,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 34,
       "expected_lxx_verses": 28,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "29",
         "30"
@@ -463,30 +425,27 @@
     {
       "psalm": 35,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 28,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 36,
       "expected_lxx_verses": 40,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 35,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 37,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 40,
       "tei_numbered_p_blocks": 23,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "23"
       ],
@@ -495,40 +454,36 @@
     {
       "psalm": 38,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 39,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 40,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 41,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "12"
       ],
@@ -537,10 +492,9 @@
     {
       "psalm": 42,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "6"
       ],
@@ -549,20 +503,18 @@
     {
       "psalm": 43,
       "expected_lxx_verses": 27,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 22,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 44,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 27,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "18"
       ],
@@ -571,60 +523,54 @@
     {
       "psalm": 45,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 46,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 47,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 48,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 49,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 50,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "20"
       ],
@@ -633,20 +579,18 @@
     {
       "psalm": 51,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 52,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7"
       ],
@@ -655,260 +599,234 @@
     {
       "psalm": 53,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 54,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 55,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 56,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 57,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 58,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 59,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 60,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 61,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 62,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 63,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 64,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 65,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 66,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 67,
       "expected_lxx_verses": 36,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 33,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 68,
       "expected_lxx_verses": 37,
-      "original_versification_verse_count": 36,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 69,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 37,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 70,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 22,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 71,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 72,
       "expected_lxx_verses": 28,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 21,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 73,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 28,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 74,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 75,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 76,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 77,
       "expected_lxx_verses": 72,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 63,
       "delta_tei_paragraphs_minus_lxx_verses": -9,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 78,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 72,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "14"
       ],
@@ -917,50 +835,45 @@
     {
       "psalm": 79,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 80,
       "expected_lxx_verses": 17,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 81,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 17,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 82,
       "expected_lxx_verses": 19,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 83,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 19,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "13",
         "14"
@@ -970,170 +883,153 @@
     {
       "psalm": 84,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 85,
       "expected_lxx_verses": 17,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 86,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 17,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 87,
       "expected_lxx_verses": 19,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 88,
       "expected_lxx_verses": 53,
-      "original_versification_verse_count": 19,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": -23,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 89,
       "expected_lxx_verses": 17,
-      "original_versification_verse_count": 53,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 90,
       "expected_lxx_verses": 16,
-      "original_versification_verse_count": 17,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 91,
       "expected_lxx_verses": 16,
-      "original_versification_verse_count": 16,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 92,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 16,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 93,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 15,
       "delta_tei_paragraphs_minus_lxx_verses": -8,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 94,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 95,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 96,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 97,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 98,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 99,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 100,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10"
@@ -1143,90 +1039,81 @@
     {
       "psalm": 101,
       "expected_lxx_verses": 29,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 23,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 102,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 29,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 103,
       "expected_lxx_verses": 35,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 33,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 104,
       "expected_lxx_verses": 45,
-      "original_versification_verse_count": 35,
       "tei_numbered_p_blocks": 26,
       "delta_tei_paragraphs_minus_lxx_verses": -19,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 105,
       "expected_lxx_verses": 48,
-      "original_versification_verse_count": 45,
       "tei_numbered_p_blocks": 32,
       "delta_tei_paragraphs_minus_lxx_verses": -16,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 106,
       "expected_lxx_verses": 43,
-      "original_versification_verse_count": 48,
       "tei_numbered_p_blocks": 32,
       "delta_tei_paragraphs_minus_lxx_verses": -11,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 107,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 43,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 108,
       "expected_lxx_verses": 31,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 25,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 109,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 31,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8"
       ],
@@ -1235,40 +1122,36 @@
     {
       "psalm": 110,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 111,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 112,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 113,
       "expected_lxx_verses": 26,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10",
@@ -1288,220 +1171,198 @@
     {
       "psalm": 114,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 115,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 116,
       "expected_lxx_verses": 2,
-      "original_versification_verse_count": 19,
       "tei_numbered_p_blocks": 2,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 117,
       "expected_lxx_verses": 29,
-      "original_versification_verse_count": 2,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 118,
       "expected_lxx_verses": 176,
-      "original_versification_verse_count": 29,
       "tei_numbered_p_blocks": 138,
       "delta_tei_paragraphs_minus_lxx_verses": -38,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 119,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 176,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 120,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 121,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 122,
       "expected_lxx_verses": 4,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 3,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 123,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 4,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 124,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 125,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 3,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 126,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 127,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 128,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 129,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 130,
       "expected_lxx_verses": 3,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 3,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 131,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 132,
       "expected_lxx_verses": 3,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 2,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 133,
       "expected_lxx_verses": 3,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 2,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 134,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 135,
       "expected_lxx_verses": 26,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "27",
         "28"
@@ -1511,60 +1372,54 @@
     {
       "psalm": 136,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 26,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 137,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 138,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 139,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 140,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 141,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8"
       ],
@@ -1573,90 +1428,81 @@
     {
       "psalm": 142,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 143,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 15,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 144,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 16,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 145,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 146,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 147,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 148,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": 0,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_MATCH"
     },
     {
       "psalm": 149,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 150,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": 5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7",
         "8",
@@ -1669,10 +1515,9 @@
     {
       "psalm": 151,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": null,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "Brenton PSA151.htm (Psalm 151 is outside the eBible vref corpus)",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8"
       ],
@@ -1683,10 +1528,9 @@
     {
       "psalm": 1,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7"
       ],
@@ -1695,40 +1539,36 @@
     {
       "psalm": 2,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 3,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 6,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 7,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "18",
         "19"
@@ -1738,40 +1578,36 @@
     {
       "psalm": 8,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 9,
       "expected_lxx_verses": 39,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 31,
       "delta_tei_paragraphs_minus_lxx_verses": -8,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 10,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 11,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10"
@@ -1781,10 +1617,9 @@
     {
       "psalm": 13,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": 5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8",
         "9",
@@ -1797,10 +1632,9 @@
     {
       "psalm": 14,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "6",
         "7"
@@ -1810,20 +1644,18 @@
     {
       "psalm": 16,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 18,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 51,
       "tei_numbered_p_blocks": 16,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "15",
         "16"
@@ -1833,30 +1665,27 @@
     {
       "psalm": 20,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 21,
       "expected_lxx_verses": 32,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 31,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 22,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 32,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7"
       ],
@@ -1865,30 +1694,27 @@
     {
       "psalm": 24,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 25,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 26,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": 3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "15",
         "16",
@@ -1899,10 +1725,9 @@
     {
       "psalm": 27,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "10"
       ],
@@ -1911,20 +1736,18 @@
     {
       "psalm": 29,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 30,
       "expected_lxx_verses": 25,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": 3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "25",
         "26",
@@ -1936,10 +1759,9 @@
     {
       "psalm": 31,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 25,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "12"
       ],
@@ -1948,30 +1770,27 @@
     {
       "psalm": 32,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 33,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 34,
       "expected_lxx_verses": 28,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "29",
         "30"
@@ -1981,60 +1800,54 @@
     {
       "psalm": 35,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 28,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 36,
       "expected_lxx_verses": 40,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 35,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 38,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 39,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 40,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 42,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "6"
       ],
@@ -2043,70 +1856,63 @@
     {
       "psalm": 43,
       "expected_lxx_verses": 27,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 22,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 45,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 46,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 47,
       "expected_lxx_verses": 15,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 48,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 49,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 50,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "20"
       ],
@@ -2115,270 +1921,243 @@
     {
       "psalm": 51,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 53,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 54,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 55,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 56,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 57,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 58,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 59,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 60,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 61,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 62,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 63,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 64,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 65,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 66,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 67,
       "expected_lxx_verses": 36,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 33,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 68,
       "expected_lxx_verses": 37,
-      "original_versification_verse_count": 36,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 69,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 37,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 70,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 22,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 71,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 18,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 72,
       "expected_lxx_verses": 28,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 21,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 73,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 28,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 74,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 75,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 76,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 77,
       "expected_lxx_verses": 72,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 63,
       "delta_tei_paragraphs_minus_lxx_verses": -9,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 78,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 72,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "14"
       ],
@@ -2387,50 +2166,45 @@
     {
       "psalm": 79,
       "expected_lxx_verses": 20,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 17,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 80,
       "expected_lxx_verses": 17,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 81,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 17,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 82,
       "expected_lxx_verses": 19,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -7,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 83,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 19,
       "tei_numbered_p_blocks": 14,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "13",
         "14"
@@ -2440,150 +2214,135 @@
     {
       "psalm": 84,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 87,
       "expected_lxx_verses": 19,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 88,
       "expected_lxx_verses": 53,
-      "original_versification_verse_count": 19,
       "tei_numbered_p_blocks": 30,
       "delta_tei_paragraphs_minus_lxx_verses": -23,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 89,
       "expected_lxx_verses": 17,
-      "original_versification_verse_count": 53,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 90,
       "expected_lxx_verses": 16,
-      "original_versification_verse_count": 17,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 91,
       "expected_lxx_verses": 16,
-      "original_versification_verse_count": 16,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -4,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 92,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 16,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 93,
       "expected_lxx_verses": 23,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 15,
       "delta_tei_paragraphs_minus_lxx_verses": -8,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 94,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 23,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 95,
       "expected_lxx_verses": 13,
-      "original_versification_verse_count": 11,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 96,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 13,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 97,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 12,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 98,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 99,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 100,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10"
@@ -2593,90 +2352,81 @@
     {
       "psalm": 101,
       "expected_lxx_verses": 29,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 23,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 102,
       "expected_lxx_verses": 22,
-      "original_versification_verse_count": 29,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 103,
       "expected_lxx_verses": 35,
-      "original_versification_verse_count": 22,
       "tei_numbered_p_blocks": 33,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 104,
       "expected_lxx_verses": 45,
-      "original_versification_verse_count": 35,
       "tei_numbered_p_blocks": 26,
       "delta_tei_paragraphs_minus_lxx_verses": -19,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 105,
       "expected_lxx_verses": 48,
-      "original_versification_verse_count": 45,
       "tei_numbered_p_blocks": 32,
       "delta_tei_paragraphs_minus_lxx_verses": -16,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 106,
       "expected_lxx_verses": 43,
-      "original_versification_verse_count": 48,
       "tei_numbered_p_blocks": 32,
       "delta_tei_paragraphs_minus_lxx_verses": -11,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 107,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 43,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 108,
       "expected_lxx_verses": 31,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 25,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 109,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 31,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8"
       ],
@@ -2685,40 +2435,36 @@
     {
       "psalm": 110,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 111,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 112,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 113,
       "expected_lxx_verses": 26,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 20,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "9",
         "10",
@@ -2738,170 +2484,153 @@
     {
       "psalm": 114,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 115,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -6,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 117,
       "expected_lxx_verses": 29,
-      "original_versification_verse_count": 2,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 118,
       "expected_lxx_verses": 176,
-      "original_versification_verse_count": 29,
       "tei_numbered_p_blocks": 138,
       "delta_tei_paragraphs_minus_lxx_verses": -38,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 119,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": 176,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 120,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 7,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 121,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 122,
       "expected_lxx_verses": 4,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 3,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 123,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 4,
       "tei_numbered_p_blocks": 6,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 124,
       "expected_lxx_verses": 5,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 4,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 125,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 5,
       "tei_numbered_p_blocks": 3,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 129,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 5,
       "delta_tei_paragraphs_minus_lxx_verses": -3,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 131,
       "expected_lxx_verses": 18,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 13,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 132,
       "expected_lxx_verses": 3,
-      "original_versification_verse_count": 18,
       "tei_numbered_p_blocks": 2,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 133,
       "expected_lxx_verses": 3,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 2,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 134,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 3,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 135,
       "expected_lxx_verses": 26,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 28,
       "delta_tei_paragraphs_minus_lxx_verses": 2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "27",
         "28"
@@ -2911,120 +2640,108 @@
     {
       "psalm": 136,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 26,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 137,
       "expected_lxx_verses": 8,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 138,
       "expected_lxx_verses": 24,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 19,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 139,
       "expected_lxx_verses": 14,
-      "original_versification_verse_count": 24,
       "tei_numbered_p_blocks": 12,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 140,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 14,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 142,
       "expected_lxx_verses": 12,
-      "original_versification_verse_count": 8,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 144,
       "expected_lxx_verses": 21,
-      "original_versification_verse_count": 15,
       "tei_numbered_p_blocks": 16,
       "delta_tei_paragraphs_minus_lxx_verses": -5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 145,
       "expected_lxx_verses": 10,
-      "original_versification_verse_count": 21,
       "tei_numbered_p_blocks": 9,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 146,
       "expected_lxx_verses": 11,
-      "original_versification_verse_count": 10,
       "tei_numbered_p_blocks": 10,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 147,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 20,
       "tei_numbered_p_blocks": 7,
       "delta_tei_paragraphs_minus_lxx_verses": -2,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 149,
       "expected_lxx_verses": 9,
-      "original_versification_verse_count": 9,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": -1,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [],
       "status": "PARAGRAPH_COUNT_DIFFERS_FROM_LXX_VERSE_COUNT"
     },
     {
       "psalm": 150,
       "expected_lxx_verses": 6,
-      "original_versification_verse_count": 6,
       "tei_numbered_p_blocks": 11,
       "delta_tei_paragraphs_minus_lxx_verses": 5,
-      "reference_source": "eBible eng-Brenton + vrs_diffs.yaml Septuagint versification at pinned commit",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "7",
         "8",
@@ -3037,10 +2754,9 @@
     {
       "psalm": 151,
       "expected_lxx_verses": 7,
-      "original_versification_verse_count": null,
       "tei_numbered_p_blocks": 8,
       "delta_tei_paragraphs_minus_lxx_verses": 1,
-      "reference_source": "Brenton PSA151.htm (Psalm 151 is outside the eBible vref corpus)",
+      "reference_source": "BibleNLP/ebible metadata/lxx.vrs at pinned commit",
       "translation_placeholder_labels": [
         "8"
       ],
