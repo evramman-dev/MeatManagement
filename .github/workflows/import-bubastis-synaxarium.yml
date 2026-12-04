@@ -46,55 +46,35 @@ jobs:
           )
           PY
       - name: Open corpus replacement pull request
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const branch = 'data/bubastis-holy-synod-' + context.runId;
-            const { data: mainRef } = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
-            try {
-              await github.rest.git.getRef({ owner, repo, ref: 'heads/' + branch });
-              await github.rest.git.deleteRef({ owner, repo, ref: 'heads/' + branch });
-            } catch (error) {}
-            await github.rest.git.createRef({ owner, repo, ref: 'refs/heads/' + branch, sha: mainRef.object.sha });
-            const files = [
-              { path: 'bible/data/liturgical/synaxarium.ar.json', local: '/tmp/synaxarium-holy-synod.json', message: 'Replace local Synaxarium with Holy Synod edition' },
-              { path: 'bible/data/liturgical/synaxarium.source.json', local: '/tmp/synaxarium-source-metadata.json', message: 'Add Holy Synod Synaxarium source metadata' }
-            ];
-            for (const file of files) {
-              const content = fs.readFileSync(file.local).toString('base64');
-              await github.rest.repos.createOrUpdateFileContents({
-                owner, repo, path: file.path, message: file.message, content, branch
-              });
-            }
-            const corpus = JSON.parse(fs.readFileSync('/tmp/synaxarium-holy-synod.json', 'utf8'));
-            const entries = Object.values(corpus).flat();
-            const missingBio = entries.filter(e => e.status === 'source_biography_not_yet_added').length;
-            const missingText = entries.filter(e => e.status === 'source_text_not_available').length;
-            const existing = await github.rest.pulls.list({ owner, repo, state: 'open', head: owner + ':' + branch });
-            if (existing.data.length) {
-              core.info('A replacement PR already exists: #' + existing.data[0].number);
-            } else {
-              const pr = await github.rest.pulls.create({
-                owner, repo, head: branch, base: 'main',
-                title: 'Replace Rehla Synaxarium with Holy Synod 2012 edition',
-                body: [
-                  '## Corpus replacement',
-                  '- Source edition: طبعة المجمع المقدس، اللجنة الطقسية بالمجمع المقدس، 2012.',
-                  '- Coverage: ' + Object.keys(corpus).length + ' Coptic days.',
-                  '- Commemorations: ' + entries.length + '.',
-                  '- Entries whose source says the full biography has not yet been added: ' + missingBio + '.',
-                  '- Entries listed without biography text on the source page: ' + missingText + '.',
-                  '- All day pages passed extraction; no failed or empty days.',
-                  '',
-                  'The existing local file is replaced only in this pull request, after the 366-day audit.',
-                  'The app continues to read the same local JSON schema.'
-                ].join(String.fromCharCode(10))
-              });
-              core.info('Opened corpus replacement PR #' + pr.data.number);
-            }
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          branch="data/bubastis-holy-synod-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          cp /tmp/synaxarium-holy-synod.json bible/data/liturgical/synaxarium.ar.json
+          cp /tmp/synaxarium-source-metadata.json bible/data/liturgical/synaxarium.source.json
+          git add bible/data/liturgical/synaxarium.ar.json bible/data/liturgical/synaxarium.source.json
+          git commit -m "Replace local Synaxarium with Holy Synod 2012 edition"
+          git push origin "$branch"
+          days=$(python -c "import json; print(len(json.load(open('/tmp/synaxarium-holy-synod.json', encoding='utf-8'))))")
+          entries=$(python -c "import json; d=json.load(open('/tmp/synaxarium-holy-synod.json', encoding='utf-8')); print(sum(len(v) for v in d.values()))")
+          missing_bio=$(python -c "import json; d=json.load(open('/tmp/synaxarium-holy-synod.json', encoding='utf-8')); print(sum(1 for v in d.values() for e in v if e.get('status') == 'source_biography_not_yet_added'))")
+          missing_text=$(python -c "import json; d=json.load(open('/tmp/synaxarium-holy-synod.json', encoding='utf-8')); print(sum(1 for v in d.values() for e in v if e.get('status') == 'source_text_not_available'))")
+          cat > /tmp/synaxarium-pr-body.md <<EOF
+          ## Corpus replacement
+          - Source edition: طبعة المجمع المقدس، اللجنة الطقسية بالمجمع المقدس، 2012.
+          - Coverage: $days Coptic days.
+          - Commemorations: $entries.
+          - Entries whose source says the full biography has not yet been added: $missing_bio.
+          - Entries listed without biography text on the source page: $missing_text.
+          - All day pages passed extraction; no failed or empty days.
+          
+          The existing local file is replaced only in this pull request, after the 366-day audit. The app continues to read the same local JSON schema.
+          EOF
+          gh pr create --base main --head "$branch" --title "Replace Rehla Synaxarium with Holy Synod 2012 edition" --body-file /tmp/synaxarium-pr-body.md
       - uses: actions/upload-artifact@v4
         with:
           name: bubastis-holy-synod-synaxarium-audit
