@@ -901,6 +901,7 @@ test('verse numbers follow each script direction and references preserve chapter
   await expect(copticItem).toHaveCount(1);
   const copticLabel = copticItem.locator('.parallel-language-label');
   await expect(copticLabel).toHaveAttribute('dir', 'ltr');
+  await expect(copticLabel).toHaveCSS('text-align', 'left');
   await expect(copticLabel).toContainText('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
   await expect(copticLabel).toContainText('ⲁ︦:ⲃ︦');
 });
