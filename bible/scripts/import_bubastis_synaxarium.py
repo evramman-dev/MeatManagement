@@ -102,8 +102,11 @@ def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
                 body_parts = ["لم تتم إضافة السيرة الكاملة بعد"]
 
         body = "\n\n".join(body_parts).strip()
-        if not title or not body:
-            raise ValueError(f"empty title/body for entry {index} on {day_no}/{month_no}")
+        if not body:
+            # Some commemorations are listed by title only in this edition.
+            body = "لم يدرج المصدر نص السيرة لهذا التذكار."
+        if not title:
+            raise ValueError(f"empty title for entry {index} on {day_no}/{month_no}")
         record = {
             "url": page_url,
             "name": title,
@@ -114,6 +117,8 @@ def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
             record["biographyUrl"] = biography_url
         if body == "لم تتم إضافة السيرة الكاملة بعد":
             record["status"] = "source_biography_not_yet_added"
+        elif body == "لم يدرج المصدر نص السيرة لهذا التذكار.":
+            record["status"] = "source_text_not_available"
         records.append(record)
     return records
 
@@ -162,6 +167,11 @@ def main():
 
     total_entries = sum(len(entries) for entries in results.values())
     empty_days = [key for key, entries in results.items() if not entries]
+    source_text_unavailable = [
+        {"day": key, "name": entry["name"], "status": entry["status"]}
+        for key, entries in results.items() for entry in entries
+        if entry.get("status") == "source_text_not_available"
+    ]
     audit = {
         "source": BASE + "/Synaxarium/Day/{day}/{month}",
         "edition": EDITION_NAME,
@@ -171,6 +181,7 @@ def main():
         "expected_days": len(tasks),
         "retrieved_days": len(results),
         "total_entries": total_entries,
+        "source_text_unavailable_entries": source_text_unavailable,
         "failed_days": failures,
         "empty_days": empty_days,
     }
