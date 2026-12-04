@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Inspect St George Coptic Bible markup without importing or changing text."""
+from html.parser import HTMLParser
+from urllib.request import Request, urlopen
+import re
+
+PAGES = {
+    "psalm_1": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_1/",
+    "psalm_151": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_151/",
+    "genesis_1": "https://stgeorgesaman.com/coptic/coptic-bible/genesis_1/?view=full",
+    "matthew_1": "https://stgeorgesaman.com/coptic/coptic-bible/matthew_1/",
+}
+COP = re.compile(r"[\u2C80-\u2CFF]")
+VOID = {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+
+class Probe(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.stack = []
+        self.hits = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag not in VOID:
+            self.stack.append((tag, attrs))
+        self._record("")
+    def handle_startendtag(self, tag, attrs):
+        self._record("")
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+    def handle_data(self, data):
+        self._record(data)
+    def _record(self, data):
+        if not data or not COP.search(data):
+            return
+        chain = []
+        for tag, attrs in self.stack[-6:]:
+            clean = {k:v for k,v in attrs.items() if k in ("id","class","dir","lang","data-verse","data-chapter")}
+            chain.append({"tag":tag,"attrs":clean})
+        self.hits.append({"text":data.strip()[:180],"ancestors":chain})
+
+def main():
+    for name, url in PAGES.items():
+        req = Request(url, headers={"User-Agent":"Mozilla/5.0 RehlaCorpusResearch/1.0"})
+        with urlopen(req, timeout=45) as response:
+            raw = response.read().decode("utf-8", "replace")
+            status = response.status
+        parser = Probe()
+        parser.feed(raw)
+        print(f"PAGE {name} status={status} bytes={len(raw.encode('utf-8'))} coptic_hits={len(parser.hits)}")
+        for hit in parser.hits[:18]:
+            print("HIT", hit)
+        print("END_PAGE", name)
+
+if __name__ == "__main__":
+    main()
