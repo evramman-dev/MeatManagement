@@ -150,7 +150,7 @@ def extract_chapter(html: str, source_url: str) -> dict:
     numbered_rows = [row for row in all_rows if row["verse"] >= 1]
     placeholder_rows = [
         row for row in numbered_rows
-        if re.fullmatch(r"[\\s\\-–—−.·•]+", row["text"])
+        if row["text"].strip() in {"-", "–", "—", "−", ".", "·", "•"}
     ]
     verses = [row for row in numbered_rows if row not in placeholder_rows]
     numbers = [row["verse"] for row in verses]
