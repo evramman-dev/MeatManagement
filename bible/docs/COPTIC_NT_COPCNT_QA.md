@@ -74,3 +74,8 @@ Coptic SCRIPTORIUM provides a separate Bohairic NT corpus (`bohairic.nt`) with R
 
 
 The Coptic SCRIPTORIUM Acts 8 chapter is available under `urn:cts:copticLit:nt.acts.bohairic:08` (version 6.0.0, CC-BY-SA, automatic segmentation/tagging/parsing). Its TEI `p n="40"` confirms that the verse is present. Preserve the tokenized sequence as a separate research witness; do not infer canonical word spacing from automatic morpheme segmentation.
+
+
+## Coptic SCRIPTORIUM full-corpus coverage note
+
+The pinned TEI directory at commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0` contains 260 chapter XML files across all 27 canonical New Testament book codes. This is chapter-file coverage only; verse-level completeness is not yet established. See `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json` for the full per-book chapter inventory and next QA steps.

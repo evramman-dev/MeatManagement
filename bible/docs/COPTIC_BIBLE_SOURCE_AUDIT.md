@@ -294,3 +294,8 @@ Coptic SCRIPTORIUM's `bohairic.nt` corpus contains chapter documents for Revelat
 ## 1.5 Coptic SCRIPTORIUM Bohairic NT — Acts 8:40
 
 The TEI XML for `urn:cts:copticLit:nt.acts.bohairic:08` contains paragraph `n="40"`, confirming Acts 8:40 in the separate Bohairic NT v6 corpus. The TEI marks words and morphemes with `<w>` and `<m>` elements; some grammatical units are segmented separately. Preserve the raw token sequence for collation and do not infer final orthographic spacing from automatic segmentation. The source is Marcion, Hany Takla; version 6.0.0, 2024-10-31; CC-BY-SA; segmentation/tagging/parsing automatic. Raw TEI: https://raw.githubusercontent.com/CopticScriptorium/corpora/master/bohairic.nt/bohairic.nt_TEI/05_Acts_08.xml.
+
+
+## 1.6 Coptic SCRIPTORIUM Bohairic NT v6 — full chapter inventory
+
+A pinned Git tree audit of `CopticScriptorium/corpora` commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0` found 260 TEI XML chapter files under `bohairic.nt/bohairic.nt_TEI/`. Parsing filenames with book names that may contain underscores yields 27 distinct canonical NT book codes (01–27); the sum of the chapter files is 260. This confirms all 27 NT books and their chapter files are represented. It does not prove every verse is populated: verse-level extraction and placeholder counts remain open. Inventory: `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json`. The corpus is version 6.0.0, dated 2024-10-31, attributed to Marcion and Hany Takla, licensed CC-BY-SA 4.0; segmentation, tagging and parsing are automatic.

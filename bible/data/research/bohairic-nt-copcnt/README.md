@@ -19,3 +19,6 @@ The separate witness and alignment notes are recorded in `bible/data/research/bo
 A third witness for the Revelation 13 opening clause is Coptic SCRIPTORIUM's Bohairic NT v6 corpus (`urn:cts:copticLit:nt.rev.bohairic:13`, CC-BY-SA). Its chapter view begins with the same clause. Segmentation and tagging are automatic, so retain it as a separate textual witness and inspect its TEI/PAULA data before using its verse alignment.
 
 Coptic SCRIPTORIUM's Bohairic NT v6 TEI also contains Acts 8:40 (`urn:cts:copticLit:nt.acts.bohairic:08`). Its automatic word/morpheme segmentation is preserved as a token sequence in the separate witness file. Do not normalize spacing or merge it into COPCNT without TEI-aware collation.
+
+
+جرد TEI المثبت لمجموعة Coptic SCRIPTORIUM v6 يحتوي 260 ملف فصل تغطي 27 سفرًا من العهد الجديد. هذا يثبت تغطية الفصول فقط، ولا يثبت اكتمال كل الآيات. تفاصيل الفصول والخطوات التالية في `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json`.

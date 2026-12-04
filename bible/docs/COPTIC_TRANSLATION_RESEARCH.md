@@ -499,3 +499,10 @@
 - URN: `urn:cts:copticLit:nt.rev.bohairic:13`، وصفحة النص: https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_13/sahidica/.
 
 - أظهرت مراجعة TEI من Coptic SCRIPTORIUM أن أعمال 8:40 موجود أيضًا في corpus البحيري v6، ضمن `urn:cts:copticLit:nt.acts.bohairic:08`. لكن TEI يقسم الكلمات إلى وحدات صرفية `<w>` و`<m>`، ولذلك احتفظنا بالتسلسل المقطّع كما هو ولم نعد بناء مسافات النص النهائي تلقائيًا.
+
+
+## 2026-12-04 — جرد تغطية Coptic SCRIPTORIUM للعهد الجديد
+- فحص شجرة Git المثبتة عند commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0` كشف 260 ملف TEI للفصول في `bohairic.nt/bohairic.nt_TEI/`.
+- بعد معالجة أسماء الأسفار التي تحتوي على شرطات سفلية، ظهرت 27 شفرة سفر، من 01 إلى 27، ومجموع الفصول 260. هذا يؤكد تغطية ملفات الفصول للأسفار الـ27.
+- لا يعني ذلك أن كل آية موجودة أو مكتملة. ما زال يلزم استخراج أرقام الآيات وفحص النصوص الفارغة والمواضع البديلة في جميع الملفات.
+- ملف الجرد: `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json`. المصدر v6.0.0، بتاريخ 2024-10-31، Marcion وHany Takla، ترخيص CC-BY-SA 4.0، والتحليل الآلي للتقسيم والوسم والصرف.
