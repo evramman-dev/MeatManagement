@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "NT_CORPORA_EXACT_UNICODE_COMPARED_DIALECT_AND_RIGHTS_REVIEW_PENDING",
+  "status": "HORNER_CRITICAL_NT_EDITION_IDENTIFIED; DIGITAL_NT_AND_PSALTER_CANDIDATES_HELD_FOR_DIACRITIC_AND_METADATA_COLLATION",
   "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
   "sources": [
     {
@@ -91,7 +91,76 @@
         "U+0311": 0,
         "U+035E": 0
       },
-      "note": "All 151 chapter files exist. Full raw XML scan found only U+0300 (11,049) and U+0305 (3, in Psalms 6, 47, 61). No U+0307, U+0304, U+0311 or U+035E. Raw TEI headers say CC-BY 4.0; ANNIS/Fontes say CC BY-SA 4.0. Psalm 151 TEI langUsage says Sahidic Coptic while CTS URN and corpus metadata identify Bohairic. Do not import until dialect, rights and text requirements are resolved."
+      "note": "All 151 chapter files exist. Full raw XML scan found only U+0300 (11,049) and U+0305 (3, in Psalms 6, 47, 61). No U+0307, U+0304, U+0311 or U+035E. Raw TEI headers say CC-BY 4.0; ANNIS/Fontes say CC BY-SA 4.0. Psalm 151 TEI langUsage says Sahidic Coptic while CTS URN and corpus metadata identify Bohairic. Do not import until dialect, rights and text requirements are resolved.",
+      "metadata_file": "https://github.com/CopticScriptorium/corpora/blob/master/meta.json",
+      "metadata_language": "Bohairic Coptic",
+      "metadata_license": "CC-BY-SA",
+      "raw_tei_header_language_sampled": "Sahidic Coptic",
+      "raw_tei_header_license": "CC-BY 4.0",
+      "annotation_quality": "automatic tagging and parsing in meta.json",
+      "rights_status": "HOLD: metadata file and raw TEI headers report different licenses; use CC-BY-SA only as provisional stricter attribution until clarified.",
+      "dialect_status": "HOLD: corpus metadata/CTS URNs identify Bohairic, but sampled raw TEI langUsage says Sahidic Coptic.",
+      "diacritics_audit": {
+        "U0300": 11049,
+        "U0305": 3,
+        "U0305_files": [
+          "Psalm 6",
+          "Psalm 47",
+          "Psalm 61"
+        ],
+        "U0307": 0,
+        "U0304": 0,
+        "U0311": 0,
+        "U035E": 0,
+        "U2CF0": 0,
+        "U2CF1": 0
+      }
+    },
+    {
+      "id": "HORNER_1898_1905_BOHAIRIC_NT",
+      "role": "critical_primary_reference_for_bohairic_new_testament",
+      "edition": "George William Horner, The Coptic Version of the New Testament in the Northern Dialect otherwise called Memphitic and Bohairic, 4 vols., Clarendon Press, 1898–1905",
+      "dialect": "Bohairic / Northern (Memphitic)",
+      "license": "Public Domain",
+      "witnesses": {
+        "volume_1": "Matthew and Mark, edited from MS Huntington 17, Bodleian Library",
+        "volume_2": "Luke and John, edited from MS Huntington 17, Bodleian Library",
+        "volume_3": "Pauline Epistles, edited from MS Oriental 424, British Museum",
+        "volume_4": "Catholic Epistles and Acts from MS Oriental 424; Apocalypse from MS Curzon 128"
+      },
+      "scans": [
+        "https://archive.org/details/copticversionofn01hornuoft",
+        "https://archive.org/details/copticversionepi03hornuoft",
+        "https://commons.wikimedia.org/wiki/File:The_Coptic_version_of_the_New_Testament_in_the_northern_dialect_otherwise_called_Memphitic_and_Bohairic_-_with_introduction,_critical_apparatus,_and_literal_English_tran_(IA_copticversionofn01hornuoft).pdf",
+        "https://commons.wikimedia.org/wiki/File:The_Coptic_version_of_the_New_Testament_in_the_northern_dialect_otherwise_called_Memphitic_and_Bohairic_-_with_introduction,_critical_apparatus,_and_literal_English_tran_(IA_copticversionepi03hornuoft).pdf"
+      ],
+      "scan_inspection_status": "Bibliographic records and public-domain status verified; PDF bytes/page images could not be retrieved in this pass, so diacritic inventory and OCR/transcription fidelity remain unverified.",
+      "import_decision": "PRIMARY_COLLATION_REFERENCE_NOT_YET_TRANSCRIBED",
+      "notes": "This is not a newly discovered independent translation; it is the critical Horner edition underlying later digital Bohairic editions. Preserve volume/manuscript witness information when comparing readings."
+    },
+    {
+      "id": "CSCRIPTORIUM_BOHAIRIC_NT_V6",
+      "role": "digital_bohairic_nt_collation_witness",
+      "source": "Marcion; Hany Takla",
+      "annotators": [
+        "Nina Speranskaja",
+        "Nicholas Wagner",
+        "Amir Zeldes"
+      ],
+      "release": "6.0.0",
+      "version_date": "2024-10-31",
+      "pinned_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+      "source_path": "bohairic.nt/bohairic.nt_TEI",
+      "chapter_count": 260,
+      "metadata_file": "https://github.com/CopticScriptorium/corpora/blob/master/meta.json",
+      "metadata_language": "Bohairic Coptic",
+      "metadata_license": "CC-BY-SA",
+      "raw_tei_header_language": "Sahidic Coptic",
+      "raw_tei_header_license": "CC-BY 4.0",
+      "annotation_quality": "automatic segmentation, tagging, and parsing",
+      "sample_audit": "Five NT chapter files sampled: all Coptic letters uppercase, no lowercase Coptic letters; no U+0300, U+0304, U+0305, U+0307, U+035E, U+FE24–U+FE26, U+2CF0 or U+2CF1.",
+      "import_decision": "HOLD_METADATA_AND_DIACRITIC_COLLATION_REQUIRED",
+      "rights_status": "Use the more restrictive CC-BY-SA metadata provisionally for research attribution; do not publish/import until the project resolves the TEI header conflict."
     }
   ],
   "non_negotiable_rules": [
@@ -104,10 +173,11 @@
     "Record exact source, edition and license metadata for each book."
   ],
   "next_execution": [
-    "Request written clarification from Coptic SCRIPTORIUM for the TEI-vs-ANNIS language and license conflict in bohairic.nt v6.0.0. Do not adopt the raw TEI because five sampled chapter files contain no U+0300/U+0305/U+0307/U+035E/U+FE24–U+FE26 marks and no uppercase Coptic letters. Seek explicit permission from Saint Shenouda Society for a diacritic-only overlay, then continue full-chapter audit. Locate and inspect the original Labib 1897 scan for Psalms 1–151.",
-    "Expand the Bohairic lexicon seed with directly verified CDO entries, preserving TLA identifiers, dialect forms, part of speech, attestations, and CC BY-SA 4.0 attribution.",
-    "Obtain and inspect the Andreas al-Maqari dictionary file before extracting or comparing its entries.",
-    "Do not import research lexicon entries into the Rehla app until reviewed."
+    "NT track: retrieve and inspect all four Horner 1898–1905 volumes or reliable page images; establish a verse-level transcription against the Horner critical text. Compare with the 260-chapter Bohairic SCRIPTORIUM and eBible corpora; preserve original letter case and only source-attested marks. Resolve SCRIPTORIUM TEI language/license header conflicts before import.",
+    "Psalms track: audit all 151 SCRIPTORIUM chapter files and compare against Claudius Labib 1897 and the Saint Shenouda Coptic Bible diacritic witness. Resolve dialect/license conflicts; preserve U+0300/U+0305 exactly and identify missing U+0307/U+2CF0/U+2CF1 only by page-level evidence.",
+    "Study track: inspect the user-provided Bohairic grammar, reading primer, Coptic-Arabic dictionary, Matthew parallel text, Coptic-Arabic NT and Greek textbook when file endpoints become readable; meanwhile build source-by-source study notes from accessible Mallon, Stern, Crum, Unicode and Tasbeha references. Keep St-Takla maps as an index only.",
+    "Lexicon track: expand BOHAIRIC_LEXICON_SEED.json from exact CDO entries and compare with Crum/Labib; retain dialect and license metadata.",
+    "Do not import candidate texts, reconstructed marks, or machine-generated lexical glosses into the app until text, rights, dialect and diacritics are verified."
   ],
   "scope": {
     "oldTestament": [
@@ -246,33 +316,47 @@
         "04_John_01.xml",
         "05_Acts_01.xml"
       ],
-      "coptic_uppercase_total": 0,
-      "coptic_lowercase_counts": {
+      "coptic_uppercase_counts": {
         "01_Matthew_01.xml": 3508,
         "02_Mark_01.xml": 6646,
         "03_Luke_01.xml": 10714,
         "04_John_01.xml": 7393,
         "05_Acts_01.xml": 4969
       },
+      "coptic_lowercase_counts": {
+        "01_Matthew_01.xml": 0,
+        "02_Mark_01.xml": 0,
+        "03_Luke_01.xml": 0,
+        "04_John_01.xml": 0,
+        "05_Acts_01.xml": 0
+      },
       "mark_counts_all_zero": [
         "U+0300",
+        "U+0304",
         "U+0305",
         "U+0307",
         "U+035E",
         "U+FE24",
         "U+FE25",
-        "U+FE26"
+        "U+FE26",
+        "U+2CF0",
+        "U+2CF1"
       ],
-      "conclusion": "Raw TEI sample has no requested diacritics and no uppercase Coptic characters."
+      "raw_tei_license": "CC-BY 4.0",
+      "raw_tei_language": "Sahidic Coptic",
+      "conclusion": "Five sampled NT TEI chapters contain uppercase Coptic letters only, no lowercase Coptic letters, and none of the requested jinkim, abbreviation-overline, or Coptic breathing marks. The corpus metadata file identifies the dialect as Bohairic and the license as CC-BY-SA; the raw TEI headers conflict."
     },
     "metadata_conflict": {
-      "online_annis_fontes_language": "Bohairic Coptic",
-      "raw_tei_language": "Sahidic Coptic",
-      "online_annis_fontes_license": "CC-BY-SA 4.0",
+      "online_annis_meta_json_language": "Bohairic Coptic",
+      "raw_tei_langUsage": "Sahidic Coptic",
+      "online_annis_meta_json_license": "CC-BY-SA",
       "raw_tei_license": "CC-BY 4.0",
       "resolved": false,
-      "decision": "Hold adoption until Coptic SCRIPTORIUM confirms authoritative language and license metadata."
-    }
+      "annotation_quality": "segmentation/tagging/parsing automatic in meta.json",
+      "decision": "HOLD pending written clarification; use the Coptic text only as a collation witness until the metadata is reconciled."
+    },
+    "source_repo_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+    "chapter_count": 260
   },
   "labib_1897_psalter_candidate": {
     "edition": "Claudius Labib, The Book of the Psalms of David the Prophet and the King with the Odes, Cairo, 1897",
@@ -464,5 +548,86 @@
         "policy": "Keep original code points and attach source-specific functional annotation."
       }
     }
+  },
+  "orthography_requirements": {
+    "U+0300": "Combining grave; may represent Bohairic syllabicity/jinkim in documented editions.",
+    "U+0307": "Combining dot above; also used as Bohairic jinkim in documented editions.",
+    "U+0305": "Combining overline; abbreviation/contraction, not jinkim.",
+    "U+2CF0": "Coptic combining spiritus asper; analogue of rough breathing, rare in Coptic.",
+    "U+2CF1": "Coptic combining spiritus lenis; analogue of smooth breathing, rare in Coptic.",
+    "U+0301": "Combining acute; stress mark in some modern editions, not jinkim.",
+    "policy": "Preserve exact code points and source placement. Do not synthesize marks or normalize one mark into another. Retain upper/lowercase as printed in the witness."
+  },
+  "study_materials_audit": {
+    "date": "2026-12-04",
+    "user_supplied_items": [
+      {
+        "title": "The Gospel of Matthew – Greek, Coptic, English, Arabic",
+        "source": "Coptic Treasures page for Epideacon Bassem Soliman",
+        "page": "https://ml.coptic-treasures.com/book/en-47-matthew-bassem-soliman/",
+        "verified": "author, title, 13 MB download, updated 2025-05-24",
+        "status": "CATALOGUE_MATCH_PDF_CONTENT_NOT_REVIEWED"
+      },
+      {
+        "title": "العهد الجديد قبطي - عربي",
+        "source": "Bible Society of Egypt",
+        "page": "https://www.biblesocietyegypt.com/Product/new-testament-coptic-arabic",
+        "verified": "official listing, 765 pages, SKU 9789772304653",
+        "status": "OFFICIAL_EDITION_IDENTIFIED_EXACT_UPLOADED_PDF_MATCH_PENDING"
+      },
+      {
+        "title": "كتاب اللهجة البحيرية",
+        "source": "User supplied copticbook.wordpress.com PDF",
+        "status": "PDF endpoint not retrieved; use Mallon, Stern and church Arabic grammars as study comparators; do not claim contents reviewed"
+      },
+      {
+        "title": "تعلم واقرأ القبطية",
+        "source": "User supplied copticbook.wordpress.com PDF",
+        "status": "PDF endpoint not retrieved; compare with Tasbeha alphabet/pronunciation material and accessible Bohairic primers"
+      },
+      {
+        "title": "قاموس قبطي عربي كلمات اللهجة البحيرية",
+        "source": "User supplied copticbook.wordpress.com PDF",
+        "status": "PDF endpoint not retrieved; keep separate from CDO seed and Andreas al-Maqari dictionary"
+      },
+      {
+        "title": "مدخل إلى اللغة اليونانية 2 — النبرات والتعديلات",
+        "source": "User supplied teach.eu.com PDF",
+        "status": "Previously reviewed as introductory reference; lesson 10 contains 20-phrase accent exercise, but full accent/breathing theory not verified"
+      },
+      {
+        "title": "خرائط العهد القديم والعهد الجديد",
+        "source": "St-Takla map indexes",
+        "verified": "48 OT index entries and 26 NT index entries",
+        "status": "CATALOGUE_REFERENCE_ONLY; do not copy map images/design without permission"
+      }
+    ],
+    "supplementary_study_sources": [
+      {
+        "title": "Tasbeha — Sources for Bohairic grammar",
+        "url": "https://tasbeha.org/learn-coptic/sources",
+        "role": "hierarchy of grammars/dictionaries and Arabic church primers"
+      },
+      {
+        "title": "Tasbeha — Coptic alphabet",
+        "url": "https://tasbeha.org/hymn_library/alphabet",
+        "role": "letter inventory and modern ecclesiastical reading"
+      },
+      {
+        "title": "Tasbeha — pronunciation sources compared",
+        "url": "https://tasbeha.org/hymn_library/pronunciation",
+        "role": "distinguish old and modern Bohairic readings"
+      },
+      {
+        "title": "Unicode 17 Coptic script specification",
+        "url": "https://www.unicode.org/versions/Unicode17.0.0/UnicodeStandard-17.0.pdf#page=396",
+        "role": "authoritative code-point semantics for Coptic combining marks and breathing characters"
+      },
+      {
+        "title": "Claudius Labib, Coptic-Arabic Dictionary, 1895–1904",
+        "url": "https://tasbeha.org/learn-coptic/sources",
+        "role": "historical Bohairic lexicography; separate from Andreas al-Maqari"
+      }
+    ]
   }
 }
