@@ -2255,3 +2255,12 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Added preview styling and Service Worker caching; cache version is now `rehla-v319`.
 - Strengthened the browser test to require a successful Antinoou WOFF response and a loaded FontFace while confirming that source Unicode text is unchanged.
 - St-Takla Copt / New Athanasius / Athanasuis Plain legacy fonts remain excluded from direct Unicode rendering until a complete per-font conversion map is verified.
+
+
+## 2026-12-04 — Original-language study center expansion
+- Reviewed the 103-page Arabic reference `مدخل إلى يونانية العهد الجديد 2` by حنين فاروق سامح and Lance Eccles's 18-page `Outline of Bohairic Coptic Morphology`.
+- Greek study center expanded from 6 to 10 cards: vowels/diphthongs, breathing and iota subscript, article/gender, prepositions and case; existing case, verb, adjective, compound and accent cards were enriched.
+- Bohairic study center expanded from 9 to 16 cards: verb forms, negation, relative clauses, conditionals, pronoun systems, prepositions with suffix pronouns, and adjectives.
+- Eccles examples remain explicitly labeled as Latin transliteration and are not auto-converted into Coptic Unicode.
+- Added both references to the source manifest. Their redistribution licenses are not stated in the PDFs, so Rehla stores original Arabic summaries and short examples rather than republishing source content.
+- Service Worker cache bumped to `rehla-v320`. No Bible verse text or Supabase data changed.
