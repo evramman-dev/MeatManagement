@@ -899,7 +899,7 @@ function scripturalNumeral(value,language){
   if(n>999)return String(n);
   const ones=language==="cop"?copticOnes:greekOnes,tens=language==="cop"?copticTens:greekTens,hundreds=language==="cop"?copticHundreds:greekHundreds;
   const letters=hundreds[Math.floor(n/100)]+tens[Math.floor(n%100/10)]+ones[n%10];
-  return language==="cop"?Array.from(letters).map(ch=>ch+"︦").join(""):letters+"ʹ";
+  return language==="cop"?Array.from(letters).map(ch=>ch+"︦").join(""):letters+"ʹ";
  }
  if(language==="he"){
   if(n>999)return String(n);
@@ -918,7 +918,7 @@ function readerLanguageForTranslation(id){
  return "ar";
 }
 function readerVerseNumberText(value,language){
- const lang=language||currentReaderLanguage||readerLanguageForTranslation(readerSelection.translation);
+ const lang=language||readerLanguageForTranslation(readerSelection.translation);
  return scripturalNumeral(value,lang);
 }
 function updateReaderDisplayPreview(){const el=document.getElementById("readerDisplayPreview"),txt=document.getElementById("readerDisplayPreviewText");if(!el||!txt)return;const lineMap={normal:2.2,wide:2.65,extra:3.05},wordMap={normal:"0px",wide:"3px",extra:"6px"},sizeMap={normal:"20px",large:"23px",xl:"26px"};el.className="reader-display-preview paper-"+(readerDisplay.paper||"cream")+" reader-font-"+readerSelection.font;el.style.setProperty("--preview-line",lineMap[readerDisplay.lineSpacing]||2.2);el.style.setProperty("--preview-word",wordMap[readerDisplay.wordSpacing]||"0px");el.style.setProperty("--preview-size",sizeMap[readerDisplay.fontSize]||"20px");const copticPreview="ⲡⲓⲛⲟⲩϯ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ ⲛ̀ⲧⲉ ⲛⲓⲫⲏⲟⲩⲓ";const isCoptic=readerSelection.font==="coptic-noto"||readerSelection.font==="coptic-antinoou";txt.classList.toggle("coptic-script",isCoptic);txt.dataset.copticUnicode=isCoptic?copticPreview:"";txt.textContent=isCoptic?copticPreview:"ثُمَّ دَخَلَ أَيْضًا إِلَى ٱلْمَجْمَعِ، وَكَانَ هُنَاكَ رَجُلٌ يَدُهُ يَابِسَةٌ. وَكَانَ يَرْقُبُهُ لِيَرَوْا هَلْ يَشْفِيهِ فِي ٱلسَّبْتِ.";}
