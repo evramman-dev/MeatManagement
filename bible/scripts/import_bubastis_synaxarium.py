@@ -68,35 +68,51 @@ def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
     for index, title_node in enumerate(headings, 1):
         title = clean_text(title_node)
         body_parts = []
-        for node in title_node.find_all_next(["h1", "h2", "h3", "h4", "p"]):
+        biography_href = None
+        for node in title_node.find_all_next(["h1", "h2", "h3", "h4", "p", "a"]):
             if node.name in ("h1", "h2", "h3", "h4"):
                 break
-            paragraph = clean_text(node)
-            if paragraph and paragraph != title:
-                body_parts.append(paragraph)
-        # Some entries use divs rather than p tags. Use the immediate content
-        # wrapper only as a fallback, never the entire page/footer.
-        if not body_parts:
-            wrapper = title_node.parent
-            for _ in range(3):
-                if wrapper is None:
-                    break
-                candidate_text = clean_text(wrapper)
-                if candidate_text and len(candidate_text) > len(title):
-                    candidate_text = candidate_text.replace(title, "", 1).strip()
-                    if candidate_text:
-                        body_parts = [candidate_text]
+            if node.name == "p":
+                paragraph = clean_text(node)
+                if paragraph and paragraph != title:
+                    body_parts.append(paragraph)
+            elif node.name == "a" and "قراءة السيرة الكاملة" in clean_text(node):
+                biography_href = node.get("href")
+
+        biography_url = urljoin(page_url, biography_href) if biography_href else None
+        if not body_parts and biography_url:
+            bio_response = requests.get(biography_url, headers=HEADERS, timeout=35)
+            bio_response.raise_for_status()
+            bio_soup = BeautifulSoup(bio_response.text, "html.parser")
+            bio_heading = next(
+                (node for node in bio_soup.find_all(["h1", "h2", "h3", "h4"])
+                 if "سيرة القديس" in clean_text(node)),
+                None,
+            )
+            if bio_heading:
+                for node in bio_heading.find_all_next(["h1", "h2", "h3", "h4", "p"]):
+                    if node.name in ("h1", "h2", "h3", "h4"):
                         break
-                wrapper = wrapper.parent
+                    paragraph = clean_text(node)
+                    if paragraph:
+                        body_parts.append(paragraph)
+            if not body_parts and "لم تتم إضافة السيرة الكاملة بعد" in bio_soup.get_text(" ", strip=True):
+                body_parts = ["لم تتم إضافة السيرة الكاملة بعد"]
+
         body = "\n\n".join(body_parts).strip()
         if not title or not body:
             raise ValueError(f"empty title/body for entry {index} on {day_no}/{month_no}")
-        records.append({
+        record = {
             "url": page_url,
             "name": title,
             "text": body,
             "id": f"bubastis-holy-synod-{month_no}-{day_no}-{index}",
-        })
+        }
+        if biography_url:
+            record["biographyUrl"] = biography_url
+        if body == "لم تتم إضافة السيرة الكاملة بعد":
+            record["status"] = "source_biography_not_yet_added"
+        records.append(record)
     return records
 
 
