@@ -82,3 +82,28 @@ Abraham Josiah Chappell، *Approaching the Psalms: The Psalm Headings in the Ear
 - BNF FRBNF320262064: https://catalogue.bnf.fr/ark:/12148/cb320262064
 - UCLA eScholarship: https://escholarship.org/uc/item/7hn7g86z
 - Coptic Bible Select Bibliography: https://coptot.manuscriptroom.com/~malte/edition/bibliography
+
+
+## Psalm 52 low-score case: verified boundary overlap — 2026-12-04
+
+The low-scoring TEI block is now manually reviewed as a boundary-overlap candidate, not a simple verse mismatch.
+
+Primary corpus source:
+- Coptic SCRIPTORIUM repository commit: `6fb51458e7156dd5387c2b2dca207aac1692e4d0`.
+- TEI: `bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml`.
+- CONLLU: `bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_052.conllu`.
+- TEI p n=6 contains two textual units: it begins with `ⲁⲩϭⲓϣⲓⲡⲓ ...`, which the independent reader places at the end of its Psalm 52:5 block (Coptic marker 6), and then continues with `ⲛⲓⲙ ⲡⲉⲑⲛⲁϣϯ ...`, which corresponds to Psalm 52:6 (Greek marker 7). TEI p n=7 continues the Psalm 52:6 passage with `ϧⲉⲛ ⲡϫⲓⲛⲑⲣⲉ ...`.
+- Independent comparison witness: `pishoyg/coptic`, file `bible/stshenouda_org/data/raw/Psalms.json`, commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`. Its Psalm 52:5 entry contains both the end of the fear/shame passage and the Coptic marker (6) with `ⲁⲩϭⲓϣⲓⲡⲓ ...`; Psalm 52:6 begins with `ⲛⲓⲙ ⲡⲉⲑⲛⲁϣϯ ...` and carries Greek marker (7).
+
+Interpretation:
+- The crosswalk's low score 0.3681 for TEI p=6 is explained by the paragraph crossing the verse boundary between reader blocks Psalm 52:5 and Psalm 52:6.
+- The revised manual candidate maps p=6 to both blocks, and p=7 to Psalm 52:6. The automated score and overlap flag remain unchanged.
+- The TEI header declares `<language ident="cop">Sahidic Coptic</language>` although the file is in the Bohairic OT corpus path and its text aligns with the Bohairic independent witness. Record this as a metadata inconsistency requiring upstream clarification; do not silently rewrite source metadata.
+- The independent reader metadata attributes its text to Labib 1897 and notes editorial modification of diacritics. It remains a research alignment witness only; its wording and diacritics are not imported into the app.
+
+No canonical verse assignment, app text, punctuation, diacritics, or Service Worker was changed.
+
+Source paths:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_052.conllu
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
