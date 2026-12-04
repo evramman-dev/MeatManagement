@@ -71,7 +71,7 @@ def original_to_lxx(original_psalm, original_verse):
     if p == 114:
         return 113, v
     if p == 115:
-        return 113, 9 + v
+        return 113, 8 + v
     if p == 116:
         return (114, v) if v <= 9 else (115, v - 9)
     if 117 <= p <= 146:
@@ -194,6 +194,13 @@ def main():
     source()
     counts = lxx_counts()
     verse_by_ref, normalized, ref_count, text_count = brenton_index()
+    indexed = collections.defaultdict(set)
+    for item in verse_by_ref.values():
+        indexed[item["lxx_psalm"]].add(item["lxx_verse"])
+    for psalm in range(1, 151):
+        expected = set(range(1, counts[psalm] + 1))
+        if indexed[psalm] != expected:
+            raise ValueError(f"Original-to-LXX mapping does not cover Psalm {psalm}: expected {sorted(expected)}, got {sorted(indexed[psalm])}")
     files = sorted(SRC.glob("19_Psalmi_*.xml"))
     psalms = sorted(
         [read_psalm(path, verse_by_ref, normalized, counts) for path in files],
