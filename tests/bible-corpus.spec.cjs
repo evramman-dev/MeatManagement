@@ -411,7 +411,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelSection').selectOption('الأناجيل');
   await page.locator('#parallelBook').selectOption('MAT');
   await page.locator('#parallelChapter').selectOption('1');
-  await page.locator('#parallelVerse').selectOption('1');
+  await page.locator('#parallelVerse').selectOption('2');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
   const parallelFirstVerse = page.locator('#parallelTranslations .parallel-verse-card').first();
@@ -419,7 +419,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(parallelFirstVerse).toContainText('WEB');
   await expect(parallelFirstVerse).toContainText('דליץ');
 
-  // The Bohairic Psalter is selectable and renders source paragraphs.
+  // The Bohairic Psalter is selectable and renders verse-level source text.
   await page.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]').check();
   await page.locator('#parallelCovenant').selectOption('OT');
   await page.locator('#parallelSection').selectOption('الشعرية والحكمية');
@@ -441,7 +441,7 @@ test('partial Bohairic Old Testament books are excluded from the practical unifi
   expect(registered).toEqual([false, false, false, false, false, false, false, false, false, false, false, false]);
 });
 
-test('all 151 Bohairic Psalms load as source paragraphs', async ({ page }) => {
+test('all 151 Bohairic Psalms load as verse records', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
     const rows = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', 'PSA');
@@ -455,7 +455,7 @@ test('all 151 Bohairic Psalms load as source paragraphs', async ({ page }) => {
       }))
     };
   });
-  expect(result.rows).toBe(2482);
+  expect(result.rows).toBe(2458);
   expect(result.chapters).toHaveLength(151);
   expect(result.chapters[0]).toBe(1);
   expect(result.chapters[150]).toBe(151);
@@ -510,11 +510,11 @@ test('practical Bohairic edition loads marked New Testament text and all 151 Psa
     };
   });
   expect(sample.ntRows).toBe(1071);
-  expect(sample.ntFirst).toContain('Ⲡ̇ϫⲱⲙ');
+  expect(sample.ntFirst).toContain('Ⲡϫⲱⲙ');
   expect(sample.ntFirst).toContain('Ⲓⲏ̅ⲥ̅');
   expect(sample.psalm151Rows).toBeGreaterThan(0);
   expect(sample.psalm151First).not.toBe('');
-  expect(sample.psalm151SourceRef).toContain('Psalm 151');
+  expect(sample.psalm151SourceRef).toContain('151:1');
   expect(sample.psalmChapterAvailable).toBe(true);
   expect(sample.verseNumberDisplay).toBe('ⲁ︦');
 });
@@ -873,9 +873,9 @@ test('verse numbers follow each script direction and references keep chapter:ver
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   const expectedRefs = {
-    'AR-SVD-1865': '١:١',
-    'HE-WLC-2017': 'א׳:א׳',
-    'EN-WEB': '1:1'
+    'AR-SVD-1865': '٢:١',
+    'HE-WLC-2017': 'ב׳:א׳',
+    'EN-WEB': '1:2'
   };
   for (const [id, expected] of Object.entries(expectedRefs)) {
     const item = page.locator('#parallelTranslations .parallel-language-item[data-parallel-key^="' + id + '|"]');
@@ -884,4 +884,43 @@ test('verse numbers follow each script direction and references keep chapter:ver
     await expect(ref).toHaveAttribute('dir', 'ltr');
     await expect(ref).toHaveText(expected);
   }
+});
+
+test('scriptural reference order follows each language reading direction', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const refs = await page.evaluate(() => ({
+    ar: scripturalReferenceDisplayText(1, 2, 'ar'),
+    he: scripturalReferenceDisplayText(1, 2, 'he'),
+    grc: scripturalReferenceDisplayText(1, 2, 'grc'),
+    cop: scripturalReferenceDisplayText(1, 2, 'cop'),
+    en: scripturalReferenceDisplayText(1, 2, 'en')
+  }));
+  expect(refs).toEqual({
+    ar: '٢:١',
+    he: 'ב׳:א׳',
+    grc: 'αʹ:βʹ',
+    cop: 'ⲁ︦:ⲃ︦',
+    en: '1:2'
+  });
+  const markup = await page.evaluate(() => ({
+    ar: scripturalReferenceMarkup(1, 2, 'ar'),
+    he: scripturalReferenceMarkup(1, 2, 'he')
+  }));
+  expect(markup.ar).toContain("<span dir='ltr'>٢</span>:<span dir='ltr'>١</span>");
+  expect(markup.he).toContain("<span dir='rtl'>ב׳</span>:<span dir='rtl'>א׳</span>");
+});
+
+test('St George Bohairic Psalms show source-placeholder verse positions', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+  await openReaderChapter(page, {
+    translation: 'COP-BOHAIRIC-UNIFIED',
+    covenant: 'OT',
+    section: 'الشعرية والحكمية',
+    book: 'PSA',
+    chapter: 130
+  });
+  await expect(page.locator('#chapterContent .reader-source-gap-note')).toContainText('ⲍ︦');
+  await expect(page.locator('#chapterContent .reader-verse')).toHaveCount(7);
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toContainText('Ⲉ̀ⲃⲟⲗ');
 });
