@@ -2641,3 +2641,14 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - أزيل خيار الأرقام العام الذي كان يفرض العربية أو اللاتينية على كل اللغات؛ أصبح العرض تلقائيًا حسب لغة الترجمة.
 - أزيلت تسمية «مقطع» من عرض المزامير. لكن تصحيح حدود الآيات وترقيم المزامير بحسب المصدر الجديد ما زال ضمن مسار استيراد مصدر مارجرجس، ولا ندّعي اكتماله بهذا التعديل.
 - أضيف اختبار آلي مستقل يغطي 27 حالة عددية وخريطة اللغات الخمس، ويعمل ضمن GitHub Actions.
+
+
+## St George Bohairic source extraction — 2026-12-04
+
+- Added a read-only HTML parser for the source DOM. It reads only `.verse-row` records and the `.v-col.col-coptic .v-text` column, taking the verse number from the row ID. It does not use Arabic, English, Hebrew, or Greek columns to generate Coptic text.
+- The normal chapter URL is used. The `?view=full` page repeats verse-row IDs in its expanded markup and is unsuitable for direct chapter extraction.
+- The source's chapter index currently exposes 66 book slugs and 1,179 chapter URLs, although the page advertises 73 books. The seven-book difference remains a source-coverage discrepancy; books without chapter URLs are not treated as available text.
+- The requested reader target is covered by 28 slugs and 411 chapter pages: 27 New Testament books / 260 chapters plus Psalms 1–151 / 151 chapters.
+- Sample extraction succeeded for Psalm 1 (6 verses), Psalm 151 (7), Genesis 1 (31), and Matthew 1 (25). Matthew 1's verse-zero title row is retained separately as a heading and excluded from verse numbering.
+- The extractor preserves source text and Unicode code-point order without normalization. Its audit counts Coptic uppercase/lowercase and combining marks, including U+0305 overlines and U+0307 jinkim, and reports internal verse-number gaps without filling them.
+- Unit tests cover Coptic-column selection, verse-zero headings, index URL discovery, the 411-chapter target scope, gap detection, and combining-mark metrics. The complete 411-chapter review extraction is running as a separate CI artifact; no replacement data has been committed to the reader yet.
