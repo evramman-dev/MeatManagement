@@ -51,10 +51,10 @@ def main():
    if not text.strip():totals["empty_blocks"]+=1
    if not coptic and not placeholder:totals["non_coptic_nonplaceholder_blocks"]+=1
    if text!=unicodedata.normalize("NFC",text):non_nfc.append(r["label"]);totals["non_nfc_blocks"]+=1
-   for ch in text:
-    cp=ch.codepoint if hasattr(ch,"codepoint") else ord(ch)
+   for pos,ch in enumerate(text):
+    cp=ord(ch)
     allchars[cp]+=1;ps[cp]+=1
-    if cp==0x305:overline_contexts.append({"psalm":psalm_no,"verse":r["label"],"context":text[max(0,text.index(ch)-12):min(len(text),text.index(ch)+13)]})
+    if cp==0x305:overline_contexts.append({"psalm":psalm_no,"verse":r["label"],"context":text[max(0,pos-12):min(len(text),pos+13)]})
     if unicodedata.category(ch)=="Lu":upper+=1
     elif unicodedata.category(ch)=="Ll":lower+=1
     if unicodedata.category(ch).startswith("M"):markcounts[cp]+=1
