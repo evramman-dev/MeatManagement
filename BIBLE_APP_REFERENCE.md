@@ -2227,3 +2227,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Expanded the research seed from 11 to 14 traceable entries using CDO: C2663 (Bohairic form ⲛⲁϩⲙⲉ, safety), C3376 (ⲥⲉⲥⲃⲟϩ, make atonement), and C2914 (ⲁⲧⲫⲓⲥⲓ, unmolten).
 - Preserved lemma/form distinctions and marked C2914's adjective-versus-Scriptorium-N conflict as unresolved.
 - The lexicon remains a research seed and is not imported into the Bible text.
+
+
+## 2026-12-04 — Coptic Unicode font loading
+- Fixed the Antinoou option: the reader previously referenced the font family in CSS but had no `@font-face`, so it silently fell back to Noto Sans Coptic.
+- Added the Antinoou webfont from Coptic SCRIPTORIUM `coptic-nlp`, pinned at commit `30e02f9e2d6a64386eaf788ec5d6ccb467daca4b`, with Apache 2.0 attribution.
+- Added preview styling and Service Worker caching; cache version is now `rehla-v318`.
+- Kept Noto as fallback. St-Takla's Copt / New Athanasius / Athanasuis Plain legacy fonts remain excluded from direct Unicode rendering until a complete conversion map is verified.
