@@ -30,7 +30,7 @@ def brenton_verse_counts():
  if len(refs)!=len(texts):raise ValueError(f"Brenton verse index/text line mismatch: {len(refs)} != {len(texts)}")
  counts=collections.Counter()
  for ref in refs:
-  m=re.fullmatch(r"PSA (\\d+):(\\d+[a-z]?)",ref.strip())
+  m=re.fullmatch(r"PSA (\d+):(\d+[a-z]?)",ref.strip())
   if m and int(m.group(1))<=150:counts[int(m.group(1))]+=1
  if len(counts)!=150:raise ValueError(f"Brenton index covers {len(counts)} Psalms, expected 150")
  return counts
