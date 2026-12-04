@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 18,
+    "version": 19,
     "description": "مصادر دراسة النص الأصلي في تطبيق رِحلة",
     "purpose": "تسجيل مصادر النص اليوناني والمعاجم والمورفولوجيا وترخيص كل مصدر قبل إدخال بيانات محلية موسعة"
   },
@@ -205,5 +205,64 @@
     "scope": "Bohairic phonological alternation, pronoun prefixes/suffixes, converters, verb conjugations and forms, negation, pronouns, prepositions, numerals, conditionals, relative clauses and adjectives",
     "license": "No explicit redistribution license recorded with the PDF; Rehla stores original Arabic summaries and short transliteration examples only, not the PDF content.",
     "usage_note": "The source examples are written in Latin transliteration. Do not silently convert them to Coptic Unicode. Verify every Coptic-script example against a Bohairic witness before inserting it into the reader."
+  },
+  "mallon-bohairic-grammar": {
+    "title": "Grammaire copte, avec bibliographie, chrestomathie et vocabulaire",
+    "author": "Alexis Mallon (1875–1934)",
+    "editions": [
+      "1904",
+      "1907",
+      "1926"
+    ],
+    "edition_note": "Tasbeha's source index states that the held copy and the Archive.org items are the third edition, Beyrouth 1926.",
+    "dialect": "Bohairic",
+    "url": "https://tasbeha.org/learn-coptic/sources",
+    "authority": "Standard scholarly Bohairic grammar; cited by section in the Tasbeha source index.",
+    "scope": "Articles, possessives, demonstratives, interrogatives, genitive, numerals and pronunciation.",
+    "license": "The source index links to scanned editions; redistribution terms are not recorded here. Use as a scholarly reference and paraphrase rules."
+  },
+  "tasbeha-pronunciation": {
+    "title": "How the Coptic letters are read: what we write, and what the books say",
+    "publisher": "Tasbeha.org Hymn Library",
+    "url": "https://tasbeha.org/hymn_library/pronunciation",
+    "scope": "Comparison of the older church reading and the reformed Cairo reading established around 1858, with letter-by-letter source comparison.",
+    "usage_note": "Pronunciation evidence only. Do not use a modern reading convention to rewrite the spelling or Unicode sequence of a manuscript witness.",
+    "license": "No explicit content license recorded; paraphrase only."
+  },
+  "tasbeha-alphabet": {
+    "title": "Read the Coptic letters so you can sound out the hymns",
+    "publisher": "Tasbeha.org Hymn Library",
+    "url": "https://tasbeha.org/hymn_library/alphabet",
+    "scope": "32-letter Coptic alphabet, Greek-derived and Egyptian letters, letter names, Unicode spellings and pronunciation examples.",
+    "usage_note": "The source presents Latin transliteration alongside Coptic Unicode; retain both labels and do not treat transliteration as Coptic text.",
+    "license": "No explicit content license recorded; paraphrase only."
+  },
+  "unicode-17-coptic": {
+    "title": "The Unicode Standard, Version 17.0.0",
+    "publisher": "Unicode Consortium",
+    "url": "https://www.unicode.org/versions/Unicode17.0.0/UnicodeStandard-17.0.pdf",
+    "scope": "Character encoding, combining marks, code-point identity and normalization behavior relevant to Coptic text.",
+    "usage_note": "Encoding authority, not a grammar or pronunciation authority. Preserve exact code points and combining-mark order from the source witness.",
+    "license": "Unicode Standard terms apply; cite the standard and do not republish its text."
+  },
+  "coptic-dictionary-online": {
+    "title": "Coptic Dictionary Online / Comprehensive Coptic Lexicon",
+    "publishers": [
+      "Berlin-Brandenburg Academy of Sciences and Humanities (BBAW)",
+      "Coptic SCRIPTORIUM"
+    ],
+    "url": "https://coptic-dictionary.org/",
+    "scope": "Coptic lemmas, dialect-specific forms, part of speech, meanings and attestations, combining BBAW Coptic lexicon and DDGLC Greek loanword lexicon.",
+    "data_license": "CC BY-SA 4.0",
+    "software_license": "Apache 2.0",
+    "usage_note": "The lexicon data and search interface have different licenses. Attribute the lexicon data and retain share-alike terms for adapted data."
+  },
+  "stepbible-tbesg": {
+    "title": "Tyndale Brief Lexicon of Extended Strong's for Greek (TBESG)",
+    "publisher": "STEP Bible Data",
+    "url": "https://github.com/STEPBible/STEPBible-Data",
+    "source_basis": "Based on Abbott-Smith; the STEP dictionary guide distinguishes TBESG brief definitions from the separate full LSJ layer.",
+    "license": "CC BY 4.0",
+    "usage_note": "Credit STEP Bible and keep TBESG distinct from TFLSJ/LSJ. Do not attribute the brief gloss to LSJ."
   }
 }
