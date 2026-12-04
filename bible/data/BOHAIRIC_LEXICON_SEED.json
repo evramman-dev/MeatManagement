@@ -3,7 +3,7 @@
   "title": "Bohairic Coptic Lexicon Seed",
   "status": "RESEARCH_SEED_NOT_APP_DATA",
   "created": "2026-12-04",
-  "scope": "A small, source-traceable starter set of lexical entries with Bohairic forms or Bohairic attestations. This is not a complete dictionary and is not yet imported into the Rehla reader.",
+  "scope": "A source-traceable starter set of lexical entries with explicitly recorded Bohairic forms or attestations. Not a complete dictionary and not yet approved for reader import.",
   "source": {
     "name": "Coptic Dictionary Online / Comprehensive Coptic Lexicon",
     "editorial_attribution": "KELLIA (Koptische/Coptic Electronic Language and Literature International Alliance); lexicon data compiled from the BBAW Lexicon of Coptic Egyptian and the DDGLC Lexicon of Greek Loanwords in Coptic.",
@@ -150,6 +150,45 @@
       "attestation": "Bohairic 2 Timothy 1 example.",
       "source_url": "https://coptic-dictionary.org/entry/C2774",
       "notes": "A compound occupational noun; preserve its full form."
+    },
+    {
+      "id": "C240",
+      "lemma": "ⲁⲩⲱ",
+      "forms": [
+        {
+          "form": "ⲟⲩⲟϩ",
+          "dialect": "B",
+          "source_note": "Bohairic form listed by Coptic Dictionary Online"
+        }
+      ],
+      "part_of_speech": "conjunction",
+      "arabic_gloss": "و، أو",
+      "english_gloss": "and; or",
+      "attestation": "The CDO entry records ⲟⲩⲟϩ as a Bohairic form; its lemma includes conjunction senses.",
+      "source_url": "https://coptic-dictionary.org/entry.cgi?tla=C240",
+      "notes": "Keep the Bohairic form ⲟⲩⲟϩ distinct from the Sahidic and other dialect forms. The dictionary entry records more than one conjunction sense; choose the Arabic equivalent from the sentence."
+    },
+    {
+      "id": "C6043",
+      "lemma": "ϣⲓⲣⲉ",
+      "forms": [
+        {
+          "form": "ϣⲓⲣⲓ",
+          "dialect": "B",
+          "source_note": "Bohairic form from Coptic Scriptorium"
+        },
+        {
+          "form": "ϣⲁⲓⲣⲓ",
+          "dialect": "B",
+          "source_note": "Bohairic form from Coptic Scriptorium"
+        }
+      ],
+      "part_of_speech": "unresolved_source_conflict",
+      "arabic_gloss": "صغير",
+      "english_gloss": "small",
+      "attestation": "The CDO entry records Bohairic forms ϣⲓⲣⲓ and ϣⲁⲓⲣⲓ; the main lemma and grammatical tag are not consistently aligned.",
+      "source_url": "https://coptic-dictionary.org/entry.cgi?tla=C6043",
+      "notes": "The CDO entry's form table labels ϣⲓⲣⲉ as an adjective, while its Scriptorium tag is N. Keep the Bohairic forms searchable but do not use this record to teach part of speech until the conflict is resolved."
     }
   ],
   "excluded_candidates": [
@@ -159,6 +198,7 @@
     }
   ],
   "next_steps": [
+    "Review the newly added C240 and C6043 records against their CDO entry pages; keep the part-of-speech conflict on C6043 visible.",
     "Verify additional high-frequency Bohairic lemmas directly from their individual CDO entries.",
     "Add exact form IDs, part-of-speech details, and selected short attestations only after entry-level verification.",
     "Compare selected lemmas with Crum and Mallon without merging dialect variants.",
