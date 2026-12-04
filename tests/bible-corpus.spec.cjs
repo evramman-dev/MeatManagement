@@ -933,3 +933,43 @@ test('St George Bohairic Psalms show source-placeholder verse positions', async 
   });
   expect(actsGaps).toContain(37);
 });
+
+
+test('inline Synaxarium paragraphs inherit reading typography and preserve natural line wrapping', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const layout = await page.evaluate(() => {
+    const html = window.rehlaSynaxTextParagraphHtml(
+      'الفقرة الأولى تبدأ هنا،\\r\\nوتكمل في السطر التالي دون كسر إجباري.\\r\\n\\r\\nفقرة ثانية مستقلة.'
+    );
+    const root = document.createElement('div');
+    root.className = 'coptic-reading-text-display reading-font-amiri';
+    root.style.setProperty('--reading-size', '21px');
+    root.style.setProperty('--reading-line', '2.55');
+    root.style.setProperty('--reading-word', '3px');
+    root.innerHTML = '<section class="liturgical-reading synaxarium-in-liturgy">' +
+      '<article class="synaxarium-entry"><div class="synaxarium-body" lang="ar" dir="rtl">' +
+      html + '</div></article></section>';
+    document.body.append(root);
+    const body = root.querySelector('.synaxarium-body');
+    const first = body.querySelector('p');
+    const style = getComputedStyle(first);
+    return {
+      paragraphs: body.querySelectorAll('p').length,
+      breaks: body.querySelectorAll('br').length,
+      firstText: first.textContent,
+      fontSize: style.fontSize,
+      lineHeight: style.lineHeight,
+      wordSpacing: style.wordSpacing,
+      textAlign: style.textAlign,
+      direction: getComputedStyle(body).direction
+    };
+  });
+  expect(layout.paragraphs).toBe(2);
+  expect(layout.breaks).toBe(0);
+  expect(layout.firstText).toBe('الفقرة الأولى تبدأ هنا، وتكمل في السطر التالي دون كسر إجباري.');
+  expect(layout.fontSize).toBe('21px');
+  expect(layout.lineHeight).toBe('53.55px');
+  expect(layout.wordSpacing).toBe('3px');
+  expect(layout.textAlign).toBe('justify');
+  expect(layout.direction).toBe('rtl');
+});
