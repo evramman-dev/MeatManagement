@@ -803,7 +803,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    try{strongLexicon=await getStudyLexicon()}catch(error){console.warn('Arabic Strong lexicon unavailable',error)}
    if(!wordHost.isConnected)return;
    const normalizeLemma=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u0591-\u05C7]/g,'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[־ـ]/g,'').replace(/[ךםןףץ]/g,ch=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[ch])).toLowerCase();
-   const normalizeStrongId=value=>{const m=String(value||'').trim().toUpperCase().match(/^([HG])0*(\\d+)$/);return m?m[1]+m[2].padStart(4,'0'):''};
+   const normalizeStrongId=value=>{const m=String(value||'').trim().toUpperCase().match(/^([HG])0*(\d+)$/);return m?m[1]+m[2].padStart(4,'0'):''};
    const strongEntryFor=w=>{const id=normalizeStrongId(w.strongs||w.strongId||w.strongNumber);return id?strongLexicon?.[id]||null:null};
    const termFor=w=>terms.find(t=>{
     const strong=normalizeStrongId(t.strongId||t.strongNumber||t.strong);
