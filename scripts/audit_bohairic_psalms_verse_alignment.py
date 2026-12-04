@@ -110,7 +110,14 @@ def brenton_index():
 
 
 def read_psalm(path, verse_by_ref, normalized, counts):
-    root = ET.parse(path).getroot()
+    raw_xml = path.read_text(encoding="utf-8")
+    try:
+        root = ET.fromstring(raw_xml)
+    except ET.ParseError:
+        # Coptic SCRIPTORIUM phrase-boundary tags are not balanced in some files;
+        # remove only the non-semantic phr wrappers, matching the existing QA audit.
+        repaired = re.sub(r"</?phr\b[^>]*>", "", raw_xml)
+        root = ET.fromstring(repaired)
     psalm = int(PSALM_FILE.search(path.name).group(1))
     blocks = []
     for p in root.findall(".//t:body/t:p", NS):
