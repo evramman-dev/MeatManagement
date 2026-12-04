@@ -30,10 +30,14 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
 }
 
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 40);
-assert.equal(metadata.arabicLocalLexicon.entries, 489, "local Arabic lexicon total coverage");
+assert.equal(metadata.arabicLocalLexicon.entries, 490, "local Arabic lexicon total coverage");
 assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 40, "local Arabic Hebrew coverage");
-assert.equal(metadata.arabicLocalLexicon.greekEntries, 449, "local Arabic Greek coverage");
+assert.equal(metadata.arabicLocalLexicon.greekEntries, 450, "local Arabic Greek coverage");
 
+
+assert.ok(dictionary.G3996, "G3996 must exist in the Arabic Greek dictionary");
+assert.equal(dictionary.G3996.language, "greek", "G3996 language");
+assert.ok(dictionary.G3996.arabic.includes("ينوح"), "G3996 must include the reviewed Arabic sense");
 
 const pronunciationCorrections = {
   H0001: "آڤ",
@@ -71,4 +75,4 @@ assert.equal(sandbox.convert("sh", "H0001"), "ش");
 assert.equal(sandbox.convert("av", "H0001"), "أَڤ");
 assert.ok(!sandbox.convert("ya.shar", "H3477").includes("."), "syllable separators must not appear in Arabic output");
 
-console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, transliteration rules, metadata, and cache version.");
+console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, 450 Greek entries, G3996, transliteration rules, metadata, and cache version.");
