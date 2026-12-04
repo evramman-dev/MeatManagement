@@ -3061,3 +3061,21 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 المصادر والروابط في `bible/docs/BOHAIRIC_PSALTER_CRITICAL_EDITION_REVIEW.md`.
 لا تغيير في نص التطبيق أو الترقيم أو علامات الضبط أو Service Worker.
+
+
+## تدقيق المزمور 104 — المقطع TEI p=9 — 2026-12-04
+
+تمت مراجعة الفقرة p=9 مع الشاهد البحيري المستقل، واتضح أنها تضم أربع وحدات مرجعية متتابعة وليست آية واحدة:
+- بداية الفقرة عن دعوة الجوع إلى الأرض وتحطيم قوام الخبز تقابل Psalm 104:16.
+- إرسال رجل أمامهم وبيع يوسف عبدًا تقابل Psalm 104:17.
+- وضع القيود في قدميه ومرور الحديد في نفسه تقابل Psalm 104:18.
+- انتظار مجيء كلمته وامتحان كلمة الرب له تقابل Psalm 104:19.
+
+الشاهد المستقل يكرر العلامة القبطية الداخلية (9) عبر المراجع الأربعة 104:16–19. أفضل مرشح آلي منفرد هو 104:16 بدرجة 0.4513، ويليه 104:18 بدرجة 0.4178؛ ولا يصف أي منهما امتداد الفقرة كاملًا. أضفنا مقابلة يدوية متعددة المراجع مع الحفاظ على الدرجات الآلية. حقل style الإنجليزي في TEI لا يطابق النص القبطي في p=9، لذلك لم نستخدمه دليلًا على الحدود.
+
+لم نستورد نص الشاهد المستقل أو علامات ضبطه، ولم نغير نص القارئ أو الترقيم الكنسي أو Service Worker.
+
+المصادر:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_104.xml
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_104.conllu
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
