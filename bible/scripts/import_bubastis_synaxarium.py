@@ -74,7 +74,9 @@ def parse_day(month_no: int, day_no: int, html: str) -> list[dict]:
                 break
             if node.name == "p":
                 paragraph = clean_text(node)
-                if paragraph and paragraph != title:
+                # The site renders the entry ordinal as a paragraph on a few
+                # pages; it is not the commemorative text.
+                if paragraph and paragraph != title and not re.fullmatch(r"[0-9٠-٩]+", paragraph):
                     body_parts.append(paragraph)
             elif node.name == "a" and "قراءة السيرة الكاملة" in clean_text(node):
                 biography_href = node.get("href")
