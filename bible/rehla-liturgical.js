@@ -48,6 +48,7 @@ function rehlaSynaxCopticKey(coptic){
 }
 function rehlaSynaxText(value){let text=String(value??"");for(let i=0;i<3;i++){text=text.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#x27;/gi,"'").replace(/&#34;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">");}return text;}
 function synaxTextHtml(value){return rehlaSynaxText(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function synaxTextParagraphHtml(value){const normalized=rehlaSynaxText(value).replace(/\r\n?/g,"\n").trim();if(!normalized)return "";return normalized.split(/\n[ \t]*\n+/).map(paragraph=>paragraph.replace(/[ \t]*\n[ \t]*/g," ").replace(/[ \t]{2,}/g," ").trim()).filter(Boolean).map(paragraph=>"<p>"+synaxTextHtml(paragraph)+"</p>").join("");}
 function rehlaSynaxPreamble(coptic){
  const monthNumber=rehlaSynaxCopticMonthNumber(coptic);
  const month=Array.isArray(copticMonths)?(copticMonths[monthNumber-1]||coptic.month):coptic.month;
@@ -85,11 +86,12 @@ async function renderLocalSynaxariumInline(dateKey){
   const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
   const dateLine="الموافق "+readerVerseNumberText(syn.coptic.day)+" "+(copticMonths[rehlaSynaxCopticMonthNumber(syn.coptic)-1]||"النسيء")+" "+readerVerseNumberText(syn.coptic.year)+" للشهداء";
   const entries=syn.entries||[];
-  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
+  return "<section id='lit-Synaxarium' class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+esc(dateLine)+"</div><div class='reading-preamble'>"+esc(rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><div class='synaxarium-body' lang='ar' dir='rtl'>"+synaxTextParagraphHtml(e.text||"")+"</div></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</section>";
  }catch(e){return "<section class='liturgical-reading synaxarium-in-liturgy'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><p class='note'>تعذر قراءة سجل السنكسار المحلي.</p></section>"}
 }
 window.rehlaGetLocalSynaxarium=rehlaGetLocalSynaxarium;
 window.rehlaSynaxPreamble=rehlaSynaxPreamble;
+window.rehlaSynaxTextParagraphHtml=synaxTextParagraphHtml;
 window.renderLocalSynaxariumHome=renderLocalSynaxariumHome;
 window.renderRehlaSynaxariumSummary=renderLocalSynaxariumHome;
 window.renderLocalSynaxariumInline=renderLocalSynaxariumInline;
