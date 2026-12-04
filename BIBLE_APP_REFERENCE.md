@@ -2227,3 +2227,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Expanded the research seed from 11 to 14 traceable entries using CDO: C2663 (Bohairic form ⲛⲁϩⲙⲉ, safety), C3376 (ⲥⲉⲥⲃⲟϩ, make atonement), and C2914 (ⲁⲧⲫⲓⲥⲓ, unmolten).
 - Preserved lemma/form distinctions and marked C2914's adjective-versus-Scriptorium-N conflict as unresolved.
 - The lexicon remains a research seed and is not imported into the Bible text.
+
+
+## 2026-12-04 — إضافة مدخل قبطي موثق وبطاقة دراسة
+- أضيف C987 إلى نواة المعجم البحيري البحثية: الصيغة ϩⲏⲡⲡⲉ ⲓⲥ، ورقم الصيغة CF3323، وتصنيفها أداة تنبيه (interjection)، ومعناها «هوذا/ها هو/انظر» بحسب السياق.
+- مصدر المدخل Coptic Dictionary Online، وتظهر له عينة بحيرية مستخرجة آليًا من عاموس 8. لم ننسخ نص الآية ولم نعتمد المثال الآلي كشاهد نهائي.
+- أصبحت النواة 15 مدخلًا بحثيًا. أضيفت بطاقة تعليمية تشرح الترجمة السياقية وتحذر من تحويل المثال المعجمي إلى نص كتابي معتمد.
+- بقيت القاعدة منفصلة عن بيانات القارئ، ولم يتغير نص الكتاب أو Supabase.
