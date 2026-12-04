@@ -4,6 +4,7 @@ on:
     paths:
       - 'bible/tools/stgeorge_coptic_source.py'
       - 'bible/tools/run_stgeorge_target_corpus.py'
+      - 'bible/tools/test_stgeorge_coptic_source.py'
       - '.github/workflows/stgeorge-coptic-target-corpus.yml'
   workflow_dispatch:
 permissions:
