@@ -878,8 +878,7 @@ test('verse numbers follow each script direction and references keep chapter:ver
     'EN-WEB': '1:1'
   };
   for (const [id, expected] of Object.entries(expectedRefs)) {
-    const item = page.locator('#parallelTranslations .parallel-language-item')
-      .filter({ has: page.locator('[data-parallel-key^="' + id + '|"]') });
+    const item = page.locator('#parallelTranslations .parallel-language-item[data-parallel-key^="' + id + '|"]');
     await expect(item).toHaveCount(1);
     const ref = item.locator('.parallel-language-reference');
     await expect(ref).toHaveAttribute('dir', 'ltr');
