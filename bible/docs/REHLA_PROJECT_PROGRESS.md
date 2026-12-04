@@ -3034,3 +3034,14 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_077.xml
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_094.xml
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## مراجعة حد المزمور 22 — 2026-12-04
+
+تم فحص TEI p=4 في المزمور 22. الفقرة تبدأ بنهاية 22:4 الخاصة بالعصا والعكاز، ثم تنتقل إلى بداية 22:5 الخاصة بالمائدة. p=5 يكمل 22:5 بذكر الدهن، وp=6 يكمل الآية بعبارة الكأس. p=3 يحتوي بداية 22:4. علامات الشاهد البحيري المستقل 3–6 تؤيد التسلسل. درجة التشابه المنخفضة 0.4512 تفسرها مجاورة حد 22:4/22:5.
+
+أضيفت المطابقة اليدوية إلى JSON دون تغيير الدرجات الآلية أو الترقيم الكنسي. لم يُستورد نص الشاهد المستقل أو ضبطه إلى التطبيق.
+
+المصادر:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
