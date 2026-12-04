@@ -1048,10 +1048,10 @@ function scripturalReferenceText(chapter,verse,language,endVerse){
  const isolate=items=>items.map(item=>item==="-"?"-":mark+item+pdi).join("");
  return String.fromCharCode(0x2066)+isolate(parts.left)+":"+isolate(parts.right)+pdi;
 }
-function scripturalReferenceMarkup(chapter,verse,language,endVerse){
- const lang=language||"ar",parts=scripturalReferenceParts(chapter,verse,lang,endVerse),dir=parts.segmentDirection;
+function scripturalReferenceMarkup(chapter,verse,language,endVerse,extraClass){
+ const lang=language||"ar",parts=scripturalReferenceParts(chapter,verse,lang,endVerse),dir=parts.segmentDirection,classes="scriptural-reference"+(extraClass?" "+extraClass:"");
  const markup=items=>items.map(item=>item==="-"?"-":"<span dir='"+dir+"'>"+escapeHtml(item)+"</span>").join("");
- return "<bdi class='scriptural-reference' lang='"+escapeHtml(lang)+"' dir='ltr'>"+markup(parts.left)+":"+markup(parts.right)+"</bdi>";
+ return "<bdi class='"+classes+"' lang='"+escapeHtml(lang)+"' dir='ltr'>"+markup(parts.left)+":"+markup(parts.right)+"</bdi>";
 }
 function parallelSourceBookId(id,p){if(id==="HE-WLC-2017")return HEBREW_SOURCE_CODE_TO_ID[p.bookCode]||p.bookCode.toLowerCase();if(id==="HE-DELITZSCH-1885"||id.startsWith("EN-"))return p.bookCode.toUpperCase();if(id==="GRC-LXX-BRENTON-1851")return LXX_BOOK_ID_MAP[p.bookCode]||p.bookCode.toLowerCase();if(id==="COP-BOHAIRIC-UNIFIED")return p.bookCode.toUpperCase();if(id==="COP-BOHAIRIC-UNIFIED"||id==="COP-BOHAIRIC-UNIFIED")return COP_BOHAIRIC_BOOK_ID_MAP[p.bookCode]||p.bookCode.toLowerCase();if(id==="GRC-KOINE-RP-2018")return p.bookCode.toLowerCase();return p.bookCode}
 function parallelFontClass(lang){return lang==="cop"?(readerSelection.fontByScript.cop||"coptic-noto"):lang==="he"?(readerSelection.fontByScript.he||"hebrew-sbl"):lang==="grc"?(readerSelection.fontByScript.grc||"greek-sbl"):lang==="en"?"english-system":(readerSelection.fontByScript.ar||"naskh")}
@@ -1076,9 +1076,9 @@ function parallelSectionsAvailable(){return readerSections[parallelSelection.cov
 function renderParallelPicker(){const sections=parallelSectionsAvailable();if(!sections.some(s=>s.id===parallelSelection.section))parallelSelection.section=sections[0]?.id||"";const section=sections.find(s=>s.id===parallelSelection.section),books=section?.books||[];if(!books.some(b=>b[0]===parallelSelection.book))parallelSelection.book=books[0]?.[0]||"";const chapterCount=PARALLEL_CHAPTER_COUNTS[parallelSelection.book]||1;if(Number(parallelSelection.chapter)<1||Number(parallelSelection.chapter)>chapterCount)parallelSelection.chapter=1;fillParallelSelect("parallelCovenant",[{id:"OT",label:"العهد القديم"},{id:"NT",label:"العهد الجديد"}],parallelSelection.covenant);fillParallelSelect("parallelSection",sections.map(s=>({id:s.id,label:s.name})),parallelSelection.section);fillParallelSelect("parallelBook",books.map(b=>({id:b[0],label:b[1]})),parallelSelection.book);fillParallelSelect("parallelChapter",Array.from({length:chapterCount},(_,i)=>({id:i+1,label:"الإصحاح "+readerVerseNumberText(i+1)})),parallelSelection.chapter);const verseEl=document.getElementById("parallelVerse");if(verseEl&&!verseEl.options.length)verseEl.innerHTML="<option value='all'>كل الآيات</option>";if(verseEl)verseEl.value=parallelSelection.verse==="all"?"all":String(parallelSelection.verse);localStorage.setItem("rehla.parallelSelection.v1",JSON.stringify(parallelSelection))}
 async function refreshParallelVerseOptions(){const el=document.getElementById("parallelVerse");if(!el)return;const first=selectedTranslations.find(id=>translationHasBook(id,parallelSelection.book));if(!first){el.innerHTML="<option value='all'>كل الآيات</option>";parallelSelection.verse="all";return}try{const verses=await loadTranslationChapter(first,parallelSourceBookId(first,{bookCode:parallelSelection.book}),parallelSelection.chapter);el.innerHTML="<option value='all'>كل الآيات</option>"+verses.map(v=>"<option value='"+Number(v.verse)+"'>الآية "+escapeHtml(readerVerseNumberText(v.verse))+"</option>").join("");el.value=parallelSelection.verse==="all"?"all":String(parallelSelection.verse)}catch(e){el.innerHTML="<option value='all'>كل الآيات</option>";parallelSelection.verse="all"}}
 function bindParallelPickers(){const map={parallelCovenant:"covenant",parallelSection:"section",parallelBook:"book",parallelChapter:"chapter",parallelVerse:"verse"};Object.entries(map).forEach(([id,field])=>document.getElementById(id)?.addEventListener("change",async e=>{if(field==="covenant"){parallelSelection.covenant=e.target.value;parallelSelection.section="";parallelSelection.book="";parallelSelection.chapter=1;parallelSelection.verse="all"}else if(field==="section"){parallelSelection.section=e.target.value;parallelSelection.book="";parallelSelection.chapter=1;parallelSelection.verse="all"}else if(field==="book"){parallelSelection.book=e.target.value;parallelSelection.chapter=1;parallelSelection.verse="all"}else if(field==="chapter"){parallelSelection.chapter=Number(e.target.value);parallelSelection.verse="all"}else parallelSelection.verse=e.target.value==="all"?"all":Number(e.target.value);renderParallelPicker();await refreshParallelVerseOptions()}));renderParallelPicker();refreshParallelVerseOptions()}
-function parallelReferenceText(id,chapterValue,verseValue){const lang=id?parallelTranslationLanguage(id):"ar",chapter=Number(chapterValue==null?parallelSelection.chapter:chapterValue),verse=verseValue==null?parallelSelection.verse:verseValue;return (readerBookNames[parallelSelection.book]||parallelSelection.book)+" "+(verse==="all"?scripturalNumeral(chapter,lang):scripturalReferenceText(chapter,verse,lang))}function parallelLanguageMarkup(id,v){
+function parallelReferenceText(id,bookValue,chapterValue,verseValue){const lang=id?parallelTranslationLanguage(id):"ar",book=bookValue||parallelSelection.book,chapter=Number(chapterValue==null?parallelSelection.chapter:chapterValue),verse=verseValue==null?parallelSelection.verse:verseValue;return (readerBookNames[book]||book)+" "+(verse==="all"?scripturalNumeral(chapter,lang):scripturalReferenceText(chapter,verse,lang))}function parallelLanguageMarkup(id,v){
  const lang=parallelTranslationLanguage(id),font=parallelFontClass(lang),catalog=translationCatalog.find(t=>t.id===id),label=id==="GRC-LXX-BRENTON-1851"&&parallelSelection.book==="ECC"?"السبعينية اليونانية · الجامعة — سويتي 1907":catalog?.name||id;
- const key=[id,parallelSelection.book,parallelSelection.chapter,v.verse].join("|"),text=String(v.text||"").trim(),dir=(lang==="ar"||lang==="he")?"rtl":"ltr",reference=scripturalReferenceMarkup(parallelSelection.chapter,v.verse,lang);
+ const key=[id,parallelSelection.book,parallelSelection.chapter,v.verse].join("|"),text=String(v.text||"").trim(),dir=(lang==="ar"||lang==="he")?"rtl":"ltr",reference=scripturalReferenceMarkup(parallelSelection.chapter,v.verse,lang,null,"parallel-language-reference");
  return "<section class='parallel-language-item' data-parallel-key='"+escapeHtml(key)+"'><div class='parallel-language-label' dir='auto'>"+escapeHtml(label)+" "+reference+"</div><p class='parallel-language-text reader-font-"+escapeHtml(font)+"' lang='"+escapeHtml(lang)+"' dir='"+dir+"'>"+escapeHtml(text).replace(/¶/g,"<br>")+"</p><div class='parallel-actions'><button type='button' class='parallel-action-button' data-parallel-study='"+escapeHtml(key)+"' data-study-type='commentary'>تفسير</button><button type='button' class='parallel-action-button' data-parallel-copy='"+escapeHtml(key)+"'>نسخ</button><button type='button' class='parallel-action-button' data-parallel-study='"+escapeHtml(key)+"' data-study-type='crossReferences'>شواهد</button></div></section>";
 }
 async function copyParallelVerse(key,text,button){
@@ -1973,11 +1973,11 @@ function parallelCommentarySources(code,chapter,verse){
  ];
 }
 function parallelCommentaryHtml(key){
- const parts=String(key||"").split("|"),code=parts[1]||parallelSelection.book,chapter=Number(parts[2]||parallelSelection.chapter),verse=Number(parts[3]||1);
- const ref=parallelCommentaryBookName(code)+" "+chapter+":"+verse;
- const data=getVerseStudyData(key),items=Array.isArray(data.commentary)?data.commentary:[];
- if(!items.length)return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(readerVerseNumberText(verse))+" · "+escapeHtml(ref)+"</div><p class='verse-study-empty'>لا يتوفر تفسير محلي موثق لهذه الآية حتى الآن. لن نفتح مواقع خارجية.</p></div>";
- return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(readerVerseNumberText(verse))+" · "+escapeHtml(ref)+"</div><div class='verse-study-list'>"+items.map(item=>"<div class='verse-study-item'>"+escapeHtml(typeof item==="string"?item:(item.text||item.meaning||""))+"</div>").join("")+"</div></div>";
+ const parts=String(key||"").split("|"),translationId=parts[0]||readerSelection.translation,lang=parallelTranslationLanguage(translationId),code=parts[1]||parallelSelection.book,chapter=Number(parts[2]||parallelSelection.chapter),verse=Number(parts[3]||1);
+ const ref=parallelCommentaryBookName(code)+" "+scripturalReferenceMarkup(chapter,verse,lang);
+ const verseLabel=scripturalNumeral(verse,lang),data=getVerseStudyData(key),items=Array.isArray(data.commentary)?data.commentary:[];
+ if(!items.length)return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(verseLabel)+" · "+ref+"</div><p class='verse-study-empty'>لا يتوفر تفسير محلي موثق لهذه الآية حتى الآن. لن نفتح مواقع خارجية.</p></div>";
+ return "<div class='verse-study-content'><div class='verse-study-title'>تفسير الآية "+escapeHtml(verseLabel)+" · "+ref+"</div><div class='verse-study-list'>"+items.map(item=>"<div class='verse-study-item'>"+escapeHtml(typeof item==="string"?item:(item.text||item.meaning||""))+"</div>").join("")+"</div></div>";
 }
 async function openVerseStudy(type){
  if(!activeVerseActionKey)return;
@@ -2191,9 +2191,9 @@ function renderBibleSearchResults(translation){
  const status=document.getElementById("bibleSearchStatus");
  const shown=bibleSearchResults.slice(0,bibleSearchDisplayedCount);
  results.innerHTML=shown.map((hit,index)=>{
-  const book=readerBookNames[hit.bookCode]||hit.bookCode;
-  const ref=book+" "+hit.chapter+":"+hit.verse;
-  return "<div class='result'><button type='button' class='secondary' data-bible-search-result='"+index+"'>"+escapeHtml(ref)+"</button><p class='verse-text'>"+escapeHtml(hit.text)+"</p></div>";
+  const book=readerBookNames[hit.bookCode]||hit.bookCode,lang=parallelTranslationLanguage(translation);
+  const ref=book+" "+scripturalReferenceMarkup(hit.chapter,hit.verse,lang);
+  return "<div class='result'><button type='button' class='secondary' data-bible-search-result='"+index+"'>"+ref+"</button><p class='verse-text'>"+escapeHtml(hit.text)+"</p></div>";
  }).join("");
  if(shown.length<bibleSearchResults.length){
   results.insertAdjacentHTML("beforeend","<div class='search-load-more-wrap'><button type='button' class='secondary' id='bibleSearchLoadMore'>عرض 100 نتيجة أخرى</button></div>");
