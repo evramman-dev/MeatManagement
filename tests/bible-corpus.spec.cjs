@@ -866,9 +866,9 @@ test('verse numbers follow each script direction and references keep chapter:ver
   const englishToggle = englishGroup.locator('[data-translation-toggle="EN-WEB"]');
   if (!(await englishToggle.isVisible())) await englishGroup.locator('summary').click();
   await englishToggle.check();
-  await page.locator('#parallelCovenant').selectOption('NT');
-  await page.locator('#parallelSection').selectOption('الأناجيل');
-  await page.locator('#parallelBook').selectOption('MAT');
+  await page.locator('#parallelCovenant').selectOption('OT');
+  await page.locator('#parallelSection').selectOption('الشريعة');
+  await page.locator('#parallelBook').selectOption('GEN');
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
