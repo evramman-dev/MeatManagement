@@ -1,0 +1,50 @@
+name: Audit Bohairic Psalter Unicode and verse coverage
+
+on:
+  push:
+    branches: [main, audit/bohairic-psalms-unicode]
+    paths:
+      - "scripts/audit_bohairic_psalms_unicode.py"
+      - ".github/workflows/audit-bohairic-psalms-unicode.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit all 151 Bohairic Psalm files
+        run: python scripts/audit_bohairic_psalms_unicode.py
+      - name: Validate report
+        run: |
+          python - <<'PY'
+          import json
+          p='bible/data/research/BOHAIRIC_PSALMS_UNICODE_AUDIT.json'
+          d=json.load(open(p,encoding='utf-8'))
+          assert d['coverage']['files']==151, d['coverage']
+          assert d['coverage']['psalms']==151, d['coverage']
+          assert d['coverage']['complete'] is True, d['coverage']
+          assert d['totals']['placeholder_blocks']==1, d['totals']
+          assert d['totals']['empty_blocks']==0, d['totals']
+          assert not d['xml_errors'], d['xml_errors']
+          print('Bohairic Psalter Unicode report validated')
+          PY
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/research/BOHAIRIC_PSALMS_UNICODE_AUDIT.json bible/docs/BOHAIRIC_PSALMS_UNICODE_AUDIT.md
+          if git diff --cached --quiet; then
+            echo "Psalter report unchanged."
+            exit 0
+          fi
+          git commit -m "Record Bohairic Psalter Unicode audit"
+          git pull --rebase origin audit/bohairic-psalms-unicode
+          git push origin HEAD:audit/bohairic-psalms-unicode
