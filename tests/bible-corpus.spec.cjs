@@ -860,11 +860,11 @@ test('verse numbers follow each script direction and references keep chapter:ver
   await page.locator('[data-translation-toggle="AR-SVD-1865"]').check();
   const hebrewGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'עִבְרִית' });
   const hebrewToggle = hebrewGroup.locator('[data-translation-toggle="HE-WLC-2017"]');
-  if (await hebrewToggle.count() === 0) await hebrewGroup.locator('summary').click();
+  if (!(await hebrewToggle.isVisible())) await hebrewGroup.locator('summary').click();
   await hebrewToggle.check();
   const englishGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'English' });
   const englishToggle = englishGroup.locator('[data-translation-toggle="EN-WEB"]');
-  if (await englishToggle.count() === 0) await englishGroup.locator('summary').click();
+  if (!(await englishToggle.isVisible())) await englishGroup.locator('summary').click();
   await englishToggle.check();
   await page.locator('#parallelCovenant').selectOption('NT');
   await page.locator('#parallelSection').selectOption('الأناجيل');
