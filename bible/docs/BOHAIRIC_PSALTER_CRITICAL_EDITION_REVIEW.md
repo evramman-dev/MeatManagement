@@ -58,3 +58,27 @@ Abraham Josiah Chappell، *Approaching the Psalms: The Psalm Headings in the Ear
 - UCLA eScholarship، Chappell 2015: https://escholarship.org/uc/item/7hn7g86z
 - Bibliothèque nationale de France، سجل Burmester–Dévaud 1925: https://catalogue.bnf.fr/ark:/12148/cb33260999r
 - Coptic SCRIPTORIUM / Fontes، بيانات مجموعة Bohairic Psalter الموثقة في تقارير التدقيق السابقة.
+
+
+## تحديث الوصول إلى نسخة Burmester–Dévaud — 2026-12-04
+
+أُعيد فحص سجل المكتبة الوطنية الفرنسية ومصادر الفهرسة المتاحة:
+
+- سجل BNF للعمل FRBNF33260999 يثبت طبعة Louvain: J.-B. Istas، 1925، XIV + 180 صفحة.
+- الفهرس يسجل نسختين ماديتين: Tolbiac – Rez-de-jardin (A-18417)، وArsenal (8-NF-57549).
+- يذكر الفهرس أن النسخة يمكن طلبها، وأن إعادة الإنتاج متاحة وفق شروط المكتبة. لا يعرض السجل ملفًا رقميًا مفتوحًا للتنزيل.
+- سجل BNF المرتبط FRBNF320262064 يؤكد نسخة Tolbiac ويعرض مسار الحجز/طلب إعادة الإنتاج.
+- أطروحة Chappell متاحة عبر UCLA eScholarship، ويظهر في نصها أن المؤلف اعتمد Burmester–Dévaud 1925 أساسًا للجزء البحيري، ثم وسع جهاز المقابلة إلى اثني عشر شاهدًا. هذا يثبت قيمة الطبعة، لكنه لا يوفر متنها الكامل.
+- نتيجة بحث إضافية من فهرس Coptic Bible Select Bibliography تؤكد بيانات إعادة الإصدار بحروف قبطية، ولا تقدم نسخة رقمية من الطبعة.
+
+القرار البحثي:
+1. لم نعثر في هذه الجولة على نسخة رقمية مفتوحة من طبعة 1925.
+2. المسار العملي التالي هو طلب إتاحة/تصوير من BNF أو الوصول إلى النسخة الورقية عبر Tolbiac أو Arsenal، مع الالتزام بشروط المكتبة.
+3. لا نعيد بناء نص الطبعة من أطروحة Chappell أو من شاهد Labib الرقمي.
+4. لا تغيير في نص التطبيق أو علامات الضبط أو Service Worker.
+
+المصادر:
+- BNF FRBNF33260999: https://catalogue.bnf.fr/ark:/12148/cb33260999r
+- BNF FRBNF320262064: https://catalogue.bnf.fr/ark:/12148/cb320262064
+- UCLA eScholarship: https://escholarship.org/uc/item/7hn7g86z
+- Coptic Bible Select Bibliography: https://coptot.manuscriptroom.com/~malte/edition/bibliography
