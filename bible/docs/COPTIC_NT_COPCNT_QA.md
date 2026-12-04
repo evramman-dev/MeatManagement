@@ -14,11 +14,11 @@ Status: research candidate only; not imported into the Rehla reader.
 
 | Reference | COPCNT | Horner COPBHC | Action |
 |---|---|---|---|
-| Acts 8:40 | Missing | Text present | Review; do not silently fill from another edition |
+| Acts 8:40 | Missing | Text present in the Horner-based digital witness | Keep the witness separate; use only as a clearly attributed supplement after review |
 | Acts 24:7 | Text present | Blank | Preserve as a COPCNT-specific variant pending collation |
-| Revelation 12:18 | Missing | Placeholder `[ ]` | Keep null; do not invent text |
+| Revelation 12:18 | No separate verse row | No separate verse row; corresponding clause opens 13:1 | Record a verse-boundary shift; do not duplicate the clause |
 
-Horner also has placeholders at Mark 9:44, Mark 9:46, Luke 17:36, Acts 8:37 and Acts 28:29. COPCNT supplies text for these five references.
+Horner also has placeholders at Mark 9:44, Mark 9:46, Luke 17:36, Acts 8:37 and Acts 28:29. COPCNT supplies text for these five references. The empty Revelation 12:18 slot is classified separately below because its clause is included at the beginning of Revelation 13:1.
 
 ## Comparison with Horner
 
@@ -36,4 +36,38 @@ After excluding blanks and placeholders, 7,949 verse pairs could be compared. Re
 
 ## Decision
 
-COPCNT is the leading public-domain candidate for the marked Bohairic NT, but it is not final. Keep all source marks and casing unchanged. Resolve the two missing references, Acts 24:7, the catalog dialect conflict, U+035E rendering and font support before app import. Horner COPBHC remains a separate comparison witness.
+COPCNT is the leading public-domain candidate for the marked Bohairic NT, but it is not final. Keep all source marks and casing unchanged. Resolve the Acts 8:40 supplement decision, Acts 24:7, the catalog dialect conflict, U+035E rendering and font support before app import. Revelation 12:18 is a verse-boundary alignment issue, not a missing phrase; keep its source text grouped under 13:1. Horner COPBHC remains a separate comparison witness.
+
+
+## Gap investigation — Horner-based digital witness and verse alignment
+
+The eBible COPBHC edition page identifies the text as Bohairic, Public Domain, translated by Horner, contributed by J. Warren Wells, and titled *Bohairica: The Bohairic New Testament in Standardized Form*, version 1.2 dated 2006-12-14. It states that the edition is based on Horner, aligns punctuation with Sahidica, expands nomina sacra, and standardizes section and paragraph breaks. It is therefore a separate digital witness, not a diplomatic transcription of the printed edition.
+
+### Acts 8:40
+
+The Horner-based witness supplies the following text, while COPCNT has no populated verse at this reference:
+
+`ⲪⲒⲖⲒⲠⲠⲞⲤ ⲆⲈ ⲀⲨϪⲈⲘϤ ϦⲈⲚⲀⲌⲰⲦⲞⲤ ⲚⲀϤⲔⲰϮ ⲠⲈ ⲈϤϨⲒϢⲈⲚⲚⲞⲨϤⲒ ϦⲈⲚⲚⲒⲠⲞⲖⲒⲤ ⲦⲎⲢⲞⲨ ϢⲀⲦⲈϤⲒ ⲈϨⲢⲎⲒ ⲈⲔⲈⲤⲀⲢⲒⲀ.`
+
+Source: https://ebible.org/copbhc/ACT08.htm. Preserve the source's uppercase forms and keep this reading separate from COPCNT until a printed-page collation is completed.
+
+### Revelation 12:18
+
+The apparent gap is a verse-numbering difference. The opening of Revelation 13:1 in COPCNT and the Horner-based edition is:
+
+`ⲞⲨⲞϨ ⲀⲒⲞϨⲒ ⲈⲢⲀⲦ ϨⲒϪⲈⲚ ⲠⲒϢⲰ ⲚⲦⲈⲪⲒⲞⲘ`
+
+COPCNT's lower-case text with its source marks begins:
+
+`ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⳿ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⳿ⲛⲧⲉ ⳿ⲫⲓⲟⲙ`
+
+The matching RP2018 Greek opening is:
+
+`και εσταθην επι την αμμον της θαλασσης`
+
+The three sources group this clause at Revelation 13:1. Do not copy it into a separate Revelation 12:18 row. A future reader may expose a versification alignment note while preserving the edition's original numbering.
+
+
+### Additional check — Coptic SCRIPTORIUM Bohairic NT
+
+Coptic SCRIPTORIUM provides a separate Bohairic NT corpus (`bohairic.nt`) with Revelation chapters 12 and 13. The chapter 13 view opens with the same clause, `ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⲛⲧⲉ ⲫⲓⲟⲙ`. Its metadata identifies source Marcion, Hany Takla; version 6.0.0 dated 2024-10-31; license CC-BY-SA; and automatic segmentation, tagging and parsing. This is a third textual witness for the opening clause at chapter 13. Because its annotation is automatic, we do not use it alone to define the verse boundary. URNs: `urn:cts:copticLit:nt.rev.bohairic:12` and `urn:cts:copticLit:nt.rev.bohairic:13`.
