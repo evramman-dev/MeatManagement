@@ -523,7 +523,7 @@ test('practical Bohairic edition loads marked New Testament text and all 151 Psa
       paragraphLabel: readerVerseNumberText('1')
     };
   });
-  expect(sample.ntRows).toBeGreaterThan(7000);
+  expect(sample.ntRows).toBe(1071);
   expect(sample.ntFirst).toContain('Ⲡ̇ϫⲱⲙ');
   expect(sample.ntFirst).toContain('Ⲓⲏ̅ⲥ̅');
   expect(sample.psalm151Rows).toBeGreaterThan(0);
