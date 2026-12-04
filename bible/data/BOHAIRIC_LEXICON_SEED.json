@@ -223,6 +223,57 @@
       "attestation": "CDO records a Bohairic verb and a Bohairic example from Jeremiah 6.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C4220",
       "notes": "Keep this distinct from the related Sahidic lemma ⲕⲃⲟ. The CDO entry provides the Bohairic form and example."
+    },
+    {
+      "id": "C2663",
+      "lemma": "ⲛⲟⲩϩⲙ",
+      "forms": [
+        {
+          "form": "ⲛⲁϩⲙⲉ",
+          "dialect": "B",
+          "source_note": "Bohairic form listed in Coptic Dictionary Online from Coptic SCRIPTORIUM"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "سلامة، أمان، خلاص",
+      "english_gloss": "safety",
+      "attestation": "The entry records the Bohairic form ⲛⲁϩⲙⲉ; the lexicon gloss is safety.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C2663",
+      "notes": "The headword is ⲛⲟⲩϩⲙ, while the Bohairic attested form is ⲛⲁϩⲙⲉ. Do not replace the form with the Sahidic headword."
+    },
+    {
+      "id": "C3376",
+      "lemma": "ⲥⲉⲥⲃⲟϩ",
+      "forms": [
+        {
+          "form": "ⲥⲉⲥⲃⲟϩ",
+          "dialect": "B",
+          "form_id": "CF8645"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يُقدّم كفارة، يُكفّر عن",
+      "english_gloss": "make atonement",
+      "attestation": "CDO records the Bohairic verb form CF8645 and a Bohairic example in Exodus 32.",
+      "source_url": "https://coptic-dictionary.org/entry.cgi?tla=C3376",
+      "notes": "The lexicon distinguishes this verbal entry from the related nominal entry C3377. Do not merge their grammatical categories."
+    },
+    {
+      "id": "C2914",
+      "lemma": "ⲁⲧⲫⲓⲥⲓ",
+      "forms": [
+        {
+          "form": "ⲁⲧⲫⲓⲥⲓ",
+          "dialect": "B",
+          "form_id": "CF7690"
+        }
+      ],
+      "part_of_speech": "unresolved_source_conflict",
+      "arabic_gloss": "غير منصهر",
+      "english_gloss": "unmolten",
+      "attestation": "A Bohairic Isaiah 13 example is recorded in CDO.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C2914",
+      "notes": "CDO form table classifies the word as adjective, while its Scriptorium tag is N. Keep the form searchable but do not teach its part of speech until the conflict is resolved."
     }
   ],
   "excluded_candidates": [
@@ -232,6 +283,7 @@
     }
   ],
   "next_steps": [
+    "Review new entries C2663, C3376 and C2914 against Crum and the original source witnesses; keep C2914's POS conflict visible.",
     "Add Psalm 1:2 form ⲙⲉⲗⲉⲧⲁⲛ (C9737) with its multiple Greek-derived senses; retain the contextual gloss.",
     "Review the newly added C240 and C6043 records against their CDO entry pages; keep the part-of-speech conflict on C6043 visible.",
     "Verify additional high-frequency Bohairic lemmas directly from their individual CDO entries.",
@@ -239,5 +291,6 @@
     "Compare selected lemmas with Crum and Mallon without merging dialect variants.",
     "Keep this seed separate from the Andreas al-Maqari dictionary until that book file can be read and matched to its bibliographic edition.",
     "Do not import this research seed into the app until lexical review and attribution presentation are approved."
-  ]
+  ],
+  "updated": "2026-12-04"
 }
