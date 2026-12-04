@@ -1,6 +1,6 @@
 # COPCNT Bohairic NT — QA and source gaps
 
-Status: research candidate only; not imported into the Rehla reader.
+Status: integrated into the Rehla practical reader as the primary Bohairic New Testament witness. Source gaps and boundary variants remain explicitly preserved.
 
 ## Source and coverage
 
