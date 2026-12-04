@@ -275,7 +275,7 @@ def main():
                 if unicodedata.category(ch).startswith("M"):
                     mark_counts[ord(ch)] += 1
 
-    verse_rows = [x for x in all_rows if x["has_coptic_text"]]
+    reference_blocks = [x for x in all_rows if x["has_coptic_text"]]
     empty_reference_blocks = [x for x in all_rows if not x["has_coptic_text"]]
     duplicate_counts = collections.Counter(x["ref"] for x in all_rows)
     duplicate_refs = {k: v for k, v in duplicate_counts.items() if v > 1}
@@ -294,10 +294,10 @@ def main():
             "sections": len(reader_data),
             "rows": sum(len(x.get("data", [])) for x in reader_data),
             "reference_blocks_including_empty": len(all_rows),
-            "reference_blocks_with_coptic_text": len(verse_rows),
+            "reference_blocks_with_coptic_text": len(reference_blocks),
             "empty_reference_blocks": [{"ref": x["ref"], "section": x["section"]} for x in empty_reference_blocks],
             "heading_rows": sum(1 for sec in reader_data for row in sec.get("data", []) if re.fullmatch(r"Psalm \d+[ab]?", row.get("verseNumber", ""))),
-            "other_nonverse_rows": sum(1 for sec in reader_data for row in sec.get("data", []) if not VERSE_REF.fullmatch(row.get("verseNumber", "")) and not re.fullmatch(r"Psalm \d+[ab]?", row.get("verseNumber", ""))),
+            "other_nonreference_blocks": sum(1 for sec in reader_data for row in sec.get("data", []) if not VERSE_REF.fullmatch(row.get("verseNumber", "")) and not re.fullmatch(r"Psalm \d+[ab]?", row.get("verseNumber", ""))),
             "duplicate_references": duplicate_refs,
             "rows_with_internal_coptic_numeric_markers": sum(bool(x["internal_coptic_numeric_markers"]) for x in all_rows),
             "rows_with_multiple_internal_coptic_numeric_markers": sum(len(x["internal_coptic_numeric_markers"]) > 1 for x in all_rows),
@@ -322,8 +322,8 @@ def main():
             "reader_reference_blocks": x["reader_reference_blocks"],
             "delta": x["delta_p_blocks_minus_reader_blocks"],
             "similarity_band_counts": x["similarity_band_counts"],
-            "unmapped_reader_refs": len(x["unmapped_reader_blocks_on_monotonic_path"]),
-            "multi_block_refs": len(x["multiple_tei_blocks_for_one_reader_block"])
+            "unmapped_reader_blocks": len(x["unmapped_reader_blocks_on_monotonic_path"]),
+            "multi_block_reference_labels": len(x["multiple_tei_blocks_for_one_reader_block"])
         } for x in crosswalk],
         "crosswalk": crosswalk
     }
@@ -334,7 +334,7 @@ def main():
     for x in crosswalk:
         totals.update(x["similarity_band_counts"])
     lines = [
-        "# خريطة المقابلة الآلية لآيات المزامير البحيرية",
+        "# خريطة مقابلة فقرات TEI بكتل الشاهد البحيري",
         "",
         "التاريخ: 2026-12-04",
         "",
@@ -350,8 +350,10 @@ def main():
         "## كتل الشاهد الموازي",
         "",
         f"- الأقسام: {len(reader_data)}، بسبب تقسيم 115 إلى 115a و115b.",
-        f"- كتل تحمل مرجع آية: {len(all_rows)}، منها {len(verse_rows)} كتلة تحتوي نصًا قبطيًا. هذه ليست بالضرورة آيات منفردة.",
-        f"- الصفوف الفارغة: {len(empty_reference_blocks)}.",
+        f"- كتل تحمل مرجع آية: {len(all_rows)}، منها {len(reference_blocks)} كتلة تحتوي نصًا قبطيًا. هذه ليست بالضرورة آيات منفردة.",
+        f"- الكتل المرجعية الفارغة: {len(empty_reference_blocks)}.",
+        f"- كتل بها أكثر من علامة رقمية قبطية داخلية: {sum(len(x[\"internal_coptic_numeric_markers\"]) > 1 for x in all_rows)}.",
+        f"- كتل بها أكثر من علامة رقمية يونانية داخلية: {sum(len(x[\"internal_greek_numeric_markers\"]) > 1 for x in all_rows)}.",
         f"- التغطية بعد تحويل أرقام الأقسام إلى أرقام السبعينية: {len(verses)} مزمورًا، و{len(all_refs)} كتلة نصية مرجعية.",
         f"- الحروف القبطية: {coptic_letters:,}، منها {lowercase:,} صغيرة و{uppercase:,} كبيرة.",
         f"- U+0300: {mark_counts[0x0300]:,}، U+0305: {mark_counts[0x0305]:,}، U+FE26: {mark_counts[0xFE26]:,}، U+0308: {mark_counts[0x0308]:,}.",
@@ -361,7 +363,7 @@ def main():
         "",
         "تُزال علامات الترقيم وعلامات الضبط والأرقام من نسخة المقارنة فقط، ثم تقارن سلاسل الحروف القبطية بعد تطبيع NFD باستخدام تشابه ثلاثيات الحروف. تبقى النصوص الأصلية محفوظة ببصمات SHA-256 ولا تُعدّل.",
         "",
-        "المسار الرتيب يفرض أن تتحرك المقابلة إلى الأمام أو تبقى في الآية نفسها. قد تقابل عدة فقرات TEI كتلة شاهد واحدة، وقد تحتوي كتلة الشاهد نفسها على أكثر من علامة رقمية داخل النص. الرقم الموجود في verseNumber يحدد مرجع بداية الكتلة ولا يثبت أنها آية واحدة. لذلك تُعرض أفضل المرشحات وثاني أفضل مرشح ولا يُحسم التداخل آليًا.",
+        "المسار الرتيب يفرض أن تتحرك المقابلة إلى الأمام أو تبقى في الكتلة نفسها. قد تقابل عدة فقرات TEI كتلة شاهد واحدة، وقد تحتوي كتلة الشاهد نفسها على أكثر من علامة رقمية داخل النص. الرقم الموجود في verseNumber يحدد مرجع بداية الكتلة ولا يثبت أنها آية واحدة. لذلك تُعرض أفضل المرشحات وثاني أفضل مرشح ولا يُحسم التداخل آليًا.",
         "",
         f"- كتل بتشابه مرتفع: {totals['high']}.",
         f"- كتل بتشابه متوسط: {totals['medium']}.",
@@ -377,7 +379,7 @@ def main():
         "",
         "## ملخص كتل كل مزمور",
         "",
-        "| المزمور | مقاطع TEI | كتل الشاهد | الفرق | ثقة عالية | متوسطة | منخفضة | مراجعة يدوية |",
+        "| المزمور | مقاطع TEI | كتل الشاهد | الفرق | تشابه مرتفع | متوسط | منخفض | ضعيف جدًا |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|"
     ]
     for x in crosswalk:
