@@ -163,3 +163,20 @@ Unicode assigns U+2CF0 and U+2CF1 to Coptic spiritus asper/lenis. They are rare,
 Unicode also describes Coptic as a bicameral script in modern encoding, while noting that historical Coptic was caseless and acquired case through later typographic development. The audited source uses uppercase Coptic in the checked books; preserve the source's casing rather than automatically generating lowercase forms.
 
 Primary reference: [Unicode 17, section 7.3, Coptic](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/), especially paragraphs on casing and supralineation.
+
+## 1.4 eBible COPCNT — Bohairic narrative-form candidate with jinkim and abbreviations
+
+eBible lists COPCNT as a public-domain Coptic New Testament and traces its source to Deir Anba Bishoi through legacy Coptic-language forum links. Its metadata does not name the dialect. However, the actual text samples show hallmark Bohairic forms: ⲛⲉⲙ, ϧⲉⲛ and ⲫϯ. An independent public-domain edition catalogue, penguin-lt/bible-dyb-repo, labels this edition “Coptic New Testament (Bohairic, narrative form)”. An older catalog subject associated with the Deir Anba Bishoi provenance labels the text Sahidic; retain that discrepancy for expert review rather than treating the generic subject as decisive.
+
+The eBible Browser Bible index lists all 27 New Testament books. The project's existing full-corpus extraction records 27 books, 260 chapters and 7,957 verse records. The text preserves mixed uppercase/lowercase Coptic letters, jinkim dots and overlined sacred abbreviations. Matthew 1:1 includes forms such as Ⲡ̇ϫⲱⲙ and the abbreviated Ⲓⲏ̅ⲥ̅ / Ⲡⲭ̅ⲥ̅. The eBible source page explicitly declares the text Public Domain and says New Athena Unicode is required for proper display.
+
+Unicode marks from the existing full extraction: U+0305 = 5,030; U+0307 = 233; U+035E = 349; uppercase Coptic letters = 3,617; lowercase Coptic letters = 571,659. U+035E is COMBINING DOUBLE MACRON; its role in this edition has not yet been classified. The text also visibly uses U+2CFF COPTIC MORPHOLOGICAL DIVIDER. This is a morphology boundary symbol, not a breathing mark.
+
+Sample references: [eBible COPCNT source and dialect samples](https://ebible.org/find/details.php?id=copcnt), [Matthew 1 in COPCNT](https://ebible.org/study/content/texts/copcnt/MT1.html), [independent Bohairic narrative-form catalogue](https://github.com/penguin-lt/bible-dyb-repo/blob/main/bibles/core/editions/README.md).
+
+### Matthew 1:1 — comparison with Horner's standardized form
+
+- COPCNT narrative form: Ⲡ̇ϫⲱⲙ ⳿ⲙⲙⲓⲥⲓ ⳿ⲛⲧⲉ Ⲓⲏ̅ⲥ̅ Ⲡⲭ̅ⲥ̅ …
+- COPBHC/Horner standardized form: ⲠϪⲰⲘ ⲘⲘⲒⲤⲒ ⲚⲦⲈⲒⲎⲤⲞⲨⲤ ⲠⲬⲢⲒⲤⲦⲞⲤ …
+
+The two are not interchangeable editions. COPBHC expands nomina sacra and uses uppercase-only standardized text; COPCNT preserves abbreviation strokes, mixed case and additional orthographic markers. Use Horner as the critical comparison witness and COPCNT as the leading candidate for a marked Bohairic NT after verse-level QA.

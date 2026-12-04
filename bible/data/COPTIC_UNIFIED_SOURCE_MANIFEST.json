@@ -49,10 +49,10 @@
         "U+0305": 5030,
         "U+035E": 349
       },
-      "dialect": "unverified; eBible metadata describes Coptic NT and cites forum-origin material attributed to Deir Anba Bishoi but does not identify Bohairic or Sahidic",
+      "dialect": "Bohairic strongly indicated by textual forms; eBible metadata is generic and an older catalog subject conflicts",
       "license": "Public Domain source claim",
-      "import_decision": "do_not_label_bohairic_until_dialect_and_rights_verified",
-      "note": "Preserves several combining marks in the extracted local text; compare against a confirmed Bohairic source before use.",
+      "import_decision": "STRONG_PUBLIC_DOMAIN_BOHAIRIC_NT_CANDIDATE; COMPLETE_VERSE_LEVEL_QA_REQUIRED",
+      "note": "The older Digital Bible Society catalog subject says Sahidic, while eBible's content sample and an independent public-domain edition catalogue support Bohairic. Keep the conflict visible and do not claim the upstream printed edition is fully identified.",
       "rights_status": "eBible declares Public Domain; provenance and redistribution rights review pending",
       "comparison_unicode": {
         "U+0305": 5030,
@@ -61,7 +61,27 @@
         "coptic_uppercase_letters": 3617,
         "coptic_lowercase_letters": 571659
       },
-      "comparison_record_count": 7957
+      "comparison_record_count": 7957,
+      "dialect_evidence": [
+        "ϧⲉⲛ (Bohairic Khei/preposition)",
+        "ⲛⲉⲙ (Bohairic conjunction)",
+        "ⲫϯ (Bohairic form for God)"
+      ],
+      "independent_classification": "penguin-lt/bible-dyb-repo editions_kept.csv and editions.json identify copcnt as Coptic New Testament (Bohairic, narrative form)",
+      "sample_verse_refs": {
+        "Matthew_1_1": "https://ebible.org/study/content/texts/copcnt/MT1.html",
+        "Matthew_6_33": "https://ebible.org/Scriptures/details.php?id=copcnt",
+        "John_3_16": "https://ebible.org/Scriptures/details.php?id=copcnt",
+        "Romans_8_28": "https://ebible.org/Scriptures/details.php?id=copcnt"
+      },
+      "orthographic_features": {
+        "U0307": "jinkim dot above, visibly used",
+        "U0305": "abbreviation overline, visibly used on Ⲓⲏ̅ⲥ̅ and Ⲡⲭ̅ⲥ̅",
+        "U035E": "combining double macron, 349 occurrences in the previous full extraction; usage not yet classified",
+        "U2CFF": "Coptic morphological divider, visibly used; not a breathing mark"
+      },
+      "casing": "Both uppercase and lowercase Coptic letters are present; previous full extraction recorded 3,617 uppercase and 571,659 lowercase Coptic letters.",
+      "font_requirement": "eBible states that New Athena Unicode is needed to view this text properly; verify current font rendering before import."
     },
     {
       "id": "CSCRIPTORIUM_BOHAIRIC_PSALMS_V6",
@@ -191,12 +211,12 @@
     "Record exact source, edition and license metadata for each book."
   ],
   "next_execution": [
-    "Retrieve the Coptic Reader published data/texts/boh derived output or obtain explicit permission/clarification for the raw Saint Shenouda inputs. Do not treat the repository's GPL-3.0 code license as a text-data license.",
-    "Audit all 27 NT source files against Horner volumes 1–4 and compare the Coptic Reader's editorial diacritics. The source metadata says every book is available and diacritical signs were modified by the editor for grammatical accuracy.",
-    "Use the Labib 1897 Psalms input as a comparison witness only: it covers Psalms 1–151 and contains U+0300, U+0305 and U+FE26. Verify the 151st Psalm and the full verse map against an independent source.",
-    "Research the user's requested breathing signs separately: U+2CF0/U+2CF1 were absent from the sampled Coptic Reader text. Do not synthesize these marks without a primary printed witness.",
-    "Continue parallel study of the user's PDFs and the accessible Mallon, Stern, Crum, Coptic Reader and Unicode sources. Keep the CDO lexical seed separate.",
-    "Do not import raw source files, reconstructed marks or the archived APK assets into the app until text rights, source scope, dialect, verse mapping and diacritic semantics are verified."
+    "NT: use eBible COPCNT as the strongest public-domain narrative Bohairic candidate because its sample contains Bohairic forms ϧⲉⲛ, ⲛⲉⲙ and ⲫϯ, with U+0307 jinkim and U+0305 abbreviation marks. Compare all 27 books and 7,957 verse records against Horner COPBHC; preserve both as separate witnesses until discrepancies are reviewed.",
+    "NT: inspect U+035E (349 occurrences) and U+2CFF morphological divider in context; do not classify either as a breathing mark. Verify New Athena Unicode and current Coptic font rendering.",
+    "Psalms: keep Coptic SCRIPTORIUM's 151-chapter CC BY-SA text as the openly licensed base. Retrieve the Coptic Reader generated data/texts/boh diacritic overlay if possible; otherwise use Labib 1897/St Shenouda input only as a comparison witness pending text-rights confirmation.",
+    "Breathing signs: keep U+2CF0/U+2CF1 as rare Coptic spiritus marks, not generic vowel marks. Add only where a verified printed witness shows them.",
+    "Study: continue reviewing the user-supplied grammar, reading primer, dictionary, parallel Matthew, Coptic-Arabic NT, Greek textbook and St-Takla map indexes alongside Mallon, Stern, Crum and Unicode.",
+    "Do not import any candidate text until verse numbering, dialect, orthographic marks, font rendering, and source rights pass the full QA."
   ],
   "scope": {
     "oldTestament": [
@@ -272,18 +292,27 @@
     }
   ],
   "deir_anba_bishoi_provenance": {
-    "status": "SAHIDIC_CATALOG_CLASSIFICATION_PRIMARY_EDITION_UNLOCATED",
+    "status": "BOHAIRIC_TEXTUAL_EVIDENCE_FOUND_CATALOG_SUBJECT_CONFLICT",
     "digital_module": "COPDAB",
     "publisher_record": "Digital Bible Society / Unbound Bible, published 2006",
     "claimed_origin": "Deir Anba Bishoi, traced through legacy forum links",
     "catalog_subject": "Bible. N.T. Coptic (Sahidic)",
     "primary_edition_identified": false,
     "redistribution_rights_verified": false,
-    "decision": "Do not classify or adopt as Bohairic; do not redistribute pending primary-source rights evidence",
+    "decision": "Treat the actual eBible copcnt text as a Bohairic candidate based on its linguistic forms and independent repository classification. Do not label it Sahidic solely from the older catalog subject. Complete verse-level comparison and source review before final import.",
     "references": [
       "https://arc.dbs.org/data/scripture/COPDAB/",
       "https://ebible.org/pdf/copcnt/copcnt_ROM.pdf#page=39"
-    ]
+    ],
+    "eBible_source": "https://ebible.org/find/details.php?id=copcnt",
+    "eBible_metadata": "Coptic NT; Public Domain; source traced to Deir Anba Bishoi through legacy forum links; dialect not explicitly named.",
+    "independent_classification": "penguin-lt/bible-dyb-repo classifies copcnt as Coptic New Testament (Bohairic, narrative form) and lists it as Public Domain.",
+    "textual_evidence": {
+      "Matthew_6_33": "ⲕⲱϯ ... ⲛⲉⲙ ...",
+      "John_3_16": "ⲫϯ ... ⲛⲓⲃⲉⲛ ...",
+      "Romans_8_28": "... ϧⲉⲛ ... ⲛⲉⲙ ...",
+      "interpretation": "The use of Bohairic Khei ϧ, the preposition ϧⲉⲛ, and conjunction ⲛⲉⲙ strongly indicates Bohairic rather than Sahidic. A catalog subject record previously associated with the Deir Anba Bishoi provenance labels it Sahidic; retain this conflict for expert review."
+    }
   },
   "saint_shenouda_diacritics_candidate": {
     "edition": "The Coptic Bible (Bohairic and Sahidic with diacritics)",
