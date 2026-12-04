@@ -1,0 +1,27 @@
+name: Probe St George Coptic Bible source markup
+on:
+  pull_request:
+    paths:
+      - 'bible/tools/probe_stgeorge_coptic_html.py'
+      - 'bible/tools/stgeorge_coptic_source.py'
+      - 'bible/tools/test_stgeorge_coptic_source.py'
+      - '.github/workflows/probe-stgeorge-coptic-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-source-markup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test verse-level extractor and per-book converter
+        run: |
+          python -m unittest discover -s bible/tools -p 'test_stgeorge_coptic_source.py'
+          python -m unittest discover -s bible/tools -p 'test_prepare_stgeorge_coptic_data.py'
+      - name: Inspect representative chapter HTML
+        run: python bible/tools/stgeorge_coptic_source.py
+      - name: Inspect source markup details
+        run: python bible/tools/probe_stgeorge_coptic_html.py

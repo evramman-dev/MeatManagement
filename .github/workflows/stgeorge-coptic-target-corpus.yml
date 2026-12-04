@@ -1,0 +1,56 @@
+name: Build St George Bohairic NT and Psalms corpus
+on:
+  pull_request:
+    paths:
+      - 'bible/tools/run_stgeorge_target_corpus.py'
+      - 'bible/tools/prepare_stgeorge_coptic_data.py'
+      - 'bible/tools/test_prepare_stgeorge_coptic_data.py'
+      - '.github/workflows/stgeorge-coptic-target-corpus.yml'
+  workflow_dispatch:
+concurrency:
+  group: stgeorge-target-corpus-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  extract-target-corpus:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.title, '[extract-coptic]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test source parser and book converter
+        run: |
+          python -m unittest discover -s bible/tools -p 'test_stgeorge_coptic_source.py'
+          python -m unittest discover -s bible/tools -p 'test_prepare_stgeorge_coptic_data.py'
+      - name: Extract all 27 New Testament books and Psalms 1–151
+        run: python bible/tools/run_stgeorge_target_corpus.py --output /tmp/stgeorge-coptic-nt-psalms.json --workers 3
+      - name: Prepare per-book reader data
+        run: python bible/tools/prepare_stgeorge_coptic_data.py --input /tmp/stgeorge-coptic-nt-psalms.json --output-dir bible/data/research/bohairic-stgeorge
+      - name: Commit reviewed source data to this pull request
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/research/bohairic-stgeorge
+          if ! git diff --cached --quiet; then
+            git commit -m "Import audited St George Bohairic NT and Psalms corpus"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          else
+            echo "Generated source data is unchanged."
+          fi
+      - name: Upload review corpus and generated book files
+        uses: actions/upload-artifact@v6
+        with:
+          name: stgeorge-coptic-nt-psalms-review
+          path: |
+            /tmp/stgeorge-coptic-nt-psalms.json
+            bible/data/research/bohairic-stgeorge/
+          retention-days: 14
+          compression-level: 9
