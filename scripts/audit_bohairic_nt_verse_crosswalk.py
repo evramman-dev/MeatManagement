@@ -376,7 +376,7 @@ def main():
     for code, book_label, chapter, verse, copcnt_ref in known:
         tei = all_tei_refs.get((code, chapter, str(verse)))
         reader_rows = all_reader_refs.get((code, chapter, verse), [])
-        reader = reader_rows[0] if reader_rows else None
+        reader = next((x for x in reader_rows if x["has_coptic"]), reader_rows[0] if reader_rows else None)
         copcnt_status = "MISSING" if copcnt_ref in copcnt_missing else "PRESENT_VARIANT" if copcnt_ref in copcnt_extra else "PRESENT"
         horner_status = "MISSING_REFERENCE" if not reader_rows else "PLACEHOLDER" if not any(x["has_coptic"] for x in reader_rows) else "POPULATED"
         checks.append({
