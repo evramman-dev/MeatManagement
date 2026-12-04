@@ -2313,3 +2313,15 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 التقرير الكامل: `bible/data/research/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.json` و`bible/docs/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.md`.
 
 القرار: مصدر بحثي للمقابلة فقط، وليس نصًا معتمدًا للاستيراد أو العرض.
+
+
+## تحقق الدمج والنشر — 2026-12-04
+
+- تم دمج PR #852 في main. Merge commit: `2f6e9f4138657f61e462b4d0f8c38a2614efddf2`.
+- تأكد وجود المدخل C3377 والبطاقة الجديدة في main: 16 مدخلًا قبطيًا و10 بطاقات قبطية.
+- Service Worker المنشور في المصدر: `rehla-v320`.
+- GitHub Actions: تدقيق TEI للعهد الجديد run `47332705988` — success.
+- Rehla Bible corpus browser QA run `47332706006` — success.
+- Inline JavaScript and study-center validation run `47332706016` — success.
+- GitHub Pages build/deploy run `47332706010` — success، بما في ذلك build وreport-build-status وdeploy.
+- هذه اختبارات CI المنشورة، ولا تدعي اختبارًا بصريًا مباشرًا على هاتف المستخدم.
