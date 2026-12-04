@@ -1,0 +1,69 @@
+name: Audit Bohairic New Testament verse crosswalk
+
+on:
+  push:
+    branches: [main, audit/bohairic-nt-crosswalk-20261204]
+    paths:
+      - "scripts/audit_bohairic_nt_verse_crosswalk.py"
+      - ".github/workflows/audit-bohairic-nt-crosswalk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build research-only crosswalk for all 27 NT books
+        run: python scripts/audit_bohairic_nt_verse_crosswalk.py
+      - name: Validate source coverage and known reference decisions
+        run: |
+          python - <<'PY'
+          import json
+          p='bible/data/research/BOHAIRIC_NT_VERSE_CROSSWALK.json'
+          d=json.load(open(p,encoding='utf-8'))
+          s=d['summary']
+          assert s['books']==27, s
+          assert s['chapters']==260, s
+          assert s['tei_numbered_p_blocks']==7957, s
+          assert s['tei_populated_blocks']==7950, s
+          assert s['tei_placeholder_blocks']==7, s
+          assert s['reader_books_with_horner_source']==27, s
+          assert s['reader_books_with_modified_marks_note']==27, s
+          assert s['reader_chapter_count_mismatches']==0, s
+          checks={x['reference']:x for x in d['known_reference_checks']}
+          assert checks['Acts 8:40']['tei_status']=='POPULATED', checks['Acts 8:40']
+          assert checks['Acts 8:40']['reader_status']=='POPULATED', checks['Acts 8:40']
+          assert checks['Acts 8:40']['copcnt_status']=='MISSING', checks['Acts 8:40']
+          assert checks['Acts 24:7']['tei_status']=='PLACEHOLDER', checks['Acts 24:7']
+          assert checks['Acts 24:7']['reader_status']=='PLACEHOLDER', checks['Acts 24:7']
+          assert checks['Acts 24:7']['copcnt_status']=='PRESENT_VARIANT', checks['Acts 24:7']
+          assert checks['Revelation 12:18']['tei_status']=='PLACEHOLDER', checks['Revelation 12:18']
+          assert checks['Revelation 12:18']['reader_status']=='MISSING_REFERENCE', checks['Revelation 12:18']
+          assert checks['Revelation 12:18']['copcnt_status']=='MISSING', checks['Revelation 12:18']
+          assert checks['Revelation 13:1']['tei_status']=='POPULATED', checks['Revelation 13:1']
+          assert checks['Revelation 13:1']['reader_status']=='POPULATED', checks['Revelation 13:1']
+          for ref in ['Mark 9:44','Mark 9:46','Luke 17:36','Acts 8:37','Acts 28:29']:
+              assert checks[ref]['tei_status']=='PLACEHOLDER', checks[ref]
+              assert checks[ref]['reader_status']=='PLACEHOLDER', checks[ref]
+              assert checks[ref]['copcnt_status']=='PRESENT', checks[ref]
+          print('Bohairic New Testament crosswalk validated')
+          PY
+      - name: Commit research crosswalk
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible/data/research/BOHAIRIC_NT_VERSE_CROSSWALK.json bible/docs/BOHAIRIC_NT_VERSE_CROSSWALK.md
+          if git diff --cached --quiet; then
+            echo "New Testament crosswalk unchanged."
+            exit 0
+          fi
+          git commit -m "Record Bohairic New Testament verse crosswalk"
+          git pull --rebase origin "\${GITHUB_REF_NAME}"
+          git push origin "HEAD:\${GITHUB_REF_NAME}"
