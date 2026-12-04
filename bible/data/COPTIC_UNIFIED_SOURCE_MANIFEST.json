@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "PRACTICAL_READER_EDITION_INTEGRATED_NT_AND_PSALTER",
-  "user_facing_policy": "One Coptic edition in the UI. Scope is 27 Bohairic New Testament books and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks. Psalter units remain source paragraphs where verse boundaries are not one-to-one.",
+  "status": "ST_GEORGE_VERSE_LEVEL_CORPUS_READY_FOR_READER_INTEGRATION",
+  "user_facing_policy": "One Coptic edition in the UI. Scope is the 27 Bohairic New Testament books and Psalms 1–151. The current source is verse-level. Preserve source Unicode order, casing, jinkim and abbreviation marks. Sixteen source rows contain only a dash and remain explicit missing-verse metadata; never display them as scripture or invent replacement text.",
   "sources": [
     {
       "id": "EBIBLE_COPBHC",
@@ -38,7 +38,7 @@
     },
     {
       "id": "EBIBLE_COPCNT_DEIR_ANBA_BISHOI",
-      "role": "new_testament_primary_reader_text",
+      "role": "legacy_new_testament_comparison_witness",
       "source": "Deir Anba Bishoi source as described by eBible.org",
       "source_url": "https://ebible.org/find/details.php?id=copcnt",
       "book_count": 27,
@@ -51,7 +51,7 @@
       },
       "dialect": "Bohairic strongly indicated by textual forms; eBible metadata is generic and an older catalog subject conflicts",
       "license": "Public Domain source claim",
-      "import_decision": "INTEGRATED_IN_PRACTICAL_READER_WITH_SOURCE_GAPS_RETAINED",
+      "import_decision": "RETAINED_FOR_COMPARISON_NOT_CURRENT_READER_SOURCE",
       "note": "Integrated directly from the pinned 27-book COPCNT JSON corpus. Preserve the source text and Unicode sequence; do not fill Acts 8:40 from Horner or duplicate the Revelation 12:18 boundary.",
       "rights_status": "User authorized this source for use in the Rehla project.",
       "comparison_unicode": {
@@ -252,7 +252,7 @@
     },
     {
       "id": "COPTIC_READER_ST_SHENOUDA_PSALTER",
-      "role": "psalter_primary_reader_text",
+      "role": "legacy_psalter_comparison_witness",
       "repository": "pishoyg/coptic",
       "commit": "7b01dfdf2d86fa33c95982480b755b31adda5eeb",
       "path": "bible/stshenouda_org/data/input/Psalms.json",
@@ -262,9 +262,70 @@
       "reader_data_file": "bible/data/cop-bohairic-psalms-151.json",
       "psalm_count": 151,
       "source_paragraph_count": 2482,
-      "import_decision": "INTEGRATED_IN_PRACTICAL_READER_AS_SOURCE_PARAGRAPHS",
+      "import_decision": "RETAINED_FOR_COMPARISON_NOT_CURRENT_READER_SOURCE",
       "rights_status": "User authorized this source for use in the Rehla project.",
       "note": "Preserve source paragraphs and references. Do not claim every paragraph is one canonical verse; no verse splitting was fabricated."
+    },
+    {
+      "id": "ST_GEORGE_NAZLET_EL_SAMAN",
+      "role": "current_unified_bohairic_reader_source",
+      "source": "St George Church, Nazlet El-Saman — Coptic Bible",
+      "source_url": "https://stgeorgesaman.com/coptic/coptic-bible/",
+      "index_audit": {
+        "declared_books": 73,
+        "chapter_bearing_book_slugs": 66,
+        "chapter_routes": 1179,
+        "scope_discrepancy": "Seven declared books do not expose chapter routes in the current index."
+      },
+      "scope": {
+        "new_testament_books": 27,
+        "new_testament_chapters": 260,
+        "psalms": 151,
+        "psalm_chapters": 151,
+        "total_chapters": 411
+      },
+      "verse_audit": {
+        "new_testament_present_verses": 7952,
+        "psalter_present_verses": 2458,
+        "total_present_verses": 10410,
+        "source_placeholder_rows": 16,
+        "duplicate_verse_numbers": 0
+      },
+      "source_placeholders": [
+        "Acts 8:37",
+        "Acts 24:7",
+        "Acts 28:29",
+        "Luke 17:36",
+        "Mark 9:44",
+        "Mark 9:46",
+        "Psalm 56:13",
+        "Psalm 75:10",
+        "Psalm 116:16",
+        "Psalm 116:17",
+        "Psalm 116:18",
+        "Psalm 116:19",
+        "Psalm 126:6",
+        "Psalm 130:7",
+        "Psalm 134:3",
+        "Psalm 139:24"
+      ],
+      "unicode_marks": {
+        "U+0300": 50976,
+        "U+0305": 7209,
+        "U+0308": 2,
+        "U+0307": 0,
+        "U+2CF0": 0,
+        "U+2CF1": 0
+      },
+      "orthography": {
+        "U+0300": "Jinkim combining grave mark used in the extracted Bohairic text.",
+        "U+0305": "Abbreviation overline; preserve exactly.",
+        "U+2CF0_U+2CF1": "Coptic breathing spiritus marks; absent in this source extraction and must not be synthesized."
+      },
+      "data_path": "bible/data/research/bohairic-stgeorge/",
+      "import_decision": "CURRENT_READER_SOURCE",
+      "text_policy": "Preserve source text and code-point order exactly; no NFC/NFD normalization, transliteration, or inferred diacritics.",
+      "rights_status": "User authorized this source for the Rehla project."
     }
   ],
   "non_negotiable_rules": [
@@ -277,12 +338,10 @@
     "Record exact source, edition and license metadata for each book."
   ],
   "next_execution": [
-    "NT: use eBible COPCNT as the strongest public-domain narrative Bohairic candidate because its sample contains Bohairic forms ϧⲉⲛ, ⲛⲉⲙ and ⲫϯ, with U+0307 jinkim and U+0305 abbreviation marks. Compare all 27 books and 7,957 verse records against Horner COPBHC; preserve both as separate witnesses until discrepancies are reviewed.",
-    "NT: inspect U+035E (349 occurrences) and U+2CFF morphological divider in context; do not classify either as a breathing mark. Verify New Athena Unicode and current Coptic font rendering.",
-    "Psalms: keep Coptic SCRIPTORIUM's 151-chapter CC BY-SA text as the openly licensed base. Retrieve the Coptic Reader generated data/texts/boh diacritic overlay if possible; otherwise use Labib 1897/St Shenouda input only as a comparison witness pending text-rights confirmation.",
-    "Breathing signs: keep U+2CF0/U+2CF1 as rare Coptic spiritus marks, not generic vowel marks. Add only where a verified printed witness shows them.",
-    "Study: continue reviewing the user-supplied grammar, reading primer, dictionary, parallel Matthew, Coptic-Arabic NT, Greek textbook and St-Takla map indexes alongside Mallon, Stern, Crum and Unicode.",
-    "Do not import any candidate text until verse numbering, dialect, orthographic marks, font rendering, and source rights pass the full QA."
+    "Verify the merged GitHub Pages build on desktop and mobile, including Arabic and Hebrew right-side verse numbers and left-to-right Greek, Coptic and English verse numbers.",
+    "Complete the Coptic font selector and legacy-to-Unicode display mapping for Copt Coptic Font, New Athanasius Coptic Font and Athanasius Plain Coptic Font; test jinkim and overline rendering.",
+    "Collate the sixteen source-placeholder positions against independent Coptic witnesses. Do not supplement until text and verse alignment are confirmed.",
+    "Investigate whether a trusted Coptic witness supplies U+2CF0/U+2CF1 breathing marks; do not synthesize them."
   ],
   "scope": {
     "oldTestament": [
@@ -1045,37 +1104,85 @@
     },
     "input_vs_raw": "Psalm 118 acrostic structure differs; eight additional aligned text differences; raw has one extra row for first acrostic stanza representation",
     "build_normalization": "main.py maps U+FE26 to U+0305 and collapses whitespace",
-    "decision": "RESEARCH_WITNESS_ONLY_NOT_FINAL_TEXT",
+    "decision": "LEGACY_COMPARISON_WITNESS_NOT_CURRENT_READER_SOURCE",
     "rights": "Software GPL-3.0 does not establish rights for raw Bible text; verify text redistribution terms separately"
   },
   "reader_implementation": {
-    "merged_commit": "a9e87f483570d478f0e1aa7ecc7ba8c74a56bcba",
-    "pull_request": 876,
+    "pull_request": 881,
+    "current_source": "ST_GEORGE_NAZLET_EL_SAMAN",
+    "data_path": "bible/data/research/bohairic-stgeorge/",
     "user_visible_scope": {
       "new_testament_books": 27,
       "new_testament_chapters": 260,
       "psalms": 151,
-      "psalm_paragraphs": 2482,
       "psalm_151_included": true
     },
     "new_testament": {
-      "reference_rows": 7957,
-      "populated_texts": 7955,
-      "unfilled_source_gap": "Acts 8:40",
-      "verse_boundary_note": "Revelation 12:18 is represented at the beginning of 13:1 in the source; no duplicate verse was added."
+      "present_verses": 7952,
+      "source_placeholders": 6,
+      "chapters": 260
     },
     "psalter": {
-      "source_unit": "source paragraph",
-      "numbering": "Psalm 113 merges source sections 113 and 114; source sections 115a and 115b map to Psalms 114 and 115.",
-      "unicode_marks": {
-        "U0300": 10402,
-        "U0305": 2366,
-        "UFE26": 3556,
-        "U2CF0": 0,
-        "U2CF1": 0
-      }
+      "source_unit": "verse",
+      "present_verses": 2458,
+      "source_placeholders": 10,
+      "psalm_count": 151
     },
-    "scope_policy": "Do not expose partial Bohairic Old Testament books in this unified reader edition.",
-    "unicode_policy": "Do not normalize NFC, replace combining marks, synthesize missing breathing marks, or change source case."
-  }
+    "corpus_audit": {
+      "chapter_count": 411,
+      "present_verse_count": 10410,
+      "source_placeholder_count": 16,
+      "duplicate_verse_numbers": 0
+    },
+    "unicode_policy": "Do not normalize, reorder, or synthesize marks. Preserve U+0300 jinkim and U+0305 overlines. U+2CF0/U+2CF1 are absent in the source.",
+    "source_gap_policy": "Keep dash-only source rows in missing_verses metadata. Do not fill them from another edition without a separate verified collation.",
+    "reader_integration_pull_request": 882,
+    "status": "INTEGRATED_IN_READER_BRANCH_PENDING_LIVE_DEPLOYMENT",
+    "source_gap_note": "The reader displays a chapter-level note listing source-placeholder verse numbers in Coptic numerals.",
+    "reference_order_policy": {
+      "rtl_languages": [
+        "ar",
+        "he"
+      ],
+      "rtl_visual_sequence": "verse:chapter, so right-to-left reading is chapter first then verse; Genesis 1:2 displays as ٢:١ in Arabic.",
+      "ltr_languages": [
+        "grc",
+        "cop",
+        "en"
+      ],
+      "ltr_visual_sequence": "chapter:verse, e.g. 1:2, αʹ:βʹ, ⲁ︦:ⲃ︦."
+    }
+  },
+  "reader_implementation_history": [
+    {
+      "merged_commit": "a9e87f483570d478f0e1aa7ecc7ba8c74a56bcba",
+      "pull_request": 876,
+      "user_visible_scope": {
+        "new_testament_books": 27,
+        "new_testament_chapters": 260,
+        "psalms": 151,
+        "psalm_paragraphs": 2482,
+        "psalm_151_included": true
+      },
+      "new_testament": {
+        "reference_rows": 7957,
+        "populated_texts": 7955,
+        "unfilled_source_gap": "Acts 8:40",
+        "verse_boundary_note": "Revelation 12:18 is represented at the beginning of 13:1 in the source; no duplicate verse was added."
+      },
+      "psalter": {
+        "source_unit": "source paragraph",
+        "numbering": "Psalm 113 merges source sections 113 and 114; source sections 115a and 115b map to Psalms 114 and 115.",
+        "unicode_marks": {
+          "U0300": 10402,
+          "U0305": 2366,
+          "UFE26": 3556,
+          "U2CF0": 0,
+          "U2CF1": 0
+        }
+      },
+      "scope_policy": "Do not expose partial Bohairic Old Testament books in this unified reader edition.",
+      "unicode_policy": "Do not normalize NFC, replace combining marks, synthesize missing breathing marks, or change source case."
+    }
+  ]
 }
