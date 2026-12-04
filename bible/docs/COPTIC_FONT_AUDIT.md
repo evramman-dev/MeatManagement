@@ -28,3 +28,7 @@
 - https://st-takla.org/Download-Software-Free/Coptic_Downloads_Ta7mil___Christian_%26_Coptic_Free-Fonts_02.html
 - https://copticslide.com/en/resources/coptic-fonts
 - https://copticchurch.net/coptic_fonts
+
+
+## معيار نجاح الاختبار
+لا يكفي أن تُظهر CSS اسم عائلة Antinoou. يجب أن ينجح طلب ملف WOFF من CDN، وأن تظهر FontFace باسم Antinoou بحالة loaded، وأن يبقى نص الآية مطابقًا حرفيًا قبل التبديل وبعده.
