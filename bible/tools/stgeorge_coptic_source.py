@@ -89,7 +89,9 @@ def extract_chapter(html: str, source_url: str) -> dict:
     metadata = json.loads(match.group(1))
     parser = ChapterParser()
     parser.feed(html)
-    verses = sorted(parser.verses, key=lambda row: row["verse"])
+    all_rows = sorted(parser.verses, key=lambda row: row["verse"])
+    heading_rows = [row for row in all_rows if row["verse"] < 1]
+    verses = [row for row in all_rows if row["verse"] >= 1]
     numbers = [row["verse"] for row in verses]
     if len(numbers) != len(set(numbers)):
         raise ValueError(f"Duplicate verse numbers in {source_url}: {numbers}")
@@ -100,6 +102,7 @@ def extract_chapter(html: str, source_url: str) -> dict:
         "chapter": int(metadata.get("chapter")),
         "book_name_ar": metadata.get("book_name_ar"),
         "book_name_cop": metadata.get("book_name_cop"),
+        "source_heading_rows": heading_rows,
         "verses": verses,
         "missing_verses_between_observed": [
             n for n in range(numbers[0], numbers[-1] + 1) if n not in set(numbers)
@@ -124,7 +127,7 @@ def main():
             "sample": label, "book_slug": result["book_slug"],
             "chapter": result["chapter"], "book_name_ar": result["book_name_ar"],
             "verse_count": len(numbers), "first_verse": numbers[0],
-            "last_verse": numbers[-1], "missing": result["missing_verses_between_observed"],
+            "last_verse": numbers[-1], "heading_rows": result["source_heading_rows"], "missing": result["missing_verses_between_observed"],
             "first_coptic_text": result["verses"][0]["text"][:100],
             "source_url": result["source_url"],
         }, ensure_ascii=False))
