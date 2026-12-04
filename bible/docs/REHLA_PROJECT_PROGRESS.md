@@ -3010,3 +3010,27 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_052.xml
 - https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_CONLLU/19_Psalmi_052.conllu
 - https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## مراجعة حدود المقاطع في المزمورين 77 و94 — 2026-12-04
+
+تمت مقابلة مقاطع TEI مع الشاهد البحيري المستقل:
+
+المزمور 77:
+- p=23 يجمع Psalm 77:29 وبداية نهاية 77:30.
+- p=24 يكمل 77:30 ثم يبدأ 77:31.
+- p=25 يكمل 77:31.
+- علامات القبطية الداخلية 23 و24 و25 في الشاهد المستقل تؤيد الحدود. درجة p=24 المنخفضة 0.4222 ناتجة عن عبور حد 77:30/31.
+
+المزمور 94:
+- p=4 يجمع 94:6 وامتدادًا إلى 94:7.
+- p=5 يجمع نهاية 94:7 وبداية 94:8.
+- p=6 يقابل 94:9.
+- علامات القبطية الداخلية 4 و5 و6 تؤيد التسلسل. درجة p=5 المنخفضة 0.4252 ناتجة عن عبور حد 94:7/8.
+
+ملاحظة جودة مصدر: مقاطع الترجمة الإنجليزية داخل `style` في ملفات TEI لهذه الفقرات لا تطابق النص القبطي الموجود في الفقرة نفسها. لذلك لم نستخدمها كدليل للمقابلة، ودرجات English support بقيت صفرًا. لم نغير الدرجات الآلية أو الترقيم القانوني، ولم نستورد نص الشاهد المستقل أو ضبطه إلى التطبيق.
+
+المصادر:
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_077.xml
+- https://github.com/CopticScriptorium/corpora/blob/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_094.xml
+- https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
