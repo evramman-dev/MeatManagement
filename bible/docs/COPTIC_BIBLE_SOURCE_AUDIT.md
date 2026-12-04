@@ -180,3 +180,22 @@ Sample references: [eBible COPCNT source and dialect samples](https://ebible.org
 - COPBHC/Horner standardized form: ⲠϪⲰⲘ ⲘⲘⲒⲤⲒ ⲚⲦⲈⲒⲎⲤⲞⲨⲤ ⲠⲬⲢⲒⲤⲦⲞⲤ …
 
 The two are not interchangeable editions. COPBHC expands nomina sacra and uses uppercase-only standardized text; COPCNT preserves abbreviation strokes, mixed case and additional orthographic markers. Use Horner as the critical comparison witness and COPCNT as the leading candidate for a marked Bohairic NT after verse-level QA.
+
+## 1.5 Cross-book sample validation of COPCNT
+
+Browser text samples were checked across Matthew, Mark, Luke, John, Acts, Romans and Revelation. The same Bohairic features recur across the Gospels, Acts, Pauline material and Apocalypse: ϧⲉⲛ, ⲛⲉⲙ and ⲫϯ. The samples also preserve the same abbreviation conventions, including Ⲓⲏ̅ⲥ̅, Ⲡⲭ̅ⲥ̅ and ⲡ͞ⲛⲁ̅. This strengthens the Bohairic classification beyond a single-verse sample.
+
+### Unicode rendering test strings
+
+| String | Code points | Purpose |
+|---|---|---|
+| Ⲡ̇ϫⲱⲙ | U+2CA0 U+0307 U+03EB U+2CB1 U+2C99 | Jinkim dot above |
+| Ⲓⲏ̅ⲥ̅ | U+2C92 U+2C8F U+0305 U+2CA5 U+0305 | Sacred-name abbreviation |
+| Ⲡⲭ̅ⲥ̅ | U+2CA0 U+2CAD U+0305 U+2CA5 U+0305 | Christ abbreviation |
+| ⲡ͞ⲛⲁ̅ | U+2CA1 U+035E U+2C9B U+2C81 U+0305 | Double-macron abbreviation pattern |
+| ⳿ | U+2CFF | Morphological divider, not breathing |
+| ⲁ︦ | U+2C81 U+FE26 | Coptic numeral mark in verse labels |
+
+U+035E occurs in the abbreviation pattern ⲡ͞ⲛⲁ̅ and must be rendered distinctly from U+0305. U+2CFF is a morphological divider, not a diacritic for breathing. U+FE26 appears in verse-number labels in the Labib Psalms input, not in word bodies. These distinctions should be included in font testing.
+
+The eBible COPCNT source page says New Athena Unicode is required for proper display. Rehla must test its selected Coptic fonts against all strings above before importing this edition.

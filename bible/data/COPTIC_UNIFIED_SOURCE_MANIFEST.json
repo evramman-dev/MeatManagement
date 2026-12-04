@@ -81,7 +81,33 @@
         "U2CFF": "Coptic morphological divider, visibly used; not a breathing mark"
       },
       "casing": "Both uppercase and lowercase Coptic letters are present; previous full extraction recorded 3,617 uppercase and 571,659 lowercase Coptic letters.",
-      "font_requirement": "eBible states that New Athena Unicode is needed to view this text properly; verify current font rendering before import."
+      "font_requirement": "eBible states that New Athena Unicode is needed to view this text properly; verify current font rendering before import.",
+      "sampled_books": [
+        "Matthew 1",
+        "Mark 1",
+        "Luke 1",
+        "John 1",
+        "Acts 1",
+        "Romans 1",
+        "Revelation 1"
+      ],
+      "sampled_bohairic_features": [
+        "ϧⲉⲛ",
+        "ⲛⲉⲙ",
+        "ⲫϯ"
+      ],
+      "abbreviation_examples": [
+        "Ⲓⲏ̅ⲥ̅",
+        "Ⲡⲭ̅ⲥ̅",
+        "ⲡ͞ⲛⲁ̅"
+      ],
+      "mark_interpretation": {
+        "U0307": "jinkim dot above, e.g. Ⲡ̇ϫⲱⲙ",
+        "U0305": "overline on abbreviated sacred names, e.g. Ⲓⲏ̅ⲥ̅ and Ⲡⲭ̅ⲥ̅",
+        "U035E": "combining double macron in the abbreviated form ⲡ͞ⲛⲁ̅; retain as a separate mark pending exact span/rendering review",
+        "U2CFF": "Coptic morphological divider ⳿; not a breathing mark",
+        "U2CF0_U2CF1": "not observed in the sampled chapter pages"
+      }
     },
     {
       "id": "CSCRIPTORIUM_BOHAIRIC_PSALMS_V6",
@@ -777,5 +803,77 @@
       "breathing": "U+2CF0 and U+2CF1 do not occur in the audited Psalms body or sampled Matthew/Acts/Revelation/1 Peter bodies. Unicode says they are rare and typically occur over ⲏ for the borrowed Greek conjunction 'or'.",
       "casing": "The full Psalms file and sampled NT files contain uppercase Coptic letters only; no lowercase Coptic letters were found in those samples. Preserve source case rather than converting."
     }
+  },
+  "coptic_glyph_render_test": {
+    "source": "eBible COPCNT public-domain Bohairic narrative-form text",
+    "samples": [
+      {
+        "text": "Ⲡ̇ϫⲱⲙ",
+        "purpose": "Jinkim dot above",
+        "codepoints": [
+          "U+2CA0",
+          "U+0307",
+          "U+03EB",
+          "U+2CB1",
+          "U+2C99"
+        ]
+      },
+      {
+        "text": "Ⲓⲏ̅ⲥ̅",
+        "purpose": "Sacred-name abbreviation with overline on each abbreviated letter",
+        "codepoints": [
+          "U+2C92",
+          "U+2C8F",
+          "U+0305",
+          "U+2CA5",
+          "U+0305"
+        ]
+      },
+      {
+        "text": "Ⲡⲭ̅ⲥ̅",
+        "purpose": "Christ abbreviation with overline",
+        "codepoints": [
+          "U+2CA0",
+          "U+2CAD",
+          "U+0305",
+          "U+2CA5",
+          "U+0305"
+        ]
+      },
+      {
+        "text": "ⲡ͞ⲛⲁ̅",
+        "purpose": "Abbreviation pattern using combining double macron plus overline",
+        "codepoints": [
+          "U+2CA1",
+          "U+035E",
+          "U+2C9B",
+          "U+2C81",
+          "U+0305"
+        ]
+      },
+      {
+        "text": "⳿",
+        "purpose": "Coptic morphological divider, separate from diacritics",
+        "codepoints": [
+          "U+2CFF"
+        ]
+      },
+      {
+        "text": "ⲁ︦",
+        "purpose": "Coptic numeral in verse label; U+FE26 must not be mistaken for a word abbreviation",
+        "codepoints": [
+          "U+2C81",
+          "U+FE26"
+        ]
+      }
+    ],
+    "rendering_requirements": [
+      "Attach combining marks to the correct base letter",
+      "Keep consecutive U+0305 marks visually connected as the edition intends",
+      "Render U+035E distinctly from U+0305",
+      "Keep U+2CFF as a separate morphological divider, not a breathing mark",
+      "Preserve mixed uppercase/lowercase source forms",
+      "Do not synthesize U+2CF0/U+2CF1 without a primary witness"
+    ]
   }
 }
