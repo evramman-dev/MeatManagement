@@ -1004,7 +1004,7 @@ async function openReaderPicker(field){
  }catch(e){optionsEl.innerHTML="<p class='note'>تعذر تجهيز الاختيارات الآن.</p>"}
 }
 function closeReaderPicker(){const modal=document.getElementById("readerPickerModal");modal.classList.add("hidden");modal.setAttribute("aria-hidden","true")}
-async function openSelectedReader(){try{await ensureReaderCorpus();const selectedBook=readerSections[readerSelection.covenant]?.flatMap(s=>s.books||[]).find(x=>x[0]===readerSelection.book);readerSelection.bookName=selectedBook?selectedBook[1]:"";const verses=await loadTranslationChapter(readerSelection.translation,readerSourceBookId(),Number(readerSelection.chapter));await refreshReaderSectionHeadings(readerSelection.book,Number(readerSelection.chapter));const visible=readerSelection.verse==="all"?verses:verses.filter(v=>String(v.verse)===String(readerSelection.verse));const lang=readerSelection.translation.startsWith("EN-")?"en":readerSelection.translation==="HE-WLC-2017"?"he":(readerSelection.translation==="GRC-LXX-BRENTON-1851"||readerSelection.translation==="GRC-KOINE-RP-2018")?"grc":(readerSelection.translation==="COP-BOHAIRIC-UNIFIED"||readerSelection.translation==="COP-BOHAIRIC-UNIFIED")?"cop":"ar";currentReaderVerses=visible;currentReaderLanguage=lang;applyReaderFontForLanguage(lang);document.getElementById("chapterStatus").textContent=readerFieldValue("translation");renderCurrentReader();document.getElementById("readerStatus").textContent=readerSelection.verse==="all"?"تم فتح الإصحاح كاملًا.":"تم فتح الآية "+readerSelection.verse+".";saveReaderSelection()}catch(e){console.error("Reader open failed",e);document.getElementById("readerStatus").textContent="تعذر فتح النص: "+(e&&e.message?e.message:String(e))}}
+async function openSelectedReader(){try{await ensureReaderCorpus();const selectedBook=readerSections[readerSelection.covenant]?.flatMap(s=>s.books||[]).find(x=>x[0]===readerSelection.book);readerSelection.bookName=selectedBook?selectedBook[1]:"";const verses=await loadTranslationChapter(readerSelection.translation,readerSourceBookId(),Number(readerSelection.chapter));await refreshReaderSectionHeadings(readerSelection.book,Number(readerSelection.chapter));const visible=readerSelection.verse==="all"?verses:verses.filter(v=>String(v.verse)===String(readerSelection.verse));const lang=readerSelection.translation.startsWith("EN-")?"en":readerSelection.translation==="HE-WLC-2017"?"he":(readerSelection.translation==="GRC-LXX-BRENTON-1851"||readerSelection.translation==="GRC-KOINE-RP-2018")?"grc":(readerSelection.translation==="COP-BOHAIRIC-UNIFIED"||readerSelection.translation==="COP-BOHAIRIC-UNIFIED")?"cop":"ar";currentReaderVerses=visible;currentReaderLanguage=lang;applyReaderFontForLanguage(lang);document.getElementById("chapterStatus").textContent=readerFieldValue("translation");renderCurrentReader();document.getElementById("readerStatus").textContent=readerSelection.verse==="all"?"تم فتح الإصحاح كاملًا.":(visible.length?"تم فتح الآية "+readerSelection.verse+".":"لا يتوفر نص هذا الموضع في المصدر الحالي.");saveReaderSelection()}catch(e){console.error("Reader open failed",e);document.getElementById("readerStatus").textContent="تعذر فتح النص: "+(e&&e.message?e.message:String(e))}}
 const sampleTexts={
  "AR-SVD-1865":"النص الفعلي متاح داخل التطبيق.",
  "AR-KEH-2012":"Biblica Open New Arabic Version 2012 · CC BY-SA 4.0.",
@@ -1500,9 +1500,26 @@ function renderCurrentReaderFresh(content,markup){
   prefetchReaderAdjacentChapters();
  });
 }
+function readerSourceGapNoteMarkup(){
+ if(readerSelection.translation!=="COP-BOHAIRIC-UNIFIED")return "";
+ const key=readerSelection.translation+"|"+readerSourceBookId(),chapter=Number(readerSelection.chapter);
+ const gaps=(corpusSourceGaps[key]||[]).filter(row=>Number(row.chapter)===chapter);
+ if(!gaps.length)return "";
+ const numbers=[...new Set(gaps.map(row=>String(row.verse)))].sort((a,b)=>Number(a)-Number(b));
+ const labels=numbers.map(value=>scripturalNumeral(value,"cop"));
+ return "<div class='reader-source-gap-note' dir='rtl'><strong>مواضع بلا نص في المصدر:</strong> "+labels.map(escapeHtml).join("، ")+"</div>";
+}
 function renderCurrentReader(){
  const content=document.getElementById("chapterContent");
- if(!content||!currentReaderVerses.length)return;
+ if(!content)return;
+ const gapNote=readerSourceGapNoteMarkup();
+ if(!currentReaderVerses.length){
+  if(gapNote){
+   content.className="reader-page reader-font-"+readerSelection.font+" paper-"+(readerDisplay.paper||"cream");
+   content.innerHTML="<div class='reader-book-title'>"+escapeHtml(readerBookHeading(readerSelection.bookName||"",readerSelection.book))+"</div><div class='reader-chapter-heading'>"+escapeHtml(readerChapterHeading(readerSelection.chapter,readerSelection.book))+"</div>"+gapNote+"<p class='reader-source-gap-empty'>لا يتوفر نص لهذا الموضع في الشاهد القبطي الحالي.</p>";
+  }
+  return;
+ }
  const bookHeading=readerBookHeading(readerSelection.bookName||"",readerSelection.book);
  const chapterHeading=readerChapterHeading(readerSelection.chapter,readerSelection.book);
  const lineMap={normal:2.2,wide:2.65,extra:3.05};
@@ -1512,7 +1529,7 @@ function renderCurrentReader(){
  content.style.setProperty("--reader-line",lineMap[readerDisplay.lineSpacing]||2.2);
  content.style.setProperty("--reader-word",wordMap[readerDisplay.wordSpacing]||"0px");
  content.style.setProperty("--reader-size",sizeMap[readerDisplay.fontSize]||"20px");
- const markup="<div class='reader-book-title'>"+escapeHtml(bookHeading)+"</div><div class='reader-chapter-heading'>"+escapeHtml(chapterHeading)+"</div>"+renderVerseMarkup(currentReaderVerses,currentReaderLanguage,readerSelection.mode);
+ const markup="<div class='reader-book-title'>"+escapeHtml(bookHeading)+"</div><div class='reader-chapter-heading'>"+escapeHtml(chapterHeading)+"</div>"+gapNote+renderVerseMarkup(currentReaderVerses,currentReaderLanguage,readerSelection.mode);
  readerTurnCleanup();
  readerPageIndex=0;
  readerPageCount=1;
