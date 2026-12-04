@@ -4,7 +4,7 @@
   "source": {
     "repository": "CopticScriptorium/corpora",
     "path": "bohairic.nt/bohairic.nt_TEI/",
-    "commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+    "commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
     "version": "6.0.0",
     "version_date": "2024-10-31",
     "source_attribution": [
@@ -13,7 +13,16 @@
     ],
     "license": "CC-BY-SA 4.0",
     "annotation": "Segmentation, tagging and parsing are automatic.",
-    "tree_url": "https://api.github.com/repos/CopticScriptorium/corpora/git/trees/6fb51458e7156dd5387c2b2dca207aac1692e4d0?recursive=1"
+    "tree_url": "https://api.github.com/repos/CopticScriptorium/corpora/git/trees/d6332e37c7f92c737f51deb4f6e7ee872bfd603f?recursive=1",
+    "license_status": "CONFLICTING_SOURCE_METADATA_REQUIRES_PUBLISHER_CLARIFICATION",
+    "license_claims": {
+      "root_meta_json": "CC-BY-SA",
+      "tei_headers": "CC-BY 4.0"
+    },
+    "language_claims": {
+      "root_meta_json": "Bohairic Coptic",
+      "tei_headers": "Sahidic Coptic"
+    }
   },
   "coverage": {
     "testament": "New Testament",
@@ -21,7 +30,7 @@
     "books_found": 27,
     "chapter_xml_files": 260,
     "chapter_coverage": "All 27 canonical New Testament books and all expected chapter numbers are represented by TEI XML files.",
-    "verse_coverage": "Not yet verified. Chapter-file presence does not guarantee that every verse reference has a populated Coptic text."
+    "verse_coverage": "All 260 chapter files were structurally audited: 7,957 numbered verse blocks, 7,950 populated with Coptic text, and 7 explicit placeholders. Numeric verse-label sets match the local COPCNT reference in all 260 chapters. This is structural and versification alignment only, not textual approval or license clearance."
   },
   "books": [
     {
@@ -165,13 +174,44 @@
     "The filename prefix and greedy book-name parsing yields 27 distinct book codes, 01 through 27.",
     "The sum of chapter counts across the 27 books is exactly 260.",
     "Some source filenames use underscore-separated book names and a source spelling such as Galathians; preserve source filenames and maintain a separate canonical book-code mapping.",
-    "This inventory verifies book and chapter coverage only. A verse-level audit is required before using the corpus as a complete text edition."
+    "This inventory verifies book and chapter coverage only. A verse-level audit is required before using the corpus as a complete text edition.",
+    "Verse-level audit completed at snapshot d6332e37c7f92c737f51deb4f6e7ee872bfd603f: 7,957 blocks, 7,950 populated Coptic blocks, seven placeholders; all 260 chapter label sets match COPCNT numerically.",
+    "Root meta.json and TEI headers conflict on dialect and license. Do not use this source for app import or redistribution until the publisher clarifies the metadata."
   ],
   "next_steps": [
-    "Extract verse references from the TEI p/@n elements for all 260 chapters.",
-    "Count populated Coptic text versus placeholders and empty p elements.",
-    "Compare chapter and verse references against the Rehla canonical reference catalog.",
-    "Compare TEI token/morpheme segmentation against Horner and COPCNT without normalizing source text.",
-    "Retain source attribution and CC-BY-SA 4.0 obligations for any adapted data."
-  ]
+    "Review the seven placeholder locations against independent Bohairic witnesses and printed editions.",
+    "Clarify the dialect and license metadata conflict with the source publisher.",
+    "Compare source token segmentation and Unicode marks with Horner and COPCNT without normalizing source text.",
+    "Keep the TEI corpus as a research witness; do not import it into the reader yet."
+  ],
+  "verse_level_audit": {
+    "report_json": "bible/data/research/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.json",
+    "report_markdown": "bible/docs/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.md",
+    "source_snapshot_commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
+    "chapter_files": 260,
+    "books": 27,
+    "verse_blocks": 7957,
+    "populated_coptic_blocks": 7950,
+    "placeholder_blocks": 7,
+    "empty_blocks": 0,
+    "non_placeholder_blocks_without_coptic": 0,
+    "duplicate_label_files": 0,
+    "unresolved_xml_errors": 0,
+    "xml_phrase_boundary_recovery_files": 7,
+    "chapters_matching_copcnt_numeric_labels": 260,
+    "chapters_compared": 260,
+    "placeholders": [
+      "Mark 9:44",
+      "Mark 9:46",
+      "Luke 17:36",
+      "Acts 8:37",
+      "Acts 24:7",
+      "Acts 28:29",
+      "Revelation 12:18"
+    ],
+    "acts_8_40": "Coptic text present; token/morpheme segmentation is automatic.",
+    "revelation_12_18": "Placeholder; corresponding clause begins at Revelation 13:1 in the compared witnesses.",
+    "textual_approval": false,
+    "reader_import": false
+  }
 }
