@@ -33,8 +33,6 @@ def normalize_coptic(text):
 
 def collect_tei_words(node):
     tag = node.tag.rsplit("}", 1)[-1]
-    if tag == "s":
-        return []
     if tag == "w":
         return normalize_coptic("".join(node.itertext()))
     out = []
