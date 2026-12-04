@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "source_commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+  "line_alignment": {
+    "text_lines": 41900,
+    "vref_lines": 41900,
+    "nt_reference_rows": 7957,
+    "nonempty_copcnt_rows": 7955
+  },
+  "missing_in_copcnt": [
+    "ACT 8:40",
+    "REV 12:18"
+  ],
+  "present_in_copcnt_absent_in_horner": [
+    "ACT 24:7"
+  ],
+  "horner_placeholders": [
+    "MRK 9:44",
+    "MRK 9:46",
+    "LUK 17:36",
+    "ACT 8:37",
+    "ACT 28:29",
+    "REV 12:18"
+  ],
+  "copcnt_unicode": {
+    "coptic_characters": 657347,
+    "uppercase": 3616,
+    "lowercase": 653032,
+    "uncased": 699,
+    "U0305": 5024,
+    "U0307": 233,
+    "U035E": 349,
+    "U2CFF": 60594,
+    "U0300": 0,
+    "U2CF0": 0,
+    "U2CF1": 0
+  },
+  "horner_unicode": {
+    "coptic_characters": 670138,
+    "uppercase": 670138,
+    "lowercase": 0,
+    "uncased": 0,
+    "combining_marks": 0
+  },
+  "normalized_comparison": {
+    "compared_pairs": 7949,
+    "same": 4069,
+    "different": 3880,
+    "normalization": "NFD; strip combining marks and U+2CFF; strip punctuation and whitespace; uppercase"
+  },
+  "dialect_evidence": [
+    "ϧⲉⲛ",
+    "ⲛⲉⲙ",
+    "ⲫϯ"
+  ],
+  "source_note": "eBible declares Public Domain and cites Deir Anba Bishoi; an independent catalogue labels this edition Bohairic narrative form. An older subject heading says Sahidic, so retain the discrepancy for review.",
+  "decisions": [
+    "Do not merge COPCNT with COPBHC automatically.",
+    "Keep missing verses null; do not fabricate text.",
+    "Review ACT 24:7 as a textual/versification variant.",
+    "Preserve all source Unicode marks, including U+2CFF morphological divider.",
+    "Verify New Athena Unicode and current Rehla font stack before display.",
+    "Research only; not yet imported into the app."
+  ]
+}
