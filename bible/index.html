@@ -1094,7 +1094,7 @@ async function renderParallel(){
    const v=maps.get(id)?.get(number);
    return v?parallelLanguageMarkup(id,v):"";
   }).join("");
-  return "<article class='parallel-verse-card'><div class='parallel-verse-number'><i>"+escapeHtml(readerVerseNumberText(number))+"</i><span>"+escapeHtml(parallelReferenceText())+"</span></div>"+rows+"</article>";
+  return "<article class='parallel-verse-card'>"+rows+"</article>";
  }).join("");
  el.querySelectorAll("[data-parallel-copy]").forEach(button=>button.addEventListener("click",()=>{
   const item=button.closest(".parallel-language-item");
