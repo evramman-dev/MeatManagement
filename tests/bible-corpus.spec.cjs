@@ -975,3 +975,20 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
   expect(layout.textAlign).toBe('justify');
   expect(layout.direction).toBe('rtl');
 });
+
+
+test('inline Synaxarium preamble keeps the shared reading-preamble typography', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const style = await page.evaluate(() => {
+    const root = document.createElement('section');
+    root.className = 'liturgical-reading synaxarium-in-liturgy';
+    root.innerHTML = '<div class="reading-preamble">ديباجة السنكسار</div><div class="synaxarium-body"><p>نص التذكار</p></div>';
+    document.body.append(root);
+    const preamble = getComputedStyle(root.querySelector('.reading-preamble'));
+    const body = getComputedStyle(root.querySelector('.synaxarium-body'));
+    return { preambleSize: preamble.fontSize, preambleLineHeight: preamble.lineHeight, bodySize: body.fontSize };
+  });
+  expect(style.preambleSize).toBe('12px');
+  expect(style.preambleLineHeight).toBe('25.2px');
+  expect(style.bodySize).not.toBe(style.preambleSize);
+});
