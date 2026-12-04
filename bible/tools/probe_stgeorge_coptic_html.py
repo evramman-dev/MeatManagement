@@ -99,6 +99,17 @@ def main():
     print("CHAPTER_PAGE_COUNT", sum(chapter_groups.values()))
     for slug, chapters in sorted(chapter_groups.items()):
         print("BOOK_CHAPTERS", slug, chapters)
+    non_chapter = {}
+    for item in bible_links:
+        path = item["href"].split("?", 1)[0].rstrip("/")
+        prefix = "https://stgeorgesaman.com/coptic/coptic-bible/"
+        if not path.startswith(prefix):
+            continue
+        leaf = path[len(prefix):]
+        if not re.fullmatch(r".+_[0-9]+", leaf):
+            non_chapter.setdefault(path, item["text"])
+    for href, label in sorted(non_chapter.items()):
+        print("NON_CHAPTER_LINK", href, label)
 
     for name, url in PAGES.items():
         req = Request(url, headers={"User-Agent":"Mozilla/5.0 RehlaCorpusResearch/1.0"})
