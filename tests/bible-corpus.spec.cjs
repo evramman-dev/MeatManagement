@@ -853,7 +853,7 @@ test('verse numbers follow each script direction and references preserve chapter
         numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
     });
     expect(layout.direction).toBe(item.direction);
-    expect(layout.display).toBe('inline-flex');
+    expect(layout.display).toBe('block');
     if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
     else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
   }
@@ -886,6 +886,38 @@ test('verse numbers follow each script direction and references preserve chapter
     await expect(ref).toHaveAttribute('dir', 'ltr');
     await expect(ref).toHaveText(expected);
   }
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1
+  });
+  await page.locator('#readerModeParagraphs').click();
+  const paragraph = page.locator('#chapterContent .reader-paragraph').first();
+  await expect(paragraph).toBeVisible();
+  const paragraphLayout = await paragraph.evaluate(el => ({
+    verseCount: el.querySelectorAll('.reader-verse-unit').length,
+    displays: [...el.querySelectorAll('.reader-verse-unit')].slice(0, 3).map(unit => getComputedStyle(unit).display)
+  }));
+  expect(paragraphLayout.verseCount).toBeGreaterThan(1);
+  expect(paragraphLayout.displays).toEqual(['inline', 'inline', 'inline']);
+
+  const copticLabel = await page.evaluate(() => {
+    parallelSelection.book = 'JHN';
+    parallelSelection.chapter = 1;
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = parallelLanguageMarkup('COP-BOHAIRIC-UNIFIED', { verse: 2, text: 'ⲛ̀ⲑⲟⲕ' });
+    const label = wrapper.querySelector('.parallel-language-label');
+    return {
+      text: label.textContent,
+      direction: label.getAttribute('dir'),
+      coptic: label.querySelector('.parallel-language-label-script')?.textContent,
+      copticDirection: label.querySelector('.parallel-language-label-script')?.getAttribute('dir')
+    };
+  });
+  expect(copticLabel.text).toContain('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
+  expect(copticLabel.text).toContain('· البحيري');
+  expect(copticLabel.direction).toBe('ltr');
+  expect(copticLabel.coptic).toBe('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
+  expect(copticLabel.copticDirection).toBe('ltr');
 });
 
 test('scriptural reference order follows each language reading direction', async ({ page }) => {
