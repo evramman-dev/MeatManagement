@@ -3167,3 +3167,12 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - Sample extraction succeeded for Psalm 1 (6 verses), Psalm 151 (7), Genesis 1 (31), and Matthew 1 (25). Matthew 1's verse-zero title row is retained separately as a heading and excluded from verse numbering.
 - The extractor preserves source text and Unicode code-point order without normalization. Its audit counts Coptic uppercase/lowercase and combining marks, including U+0305 overlines and U+0307 jinkim, and reports internal verse-number gaps without filling them.
 - Unit tests cover Coptic-column selection, verse-zero headings, index URL discovery, the 411-chapter target scope, gap detection, and combining-mark metrics. The complete 411-chapter review extraction is running as a separate CI artifact; no replacement data has been committed to the reader yet.
+
+
+تدقيق علامات القبطي وصفوف النص الناقصة — 2026-12-04
+
+- أظهر استخراج المراجعة الأولي 10,426 صفًا مرقمًا. وجد الفحص 16 صفًا نصه شرطة فقط (-)، وليست آيات. لذلك عدّلنا المستخرج ليحفظ هذه الصفوف في source_placeholder_rows ويستبعدها من النص المقروء. العدد المتوقع بعد الاستبعاد 10,410 نصوص آيات، مع تسجيل مواضع النقص دون ملئها.
+- من أمثلة الصفوف التي تحتاج إظهارها كمواضع غير متاحة: أعمال الرسل 8:37 و24:7 و28:29، مرقس 9:44 و9:46، لوقا 17:36، ومزامير 56:13 و75:10 و116:16–19 و126:6 و130:7 و134:3 و139:24.
+- المزمور 130:4 موجود في النص المستخرج. الصف 130:7 يحمل شرطة فقط، ولذلك سيظل موضعًا ناقصًا لا نصًا مفترضًا.
+- مراجعة Unicode: المصدر يحتوي U+0300 بعدد 50,976، وهو أحد تمثيلي الجنكم في البحيرية، ويحتوي U+0305 بعدد 7,209 لعلامة الخط العلوي. لا يحتوي U+0307 في هذه العينة. كما لا يحتوي U+2CF0 أو U+2CF1، وهما علامتا التنفس القبطي Spiritus Asper وSpiritus Lenis. لن نضيف علامات تنفس غير موجودة في الشاهد.
+- مرجع العلامات: https://www.unicode.org/Public/UCD/latest/charts/nameslist/2c80/ وhttps://wiki.copticscriptorium.org/doku.php?id=kellia:unicode:coptic_unicode_standards_and_guidelines_for_coptologists
