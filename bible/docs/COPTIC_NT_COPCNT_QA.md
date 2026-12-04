@@ -66,3 +66,8 @@ The matching RP2018 Greek opening is:
 `και εσταθην επι την αμμον της θαλασσης`
 
 The three sources group this clause at Revelation 13:1. Do not copy it into a separate Revelation 12:18 row. A future reader may expose a versification alignment note while preserving the edition's original numbering.
+
+
+### Additional check — Coptic SCRIPTORIUM Bohairic NT
+
+Coptic SCRIPTORIUM provides a separate Bohairic NT corpus (`bohairic.nt`) with Revelation chapters 12 and 13. The chapter 13 view opens with the same clause, `ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⲛⲧⲉ ⲫⲓⲟⲙ`. Its metadata identifies source Marcion, Hany Takla; version 6.0.0 dated 2024-10-31; license CC-BY-SA; and automatic segmentation, tagging and parsing. This is a third textual witness for the opening clause at chapter 13. Because its annotation is automatic, we do not use it alone to define the verse boundary. URNs: `urn:cts:copticLit:nt.rev.bohairic:12` and `urn:cts:copticLit:nt.rev.bohairic:13`.
