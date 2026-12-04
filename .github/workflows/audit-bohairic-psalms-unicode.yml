@@ -52,12 +52,14 @@ jobs:
           assert not d['xml_errors'], d['xml_errors']
           cross=json.load(open('bible/data/research/BOHAIRIC_PSALM_VERSE_CROSSWALK.json',encoding='utf-8'))
           assert cross['reader_structure']['sections']==152, cross['reader_structure']
-          assert cross['reader_structure']['verse_rows_including_empty']==2462, cross['reader_structure']
-          assert cross['reader_structure']['verse_rows_with_coptic_text']==2461, cross['reader_structure']
+          assert cross['reader_structure']['reference_blocks_including_empty']==2462, cross['reader_structure']
+          assert cross['reader_structure']['reference_blocks_with_coptic_text']==2461, cross['reader_structure']
           assert cross['reader_structure']['lxx_psalm_coverage']==151, cross['reader_structure']
-          assert cross['reader_structure']['lxx_reference_verse_rows']==2461, cross['reader_structure']
+          assert cross['reader_structure']['lxx_reference_blocks']==2461, cross['reader_structure']
           assert cross['reader_structure']['unicode_marks']['U+0305']==2366, cross['reader_structure']['unicode_marks']
           assert cross['reader_structure']['unicode_marks']['U+FE26']==3556, cross['reader_structure']['unicode_marks']
+          assert cross['reader_structure']['rows_with_multiple_internal_coptic_numeric_markers']==321, cross['reader_structure']
+          assert cross['reader_structure']['rows_with_multiple_internal_greek_numeric_markers']==43, cross['reader_structure']
           assert len(cross['crosswalk'])==151, len(cross['crosswalk'])
           assert cross['manual_reviewed_candidates']['1']['mapping']['2']==['Psalm 1:1','Psalm 1:2']
           assert cross['manual_reviewed_candidates']['151']['mapping']['8']==['Psalm 151:7']
