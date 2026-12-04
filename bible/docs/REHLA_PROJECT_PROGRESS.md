@@ -2749,3 +2749,22 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - `bible/docs/COPTIC_SCRIPTORIUM_V630_NT_VERSE_AUDIT.md`
 
 القرار: لا استيراد إلى القارئ. نتابع مقابلة الشواهد والنصوص والعلامات القبطية، مع إبقاء COPCNT وHorner وSCRIPTORIUM شهودًا منفصلين.
+
+
+## تحقق النشر بعد PR #852 — 2026-12-04
+
+تم دمج PR #852 في main بالـ commit `2f6e9f4138657f61e462b4d0f8c38a2614efddf2`.
+
+تم التحقق من الملفات المنشورة في main:
+- `bible/sw.js`: الكاش `rehla-v320`.
+- `bible/data/BOHAIRIC_LEXICON_SEED.json`: 16 مدخلًا.
+- `bible/data/LANGUAGE_STUDY_CARDS.json`: 10 بطاقات قبطية.
+- تقرير تدقيق العهد الجديد: 260 فصلًا، 27 سفرًا، 7,957 كتلة، 7 مواضع placeholder.
+
+نتائج GitHub Actions:
+- تدقيق Coptic SCRIPTORIUM NT: run 47332705988 — success.
+- Rehla Bible corpus browser QA: run 47332706006 — success.
+- فحص JavaScript ومراكز الدراسة: run 47332706016 — success.
+- Pages build and deployment: run 47332706010 — success. الوظائف build وreport-build-status وdeploy كلها نجحت.
+
+تم التحقق من نجاح البناء والنشر. لم يتم إجراء اختبار بصري مباشر على هاتف المستخدم.
