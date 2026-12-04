@@ -506,7 +506,7 @@ test('practical Bohairic edition loads marked New Testament text and all 151 Psa
       psalm151First: psalm151[0]?.text || '',
       psalm151SourceRef: psalm151[0]?.source_ref || '',
       psalmChapterAvailable: chapters.includes(151),
-      paragraphLabel: readerVerseNumberText('1')
+      verseNumberDisplay: readerVerseNumberText('1')
     };
   });
   expect(sample.ntRows).toBe(1071);
@@ -516,7 +516,7 @@ test('practical Bohairic edition loads marked New Testament text and all 151 Psa
   expect(sample.psalm151First).not.toBe('');
   expect(sample.psalm151SourceRef).toContain('Psalm 151');
   expect(sample.psalmChapterAvailable).toBe(true);
-  expect(sample.paragraphLabel).toBe('مقطع ١');
+  expect(sample.verseNumberDisplay).toBe('ⲁ︦');
 });
 
 test('legacy Swete and Bohairic selections migrate into their combined entries', async ({ page }) => {
