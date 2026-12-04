@@ -14,3 +14,6 @@ The normalized comparison against COPBHC is a heuristic only: 4,069 of 7,949 com
 
 
 The separate witness and alignment notes are recorded in `bible/data/research/bohairic-nt-horner-witness.json`. It is research data only and is not merged into the COPCNT files or the reader.
+
+
+A third witness for the Revelation 13 opening clause is Coptic SCRIPTORIUM's Bohairic NT v6 corpus (`urn:cts:copticLit:nt.rev.bohairic:13`, CC-BY-SA). Its chapter view begins with the same clause. Segmentation and tagging are automatic, so retain it as a separate textual witness and inspect its TEI/PAULA data before using its verse alignment.
