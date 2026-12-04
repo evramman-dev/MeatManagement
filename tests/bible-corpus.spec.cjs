@@ -422,7 +422,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   // The Bohairic Psalter is selectable and renders source paragraphs.
   await page.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]').check();
   await page.locator('#parallelCovenant').selectOption('OT');
-  await page.locator('#parallelSection').selectOption('الشريعة');
+  await page.locator('#parallelSection').selectOption('الشعرية والحكمية');
   await page.locator('#parallelBook').selectOption('PSA');
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
