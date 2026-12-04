@@ -1044,9 +1044,9 @@ function scripturalReferenceDisplayText(chapter,verse,language,endVerse){
  return parts.left.join("")+":"+parts.right.join("");
 }
 function scripturalReferenceText(chapter,verse,language,endVerse){
- const parts=scripturalReferenceParts(chapter,verse,language,endVerse),mark=parts.segmentDirection==="rtl"?"\\u2067":"\\u2066";
- const isolate=items=>items.map(item=>item==="-"?"-":mark+item+"\\u2069").join("");
- return "\\u2066"+isolate(parts.left)+":"+isolate(parts.right)+"\\u2069";
+ const parts=scripturalReferenceParts(chapter,verse,language,endVerse),mark=parts.segmentDirection==="rtl"?String.fromCharCode(0x2067):String.fromCharCode(0x2066),pdi=String.fromCharCode(0x2069);
+ const isolate=items=>items.map(item=>item==="-"?"-":mark+item+pdi).join("");
+ return String.fromCharCode(0x2066)+isolate(parts.left)+":"+isolate(parts.right)+pdi;
 }
 function scripturalReferenceMarkup(chapter,verse,language,endVerse){
  const lang=language||"ar",parts=scripturalReferenceParts(chapter,verse,lang,endVerse),dir=parts.segmentDirection;
