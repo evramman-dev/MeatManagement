@@ -38,7 +38,8 @@
       "opening_clause_greek_rp2018": "και εσταθην επι την αμμον της θαλασσης",
       "source_url": "https://ebible.org/copbhc/REV13.htm",
       "copcnt_source_url": "https://ebible.org/find/details.php?id=copcnt",
-      "notes": "The phrase corresponding to the Greek RP2018 opening clause of Revelation 12:18 is grouped at the start of Revelation 13:1 in both the COPCNT text and the Horner-based digital witness. RP2018 also places και εσταθην at Revelation 13:1. This is a versification-boundary difference, not evidence that the phrase is absent. Keep the original source verse numbering and do not duplicate the clause as a new text."
+      "notes": "The phrase corresponding to the Greek RP2018 opening clause of Revelation 12:18 is grouped at the start of Revelation 13:1 in both the COPCNT text and the Horner-based digital witness. RP2018 also places και εσταθην at Revelation 13:1. This is a versification-boundary difference, not evidence that the phrase is absent. Keep the original source verse numbering and do not duplicate the clause as a new text. Coptic SCRIPTORIUM's Bohairic NT v6 chapter 13 view also opens with the same clause; see additional_witnesses.",
+      "opening_clause_coptic_scriptorium": "ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⲛⲧⲉ ⲫⲓⲟⲙ"
     },
     {
       "reference": "ACT 8:37",
@@ -53,5 +54,25 @@
     "acts_8_40": "A genuine COPCNT source gap with a separate Horner-based reading available.",
     "revelation_12_18": "A versification shift: the corresponding clause is included at the beginning of Revelation 13:1 in COPCNT, Horner-based COPBHC, and Greek RP2018.",
     "app_import": "No automatic merge. Any display-level alignment must preserve the original edition reference and identify the source."
-  }
+  },
+  "additional_witnesses": [
+    {
+      "id": "COPTIC-SCRIPTORIUM-BOHAIRIC-NT-v6",
+      "corpus": "bohairic.nt",
+      "source": "Marcion, Hany Takla",
+      "version": "6.0.0",
+      "version_date": "2024-10-31",
+      "license": "CC-BY-SA",
+      "language": "Bohairic Coptic",
+      "annotation": "Segmentation, tagging and parsing are automatic.",
+      "chapter_12_url": "https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_12/",
+      "chapter_13_url": "https://data.copticscriptorium.org/texts/bohairicnt/27_revelation_13/sahidica/",
+      "urns": [
+        "urn:cts:copticLit:nt.rev.bohairic:12",
+        "urn:cts:copticLit:nt.rev.bohairic:13"
+      ],
+      "opening_clause_chapter_13": "ⲟⲩⲟϩ ⲁⲓⲟϩⲓ ⲉⲣⲁⲧ ϩⲓϫⲉⲛ ⲡⲓϣⲱ ⲛⲧⲉ ⲫⲓⲟⲙ",
+      "note": "The chapter 13 view opens with the same clause corresponding to the RP2018 phrase. Use as an additional textual witness; automatic segmentation and tagging are not treated as editorial verse-boundary proof."
+    }
+  ]
 }
