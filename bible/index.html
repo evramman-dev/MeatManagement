@@ -585,7 +585,7 @@ const translationCatalog=[
  {id:"EN-WEBBE-2025",name:"WEBBE",tradition:"World English Bible British Edition · Deuterocanon",year:"2020",canon:"81 سفرًا"},
  {id:"GRC-LXX-BRENTON-1851",name:"السبعينية اليونانية",tradition:"Brenton 1851 · سفر الجامعة من Swete 1907, Volume II third edition",year:"1851 / 1907",canon:"52 سفرًا ونصًا · الجامعة من طبعة سويتي"},
  {id:"GRC-KOINE-RP-2018",name:"Greek • يوناني (الأصلية)",tradition:"Byzantine / Majority Text",year:"2018",canon:"27 سفرًا من العهد الجديد"},
- {id:"COP-BOHAIRIC-UNIFIED",name:"الكتاب المقدس القبطي · البحيري",tradition:"العهد الجديد COPCNT + المزامير 1–151 · النص الأصلي بعلاماته",year:"إصدار عملي أول",canon:"27 سفرًا للعهد الجديد + 151 مزمورًا"}
+ {id:"COP-BOHAIRIC-UNIFIED",name:"ⲡⲓϫⲱⲙ ⲉⲑⲟⲩⲁⲃ · ⲙⲉⲧⲣⲉⲙ̀ⲛ̀ⲭⲏⲙⲓ",tradition:"العهد الجديد COPCNT + المزامير 1–151 · النص الأصلي بعلاماته",year:"إصدار عملي أول",canon:"27 سفرًا للعهد الجديد + 151 مزمورًا"}
 ];
 const selectedTranslations=(()=>{const defaults=["AR-SVD-1865","HE-DELITZSCH-1885","COP-BOHAIRIC-UNIFIED","EN-WEB","GRC-KOINE-RP-2018"];try{const saved=JSON.parse(localStorage.getItem("rh_parallel_translations_v2")||"null");if(!Array.isArray(saved))return defaults;const migrated=saved.map(id=>id==="COP-BOHAIRIC-OT"||id==="COP-BOHAIRIC-HORNER"||id==="COP-BOHAIRIC-DEIR-ANBA-BISHOI"||id==="COP-BOHAIRIC-LOCAL"?"COP-BOHAIRIC-UNIFIED":id==="GRC-LXX-SWETE-1907-ECC"?"GRC-LXX-BRENTON-1851":id).filter((id,index,list)=>translationCatalog.some(t=>t.id===id)&&list.indexOf(id)===index);return migrated}catch(e){return defaults}})();
 const copticMonths=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسيء"];
