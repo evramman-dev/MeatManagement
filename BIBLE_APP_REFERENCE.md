@@ -1,6 +1,6 @@
 # سجل مشروع رحلة الكتاب المقدس
 
-تاريخ التحديث: 2026-11-25
+تاريخ التحديث: 2026-12-04
 
 ## الحالة الحالية
 
@@ -2255,3 +2255,10 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - Added preview styling and Service Worker caching; cache version is now `rehla-v319`.
 - Strengthened the browser test to require a successful Antinoou WOFF response and a loaded FontFace while confirming that source Unicode text is unchanged.
 - St-Takla Copt / New Athanasius / Athanasuis Plain legacy fonts remain excluded from direct Unicode rendering until a complete per-font conversion map is verified.
+
+
+## 2026-12-04 — تصنيف فجوات العهد الجديد القبطي ومقابلة ترقيم الآيات
+- أُضيف شاهد رقمي مستقل مبني على هورنر (Bohairica 1.2) مع نص أعمال 8:40، مع إبقائه منفصلًا عن COPCNT.
+- تمت مقابلة رؤيا 12:18 مع رؤيا 13:1 في COPCNT وHorner وRP2018، وأضيف شاهد Coptic SCRIPTORIUM البحيري v6. العبارة المقابلة موجودة في بداية 13:1؛ الفجوة ناتجة عن تقسيم الآيات، وليست نصًا ينبغي تكراره.
+- لم نضف نصًا إلى corpus الأصلي، ولم نكرر العبارة في 12:18. أضفنا سجل محاذاة يميز بين النص المفقود فعلًا واختلاف ترقيم الآيات.
+- عدد المفردات العربية المحلية الحالي: 490 (450 يونانية و40 عبرية).
