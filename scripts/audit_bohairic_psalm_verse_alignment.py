@@ -27,8 +27,8 @@ def prepare_source():
     if not (ROOT / ".git").exists():
         ROOT.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "clone", "--filter=blob:none", "--no-checkout", "--sparse", REPO, str(ROOT)])
+        run(["git", "-C", str(ROOT), "sparse-checkout", "set", "bohairic.ot/bohairic.ot_TEI", "meta.json"])
     run(["git", "-C", str(ROOT), "fetch", "--depth", "1", "origin", COPTIC_PIN])
-    run(["git", "-C", str(ROOT), "sparse-checkout", "set", "bohairic.ot/bohairic.ot_TEI", "meta.json"])
     run(["git", "-C", str(ROOT), "checkout", "--force", COPTIC_PIN])
 
 def normalize_english(value):
