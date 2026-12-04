@@ -2959,3 +2959,15 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - الأطروحة دراسة للعناوين والتاريخ النصي وليست بديلًا عن corpus كامل للمتن. لذلك تستخدم للعناوين والمخطوطات فقط.
 - لم يظهر في سجل BNF رابط لنسخة رقمية مفتوحة للطبعة النقدية؛ يستمر البحث عن نسخة قابلة للفحص أو وسيلة وصول مكتبية.
 - لا تغيير في نص القارئ أو الترجمات أو Service Worker. لا استيراد لنص Coptic Reader أو أي نص غير موثق الحقوق.
+
+
+## تحقق النشر بعد دمج PR #864 — 2026-12-04
+
+تم دمج خريطة المقابلة والمعجم وبطاقات الدراسة في main:
+- Merge commit: `432322933a6ae623d00ffa8351625e14ee1ea6c1`.
+- أحدث main commit: `d7568786c5b30d52da1fe0b0cd3ad3b0ca35472e`.
+- GitHub Pages build/deployment run 47347219939 — success، والوظائف الثلاث build وreport-build-status وdeploy نجحت.
+- Rehla Bible corpus browser QA run 47347221720 — success.
+- Service Worker: `rehla-v326`، بطاقات القبطية 15، واليونانية 7.
+
+اختبار MeatManagement cloud browser كان قيد التشغيل وقت التحقق. لم نستورد نص Coptic Reader، ولم نغير نص الكتاب أو ترقيمه.
