@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
-  "status": "COPCNT_NT_RESEARCH_CORPUS_EXTRACTED; PSALTER_SOURCE_AUDIT_CONTINUES",
-  "user_facing_policy": "One Coptic edition in the UI. Scope is the complete New Testament and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks.",
+  "status": "PRACTICAL_READER_EDITION_INTEGRATED_NT_AND_PSALTER",
+  "user_facing_policy": "One Coptic edition in the UI. Scope is 27 Bohairic New Testament books and Psalms 1–151 only. Preserve source-level provenance, case and all Coptic combining marks. Psalter units remain source paragraphs where verse boundaries are not one-to-one.",
   "sources": [
     {
       "id": "EBIBLE_COPBHC",
@@ -38,7 +38,7 @@
     },
     {
       "id": "EBIBLE_COPCNT_DEIR_ANBA_BISHOI",
-      "role": "new_testament_diacritic_comparison_candidate",
+      "role": "new_testament_primary_reader_text",
       "source": "Deir Anba Bishoi source as described by eBible.org",
       "source_url": "https://ebible.org/find/details.php?id=copcnt",
       "book_count": 27,
@@ -51,9 +51,9 @@
       },
       "dialect": "Bohairic strongly indicated by textual forms; eBible metadata is generic and an older catalog subject conflicts",
       "license": "Public Domain source claim",
-      "import_decision": "PUBLIC_DOMAIN_BOHAIRIC_NT_RESEARCH_CORPUS_EXTRACTED; REVIEW_GAPS_AND_VARIANTS_BEFORE_APP_IMPORT",
-      "note": "The older Digital Bible Society catalog subject says Sahidic, while eBible's content sample and an independent public-domain edition catalogue support Bohairic. Keep the conflict visible and do not claim the upstream printed edition is fully identified.",
-      "rights_status": "eBible declares Public Domain; provenance and redistribution rights review pending",
+      "import_decision": "INTEGRATED_IN_PRACTICAL_READER_WITH_SOURCE_GAPS_RETAINED",
+      "note": "Integrated directly from the pinned 27-book COPCNT JSON corpus. Preserve the source text and Unicode sequence; do not fill Acts 8:40 from Horner or duplicate the Revelation 12:18 boundary.",
+      "rights_status": "User authorized this source for use in the Rehla project.",
       "comparison_unicode": {
         "U+0305": 5030,
         "U+0307": 233,
@@ -88,7 +88,7 @@
         "uncased": 699,
         "method": "Unicode case mapping"
       },
-      "font_requirement": "eBible states that New Athena Unicode is needed to view this text properly; verify current font rendering before import.",
+      "font_requirement": "The source notes New Athena Unicode. The current reader provides Noto Sans Coptic and Antinoou; exact rendering of every combining sequence remains a separate font QA item.",
       "sampled_books": [
         "Matthew 1",
         "Mark 1",
@@ -249,6 +249,22 @@
       "raw_input_license": "Not explicitly stated in the source page; do not infer it from the repository code license.",
       "audit": "All 27 Bohairic NT source metadata files were inspected. Each states all chapters/complete and cites Horner; each states diacritical signs were modified for grammatical accuracy. Psalms input contains Psalms 1–151.",
       "decision": "Use the published derived CC BY-SA output if it can be retrieved; raw input remains comparison-only until its rights are confirmed."
+    },
+    {
+      "id": "COPTIC_READER_ST_SHENOUDA_PSALTER",
+      "role": "psalter_primary_reader_text",
+      "repository": "pishoyg/coptic",
+      "commit": "7b01dfdf2d86fa33c95982480b755b31adda5eeb",
+      "path": "bible/stshenouda_org/data/input/Psalms.json",
+      "attribution": "Claudius Labib, 1897; Coptic Reader input dataset",
+      "dialect": "Bohairic",
+      "scope": "Psalms 1–151 including Psalm 151",
+      "reader_data_file": "bible/data/cop-bohairic-psalms-151.json",
+      "psalm_count": 151,
+      "source_paragraph_count": 2482,
+      "import_decision": "INTEGRATED_IN_PRACTICAL_READER_AS_SOURCE_PARAGRAPHS",
+      "rights_status": "User authorized this source for use in the Rehla project.",
+      "note": "Preserve source paragraphs and references. Do not claim every paragraph is one canonical verse; no verse splitting was fabricated."
     }
   ],
   "non_negotiable_rules": [
@@ -1031,5 +1047,35 @@
     "build_normalization": "main.py maps U+FE26 to U+0305 and collapses whitespace",
     "decision": "RESEARCH_WITNESS_ONLY_NOT_FINAL_TEXT",
     "rights": "Software GPL-3.0 does not establish rights for raw Bible text; verify text redistribution terms separately"
+  },
+  "reader_implementation": {
+    "merged_commit": "a9e87f483570d478f0e1aa7ecc7ba8c74a56bcba",
+    "pull_request": 876,
+    "user_visible_scope": {
+      "new_testament_books": 27,
+      "new_testament_chapters": 260,
+      "psalms": 151,
+      "psalm_paragraphs": 2482,
+      "psalm_151_included": true
+    },
+    "new_testament": {
+      "reference_rows": 7957,
+      "populated_texts": 7955,
+      "unfilled_source_gap": "Acts 8:40",
+      "verse_boundary_note": "Revelation 12:18 is represented at the beginning of 13:1 in the source; no duplicate verse was added."
+    },
+    "psalter": {
+      "source_unit": "source paragraph",
+      "numbering": "Psalm 113 merges source sections 113 and 114; source sections 115a and 115b map to Psalms 114 and 115.",
+      "unicode_marks": {
+        "U0300": 10402,
+        "U0305": 2366,
+        "UFE26": 3556,
+        "U2CF0": 0,
+        "U2CF1": 0
+      }
+    },
+    "scope_policy": "Do not expose partial Bohairic Old Testament books in this unified reader edition.",
+    "unicode_policy": "Do not normalize NFC, replace combining marks, synthesize missing breathing marks, or change source case."
   }
 }
