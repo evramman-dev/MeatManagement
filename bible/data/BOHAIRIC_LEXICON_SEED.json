@@ -189,6 +189,40 @@
       "attestation": "The CDO entry records Bohairic forms ϣⲓⲣⲓ and ϣⲁⲓⲣⲓ; the main lemma and grammatical tag are not consistently aligned.",
       "source_url": "https://coptic-dictionary.org/entry.cgi?tla=C6043",
       "notes": "The CDO entry's form table labels ϣⲓⲣⲉ as an adjective, while its Scriptorium tag is N. Keep the Bohairic forms searchable but do not use this record to teach part of speech until the conflict is resolved."
+    },
+    {
+      "id": "C9737",
+      "lemma": "ⲙⲉⲗⲉⲧⲁ",
+      "forms": [
+        {
+          "form": "ⲙⲉⲗⲉⲧⲁⲛ",
+          "dialect": "B",
+          "form_id": "CF25102"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يتأمل، يتفكر، يدرس، يتمرن، يحفظ أو يردد بحسب السياق",
+      "english_gloss": "ponder; contemplate; meditate; study; practise; recite",
+      "attestation": "CDO records the form ⲙⲉⲗⲉⲧⲁⲛ as Bohairic. A Bohairic corpus example is Acts 4:25. The Labib Psalms input also uses the form in Psalm 1:2.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C9737",
+      "notes": "The source lemma has multiple related senses derived from Greek μελετάω. Select the Arabic gloss from syntax and context; do not reduce it to one fixed equivalent."
+    },
+    {
+      "id": "C4220",
+      "lemma": "ⲧⲕⲃⲟ",
+      "forms": [
+        {
+          "form": "ⲧⲕⲃⲟ",
+          "dialect": "B",
+          "form_id": "CF10387"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يُبرّد، يجعل الشيء باردًا",
+      "english_gloss": "make cool",
+      "attestation": "CDO records a Bohairic verb and a Bohairic example from Jeremiah 6.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C4220",
+      "notes": "Keep this distinct from the related Sahidic lemma ⲕⲃⲟ. The CDO entry provides the Bohairic form and example."
     }
   ],
   "excluded_candidates": [
@@ -198,6 +232,7 @@
     }
   ],
   "next_steps": [
+    "Add Psalm 1:2 form ⲙⲉⲗⲉⲧⲁⲛ (C9737) with its multiple Greek-derived senses; retain the contextual gloss.",
     "Review the newly added C240 and C6043 records against their CDO entry pages; keep the part-of-speech conflict on C6043 visible.",
     "Verify additional high-frequency Bohairic lemmas directly from their individual CDO entries.",
     "Add exact form IDs, part-of-speech details, and selected short attestations only after entry-level verification.",
