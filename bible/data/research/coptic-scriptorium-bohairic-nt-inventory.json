@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "status": "RESEARCH_SOURCE_INVENTORY_NOT_APP_DATA",
+  "source": {
+    "repository": "CopticScriptorium/corpora",
+    "path": "bohairic.nt/bohairic.nt_TEI/",
+    "commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+    "version": "6.0.0",
+    "version_date": "2024-10-31",
+    "source_attribution": [
+      "Marcion",
+      "Hany Takla"
+    ],
+    "license": "CC-BY-SA 4.0",
+    "annotation": "Segmentation, tagging and parsing are automatic.",
+    "tree_url": "https://api.github.com/repos/CopticScriptorium/corpora/git/trees/6fb51458e7156dd5387c2b2dca207aac1692e4d0?recursive=1"
+  },
+  "coverage": {
+    "testament": "New Testament",
+    "canonical_book_count": 27,
+    "books_found": 27,
+    "chapter_xml_files": 260,
+    "chapter_coverage": "All 27 canonical New Testament books and all expected chapter numbers are represented by TEI XML files.",
+    "verse_coverage": "Not yet verified. Chapter-file presence does not guarantee that every verse reference has a populated Coptic text."
+  },
+  "books": [
+    {
+      "code": "01",
+      "source_name": "Matthew",
+      "chapters": 28
+    },
+    {
+      "code": "02",
+      "source_name": "Mark",
+      "chapters": 16
+    },
+    {
+      "code": "03",
+      "source_name": "Luke",
+      "chapters": 24
+    },
+    {
+      "code": "04",
+      "source_name": "John",
+      "chapters": 21
+    },
+    {
+      "code": "05",
+      "source_name": "Acts",
+      "chapters": 28
+    },
+    {
+      "code": "06",
+      "source_name": "Romans",
+      "chapters": 16
+    },
+    {
+      "code": "07",
+      "source_name": "I_Corinthians",
+      "chapters": 16
+    },
+    {
+      "code": "08",
+      "source_name": "II_Corinthians",
+      "chapters": 13
+    },
+    {
+      "code": "09",
+      "source_name": "Galathians",
+      "chapters": 6
+    },
+    {
+      "code": "10",
+      "source_name": "Ephesians",
+      "chapters": 6
+    },
+    {
+      "code": "11",
+      "source_name": "Philippians",
+      "chapters": 4
+    },
+    {
+      "code": "12",
+      "source_name": "Colossians",
+      "chapters": 4
+    },
+    {
+      "code": "13",
+      "source_name": "I_Thessalonians",
+      "chapters": 5
+    },
+    {
+      "code": "14",
+      "source_name": "II_Thessalonians",
+      "chapters": 3
+    },
+    {
+      "code": "15",
+      "source_name": "I_Timothy",
+      "chapters": 6
+    },
+    {
+      "code": "16",
+      "source_name": "II_Timothy",
+      "chapters": 4
+    },
+    {
+      "code": "17",
+      "source_name": "Titus",
+      "chapters": 3
+    },
+    {
+      "code": "18",
+      "source_name": "Philemon",
+      "chapters": 1
+    },
+    {
+      "code": "19",
+      "source_name": "Hebrews",
+      "chapters": 13
+    },
+    {
+      "code": "20",
+      "source_name": "James",
+      "chapters": 5
+    },
+    {
+      "code": "21",
+      "source_name": "I_Peter",
+      "chapters": 5
+    },
+    {
+      "code": "22",
+      "source_name": "II_Peter",
+      "chapters": 3
+    },
+    {
+      "code": "23",
+      "source_name": "I_John",
+      "chapters": 5
+    },
+    {
+      "code": "24",
+      "source_name": "II_John",
+      "chapters": 1
+    },
+    {
+      "code": "25",
+      "source_name": "III_John",
+      "chapters": 1
+    },
+    {
+      "code": "26",
+      "source_name": "Jude",
+      "chapters": 1
+    },
+    {
+      "code": "27",
+      "source_name": "Revelation",
+      "chapters": 22
+    }
+  ],
+  "findings": [
+    "The TEI directory contains exactly 260 XML chapter files.",
+    "The filename prefix and greedy book-name parsing yields 27 distinct book codes, 01 through 27.",
+    "The sum of chapter counts across the 27 books is exactly 260.",
+    "Some source filenames use underscore-separated book names and a source spelling such as Galathians; preserve source filenames and maintain a separate canonical book-code mapping.",
+    "This inventory verifies book and chapter coverage only. A verse-level audit is required before using the corpus as a complete text edition."
+  ],
+  "next_steps": [
+    "Extract verse references from the TEI p/@n elements for all 260 chapters.",
+    "Count populated Coptic text versus placeholders and empty p elements.",
+    "Compare chapter and verse references against the Rehla canonical reference catalog.",
+    "Compare TEI token/morpheme segmentation against Horner and COPCNT without normalizing source text.",
+    "Retain source attribution and CC-BY-SA 4.0 obligations for any adapted data."
+  ]
+}
