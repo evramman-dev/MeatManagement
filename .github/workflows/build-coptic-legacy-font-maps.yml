@@ -1,0 +1,46 @@
+name: Build Coptic legacy font maps
+
+on:
+  push:
+    branches:
+      - feat/rehla-coptic-legacy-fonts
+    paths:
+      - ".github/workflows/build-coptic-legacy-font-maps.yml"
+      - "bible/tools/build_coptic_legacy_font_maps.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-maps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned upstream font matrix
+        id: upstream
+        run: |
+          curl -fsSL https://api.github.com/repos/StMarkus/coptic-font-unicode-converter/commits/main -o /tmp/font-source-commit.json
+          SOURCE_SHA="$(python -c 'import json; print(json.load(open("/tmp/font-source-commit.json"))["sha"])')"
+          curl -fsSL "https://raw.githubusercontent.com/StMarkus/coptic-font-unicode-converter/${SOURCE_SHA}/fontMatrix.json" -o /tmp/fontMatrix.json
+          echo "source_sha=${SOURCE_SHA}" >> "$GITHUB_OUTPUT"
+      - name: Generate Unicode-to-legacy maps
+        run: |
+          python bible/tools/build_coptic_legacy_font_maps.py /tmp/fontMatrix.json bible/data/coptic-legacy-font-maps.js "${{ steps.upstream.outputs.source_sha }}"
+      - name: Commit generated font map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- bible/data/coptic-legacy-font-maps.js; then
+            git add bible/data/coptic-legacy-font-maps.js
+            git commit -m "Generate Coptic legacy font maps"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Coptic legacy font map is already current."
+          fi
