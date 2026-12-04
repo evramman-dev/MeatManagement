@@ -19,6 +19,21 @@ class ParserTests(unittest.TestCase):
             {"verse": 2, "text": "ⲉⲋ"},
         ])
 
+
+    def test_discover_chapter_pages_and_deduplicate_full_view_links(self):
+        from stgeorge_coptic_source import discover_chapters
+        html = """
+        <a href="/coptic/coptic-bible/genesis_1/?view=full">full</a>
+        <a href="/coptic/coptic-bible/genesis_1/">1</a>
+        <a href="/coptic/coptic-bible/genesis_2/">2</a>
+        <a href="/coptic/coptic-bible/psalms_151/">151</a>
+        <a href="/other/genesis_9/">outside</a>
+        """
+        rows = discover_chapters(html)
+        self.assertEqual([(r["book_slug"], r["chapter"]) for r in rows], [
+            ("genesis", 1), ("genesis", 2), ("psalms", 151)
+        ])
+
     def test_metadata_and_missing_verse_audit(self):
         html = """
         <script id="sgs-bible-chapter-data">
