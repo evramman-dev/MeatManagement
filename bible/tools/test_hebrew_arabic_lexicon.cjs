@@ -8,6 +8,7 @@ const dictionary = JSON.parse(fs.readFileSync(root + "/data/strongs-ar.json", "u
 const metadata = JSON.parse(fs.readFileSync(root + "/data/original-language-sources.json", "utf8"));
 const html = fs.readFileSync(root + "/index.html", "utf8");
 const sw = fs.readFileSync(root + "/sw.js", "utf8");
+const studyCards = JSON.parse(fs.readFileSync(root + "/data/LANGUAGE_STUDY_CARDS.json", "utf8"));
 
 const expected = {
   H0347: ["أيوب", "أَيُّوب"],
@@ -57,7 +58,18 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 17, "original-language metadata version");
+assert.equal(metadata._meta.version, 19, "original-language metadata version");
+const greekCards = studyCards.languages.find(language => language.id === "greek").cards;
+const bohairicCards = studyCards.languages.find(language => language.id === "bohairic").cards;
+assert.equal(greekCards.length, 10, "Greek study center card count");
+assert.equal(bohairicCards.length, 16, "Bohairic study center card count");
+for (const language of studyCards.languages) {
+  for (const card of language.cards) {
+    for (const sourceId of card.source_ids || []) {
+      assert.ok(metadata[sourceId], card.id + " source must be registered: " + sourceId);
+    }
+  }
+}
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
 assert.ok(cacheVersion >= 124, "Rehla service worker cache must be refreshed after reader changes");
@@ -75,4 +87,4 @@ assert.equal(sandbox.convert("sh", "H0001"), "ش");
 assert.equal(sandbox.convert("av", "H0001"), "أَڤ");
 assert.ok(!sandbox.convert("ya.shar", "H3477").includes("."), "syllable separators must not appear in Arabic output");
 
-console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, 450 Greek entries, G3996, transliteration rules, metadata, and cache version.");
+console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, 450 Greek entries, G3996, transliteration rules, metadata, study cards, source registry coverage, and cache version.");
