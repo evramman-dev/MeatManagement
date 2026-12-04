@@ -176,16 +176,16 @@ def unicode_metrics(chapters: list[dict]) -> dict:
         if unicodedata.combining(char):
             key = f"U+{ord(char):04X}"
             marks[key] = marks.get(key, 0) + 1
-    coptic_chars = [char for char in text if "\\u2C80" <= char <= "\\u2CFF"]
+    coptic_chars = [char for char in text if 0x2C80 <= ord(char) <= 0x2CFF]
     return {
         "coptic_character_count": len(coptic_chars),
         "coptic_uppercase_count": sum(char.isupper() for char in coptic_chars),
         "coptic_lowercase_count": sum(char.islower() for char in coptic_chars),
         "combining_mark_counts": dict(sorted(marks.items())),
-        "U+0305_overline_count": text.count("\\u0305"),
-        "U+0307_jinkim_count": text.count("\\u0307"),
-        "U+2CF0_breathing_mark_count": text.count("\\u2CF0"),
-        "U+2CF1_breathing_mark_count": text.count("\\u2CF1"),
+        "U+0305_overline_count": text.count(chr(0x0305)),
+        "U+0307_jinkim_count": text.count(chr(0x0307)),
+        "U+2CF0_breathing_mark_count": text.count(chr(0x2CF0)),
+        "U+2CF1_breathing_mark_count": text.count(chr(0x2CF1)),
     }
 
 def scrape_target_corpus(workers: int = 3) -> dict:
