@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 17,
+    "version": 18,
     "description": "مصادر دراسة النص الأصلي في تطبيق رِحلة",
     "purpose": "تسجيل مصادر النص اليوناني والمعاجم والمورفولوجيا وترخيص كل مصدر قبل إدخال بيانات محلية موسعة"
   },
@@ -186,5 +186,24 @@
       "note": "تضم التغطية 40 مدخلًا عبريًا محليًا. تمت مراجعة النقل الصوتي ومقارنته بلمّة STEPBible TBESH ونقلها اللاتيني. صُححت أصوات v وḥ وkh في H0001 وH1697 وH2822 وH7363، مع الحفاظ على المداخل التسعة المختبرة في أيوب 1:1. كما تمت مراجعة H7363 لإظهار وجهي المعنى في المصدر: اللين أو الضعف، والرفرفة أو الحومان في سياق تكوين 1:2 وتثنية 32:11.",
       "pronunciationConvention": "يُميّز النقل العربي بين v = ڤ، وḥ = ح، وkh = خ، مع عدم استبدال الحروف لمجرد التشابه الكتابي."
     }
+  },
+  "greekGrammarReference": {
+    "source": "مدخل إلى يونانية العهد الجديد 2",
+    "author": "حنين فاروق سامح",
+    "affiliation": "أستاذ الأدب البيزنطي واللغة اليونانية القديمة، قسم الدراسات اليونانية واللاتينية، كلية الآداب — جامعة القاهرة",
+    "pages": 103,
+    "url": "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf",
+    "scope": "Greek alphabet, vowels and diphthongs, polytonic accents, breathing marks, iota subscript, noun cases, articles, verb tenses/voices/forms, adjectives, prepositions and syntax",
+    "license": "No explicit redistribution license recorded in the PDF; Rehla stores original Arabic summaries and short examples only, not the PDF content.",
+    "usage_note": "The source is used as a teaching reference. Preserve the source's examples and polytonic marks; do not apply its accent rules as an automatic text-rewriting operation."
+  },
+  "bohairicMorphologyReference": {
+    "source": "Outline of Bohairic Coptic Morphology",
+    "author": "Lance Eccles",
+    "pages": 18,
+    "url": "https://www.coptic.org/language/bohairic.pdf",
+    "scope": "Bohairic phonological alternation, pronoun prefixes/suffixes, converters, verb conjugations and forms, negation, pronouns, prepositions, numerals, conditionals, relative clauses and adjectives",
+    "license": "No explicit redistribution license recorded with the PDF; Rehla stores original Arabic summaries and short transliteration examples only, not the PDF content.",
+    "usage_note": "The source examples are written in Latin transliteration. Do not silently convert them to Coptic Unicode. Verify every Coptic-script example against a Bohairic witness before inserting it into the reader."
   }
 }
