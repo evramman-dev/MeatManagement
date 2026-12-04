@@ -125,12 +125,16 @@ def parse_reader_book(reader_file):
     sections = json.loads(raw.decode("utf-8"))
     by_chapter = collections.defaultdict(list)
     anomalies = []
+    unparsed = []
     for section in sections:
         section_chapter = str(section.get("sectionNameEnglish", "")).strip()
         for order, row in enumerate(section.get("data", [])):
             ref = (row.get("verseNumber") or "").strip()
             match = VERSE_REF.fullmatch(ref)
             if not match:
+                if ":" in ref:
+                    coptic_raw = row.get("Bohairic") or ""
+                    unparsed.append({"section": section_chapter, "verseNumber": ref, "has_coptic": bool(normalize_coptic(coptic_raw)), "coptic_sha256": hashlib.sha256(coptic_raw.encode("utf-8")).hexdigest(), "row_fields": sorted(row.keys())})
                 continue
             book_label, chapter_s, verse_s = match.groups()
             chapter, verse = int(chapter_s), int(verse_s)
@@ -152,7 +156,7 @@ def parse_reader_book(reader_file):
             })
     for chapter in by_chapter:
         by_chapter[chapter].sort(key=lambda x: (x["verse"], x["order"]))
-    return raw, sections, by_chapter, anomalies
+    return raw, sections, by_chapter, anomalies, unparsed
 
 def parse_tei(path):
     raw = path.read_text(encoding="utf-8")
@@ -257,6 +261,7 @@ def main():
 
     book_reports = []
     book_lookup = {}
+    chapter_count_mismatch_books = []
     global_bands = collections.Counter()
     totals = collections.Counter()
     all_tei_refs = {}
@@ -267,7 +272,7 @@ def main():
         source_name = book["source_name"]
         reader_file = READER_FILES[source_name]
         reader_base = READER_BASE
-        reader_raw, reader_sections, reader_by_chapter, reader_anomalies = parse_reader_book(reader_file)
+        reader_raw, reader_sections, reader_by_chapter, reader_anomalies, reader_unparsed = parse_reader_book(reader_file)
 
         sources_url = reader_base + "Sources/" + urllib.parse.quote(reader_file + "_Sources.json")
         source_meta = json.loads(fetch(sources_url).decode("utf-8"))
@@ -345,6 +350,8 @@ def main():
         totals["reader_books_with_horner_source"] += int(book_summary["reader_source_horner"])
         totals["reader_books_with_modified_marks_note"] += int(book_summary["reader_source_marks_modified"])
         totals["reader_chapter_count_mismatches"] += int(not book_summary["reader_chapter_count_matches_inventory"])
+        if not book_summary["reader_chapter_count_matches_inventory"]:
+            chapter_count_mismatch_books.append({"code": code, "source_name": source_name, "expected_chapters": int(book["chapters"]), "reader_chapters_with_parsed_refs": len(reader_chapters), "unparsed_reference_rows": len(reader_unparsed)})
 
         book_reports.append({
             "code": code,
@@ -355,6 +362,7 @@ def main():
             "reader_source_statement": source_lines,
             "reader_source_metadata_sha256": source_sha,
             "reader_chapter_reference_anomalies": reader_anomalies,
+            "reader_unparsed_reference_rows": reader_unparsed,
             "reader_raw_file_sha256": hashlib.sha256(reader_raw).hexdigest(),
             "summary": dict(book_summary),
             "chapters": chapter_reports
@@ -406,7 +414,9 @@ def main():
         "multi_block_reader_refs": totals["multi_block_reader_refs"],
         "reader_books_with_horner_source": totals["reader_books_with_horner_source"],
         "reader_books_with_modified_marks_note": totals["reader_books_with_modified_marks_note"],
-        "reader_chapter_count_mismatches": totals["reader_chapter_count_mismatches"]
+        "reader_chapter_count_mismatches": totals["reader_chapter_count_mismatches"],
+        "reader_unparsed_reference_rows": sum(len(x.get("reader_unparsed_reference_rows", [])) for x in book_reports),
+        "reader_chapter_count_mismatch_books": chapter_count_mismatch_books
     }
     result = {
         "schema_version": "1.0.0",
