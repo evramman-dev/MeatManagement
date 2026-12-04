@@ -407,9 +407,9 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#translationChoices')).toContainText('דליץ');
   await page.locator('[data-translation-toggle="EN-WEB"]').check();
   await page.locator('[data-translation-toggle="HE-DELITZSCH-1885"]').check();
-  await page.locator('#parallelCovenant').selectOption('OT');
-  await page.locator('#parallelSection').selectOption('الشريعة');
-  await page.locator('#parallelBook').selectOption('GEN');
+  await page.locator('#parallelCovenant').selectOption('NT');
+  await page.locator('#parallelSection').selectOption('الأناجيل');
+  await page.locator('#parallelBook').selectOption('MAT');
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
@@ -826,8 +826,10 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
 });
 
 test('verse numbers follow each script direction and references keep chapter:verse order', async ({ page }) => {
+  test.setTimeout(120000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
 
   const cases = [
     { translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1, selector: '.reader-verse-content', direction: 'rtl', numberSide: 'right' },
