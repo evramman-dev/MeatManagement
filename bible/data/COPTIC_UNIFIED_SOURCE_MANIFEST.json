@@ -338,11 +338,10 @@
     "Record exact source, edition and license metadata for each book."
   ],
   "next_execution": [
-    "Integrate the St George per-book verse files into the unified Coptic reader and show a note for source-placeholder verses.",
-    "Verify reference order in Arabic and Hebrew follows right-to-left reading: chapter first, then verse; verify Greek, Coptic and English use left-to-right chapter:verse display.",
-    "Run browser tests for New Testament, Psalm 1, Psalm 130, and Psalm 151, including the recorded missing verse positions.",
-    "Complete the Coptic font switching QA; the selected Coptic font must visibly change the rendered glyphs.",
-    "Review the sixteen source placeholders against independent Coptic witnesses. Do not fill them until exact text and verse alignment are verified."
+    "Verify the merged GitHub Pages build on desktop and mobile, including Arabic and Hebrew right-side verse numbers and left-to-right Greek, Coptic and English verse numbers.",
+    "Complete the Coptic font selector and legacy-to-Unicode display mapping for Copt Coptic Font, New Athanasius Coptic Font and Athanasius Plain Coptic Font; test jinkim and overline rendering.",
+    "Collate the sixteen source-placeholder positions against independent Coptic witnesses. Do not supplement until text and verse alignment are confirmed.",
+    "Investigate whether a trusted Coptic witness supplies U+2CF0/U+2CF1 breathing marks; do not synthesize them."
   ],
   "scope": {
     "oldTestament": [
@@ -1136,7 +1135,23 @@
       "duplicate_verse_numbers": 0
     },
     "unicode_policy": "Do not normalize, reorder, or synthesize marks. Preserve U+0300 jinkim and U+0305 overlines. U+2CF0/U+2CF1 are absent in the source.",
-    "source_gap_policy": "Keep dash-only source rows in missing_verses metadata. Do not fill them from another edition without a separate verified collation."
+    "source_gap_policy": "Keep dash-only source rows in missing_verses metadata. Do not fill them from another edition without a separate verified collation.",
+    "reader_integration_pull_request": 882,
+    "status": "INTEGRATED_IN_READER_BRANCH_PENDING_LIVE_DEPLOYMENT",
+    "source_gap_note": "The reader displays a chapter-level note listing source-placeholder verse numbers in Coptic numerals.",
+    "reference_order_policy": {
+      "rtl_languages": [
+        "ar",
+        "he"
+      ],
+      "rtl_visual_sequence": "verse:chapter, so right-to-left reading is chapter first then verse; Genesis 1:2 displays as ٢:١ in Arabic.",
+      "ltr_languages": [
+        "grc",
+        "cop",
+        "en"
+      ],
+      "ltr_visual_sequence": "chapter:verse, e.g. 1:2, αʹ:βʹ, ⲁ︦:ⲃ︦."
+    }
   },
   "reader_implementation_history": [
     {
