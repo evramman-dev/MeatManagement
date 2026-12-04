@@ -2353,3 +2353,14 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - أضيفت بطاقة دراسة للجنكم والشرطة العلوية والاختصارات وعلامات التنفس. عدد بطاقات القبطية أصبح 11، والكاش `rehla-v321`.
 - تعارض metadata في ملفات المزامير الـ151 لم يُحسم: root meta يقول Bohairic Coptic / CC-BY-SA / v6.0.0، بينما ترويسات TEI تقول Sahidic Coptic / CC-BY 4.0.
 - لا استيراد للنص قبل بناء خريطة الآيات ومقابلة الشواهد وتوضيح الترخيص.
+
+
+## تحقق دمج ونشر تدقيق المزامير — 2026-12-04
+
+- تم دمج PR #859 في main بالـ commit `e5e3af4e91b1584b87c4afbffef5a1d9f82bf398`.
+- التقرير المنشور: `bible/data/research/BOHAIRIC_PSALMS_UNICODE_AUDIT.json` و`bible/docs/BOHAIRIC_PSALMS_UNICODE_AUDIT.md`.
+- تدقيق المزامير 1–151 نجح في run `47334721510`.
+- Rehla Bible corpus browser QA نجح في run `47334721466`، بما في ذلك فحص القانون القبطي ومطابقة النصوص المحفوظة والترجمات العربية.
+- GitHub Pages build/deploy نجح في run `47334719958` بجميع وظائف build وreport-build-status وdeploy.
+- بطاقات القبطية 11، وService Worker `rehla-v321`.
+- لا يزال النص القبطي غير مستورد إلى القارئ؛ يلزم حسم حدود الآيات والاختصارات واللهجة والترخيص قبل الاعتماد.
