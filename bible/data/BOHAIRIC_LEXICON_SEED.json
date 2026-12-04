@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Bohairic Coptic Lexicon Seed",
+  "status": "RESEARCH_SEED_NOT_APP_DATA",
+  "created": "2026-12-04",
+  "scope": "A small, source-traceable starter set of lexical entries with Bohairic forms or Bohairic attestations. This is not a complete dictionary and is not yet imported into the Rehla reader.",
+  "source": {
+    "name": "Coptic Dictionary Online / Comprehensive Coptic Lexicon",
+    "editorial_attribution": "KELLIA (Koptische/Coptic Electronic Language and Literature International Alliance); lexicon data compiled from the BBAW Lexicon of Coptic Egyptian and the DDGLC Lexicon of Greek Loanwords in Coptic.",
+    "url": "https://coptic-dictionary.org",
+    "repository": "https://github.com/KELLIA/dictionary",
+    "data_license": "CC BY-SA 4.0",
+    "interface_license": "Apache 2.0",
+    "license_note": "The lexicon data and the search-interface software have separate licenses. This file reuses lexical facts only, with attribution. Any adapted database built from the lexicon must retain CC BY-SA 4.0 and attribution.",
+    "accessed": "2026-12-04"
+  },
+  "entry_policy": {
+    "dialect": "Include only entries with an explicitly recorded Bohairic (B) form or a clearly marked Bohairic textual attestation.",
+    "headword": "Preserve the source lemma and spelling. Do not silently replace it with a modern church spelling.",
+    "examples": "The source marks examples as automatically extracted and asks users to treat them with caution. This seed records short reference metadata, not long copied examples.",
+    "translation": "Arabic glosses are concise working glosses based on the source's English gloss; they are not theological interpretations.",
+    "orthography": "No jinkim, overline, breathing, or accent marks are added or normalized in this lexical seed."
+  },
+  "entries": [
+    {
+      "id": "C135",
+      "lemma": "ⲁⲛⲟⲕ",
+      "forms": [
+        {
+          "form": "ⲁⲛⲟⲕ",
+          "dialect": "B",
+          "form_id": "CF488"
+        }
+      ],
+      "part_of_speech": "independent personal pronoun",
+      "arabic_gloss": "أنا",
+      "english_gloss": "I",
+      "attestation": "Bohairic examples include 1 Corinthians 4 and the Life of Isaac of Alexandria.",
+      "source_url": "https://coptic-dictionary.org/entry/C135",
+      "notes": "The same lemma also has Sahidic and other dialect forms; this entry records the explicitly labelled Bohairic form."
+    },
+    {
+      "id": "C2417",
+      "lemma": "ⲛⲏⲃ",
+      "forms": [
+        {
+          "form": "ⲛⲏⲃ",
+          "dialect": "B",
+          "form_id": "CF6608"
+        },
+        {
+          "form": "ⲛⲉⲃ-",
+          "dialect": "B",
+          "source_note": "Crum form recorded by CDO"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "سيد، مالك، صاحب",
+      "english_gloss": "lord; master; owner",
+      "attestation": "Bohairic Jonah 4 and additional Bohairic biblical examples.",
+      "source_url": "https://coptic-dictionary.org/entry/C2417",
+      "notes": "The sense depends on context; do not automatically translate every occurrence as a divine title."
+    },
+    {
+      "id": "C2165",
+      "lemma": "ⲙⲟⲟⲩ",
+      "forms": [
+        {
+          "form": "ⲙⲟⲟⲩ",
+          "dialect": "S",
+          "source_note": "Main dictionary headword"
+        },
+        {
+          "form": "ⲙⲱⲟⲩ",
+          "dialect": "B",
+          "source_note": "Bohairic form listed in CDO"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "ماء",
+      "english_gloss": "water",
+      "attestation": "Bohairic form ⲙⲱⲟⲩ is listed in the entry; the headword itself is primarily presented under the Sahidic form.",
+      "source_url": "https://coptic-dictionary.org/entry/C2165",
+      "notes": "Keep the dialect distinction visible. Do not relabel the Sahidic headword as a Bohairic lemma."
+    },
+    {
+      "id": "C347",
+      "lemma": "ⲃⲁⲕⲓ",
+      "forms": [
+        {
+          "form": "ⲃⲁⲕⲓ",
+          "dialect": "B",
+          "form_id": "CF1498"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "مدينة",
+      "english_gloss": "town; city",
+      "attestation": "Bohairic lexical form recorded in the entry.",
+      "source_url": "https://coptic-dictionary.org/entry/C347",
+      "notes": "The source records this as a Bohairic noun."
+    },
+    {
+      "id": "C1384",
+      "lemma": "ⲕⲱⲧ (ⲉⲃⲟⲗ)",
+      "forms": [
+        {
+          "form": "ⲕⲱⲧ (ⲉⲃⲟⲗ)",
+          "dialect": "B",
+          "form_id": "CF4189"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يبني، يشيد",
+      "english_gloss": "build",
+      "attestation": "Bohairic 2 Corinthians 5 example.",
+      "source_url": "https://coptic-dictionary.org/entry/C1384",
+      "notes": "The entry also lists related senses such as edify/building; select the Arabic gloss from the sentence context."
+    },
+    {
+      "id": "C7150",
+      "lemma": "ϫⲟⲗ",
+      "forms": [
+        {
+          "form": "ϫⲟⲗ",
+          "dialect": "B",
+          "form_id": "CF16358"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "موجة",
+      "english_gloss": "wave",
+      "attestation": "Bohairic James 1 and Isaiah 48 examples.",
+      "source_url": "https://coptic-dictionary.org/entry/C7150",
+      "notes": "The dictionary also records a related verbal sense; this seed captures the noun sense only."
+    },
+    {
+      "id": "C2774",
+      "lemma": "ⲣⲉϥϩⲓⲱⲓϣ",
+      "forms": [
+        {
+          "form": "ⲣⲉϥϩⲓⲱⲓϣ",
+          "dialect": "B",
+          "form_id": "CF7378"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "واعظ، كارز",
+      "english_gloss": "preacher",
+      "attestation": "Bohairic 2 Timothy 1 example.",
+      "source_url": "https://coptic-dictionary.org/entry/C2774",
+      "notes": "A compound occupational noun; preserve its full form."
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "form": "ⲣⲱⲙⲉ / ⲣⲱⲙⲓ",
+      "reason": "A Bohairic-attested gloss was found in prior research, but the exact lemma identifier and dialect-form mapping were not re-verified in this pass. Keep out of the machine-readable seed until checked."
+    }
+  ],
+  "next_steps": [
+    "Verify additional high-frequency Bohairic lemmas directly from their individual CDO entries.",
+    "Add exact form IDs, part-of-speech details, and selected short attestations only after entry-level verification.",
+    "Compare selected lemmas with Crum and Mallon without merging dialect variants.",
+    "Keep this seed separate from the Andreas al-Maqari dictionary until that book file can be read and matched to its bibliographic edition.",
+    "Do not import this research seed into the app until lexical review and attribution presentation are approved."
+  ]
+}
