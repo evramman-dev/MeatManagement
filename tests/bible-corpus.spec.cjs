@@ -428,7 +428,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي الموحد · البحيري');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي · البحيري');
 });
 
 test('ten complete Bohairic SCRIPTORIUM OT books are registered in the reader', async ({ page }) => {
@@ -505,6 +505,34 @@ test('local editions load chapter and verse choices from their book files', asyn
   }
 });
 
+test('practical Bohairic edition loads marked New Testament text and all 151 Psalms', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const sample = await page.evaluate(async () => {
+    const nt = await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', 'MAT');
+    const psalm151 = await loadTranslationChapter('COP-BOHAIRIC-UNIFIED', 'PSA', 151);
+    readerSelection.translation = 'COP-BOHAIRIC-UNIFIED';
+    readerSelection.book = 'PSA';
+    const chapters = readerChapterNumbers();
+    return {
+      ntRows: nt.length,
+      ntFirst: nt.find(row => Number(row.chapter) === 1 && String(row.verse) === '1')?.text || '',
+      psalm151Rows: psalm151.length,
+      psalm151First: psalm151[0]?.text || '',
+      psalm151SourceRef: psalm151[0]?.source_ref || '',
+      psalmChapterAvailable: chapters.includes(151),
+      paragraphLabel: readerVerseNumberText('1')
+    };
+  });
+  expect(sample.ntRows).toBeGreaterThan(7000);
+  expect(sample.ntFirst).toContain('Ⲡ̇ϫⲱⲙ');
+  expect(sample.ntFirst).toContain('Ⲓⲏ̅ⲥ̅');
+  expect(sample.psalm151Rows).toBeGreaterThan(0);
+  expect(sample.psalm151First).not.toBe('');
+  expect(sample.psalm151SourceRef).toContain('Psalm 151');
+  expect(sample.psalmChapterAvailable).toBe(true);
+  expect(sample.paragraphLabel).toBe('مقطع 1');
+});
+
 test('legacy Swete and Bohairic selections migrate into their combined entries', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('rh_parallel_translations_v2', JSON.stringify([
@@ -531,9 +559,9 @@ test('legacy Swete and Bohairic selections migrate into their combined entries',
   expect(selected).toEqual(['COP-BOHAIRIC-UNIFIED', 'GRC-LXX-BRENTON-1851']);
   const copticCoverage = await page.evaluate(() => {
     const ids = Object.keys(LOCAL_BOOK_CORPUS_PATHS['COP-BOHAIRIC-UNIFIED']);
-    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)) };
+    return { count: ids.length, unique: new Set(ids).size, oldTestament: ['GEN','EXO','LEV','AMO','HOS','MIC','ZEC','ZEP','MAL','HAB','JON','OBA'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), newTestament: ['MAT','MRK','LUK','JHN','ACT','REV'].every(id => translationHasBook('COP-BOHAIRIC-UNIFIED', id)), psalter: translationHasBook('COP-BOHAIRIC-UNIFIED', 'PSA') };
   });
-  expect(copticCoverage).toEqual({ count: 39, unique: 39, oldTestament: true, newTestament: true });
+  expect(copticCoverage).toEqual({ count: 40, unique: 40, oldTestament: true, newTestament: true, psalter: true });
   const savedReader = await page.evaluate(() => readerSelection.translation);
   expect(savedReader).toBe('GRC-LXX-BRENTON-1851');
 });
