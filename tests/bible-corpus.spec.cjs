@@ -825,7 +825,7 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(detail).toContainText('حرف الجر μετά');
 });
 
-test('verse numbers follow each script direction and references keep chapter:verse order', async ({ page }) => {
+test('verse numbers follow each script direction and references preserve chapter-first reading order', async ({ page }) => {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
@@ -870,7 +870,7 @@ test('verse numbers follow each script direction and references keep chapter:ver
   await page.locator('#parallelSection').selectOption('الشريعة');
   await page.locator('#parallelBook').selectOption('GEN');
   await page.locator('#parallelChapter').selectOption('1');
-  await page.locator('#parallelVerse').selectOption('1');
+  await page.locator('#parallelVerse').selectOption('2');
   await page.locator('#parallelLoadButton').click();
   const expectedRefs = {
     'AR-SVD-1865': '٢:١',
