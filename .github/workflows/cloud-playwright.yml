@@ -26,8 +26,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: meatmanagement-cloud-browser-tests
-  cancel-in-progress: false
+  group: meatmanagement-cloud-browser-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   browser-tests:
