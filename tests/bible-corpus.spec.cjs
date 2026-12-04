@@ -923,4 +923,11 @@ test('St George Bohairic Psalms show source-placeholder verse positions', async 
   await expect(page.locator('#chapterContent .reader-source-gap-note')).toContainText('ⲍ︦');
   await expect(page.locator('#chapterContent .reader-verse')).toHaveCount(7);
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toContainText('Ⲉ̀ⲃⲟⲗ');
+  const actsGaps = await page.evaluate(async () => {
+    await loadLocalBookCorpus('COP-BOHAIRIC-UNIFIED', 'ACT');
+    return (corpusSourceGaps['COP-BOHAIRIC-UNIFIED|ACT'] || [])
+      .filter(row => Number(row.chapter) === 8)
+      .map(row => Number(row.verse));
+  });
+  expect(actsGaps).toContain(37);
 });
