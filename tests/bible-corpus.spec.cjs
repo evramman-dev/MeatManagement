@@ -428,7 +428,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي · البحيري');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
 });
 
 test('partial Bohairic Old Testament books are excluded from the practical unified edition', async ({ page }) => {
@@ -853,7 +853,7 @@ test('verse numbers follow each script direction and references preserve chapter
         numberLeft: n.left, numberRight: n.right, textLeft: t.left, textRight: t.right };
     });
     expect(layout.direction).toBe(item.direction);
-    expect(layout.display).toBe('inline-flex');
+    expect(layout.display).toBe('flex');
     if (item.numberSide === 'right') expect(layout.numberLeft).toBeGreaterThanOrEqual(layout.textRight - 1);
     else expect(layout.numberRight).toBeLessThanOrEqual(layout.textLeft + 1);
   }
@@ -874,6 +874,10 @@ test('verse numbers follow each script direction and references preserve chapter
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('2');
   await page.locator('#parallelLoadButton').click();
+  const copticGroup = page.locator('#translationChoices .translation-language-group').filter({ hasText: 'قبطي' });
+  const copticToggle = copticGroup.locator('[data-translation-toggle="COP-BOHAIRIC-UNIFIED"]');
+  if (!(await copticToggle.isVisible())) await copticGroup.locator('summary').click();
+  await copticToggle.check();
   const expectedRefs = {
     'AR-SVD-1865': '٢:١',
     'HE-WLC-2017': 'ב׳:א׳',
@@ -886,6 +890,54 @@ test('verse numbers follow each script direction and references preserve chapter
     await expect(ref).toHaveAttribute('dir', 'ltr');
     await expect(ref).toHaveText(expected);
   }
+
+  await page.locator('#parallelCovenant').selectOption('NT');
+  await page.locator('#parallelSection').selectOption('الأناجيل');
+  await page.locator('#parallelBook').selectOption('JHN');
+  await page.locator('#parallelChapter').selectOption('1');
+  await page.locator('#parallelVerse').selectOption('2');
+  await page.locator('#parallelLoadButton').click();
+  const copticItem = page.locator('#parallelTranslations .parallel-language-item[data-parallel-key^="COP-BOHAIRIC-UNIFIED|"]');
+  await expect(copticItem).toHaveCount(1);
+  const copticLabel = copticItem.locator('.parallel-language-label');
+  await expect(copticLabel).toHaveAttribute('dir', 'ltr');
+  await expect(copticLabel).toHaveCSS('text-align', 'left');
+  await expect(copticLabel).toContainText('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ');
+  await expect(copticLabel).toContainText('ⲁ︦:ⲃ︦');
+});
+
+test('paragraph mode keeps verses in continuous text flow without added indentation' , async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+  await openReaderChapter(page, {
+    translation: 'EN-WEB', covenant: 'OT', section: 'الشريعة', book: 'GEN', chapter: 1
+  });
+  await page.locator('#readerOptionsButton').click();
+  await page.locator('#readerModeParagraphs').click();
+  await expect(page.locator('#chapterContent .reader-paragraph').first()).toBeVisible();
+  const flow = await page.locator('#chapterContent .reader-paragraph').first().evaluate(el => {
+    const unit = el.querySelector('.reader-verse-unit');
+    const number = unit.querySelector('.reader-verse-number');
+    const text = unit.querySelector('.reader-verse-text');
+    const unitRect = unit.getBoundingClientRect();
+    const numberRect = number.getBoundingClientRect();
+    const textRect = text.getBoundingClientRect();
+    return {
+      unitDisplay: getComputedStyle(unit).display,
+      paragraphIndent: parseFloat(getComputedStyle(el).textIndent),
+      fontSize: parseFloat(getComputedStyle(el).fontSize),
+      numberLeft: numberRect.left,
+      numberRight: numberRect.right,
+      textLeft: textRect.left,
+      textRight: textRect.right,
+      unitWidth: unitRect.width
+    };
+  });
+  expect(flow.unitDisplay).toBe('inline');
+  expect(flow.paragraphIndent).toBeCloseTo(flow.fontSize * 1.25, 1);
+  expect(flow.unitWidth).toBeLessThan(390);
+  expect(flow.numberRight).toBeLessThanOrEqual(flow.textLeft + 1);
 });
 
 test('scriptural reference order follows each language reading direction', async ({ page }) => {

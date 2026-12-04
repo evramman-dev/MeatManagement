@@ -3203,3 +3203,11 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - تحديث Service Worker إلى rehla-v329، مع إضافة ملف المزامير الجديد وملف البيان إلى قائمة التخزين الأولي. بقية ملفات الأسفار تُخزن عند فتحها.
 - الاختبارات المضافة تغطي ترتيب الشواهد غير المتساوية (تكوين 1:2)، أنظمة الأرقام الخمسة، المزمور 130:7 الناقص، وموضع أعمال الرسل 8:37.
 - ما زال فحص الخطوط القبطية وتطابق أشكال الجنكم والتنفس ضمن الاختبارات التالية. لم تُضف علامات تنفس غير موجودة في المصدر.
+
+
+## Reader flow and Coptic label correction — 2026-12-04
+
+- Follow-up to the multilingual numeral layout: removed the full-width flex row and visible inter-element gap that pushed verse text away from the reading edge. The verse-number and text now participate in normal inline flow; direction alone determines the natural start edge (right for Arabic/Hebrew, left for Greek/Coptic/English).
+- Paragraph mode now keeps verse units inline in the paragraph instead of laying each verse out as a separate flex item. Existing paragraph text indentation remains the original 1.25em paragraph first-line indent; no added verse-level indentation is introduced.
+- Coptic translation display name changed to `Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ` and the label/reference line is explicitly LTR, matching Greek and English.
+- Browser coverage added for continuous paragraph flow, unchanged paragraph indentation, and Coptic parallel label direction/name/reference.
