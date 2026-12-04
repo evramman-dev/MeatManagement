@@ -34,6 +34,15 @@ class ParserTests(unittest.TestCase):
             ("genesis", 1), ("genesis", 2), ("psalms", 151)
         ])
 
+
+    def test_target_scope_is_complete_27_book_new_testament_and_151_psalms(self):
+        from stgeorge_coptic_source import TARGET_BOOK_CHAPTERS
+        nt = {key: value for key, value in TARGET_BOOK_CHAPTERS.items() if key != "psalms"}
+        self.assertEqual(len(nt), 27)
+        self.assertEqual(sum(nt.values()), 260)
+        self.assertEqual(TARGET_BOOK_CHAPTERS["psalms"], 151)
+        self.assertEqual(sum(TARGET_BOOK_CHAPTERS.values()), 411)
+
     def test_metadata_and_missing_verse_audit(self):
         html = """
         <script id="sgs-bible-chapter-data">
