@@ -1082,7 +1082,8 @@ function parallelReferenceText(id,bookValue,chapterValue,verseValue){const lang=
  return "<section class='parallel-language-item' data-parallel-key='"+escapeHtml(key)+"'><div class='parallel-language-label' dir='auto'>"+escapeHtml(label)+" "+reference+"</div><p class='parallel-language-text reader-font-"+escapeHtml(font)+"' lang='"+escapeHtml(lang)+"' dir='"+dir+"'>"+escapeHtml(text).replace(/¶/g,"<br>")+"</p><div class='parallel-actions'><button type='button' class='parallel-action-button' data-parallel-study='"+escapeHtml(key)+"' data-study-type='commentary'>تفسير</button><button type='button' class='parallel-action-button' data-parallel-copy='"+escapeHtml(key)+"'>نسخ</button><button type='button' class='parallel-action-button' data-parallel-study='"+escapeHtml(key)+"' data-study-type='crossReferences'>شواهد</button></div></section>";
 }
 async function copyParallelVerse(key,text,button){
- const id=String(key).split("|")[0],label=translationCatalog.find(t=>t.id===id)?.name||id,message=label+"\n"+String(text||"").trim()+"\n"+parallelReferenceText(id,parts[2],parts[3]);
+ const parts=String(key).split("|"),id=parts[0],label=translationCatalog.find(t=>t.id===id)?.name||id;
+ const message=label+"\\n"+String(text||"").trim()+"\\n"+parallelReferenceText(id,parts[1],parts[2],parts[3]);
  try{await navigator.clipboard.writeText(message)}catch(e){const ta=document.createElement("textarea");ta.value=message;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
  if(button){const old=button.textContent;button.textContent="تم النسخ";setTimeout(()=>button.textContent=old,1400)}
 }
