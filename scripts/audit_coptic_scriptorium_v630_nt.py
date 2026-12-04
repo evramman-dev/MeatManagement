@@ -15,8 +15,10 @@ CHAPTERS={"Matthew":28,"Mark":16,"Luke":24,"John":21,"Acts":28,"Romans":16,"I_Co
 def run(c): subprocess.run(c,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 def source():
  ROOT.parent.mkdir(parents=True,exist_ok=True)
- if not (ROOT/".git").exists(): run(["git","clone","--filter=blob:none","--no-checkout",REPO,str(ROOT)])
- run(["git","-C",str(ROOT),"fetch","--depth","1","origin",PIN]);run(["git","-C",str(ROOT),"checkout","--force",PIN])
+ if not (ROOT/".git").exists(): run(["git","clone","--filter=blob:none","--no-checkout","--sparse",REPO,str(ROOT)])
+ run(["git","-C",str(ROOT),"fetch","--depth","1","origin",PIN])
+ run(["git","-C",str(ROOT),"sparse-checkout","set","bohairic.nt/bohairic.nt_TEI"])
+ run(["git","-C",str(ROOT),"checkout","--force",PIN])
 def baseline():
  d=collections.defaultdict(set);n=0
  for p in BASE.glob("*.json"):
