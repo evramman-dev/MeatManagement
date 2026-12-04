@@ -147,22 +147,29 @@ def extract_chapter(html: str, source_url: str) -> dict:
     parser.feed(html)
     all_rows = sorted(parser.verses, key=lambda row: row["verse"])
     heading_rows = [row for row in all_rows if row["verse"] < 1]
-    verses = [row for row in all_rows if row["verse"] >= 1]
+    numbered_rows = [row for row in all_rows if row["verse"] >= 1]
+    placeholder_rows = [
+        row for row in numbered_rows
+        if re.fullmatch(r"[\\s\\-–—−.·•]+", row["text"])
+    ]
+    verses = [row for row in numbered_rows if row not in placeholder_rows]
     numbers = [row["verse"] for row in verses]
     if len(numbers) != len(set(numbers)):
         raise ValueError(f"Duplicate verse numbers in {source_url}: {numbers}")
     if not verses:
         raise ValueError(f"No Coptic verse text extracted: {source_url}")
+    expected_range = range(1, max([row["verse"] for row in numbered_rows] or [0]) + 1)
+    observed = set(numbers)
+    missing = [n for n in expected_range if n not in observed]
     return {
         "book_slug": metadata.get("book_slug"),
         "chapter": int(metadata.get("chapter")),
         "book_name_ar": metadata.get("book_name_ar"),
         "book_name_cop": metadata.get("book_name_cop"),
         "source_heading_rows": heading_rows,
+        "source_placeholder_rows": placeholder_rows,
         "verses": verses,
-        "missing_verses_between_observed": [
-            n for n in range(numbers[0], numbers[-1] + 1) if n not in set(numbers)
-        ],
+        "missing_verses_between_observed": missing,
         "source_url": source_url,
     }
 
@@ -224,6 +231,11 @@ def scrape_target_corpus(workers: int = 3) -> dict:
          "rows": row["source_heading_rows"]}
         for row in chapters if row["source_heading_rows"]
     ]
+    placeholders = [
+        {"book_slug": row["book_slug"], "chapter": row["chapter"],
+         "rows": row["source_placeholder_rows"]}
+        for row in chapters if row["source_placeholder_rows"]
+    ]
     return {
         "schema_version": "1.0.0",
         "edition_id": "COP-BOHAIRIC-UNIFIED",
@@ -236,7 +248,9 @@ def scrape_target_corpus(workers: int = 3) -> dict:
         "audit": {
             "chapter_count": len(chapters),
             "verse_record_count": sum(len(row["verses"]) for row in chapters),
+            "source_placeholder_count": sum(len(row["source_placeholder_rows"]) for row in chapters),
             "chapters_with_internal_verse_gaps": gaps,
+            "chapters_with_source_placeholders": placeholders,
             "chapters_with_heading_rows": headings,
             "unicode": unicode_metrics(chapters),
         },
