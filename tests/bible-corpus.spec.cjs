@@ -428,7 +428,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('الكتاب المقدس القبطي · البحيري');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('ⲡⲓϫⲱⲙ ⲉⲑⲟⲩⲁⲃ · ⲙⲉⲧⲣⲉⲙ̀ⲛ̀ⲭⲏⲙⲓ');
 });
 
 test('partial Bohairic Old Testament books are excluded from the practical unified edition', async ({ page }) => {
