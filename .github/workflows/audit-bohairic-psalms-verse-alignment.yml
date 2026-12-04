@@ -6,6 +6,11 @@ on:
     paths:
       - "scripts/audit_bohairic_psalms_verse_alignment.py"
       - ".github/workflows/audit-bohairic-psalms-verse-alignment.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_bohairic_psalms_verse_alignment.py"
+      - ".github/workflows/audit-bohairic-psalms-verse-alignment.yml"
   workflow_dispatch:
 
 permissions:
