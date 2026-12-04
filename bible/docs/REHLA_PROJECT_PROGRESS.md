@@ -2980,3 +2980,15 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 - https://coptot.manuscriptroom.com/~malte/edition/bibliography
 
 لا تغيير في نص الكتاب المقدس أو قاعدة الترجمات أو Service Worker.
+
+
+## تحقق النشر بعد دمج خريطة المزامير — 2026-12-04
+
+تم دمج PR #864 في main بالـ commit `432322933a6ae623d00ffa8351625e14ee1ea6c1`.
+
+نتائج النشر على main commit `d7568786c5b30d52da1fe0b0cd3ad3b0ca35472e`:
+- GitHub Pages build/deployment run 47347219939 — success، والوظائف الثلاث build وreport-build-status وdeploy نجحت.
+- Rehla Bible corpus browser QA run 47347221720 — success.
+- Service Worker `rehla-v326`، بطاقات القبطية 15، واليونانية 7.
+
+اختبار MeatManagement cloud browser كان قيد التشغيل عند تسجيل هذا التحديث. لم نستورد نص الشاهد الموازي ولم نعدل نص الكتاب.
