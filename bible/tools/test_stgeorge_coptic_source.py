@@ -43,6 +43,16 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(TARGET_BOOK_CHAPTERS["psalms"], 151)
         self.assertEqual(sum(TARGET_BOOK_CHAPTERS.values()), 411)
 
+
+    def test_unicode_audit_counts_coptic_case_and_combining_marks(self):
+        from stgeorge_coptic_source import unicode_metrics
+        metrics = unicode_metrics([{"verses": [{"text": "Ⲁ\\u0305ⲁ\\u0307"}]}])
+        self.assertEqual(metrics["coptic_character_count"], 2)
+        self.assertEqual(metrics["coptic_uppercase_count"], 1)
+        self.assertEqual(metrics["coptic_lowercase_count"], 1)
+        self.assertEqual(metrics["U+0305_overline_count"], 1)
+        self.assertEqual(metrics["U+0307_jinkim_count"], 1)
+
     def test_metadata_and_missing_verse_audit(self):
         html = """
         <script id="sgs-bible-chapter-data">
