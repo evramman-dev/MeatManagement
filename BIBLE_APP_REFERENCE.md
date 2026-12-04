@@ -2238,3 +2238,11 @@ bible/COPTIC_FULL_CANON_COVERAGE_AUDIT.md
 
 ## تصحيح حالة مركز اللغات — 2026-12-04
 - العدد الفعلي الحالي من `bible/data/LANGUAGE_STUDY_CARDS.json`: 9 بطاقات للقبطية البحيرية و5 بطاقات لليونانية الكوينية. هذا العدد مستخرج من بنية JSON نفسها، وليس من وصف قديم في سجل الدمج.
+
+
+## 2026-12-04 — Coptic Unicode font loading
+- Fixed the Antinoou option: the reader previously referenced the font family but did not load a font file, so it silently fell back to Noto Sans Coptic.
+- Added the Antinoou webfont from Coptic SCRIPTORIUM `coptic-nlp`, pinned at commit `30e02f9e2d6a64386eaf788ec5d6ccb467daca4b`, with Apache 2.0 attribution.
+- Added preview styling and Service Worker caching; cache version is now `rehla-v318`.
+- Strengthened the browser test to require a successful Antinoou WOFF response and a loaded FontFace while confirming that source Unicode text is unchanged.
+- St-Takla Copt / New Athanasius / Athanasuis Plain legacy fonts remain excluded from direct Unicode rendering until a complete per-font conversion map is verified.
