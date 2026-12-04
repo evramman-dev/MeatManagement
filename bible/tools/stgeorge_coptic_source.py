@@ -2,6 +2,10 @@
 """Read-only St George Bohairic chapter extractor; preserves decoded text order."""
 from __future__ import annotations
 from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import argparse
+import unicodedata
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
@@ -13,6 +17,18 @@ BASE = "https://stgeorgesaman.com/coptic/coptic-bible/"
 VERSE_ID = re.compile(r"^verse-(\d+)$")
 CHAPTER_DATA = re.compile(r"window\.SGS_BIBLE_CHAPTER\s*=\s*(\{.*?\})\s*;", re.S)
 COPTIC = re.compile(r"[\u2C80-\u2CFF]")
+
+TARGET_BOOK_CHAPTERS = {
+    "matthew": 28, "mark": 16, "luke": 24, "john": 21, "acts": 28,
+    "romans": 16, "1_corinthians": 16, "2_corinthians": 13, "galatians": 6,
+    "ephesians": 6, "philippians": 4, "colossians": 4,
+    "1_thessalonians": 5, "2_thessalonians": 3, "1_timothy": 6,
+    "2_timothy": 4, "titus": 3, "philemon": 1, "hebrews": 13,
+    "james": 5, "1_peter": 5, "2_peter": 3, "1_john": 5,
+    "2_john": 1, "3_john": 1, "jude": 1, "revelation": 22,
+    "psalms": 151,
+}
+
 
 class AnchorParser(HTMLParser):
     def __init__(self):
@@ -153,7 +169,92 @@ def extract_chapter(html: str, source_url: str) -> dict:
 def extract_chapter_url(url: str) -> dict:
     return extract_chapter(fetch(url), url)
 
+def unicode_metrics(chapters: list[dict]) -> dict:
+    text = "".join(row["text"] for chapter in chapters for row in chapter["verses"])
+    marks = {}
+    for char in text:
+        if unicodedata.combining(char):
+            key = f"U+{ord(char):04X}"
+            marks[key] = marks.get(key, 0) + 1
+    coptic_chars = [char for char in text if "\\u2C80" <= char <= "\\u2CFF"]
+    return {
+        "coptic_character_count": len(coptic_chars),
+        "coptic_uppercase_count": sum(char.isupper() for char in coptic_chars),
+        "coptic_lowercase_count": sum(char.islower() for char in coptic_chars),
+        "combining_mark_counts": dict(sorted(marks.items())),
+        "U+0305_overline_count": text.count("\\u0305"),
+        "U+0307_jinkim_count": text.count("\\u0307"),
+        "U+2CF0_breathing_mark_count": text.count("\\u2CF0"),
+        "U+2CF1_breathing_mark_count": text.count("\\u2CF1"),
+    }
+
+def scrape_target_corpus(workers: int = 3) -> dict:
+    index_html = fetch(BASE)
+    discovered = discover_chapters(index_html)
+    lookup = {(row["book_slug"], row["chapter"]): row["source_url"] for row in discovered}
+    expected_keys = [
+        (book, chapter)
+        for book, count in TARGET_BOOK_CHAPTERS.items()
+        for chapter in range(1, count + 1)
+    ]
+    missing_pages = [
+        {"book_slug": book, "chapter": chapter}
+        for book, chapter in expected_keys if (book, chapter) not in lookup
+    ]
+    if missing_pages:
+        raise RuntimeError(f"Source index is missing target chapter pages: {missing_pages[:30]}")
+
+    def load_one(key):
+        book, chapter = key
+        result = extract_chapter_url(lookup[key])
+        if result["book_slug"] != book or result["chapter"] != chapter:
+            raise ValueError(f"Metadata mismatch for {book} {chapter}: {result['book_slug']} {result['chapter']}")
+        return result
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        chapters = list(pool.map(load_one, expected_keys))
+    chapters.sort(key=lambda row: (row["book_slug"], row["chapter"]))
+    gaps = [
+        {"book_slug": row["book_slug"], "chapter": row["chapter"],
+         "missing_verses": row["missing_verses_between_observed"]}
+        for row in chapters if row["missing_verses_between_observed"]
+    ]
+    headings = [
+        {"book_slug": row["book_slug"], "chapter": row["chapter"],
+         "rows": row["source_heading_rows"]}
+        for row in chapters if row["source_heading_rows"]
+    ]
+    return {
+        "schema_version": "1.0.0",
+        "edition_id": "COP-BOHAIRIC-UNIFIED",
+        "source": "St George Church, Nazlet El-Saman — Coptic Bible",
+        "source_index_url": BASE,
+        "scope": {"new_testament_books": 27, "new_testament_chapters": 260,
+                  "psalms": 151, "total_books": 28, "total_chapters": len(chapters)},
+        "text_policy": "Preserve source text and Unicode code-point order exactly; no normalization or transliteration.",
+        "chapters": chapters,
+        "audit": {
+            "chapter_count": len(chapters),
+            "verse_record_count": sum(len(row["verses"]) for row in chapters),
+            "chapters_with_internal_verse_gaps": gaps,
+            "chapters_with_heading_rows": headings,
+            "unicode": unicode_metrics(chapters),
+        },
+    }
+
 def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--target-corpus", action="store_true")
+    cli.add_argument("--output", default="/tmp/stgeorge-bohairic-nt-psalms.json")
+    cli.add_argument("--workers", type=int, default=3)
+    args = cli.parse_args()
+    if args.target_corpus:
+        corpus = scrape_target_corpus(args.workers)
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(corpus, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(json.dumps({"output": str(output), "scope": corpus["scope"], "audit": corpus["audit"]}, ensure_ascii=False))
+        return
     index_html = fetch(BASE)
     chapter_pages = discover_chapters(index_html)
     book_counts = {}
