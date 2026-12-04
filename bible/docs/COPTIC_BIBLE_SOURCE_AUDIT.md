@@ -276,3 +276,12 @@ The Matthew, Acts and Apocalypse source-note files were inspected. They identify
 ### Decision
 
 Retain the Coptic Reader input and raw files as separate research witnesses. Use them to identify readings, verse divisions, overline patterns and places requiring inspection. Do not import either as the final reader text until the printed Labib pages are collated, the editor's mark modifications are mapped, the source-data redistribution terms are confirmed, and the original Unicode code points can be preserved without lossy normalization. Psalm 151 remains in scope and must not be dropped.
+
+
+## 1.3 Horner-based standardized digital witness and Revelation versification (2026-12-04)
+
+The eBible COPBHC edition is Bohairica 1.2 (2006-12-14), translated by Horner and contributed by J. Warren Wells. Its own edition note says it is based on Horner, aligns punctuation with Sahidica, expands nomina sacra, and standardizes paragraph divisions. Treat it as a separate digital witness, not a diplomatic transcription of Horner's printed pages. eBible declares Public Domain.
+
+- Acts 8:40 is present in this witness and absent as a populated verse in COPCNT. The exact witness text is preserved in `bible/data/research/bohairic-nt-horner-witness.json`.
+- Revelation 12:18 is not a separate verse in this witness. Its corresponding opening clause appears at the start of Revelation 13:1 in COPCNT, Horner-based COPBHC and Greek RP2018. The RP2018 row for REV 13:1 begins `και εσταθην επι την αμμον της θαλασσης`. Classify this as a verse-boundary difference, not a missing phrase. Do not duplicate it into REV 12:18.
+- The remaining task is a full verse-boundary and wording collation, especially Acts 24:7 and the other Horner placeholders. No witness is imported into the reader by this audit.
