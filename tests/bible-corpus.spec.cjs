@@ -866,8 +866,16 @@ test('verse numbers follow each script direction and references keep chapter:ver
   await page.locator('#parallelLoadButton').click();
   const refs = page.locator('#parallelTranslations .parallel-language-reference');
   await expect(refs).toHaveCount(3);
-  for (const ref of await refs.all()) {
+  const parallelItems = page.locator('#parallelTranslations .parallel-language-item');
+  for (let i = 0; i < await parallelItems.count(); i++) {
+    const item = parallelItems.nth(i);
+    const key = (await item.getAttribute('data-parallel-key')).split('|')[0];
+    const ref = item.locator('.parallel-language-reference');
     await expect(ref).toHaveAttribute('dir', 'ltr');
-    await expect(ref).toHaveText('1:1');
+    const expected = key === 'AR-SVD-1865' ? '١:١'
+      : key === 'HE-WLC-2017' ? 'א׳:א׳'
+      : key === 'EN-WEB' ? '1:1' : null;
+    expect(expected).not.toBeNull();
+    await expect(ref).toHaveText(expected);
   }
 });
