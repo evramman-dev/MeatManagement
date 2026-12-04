@@ -333,6 +333,8 @@ def main():
     totals = collections.Counter()
     for x in crosswalk:
         totals.update(x["similarity_band_counts"])
+    coptic_multi_marker_rows = sum(len(x["internal_coptic_numeric_markers"]) > 1 for x in all_rows)
+    greek_multi_marker_rows = sum(len(x["internal_greek_numeric_markers"]) > 1 for x in all_rows)
     lines = [
         "# خريطة مقابلة فقرات TEI بكتل الشاهد البحيري",
         "",
@@ -352,8 +354,8 @@ def main():
         f"- الأقسام: {len(reader_data)}، بسبب تقسيم 115 إلى 115a و115b.",
         f"- كتل تحمل مرجع آية: {len(all_rows)}، منها {len(reference_blocks)} كتلة تحتوي نصًا قبطيًا. هذه ليست بالضرورة آيات منفردة.",
         f"- الكتل المرجعية الفارغة: {len(empty_reference_blocks)}.",
-        f"- كتل بها أكثر من علامة رقمية قبطية داخلية: {sum(len(x[\"internal_coptic_numeric_markers\"]) > 1 for x in all_rows)}.",
-        f"- كتل بها أكثر من علامة رقمية يونانية داخلية: {sum(len(x[\"internal_greek_numeric_markers\"]) > 1 for x in all_rows)}.",
+        f"- كتل بها أكثر من علامة رقمية قبطية داخلية: {coptic_multi_marker_rows}.",
+        f"- كتل بها أكثر من علامة رقمية يونانية داخلية: {greek_multi_marker_rows}.",
         f"- التغطية بعد تحويل أرقام الأقسام إلى أرقام السبعينية: {len(verses)} مزمورًا، و{len(all_refs)} كتلة نصية مرجعية.",
         f"- الحروف القبطية: {coptic_letters:,}، منها {lowercase:,} صغيرة و{uppercase:,} كبيرة.",
         f"- U+0300: {mark_counts[0x0300]:,}، U+0305: {mark_counts[0x0305]:,}، U+FE26: {mark_counts[0xFE26]:,}، U+0308: {mark_counts[0x0308]:,}.",
