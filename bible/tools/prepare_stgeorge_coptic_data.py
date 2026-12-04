@@ -15,7 +15,7 @@ BOOK_CODES = {
     "2_john":"2JN","3_john":"3JN","jude":"JUD","revelation":"REV","psalms":"PSA",
 }
 
-def prepare(corpus: dict, output_dir: str | Path) -> dict:
+def prepare(corpus: dict, output_dir: str | Path, allow_partial: bool = False) -> dict:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     grouped = {slug: [] for slug in BOOK_CODES}
@@ -63,6 +63,8 @@ def prepare(corpus: dict, output_dir: str | Path) -> dict:
     files = []
     for slug, code in BOOK_CODES.items():
         if chapter_counts[slug] == 0:
+            if allow_partial:
+                continue
             raise ValueError(f"Target book has no chapters: {slug}")
         verses = sorted(grouped[slug], key=lambda row: (row["chapter"], int(row["verse"])))
         data = {
