@@ -79,3 +79,12 @@ The Coptic SCRIPTORIUM Acts 8 chapter is available under `urn:cts:copticLit:nt.a
 ## Coptic SCRIPTORIUM full-corpus coverage note
 
 The pinned TEI directory at commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0` contains 260 chapter XML files across all 27 canonical New Testament book codes. This is chapter-file coverage only; verse-level completeness is not yet established. See `bible/data/research/coptic-scriptorium-bohairic-nt-inventory.json` for the full per-book chapter inventory and next QA steps.
+
+## إدخال COPCNT إلى قارئ رِحلة — 2026-12-04
+
+تم توصيل ملفات الأسفار الـ27 من مجلد البحث بمسار القراءة دون تعديل نصوصها. يقرأ القارئ مصفوفة `verses` من كل ملف ويحفظ U+0305 وU+0307 وU+035E وU+2CFF وحالة الأحرف. لا يُدمج نص Horner معها.
+
+- 7,957 مرجعًا، منها 7,955 نصًا موجودًا.
+- Acts 8:40 غير موجود في COPCNT، ولا يُستكمل تلقائيًا من Horner.
+- Revelation 12:18 غير منفصل في المصدر، والعبارة المقابلة في بداية 13:1؛ لا تكرار.
+
