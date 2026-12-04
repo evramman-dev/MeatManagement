@@ -407,9 +407,9 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#translationChoices')).toContainText('דליץ');
   await page.locator('[data-translation-toggle="EN-WEB"]').check();
   await page.locator('[data-translation-toggle="HE-DELITZSCH-1885"]').check();
-  await page.locator('#parallelCovenant').selectOption('NT');
-  await page.locator('#parallelSection').selectOption('الأناجيل');
-  await page.locator('#parallelBook').selectOption('MAT');
+  await page.locator('#parallelCovenant').selectOption('OT');
+  await page.locator('#parallelSection').selectOption('الشريعة');
+  await page.locator('#parallelBook').selectOption('GEN');
   await page.locator('#parallelChapter').selectOption('1');
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
