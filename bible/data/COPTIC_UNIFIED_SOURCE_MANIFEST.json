@@ -556,7 +556,7 @@
     "raw_input_file": "bible/stshenouda_org/data/input/Psalms.json",
     "source_metadata_file": "bible/stshenouda_org/data/input/Sources/Psalms_Sources.json",
     "source_statement": "Labib, E. 1897, Book of the Psalms of David the Prophet and the King and the Odes; editor states diacritical signs were modified for grammatical accuracy.",
-    "coverage_verified": "151 psalms; 152 sections including title row; 2,634 records including headings; last verse Psalm 151:7",
+    "coverage_verified": "151 canonical psalms; 152 section segments because Psalm 115 is split into 115a/115b; 2,634 records (2,462 verse records and 172 title rows); last verse Psalm 151:7",
     "full_file_unicode_audit": {
       "coptic_characters": 160207,
       "uppercase_coptic": 0,
@@ -569,16 +569,22 @@
       },
       "body_after_excluding_title_rows": {
         "title_rows": 172,
+        "verse_records": 2462,
         "U0300": 10045,
         "U0305": 2000
       },
-      "UFE26_usage": "All 3,556 occurrences are in Coptic verse-number labels; none remain in verse body after stripping labels.",
+      "title_row_counts": {
+        "U0300": 357,
+        "U0305": 366
+      },
+      "UFE26_usage": "All 3,556 occurrences are in Coptic verse-number labels; none occur in verse bodies.",
       "U0307": 0,
       "U2CF0": 0,
       "U2CF1": 0,
-      "case_method": "Unicode case mapping"
+      "case_method": "Unicode case mapping across Coptic letters in U+03E2–U+03EF and U+2C80–U+2CFF",
+      "section_note": "152 section segments include the split Psalm 115a and 115b; this is still 151 canonical psalms."
     },
-    "rights_status": "Raw input rights not explicit; use as a research witness only. Coptic Reader's separately generated Bohairic OT output is stated to be CC BY-SA 4.0."
+    "rights_status": "Raw input rights not explicit; source metadata says the editor modified diacritical signs for grammatical accuracy. Use as a research/collation witness only. The repository GPL-3.0 license applies to software, not automatically to text data; generated CC BY-SA outputs are not present in the inspected tree."
   },
   "study_references": {
     "updated": "2026-12-04",
@@ -969,5 +975,26 @@
     ],
     "source_license": "Public Domain",
     "source_commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744"
+  },
+  "language_study_center": {
+    "status": "IMPLEMENTED_ON_FEATURE_BRANCH_NOT_YET_MERGED",
+    "cards_file": "bible/data/LANGUAGE_STUDY_CARDS.json",
+    "card_counts": {
+      "bohairic": 7,
+      "greek": 5
+    },
+    "dictionary_seed": "bible/data/BOHAIRIC_LEXICON_SEED.json",
+    "bohairic_lexicon_entries": 11,
+    "dictionary_ui": "bible/rehla-study.js — showDict loads the traceable Bohairic seed",
+    "library_ui": "bible/rehla-study.js — language study section",
+    "source_registry": "bible/study/sources.js",
+    "offline_cache": "bible/sw.js rehla-v317",
+    "strongs_ar_lexicon": {
+      "file": "bible/data/strongs-ar.json",
+      "greek_entries": 449,
+      "hebrew_entries": 40,
+      "total_strongs_entries": 489,
+      "search_ui": "bible/rehla-study.js — showDict searches ID, Arabic glosses, pronunciation and source"
+    }
   }
 }

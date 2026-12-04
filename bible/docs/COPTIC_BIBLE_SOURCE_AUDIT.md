@@ -132,19 +132,42 @@ Repository pinned for this audit: [pishoyg/coptic at 7b01dfdf2d86fa33c95982480b7
 
 ### New Testament coverage and source notes
 
-All 27 Bohairic NT source metadata files were inspected. Every book is marked “All chapters” or “Complete” and cites Horner's 1898–1905 edition. The source notes map Matthew/Mark to volume 1, Luke/John to volume 2, the Pauline epistles to volume 3, and James through Apocalypse plus Acts to volume 4. All 27 source notes state that diacritical signs were modified by the editor for grammatical accuracy.
+All 27 Bohairic NT source metadata files were inspected. Every book is marked “All chapters” or “Complete” and cites Horner's 1898–1905 edition. The source notes map Matthew/Mark to volume 1, Luke/John to volume 2, the Pauline epistles to volume 3, and James through Apocalypse plus Acts to volume 4. All 27 source records explicitly state: “Diacritical signs modified by editor for grammatical accuracy.”
 
-Sample raw input files were checked for Matthew, Acts and Revelation. They contain Bohairic text with U+0300, U+0305 and U+FE26 supralinear marks. The checked files contain uppercase Coptic letters and no lowercase Coptic letters. Matthew sample counts: U+0300 5,244; U+0305 764; U+FE26 1,797. Revelation sample counts: U+0300 2,918; U+0305 397; U+FE26 580.
+This is a decisive limitation for the requested edition: the digital source is based on Horner, but its diacritics are editorially modified and therefore cannot be treated as a faithful transcription of the printed Horner marks. It remains a useful verse-aligned comparison witness, not the final authority for exact jinkim and overline placement.
+
+Raw inputs for Matthew, Acts and Revelation were checked directly. Correct Unicode case mapping identifies lowercase Coptic only, not uppercase:
+- Matthew: 28 sections, 1,073 records, 86,167 lowercase Coptic letters, zero uppercase; U+0300 = 5,244, U+0305 = 764, U+FE26 = 1,797.
+- Acts: 28 sections, 1,009 records, 90,911 lowercase Coptic letters, zero uppercase; U+0300 = 5,806, U+0305 = 859, U+FE26 = 1,672.
+- Revelation: 22 sections, 406 records, 43,290 lowercase Coptic letters, zero uppercase; U+0300 = 2,918, U+0305 = 397, U+FE26 = 580.
 
 ### Psalms 1–151 coverage and Unicode audit
 
-The raw Psalms input identifies Labib 1897 as its Bohairic source and states that diacritical signs were modified by the editor for grammatical accuracy. It contains 151 psalms, 152 sections including the title row, 2,634 records including headings, and ends at Psalm 151:7.
+The raw Psalms input identifies Claudius Labib 1897 as its Bohairic source and states that diacritical signs were modified by the editor for grammatical accuracy. The file contains 151 canonical psalms represented in 152 section segments because Psalm 115 is split into 115a and 115b. It contains 2,634 records: 2,462 verse records and 172 title rows. The final verse is Psalm 151:7.
 
-Full-file Bohairic character audit of that Psalms input: 229,336 Coptic characters; 139,199 uppercase Coptic letters; zero lowercase Coptic letters; U+0300 = 10,402; U+0305 = 2,366; U+FE26 = 3,556; U+0307 = 0; U+2CF0 = 0; U+2CF1 = 0.
+The corrected full-file Unicode audit, using Unicode case mapping across both the Coptic block and the Coptic letters in the Greek-and-Coptic block, records 160,207 cased Coptic letters: zero uppercase and 160,207 lowercase. The earlier count of 139,199 uppercase letters was a range-based counting error and is superseded.
 
-These counts establish the presence of jinkim and supralinear/overline marks in the input. They do not establish the presence of Coptic spiritus asper/lenis breathing marks. Those marks were absent from the sampled Matthew, Acts, Revelation and Psalms files. Do not add them by inference.
+Raw-file mark counts across all records:
+- U+0300 = 10,402
+- U+0305 = 2,366
+- U+FE26 = 3,556
+- U+0307 = 0
+- U+2CF0 = 0
+- U+2CF1 = 0
+
+Within verse text after excluding title rows, U+0300 = 10,045 and U+0305 = 2,000. The remaining title-row counts are U+0300 = 357 and U+0305 = 366. All 3,556 U+FE26 occurrences belong to Coptic verse-number labels; none occur in the verse body. Psalm 115a/115b are section labels, not additional canonical psalms.
+
+These counts prove that the digital transcription contains jinkim and abbreviation overlines, but they do not prove that the marks match Labib's printed edition: the source metadata explicitly says the editor modified diacritical signs for grammatical accuracy. The raw input is therefore a strong comparison witness, not a faithful facsimile transcription.
 
 ### Rights and import decision
+
+The repository root GPL-3.0 license applies to software, not automatically to Bible text. The Coptic Reader bibliography describes generated data/texts/boh outputs as CC BY-SA 4.0, but that generated directory is not present in the inspected GitHub tree. No separate redistribution license for the raw bible/stshenouda_org/data/input/ text files was found. Do not import raw inputs or archived APK assets on the strength of the software license.
+
+Use the raw Saint Shenouda/Labib inputs for research and collation only until the data license or written permission is established. For the NT, compare the edited transcription against Horner page images and another marked witness. For Psalms, compare Labib's printed pages against the 151-psalm input, including Psalm 151 and the split Psalm 115 sections. Do not normalize, regenerate or substitute marks to conceal the editorial changes.
+
+References: [Coptic Reader sources and bibliography](https://www.smh101.com/coptic-reader/sources.html), [Coptic Reader repository](https://github.com/pishoyg/coptic), [Bohairic Bible ebook landing page](https://remnqymi.com/).
+
+
 
 Use the Coptic Reader's published derived CC BY-SA 4.0 output if it can be retrieved, with attribution and share-alike. Do not import the raw Saint Shenouda input files or archived APK assets solely on the strength of the repository's GPL-3.0 code license; their separate text-data rights are not explicitly stated. The raw input is a strong comparison witness, not yet an approved import source.
 
