@@ -368,6 +368,9 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   expect(sourceText).toMatch(/[Ⲁ-⳿]/);
   for (let index = 0; index < copticFonts.length; index++) {
     const font = copticFonts[index];
+    const fontResponsePromise = font.id === 'antinoou'
+      ? page.waitForResponse(response => response.url().includes('antinoou-webfont.woff'), { timeout: 30000 })
+      : null;
     await page.locator(font.button).click();
     await expect(page.locator('#readerDisplayPreview')).toHaveClass(new RegExp(font.className));
     const rendered = await copticVerse.evaluate(el => ({
@@ -379,9 +382,15 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     expect(rendered.family).toContain(font.family);
     const loaded = await page.evaluate(async family => {
       await document.fonts.load('16px "' + family + '"');
-      return document.fonts.check('16px "' + family + '"');
+      const face = [...document.fonts].find(item => item.family.replace(/["']/g, '') === family);
+      return { checked: document.fonts.check('16px "' + family + '"'), faceStatus: face ? face.status : null };
     }, font.family);
-    expect(loaded).toBe(true);
+    expect(loaded.checked).toBe(true);
+    if (font.id === 'antinoou') {
+      const response = await fontResponsePromise;
+      expect(response.ok()).toBe(true);
+      expect(loaded.faceStatus).toBe('loaded');
+    }
     await page.locator('#readerOptionsClose').click();
     await expect(page.locator('#readerOptionsModal')).toBeHidden();
     await copticVerse.screenshot({ path: 'test-results/coptic-font-' + font.id + '.png' });
