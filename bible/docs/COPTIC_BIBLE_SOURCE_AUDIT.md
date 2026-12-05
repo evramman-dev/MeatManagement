@@ -709,3 +709,8 @@ The entries remain distinct from one another and from C8290 (ⲁⲛⲟⲙⲟⲥ)
 ### Lexicon metadata precision — 5 December 2026
 
 The 63-entry seed contains a Bohairic B form for every entry. 58 entries currently have an explicit Form ID; five older legacy records still have a Bohairic form but no explicit Form ID in the stored record. The three entries admitted in the latest expansion (C8288, C8092 and C10028) each have an explicit B Form ID. The policy for new additions remains strict: do not add a new entry without an explicit B Form ID and a source page.
+
+
+## Study-card integration — 5 December 2026
+
+The Bohairic lexical attestation study card now includes C8288 (ⲁⲛⲟⲙⲓⲁ), C8092 (ⲁⲇⲓⲕⲓⲁ) and C10028 (ⲡⲁⲣⲁⲃⲁⲧⲏⲥ), with explicit Bohairic Form IDs, grammatical categories, biblical attestations and individual CDO source URLs. The card teaches the semantic distinction between lawlessness/transgression (ἀνομία), injustice/wrongdoing (ἀδικία), the transgressor (παραβάτης) and the verb 'to transgress' (παραβαίνειν).
