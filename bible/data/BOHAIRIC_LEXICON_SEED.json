@@ -1331,6 +1331,23 @@
       "attestation": "CDO records the Bohairic form CF26044 and examples in the Bohairic Lausiac History, part 1, describing passions/impulses and indulgent eating.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C9978",
       "notes": "A Greek loanword from πάθος. The currently cited Bohairic examples are ecclesiastical-literary rather than biblical. The semantic range includes passion/impulse and, in a distinct documented sense, physical suffering. Do not equate it automatically with the theological term 'Passion of Christ'."
+    },
+    {
+      "id": "C4148",
+      "lemma": "ϫⲓⲛⲧⲱⲃϩ",
+      "forms": [
+        {
+          "form": "ϫⲓⲛⲧⲱⲃϩ",
+          "dialect": "B",
+          "form_id": "CF10241"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "تضرع، ابتهال، التماس أو طلب",
+      "english_gloss": "entreaty; supplication",
+      "attestation": "Coptic Dictionary Online records Bohairic Form ID CF10241 and Bohairic examples in Leviticus 16 and 1 Peter 3:21. The latter uses the expression in the context of an appeal/answer of a good conscience toward God.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C4148",
+      "notes": "The noun is formed with the nominal prefix ϫⲓⲛ- and is related to ⲧⲱⲃϩ (pray, entreat). Translate according to context as supplication, entreaty or appeal; do not flatten it into the ordinary verb 'pray'."
     }
   ],
   "excluded_candidates": [
@@ -1367,10 +1384,15 @@
       "form": "ⲭⲱ",
       "reason": "Candidate C1070 has Bohairic examples but the displayed explicit Form ID belongs to Sahidic; the Bohairic form is attributed to Coptic Scriptorium without an explicit B Form ID.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C1070"
+    },
+    {
+      "form": "ⲙⲛⲧⲁⲧⲧⲁⲕⲟ",
+      "reason": "Candidate C4180 has Bohairic examples, but its only explicit Form ID in the form table is Sahidic CF10307. The Bohairic form is attributed to Coptic Scriptorium without an explicit Bohairic Form ID, so it is excluded under the current strict admission rule.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C4180"
     }
   ],
   "next_steps": [
-    "استكمال التوسعة بعد 70 مدخلًا، مع قبول المدخل الجديد فقط عند ثبوت Form ID بحيري B صريح وشاهد بحيري مباشر.",
+    "استكمال التوسعة بعد 71 مدخلًا، مع قبول المدخل الجديد فقط عند ثبوت Form ID بحيري B صريح وشاهد بحيري مباشر.",
     "مراجعة المداخل ذات الصيغ المتعددة أو الفروق بين اللهجات قبل ربطها بأمثلة كتابية.",
     "مقارنة المداخل المتقاربة مع Crum وMallon دون دمج اللهجات أو افتراض التطابق الدلالي.",
     "عدم ربط القاموس آليًا بنص القارئ قبل المراجعة اللغوية وإظهار المصدر والسياق."
@@ -1479,6 +1501,14 @@
       ],
       "total_entries": 70,
       "method": "Three Coptic Dictionary Online entries individually checked for explicit Bohairic B Form IDs, grammatical category, senses and Bohairic witnesses. C3438 has Mark 4/10 examples; C10421 has 1 Corinthians 1/6 examples; C9978 has a Bohairic Lausiac History witness, explicitly labelled literary rather than biblical."
+    },
+    {
+      "date": "2026-12-05",
+      "added_entries": [
+        "C4148"
+      ],
+      "total_entries": 71,
+      "method": "Coptic Dictionary Online entry checked for explicit Bohairic Form ID CF10241, noun classification, and direct Bohairic witnesses in Leviticus 16 and 1 Peter 3:21. The lexical gloss is kept as entreaty/supplication/appeal, with the 1 Peter context identified explicitly."
     }
   ]
 }
