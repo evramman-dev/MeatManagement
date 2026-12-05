@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "title": "مادة مراكز دراسة اللغات الأصلية",
   "updated": "2026-12-05",
-  "status": "structured_curriculum_with_guided_practice_and_progressive_prerequisites",
+  "status": "progressive_curriculum_with_guided_practice_across_grammar_text_analysis_and_textual_comparison",
   "policy": "منهج أصلي متدرج لكل لغة. تُعرض الأبجديات والجداول وفق نظام نطق محدد ومسمّى، مع تقريب عربي وIPA وملاحظات على الاختلافات التاريخية. لا تُحوّل الأمثلة المنقولة إلى نص أصلي دون شاهد. لا تُعامل أي قراءة أو قاعدة على أنها عامة خارج لهجتها وطبقتها الزمنية ومصدرها.",
   "languages": [
     {
@@ -457,9 +457,21 @@
             "https://www.coptic.org/language/bohairic.pdf",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 2
+          "lesson_order": 3,
+          "exercises": [
+            {
+              "prompt": "في الدرس، ما الوظيفة التي يعرضها المثال ⲉⲧ؟",
+              "answer": "أداة ربط موصولة بمعنى الذي أو التي أو أن.",
+              "explanation": "حدد وظيفة الأداة داخل الجملة، ولا تترجم شكلها بمعزل عن التركيب."
+            },
+            {
+              "prompt": "هل تكفي معرفة شكل الأداة ⲛ̀ⲁ لترجمة كل جملة تظهر فيها؟",
+              "answer": "لا. يجب قراءة الفعل والتركيب والسياق.",
+              "explanation": "الدرس يذكر وظيفة زمنية في النموذج المعروض، لكنه ينبه إلى أن الأداة لا تترجم وحدها دائمًا."
+            }
+          ]
         },
         {
           "id": "boh-articles-demonstratives",
@@ -488,8 +500,20 @@
             "https://www.coptic.org/language/bohairic.pdf#page=10",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed_against_Eccles_Bohairic_morphology_and_Mallon_section_index",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "ما أول معلومة تحتاج إليها قبل اختيار أداة التعريف في النموذج البحيري؟",
+              "answer": "جنس الاسم وعدده.",
+              "explanation": "يعرض الدرس اختلاف الصيغ بحسب المذكر والمؤنث والجمع، لذلك لا تختَر الأداة قبل تحليل الاسم."
+            },
+            {
+              "prompt": "ما الفرق بين pai / tai / nai وfai / vai / nai في جدول الدرس؟",
+              "answer": "المجموعة الأولى تأتي مع الاسم، والثانية صيغ مستقلة للإشارة.",
+              "explanation": "لا تخلط الصيغة المتصلة بالاسم بصيغة «هذا/هؤلاء» المستقلة."
+            }
+          ]
         },
         {
           "id": "boh-present-future",
@@ -512,9 +536,21 @@
           "source_urls": [
             "https://www.coptic.org/language/bohairic.pdf"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 3
+          "lesson_order": 2,
+          "exercises": [
+            {
+              "prompt": "أي الصيغتين في المثال تعبر عن المستقبل: ϯ·ⲕⲱⲧⲉⲙ أم ϯ·ⲛⲁ·ⲕⲱⲧⲉⲙ؟",
+              "answer": "ϯ·ⲛⲁ·ⲕⲱⲧⲉⲙ.",
+              "explanation": "تظهر ⲛⲁ قبل الفعل في نموذج المستقبل المعروض."
+            },
+            {
+              "prompt": "في ϥ·ⲛⲁ·ⲕⲱⲧⲉⲙ، ما الشخص الذي تحدده البادئة ϥ؟",
+              "answer": "الغائب المذكر المفرد: هو.",
+              "explanation": "افصل بين بادئة الفاعل ϥ وعلامة المستقبل ⲛⲁ."
+            }
+          ]
         },
         {
           "id": "boh-verb-four-forms",
@@ -594,9 +630,21 @@
             "https://www.coptic.org/language/bohairic.pdf",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "letters-pronunciation",
-          "lesson_order": 2
+          "lesson_order": 2,
+          "exercises": [
+            {
+              "prompt": "ما التحولات الثلاثة التي يسجلها الدرس؟",
+              "answer": "Π إلى ϕ، وΤ إلى Θ، وΚ إلى Χ.",
+              "explanation": "هذه أمثلة قاعدة صوتية مشروطة وليست تحويلًا آليًا لكل ظهور لهذه الحروف."
+            },
+            {
+              "prompt": "هل نغير حرفًا في شاهد قبطي لمجرد أنه يوافق أحد التحولات؟",
+              "answer": "لا. نحفظ رسم الشاهد ونفحص البيئة الصوتية والنبر أولًا.",
+              "explanation": "الدرس يطلب تحديد الحرف التالي وموضع النبر قبل وصف التغير، ولا يجيز تعديل النص المصدر."
+            }
+          ]
         },
         {
           "id": "boh-dialect-pronunciation",
@@ -653,9 +701,21 @@
             "https://tasbeha.org/hymn_library/alphabet",
             "https://stgeorgesaman.com/coptic/coptic-bible/"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "letters-pronunciation",
-          "lesson_order": 4
+          "lesson_order": 4,
+          "exercises": [
+            {
+              "prompt": "أي رمز Unicode يمثل الجنكم في عينة مارجرجس التي راجعها المشروع؟",
+              "answer": "U+0300.",
+              "explanation": "هذا هو الرمز المرصود في العينة، ويجب عدم الخلط بينه وبين الخط العلوي U+0305."
+            },
+            {
+              "prompt": "هل غياب U+0307 وعلامتي التنفس U+2CF0 وU+2CF1 من العينة يثبت غيابها من كل المخطوطات القبطية؟",
+              "answer": "لا.",
+              "explanation": "النتيجة تخص العينة الرقمية المدققة فقط، ولا يجوز تعميمها على كل الشواهد."
+            }
+          ]
         },
         {
           "id": "boh-psalm1-lexicon",
@@ -683,7 +743,7 @@
           ],
           "review": "reviewed",
           "learning_stage": "vocabulary",
-          "lesson_order": 1
+          "lesson_order": 2
         },
         {
           "id": "boh-lexicon-lemma-form",
@@ -712,9 +772,21 @@
             "https://coptic-dictionary.org/entry.py?tla=C2914",
             "https://coptic-dictionary.org/entry.cgi?tla=C3377"
           ],
-          "review": "reviewed_with_explicit_pos_conflict",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "vocabulary",
-          "lesson_order": 2
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "في الزوج C3376 وC3377، هل تكفي مطابقة الكتابة ⲥⲉⲥⲃⲟϩ لدمج المدخلين؟",
+              "answer": "لا. C3376 فعل بمعنى يقدّم كفارة، وC3377 اسم بمعنى الكفارة.",
+              "explanation": "رقما الصيغة CF8645 وCF8647 يميزان الصنفين، لذلك نفصل بينهما رغم تطابق الرسم."
+            },
+            {
+              "prompt": "ما الفرق بين رأس المدخل والصيغة البحيرية في المثال C2663؟",
+              "answer": "رأس المدخل ⲛⲟⲩϩⲙ، والصيغة البحيرية ⲛⲁϩⲙⲉ.",
+              "explanation": "قد يعرض المعجم رأسًا من لهجة وصيغة مقابلة من البحيرية. اقرأ رمز اللهجة وجدول الصيغ كلًا على حدة."
+            }
+          ]
         },
         {
           "id": "boh-behold-interjection",
@@ -739,7 +811,7 @@
           ],
           "review": "reviewed_entry_metadata_contextual_translation",
           "learning_stage": "vocabulary",
-          "lesson_order": 4
+          "lesson_order": 3
         },
         {
           "id": "boh-atonement-verb-noun",
@@ -765,7 +837,7 @@
           ],
           "review": "reviewed_entry_metadata_distinction",
           "learning_stage": "vocabulary",
-          "lesson_order": 5
+          "lesson_order": 4
         },
         {
           "id": "boh-jinkim-supralinear-abbreviations",
@@ -830,7 +902,7 @@
           ],
           "review": "reviewed_bohairic_forms_and_grammatical_distinction",
           "learning_stage": "vocabulary",
-          "lesson_order": 6
+          "lesson_order": 5
         },
         {
           "id": "boh-psalm-verse-crosswalk",
@@ -868,9 +940,21 @@
             "https://remnqymi.com/bible/psalms_151.html",
             "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_01/sahidica/"
           ],
-          "review": "reviewed_source_metadata_and_automated_verse_crosswalk",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "text-analysis",
-          "lesson_order": 1
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "هل يعني المقطع p2 في ملف TEI أنه الآية الثانية كاملة؟",
+              "answer": "لا. قد يحمل نهاية الآية الأولى وبداية مادة الآية الثانية.",
+              "explanation": "ترقيم فقرات TEI يحدد مقطعًا في الملف، وليس بالضرورة آية كنسية واحدة."
+            },
+            {
+              "prompt": "ما الإجراء الصحيح قبل تحويل فقرة TEI إلى رقم آية؟",
+              "answer": "مقارنة حدود النص القبطي بشاهد مستقل وفحص العلامات الرقمية الداخلية.",
+              "explanation": "قد تضم الفقرة أكثر من علامة آية، لذلك لا نعتمد رقم الفقرة وحده."
+            }
+          ]
         },
         {
           "id": "boh-meletan-c9737",
@@ -900,7 +984,7 @@
           ],
           "review": "reviewed_cdo_bohairic_form_and_greek_derived_sense_range",
           "learning_stage": "vocabulary",
-          "lesson_order": 7
+          "lesson_order": 6
         },
         {
           "id": "boh-psalm-textual-criticism",
@@ -1020,7 +1104,7 @@
           ],
           "review": "reviewed_against_individual_CDO_entries_including_C4148",
           "learning_stage": "vocabulary",
-          "lesson_order": 3
+          "lesson_order": 7
         },
         {
           "id": "boh-thunder-c13008",
@@ -1637,9 +1721,21 @@
           "source_urls": [
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 1
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "ما الحالات الخمس التي يعرضها الدرس؟",
+              "answer": "الرفع، والمضاف إليه، والمجرور غير المباشر، والنصب، والنداء.",
+              "explanation": "تساعد الحالة في تحديد وظيفة الاسم أو الضمير، لكنها لا تعطي ترجمة عربية واحدة ثابتة."
+            },
+            {
+              "prompt": "هل يدل المضاف إليه دائمًا على الملكية؟",
+              "answer": "لا.",
+              "explanation": "قد يدل على التخصيص أو علاقة يحددها حرف الجر أو السياق، لذلك اقرأ التركيب كاملًا."
+            }
+          ]
         },
         {
           "id": "grc-verbs",
@@ -1666,9 +1762,21 @@
           "source_urls": [
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
-          "review": "reviewed",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 3
+          "lesson_order": 2,
+          "exercises": [
+            {
+              "prompt": "ما الجوانب الثلاثة الأساسية التي تفصل بينها عند تحليل الفعل؟",
+              "answer": "الزمن، والصوت، والصيغة.",
+              "explanation": "لا تخلط بين المضارع أو الأوريست بوصفهما زمنًا/جانبًا، وبين المعلوم أو المتوسط أو المجهول، وبين الخبر أو الأمر أو المصدر."
+            },
+            {
+              "prompt": "هل يكفي رمز A وحده لوصف الفعل اليوناني في نموذج الدرس؟",
+              "answer": "لا. يرمز A إلى الأوريست، ويجب استكمال التحليل بالصوت والصيغة وبقية العلامات.",
+              "explanation": "التحليل الصرفي متعدد الأبعاد، ولا يختزل في رمز واحد."
+            }
+          ]
         },
         {
           "id": "grc-adjectives",
@@ -1691,7 +1799,7 @@
           ],
           "review": "reviewed",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 2
+          "lesson_order": 3
         },
         {
           "id": "grc-compounds",
@@ -1766,9 +1874,21 @@
           "source_urls": [
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
-          "review": "reviewed_against_textbook_sections_on_accent_and_breathing",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "letters-pronunciation",
-          "lesson_order": 2
+          "lesson_order": 2,
+          "exercises": [
+            {
+              "prompt": "في ἅγιος، أي علامة تظهر على أول حرف متحرك؟",
+              "answer": "التنفس الخشن.",
+              "explanation": "علامة التنفس الخشن تختلف عن علامة النبر، وتؤثر في بداية النطق."
+            },
+            {
+              "prompt": "هل النبر والتنفس اسمان لعلامة واحدة؟",
+              "answer": "لا. النبر يحدد موضع النبرة، والتنفس يميز بداية الكلمة بالتنفس الناعم أو الخشن.",
+              "explanation": "افحص العلامتين كلًا على حدة، ولا تطبع النص أو تعدل مواضع العلامات في الشاهد."
+            }
+          ]
         },
         {
           "id": "grc-participles",
@@ -1797,9 +1917,21 @@
             "https://github.com/byztxt/byzantine-majority-text",
             "https://biblehub.com/text/matthew/5-4.htm"
           ],
-          "review": "reviewed_textbook_example_and_morphology_crosscheck",
+          "review": "reviewed_content_with_guided_practice",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 4
+          "lesson_order": 4,
+          "exercises": [
+            {
+              "prompt": "ما التحليل الصرفي للفظ πενθοῦντες في المثال؟",
+              "answer": "مضارع، معلوم، اسم فاعل، مذكر، مرفوع، جمع.",
+              "explanation": "التحليل يجمع الجانب الفعلي مع الجنس والعدد والحالة الاسمية."
+            },
+            {
+              "prompt": "لماذا تترجم العبارة οἱ πενθοῦντες بـ«الذين يحزنون»؟",
+              "answer": "لأن الأداة οἱ تجعل اسم الفاعل عبارة اسمية معرفة في الجمع.",
+              "explanation": "لا تعامل πενθοῦντες كفعل محدود مستقل، بل اقرأه مع الأداة ووظيفته في الجملة."
+            }
+          ]
         },
         {
           "id": "grc-meletao-g3191",
@@ -1879,8 +2011,20 @@
             "https://www.stepbible.org/",
             "https://github.com/openscriptures/morphhb"
           ],
-          "review": "reviewed_comparative_textual_method",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "هل يثبت كل اختلاف بين WLC وLXX وجود أصل عبري مختلف أمام المترجم؟",
+              "answer": "لا.",
+              "explanation": "قد ينتج الاختلاف عن اختيار ترجمي أو تفسير أو أسلوب يوناني. فرضية اختلاف Vorlage تحتاج شاهدًا نقديًا."
+            },
+            {
+              "prompt": "ما الذي تسجله أولًا عند مقارنة مزمور 1:2؟",
+              "answer": "المرجع الدقيق، ثم اختلاف المفردات وترتيب الكلمات قبل تفسيره.",
+              "explanation": "افصل الملاحظة النصية عن تفسير سبب الاختلاف، ولا تجعل الترجمة العربية بديلًا عن النصين."
+            }
+          ]
         },
         {
           "id": "grc-manuscripts-history",
@@ -2457,8 +2601,20 @@
             "https://www.stepbible.org/",
             "https://github.com/openscriptures/morphhb"
           ],
-          "review": "reviewed_reference_examples",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "في רוּחַ אֱלֹהִים، ما العلاقة التي يدرسها المثال؟",
+              "answer": "علاقة إضافة بين الاسم רוּחַ والاسم אֱלֹהִים.",
+              "explanation": "اقرأ الاسمين كوحدة تركيبية، ولا تفترض وجود أداة ربط مستقلة بينهما."
+            },
+            {
+              "prompt": "هل יוֹם אֶחָד في أمثلة الدرس مثال على الإضافة؟",
+              "answer": "لا. هو اسم يتبعه العدد «واحد».",
+              "explanation": "وجود اسمين أو عنصرين متجاورين لا يكفي لإثبات تركيب סמיכות. افحص الوظيفة النحوية."
+            }
+          ]
         },
         {
           "id": "heb-verbs-binyanim",
@@ -2479,8 +2635,20 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.stepbible.org/"
           ],
-          "review": "reviewed_oshb_morphology",
-          "lesson_order": 2
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 2,
+          "exercises": [
+            {
+              "prompt": "ما الجذر في الفعل בָּרָא؟",
+              "answer": "ברא.",
+              "explanation": "ابدأ باستخراج الجذر قبل وصف البناء والزمن والشخص."
+            },
+            {
+              "prompt": "ما الفرق بين بָּרָא وוַיֹּאמֶר في أمثلة الدرس؟",
+              "answer": "בָּרָא صيغة ماضية، وוַיֹּאמֶר صيغة سردية ماضية.",
+              "explanation": "لا يكفي وصفهما بكلمة «ماضٍ» فقط؛ اقرأ الصيغة السردية ضمن تسلسل النص."
+            }
+          ]
         },
         {
           "id": "heb-lexicon-context",
@@ -2501,8 +2669,20 @@
             "https://www.stepbible.org/",
             "https://github.com/STEPBible/STEPBible-Data"
           ],
-          "review": "reviewed_local_hebrew_lexicon_and_stepbible",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "أي رقم Strong's يرتبط بـאֱלֹהִים في مثال تكوين 1:1؟",
+              "answer": "H0430.",
+              "explanation": "طابق رقم المدخل مع اللمّة العبرية، ثم افحص المعنى في السياق."
+            },
+            {
+              "prompt": "هل يجوز نقل تعريف إنجليزي من STEPBible إلى خانة المعنى العربي دون مراجعة؟",
+              "answer": "لا.",
+              "explanation": "بيانات STEPBible مصدرية، والمعنى العربي يظهر في رِحلة عندما يملك المدخل صياغة عربية راجعها المشروع."
+            }
+          ]
         },
         {
           "id": "heb-genesis-analysis",
@@ -2523,8 +2703,20 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.tanach.us/Tanach.xml"
           ],
-          "review": "reviewed_wlc_genesis_1",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "ما وظيفة אֵת في تكوين 1:1 بحسب نقطة الدرس؟",
+              "answer": "علامة للمفعول المباشر المحدد، ولا تقابلها كلمة مستقلة في الترجمة عادة.",
+              "explanation": "ميزها عن حرف العطف וְ الذي يربط العناصر."
+            },
+            {
+              "prompt": "ما وظيفة וְ في וְהָאָרֶץ؟",
+              "answer": "حرف العطف «و».",
+              "explanation": "حلل البادئة قبل تفسير بقية الكلمة، ولا تجعلها جزءًا من الجذر."
+            }
+          ]
         },
         {
           "id": "heb-textual-comparison",
@@ -2545,8 +2737,20 @@
             "https://www.stepbible.org/",
             "https://www.septuagint.bible/"
           ],
-          "review": "reviewed_textual_method_reference",
-          "lesson_order": 1
+          "review": "reviewed_content_with_guided_practice",
+          "lesson_order": 1,
+          "exercises": [
+            {
+              "prompt": "ما الفرق بين اختلاف الترجمة واختلاف النص المصدر عند مقارنة WLC وLXX؟",
+              "answer": "اختلاف الترجمة قد يكون اختيارًا تعبيريًا، أما اختلاف النص المصدر فيفترض قراءة عبرية مختلفة تحتاج إلى شواهد.",
+              "explanation": "لا تحسم السبب من المقارنة وحدها، بل سجّل الملاحظة ثم افحص الجهاز النقدي والشواهد."
+            },
+            {
+              "prompt": "ما الذي يجب تسجيله قبل تفسير اختلاف في تكوين 1:1؟",
+              "answer": "الموضع الدقيق، والكلمات المقابلة، والزيادة أو الحذف أو اختلاف الترتيب.",
+              "explanation": "افصل وصف الاختلاف عن فرضية سببه، ولا تسوِّ الاختلاف تلقائيًا."
+            }
+          ]
         },
         {
           "id": "heb-witnesses-history",
