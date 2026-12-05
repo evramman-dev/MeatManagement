@@ -619,3 +619,13 @@ https://fontes.page/texts/bohairic-psalms/
 - بالنسبة للمزامير، يجب تجنب إسقاط تقسيمات Rahlfs القديمة ببساطة؛ اكتشاف مخطوطات يونانية وقبطية لاحقة غيّر فهم المجموعات النصية، ومشروع CoptOT وEditio Critica Maior ما زالا يدرسان التاريخ التفصيلي.
 - لذلك تبقى السبعينية المرجع الأساسي للعهد القديم القبطي، مع تسجيل نوع الشاهد وتاريخه والقراءات التي قد تعكس مراجعات أو نماذج يونانية مختلفة. العبرية تُستخدم كشاهد نقدي موازٍ، لا كأصل مفترض للبحيرية.
 - مرجع: https://ccdl.claremont.edu/digital/api/collection/cce/id/2188/download
+
+
+## 2026-12-05 — مصدر موازٍ لتدقيق المزامير البحيرية
+
+- عُثر على طبعة رقمية موازية لمزامير البحيرية ضمن Coptic SCRIPTORIUM، تشمل المزامير 1–151، وتعرض بيانات CTS لكل مزمور. بياناتها تسجل المصدر Marcion وHany Takla، والترجمة المرجعية الإنجليزية Brenton 1851، وإصدار corpus 6.0.0 بتاريخ 2024-10-31.
+- صفحة المزمور 56 في SCRIPTORIUM تعرض النص البحيري، وبياناته تربطه بـ urn:cts:copticLit:ot.pss.bohairic_ed:56. صفحة المزمور 116 تربطه بـ urn:cts:copticLit:ot.pss.bohairic_ed:116. والمزمور 126 بـ urn:cts:copticLit:ot.pss.bohairic_ed:126. فهرس المجموعة يدرج أيضًا 75 و130 و134 و139.
+- هذه ليست شهادة مخطوطية مستقلة تلقائيًا؛ metadata يذكر Marcion وHany Takla، لذلك ستُستخدم كنسخة رقمية موازية للمقارنة لا كدليل مستقل على قراءة مخطوطية.
+- فحص صفحة St George للمزمور 56 أكد أن 56:13 ما زالت شرطة في المصدر، بينما يوفر SCRIPTORIUM نصًا للجزء الختامي من المزمور على مستوى الفصل. يلزم استخراج TEI أو تحليل حدود الآيات قبل اعتماد صيغة 56:13؛ لم يتم نقل أي نص إلى القاعدة بعد.
+- مواضع المصدر العشرة تظل معلّمة source_placeholder حتى تنتهي المقارنة آية بآية. لا توجد تعبئة آلية.
+- المراجع الرقمية: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_56/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_116/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_126/sahidica/ . ترخيص corpus المعروض CC-BY-SA.
