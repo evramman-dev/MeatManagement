@@ -115,8 +115,11 @@
       event.preventDefault();
       return;
     }
-    const anchor=selection.anchorNode&&selection.anchorNode.parentElement&&selection.anchorNode.parentElement.closest(".coptic-legacy-run");
-    const focus=selection.focusNode&&selection.focusNode.parentElement&&selection.focusNode.parentElement.closest(".coptic-legacy-run");
+    const anchorNode=selection.anchorNode,focusNode=selection.focusNode;
+    const anchorElement=anchorNode&&(anchorNode.nodeType===Node.ELEMENT_NODE?anchorNode:anchorNode.parentElement);
+    const focusElement=focusNode&&(focusNode.nodeType===Node.ELEMENT_NODE?focusNode:focusNode.parentElement);
+    const anchor=anchorElement&&anchorElement.closest(".coptic-legacy-run");
+    const focus=focusElement&&focusElement.closest(".coptic-legacy-run");
     if(anchor&&anchor===focus){
       event.clipboardData.setData("text/plain",decode(selection.toString(),anchor.dataset.copticFont));
       event.preventDefault();
