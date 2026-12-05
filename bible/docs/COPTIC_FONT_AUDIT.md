@@ -13,7 +13,7 @@
 - اختبار المتصفح يتحقق من نجاح استجابة ملف الخط ومن تحميل FontFace، مع التأكد من عدم تغير نص الآية.
 
 ## الخطوط القديمة من St-Takla
-تسرد صفحات St-Takla خطوط Copt Coptic Font وNew Athanasius Coptic Font وAthanasuis Plain Coptic Font. هذه الخطوط تعتمد ترميزًا خاصًا غير Unicode. لا تُطبق مباشرة على نص الكتاب الحالي دون جدول تحويل مستقل لكل خط. سيبقى النص محفوظًا بـUnicode حتى يكتمل تحويل موثق يحافظ على الحروف الكبيرة والصغيرة والجنكم والتنفس والاختصارات.
+تسرد صفحات St-Takla خطوط Copt Coptic Font وNew Athanasius Coptic Font وAthanasuis Plain Coptic Font. هذه الخطوط تعتمد ترميزًا خاصًا غير Unicode. أُضيفت ملفات الخطوط الثلاثة مضمّنة في CSS عبر `@font-face`، وأُضيفت جداول التحويل الخاصة بها في `coptic-font-matrix.js`، ويحوّل `coptic-legacy-fonts.js` النص أثناء العرض فقط. يظل النص الأصلي Unicode، ويعيد النسخ النص القبطي الأصلي بدل ترميز الخط.
 
 ## المصدر والترخيص
 - Repository: https://github.com/CopticScriptorium/coptic-nlp
@@ -28,3 +28,11 @@
 - https://st-takla.org/Download-Software-Free/Coptic_Downloads_Ta7mil___Christian_%26_Coptic_Free-Fonts_02.html
 - https://copticslide.com/en/resources/coptic-fonts
 - https://copticchurch.net/coptic_fonts
+
+
+## حالة التحقق — 2026-12-05
+- ملفات الخطوط الثلاثة القديمة مضمّنة داخل `bible/index.html`، فلا تعتمد على تثبيت الخط على هاتف المستخدم ولا على تنزيل ملف خارجي وقت القراءة.
+- يختبر Playwright تحميل كل عائلة عبر `document.fonts.check`، وتحويل Unicode ذهابًا وإيابًا، ونسخ النص الأصلي دون تغيير.
+- أضيف تحقق بصري يقارن لقطات النص بعد اختيار كل خط، ويرفض أن تكون صور الخطوط الستة متطابقة. اللقطات التي جرى فحصها تُظهر اختلافًا مرئيًا بين Noto وAntinoou وFreeSerif والخطوط القديمة الثلاثة.
+- في اختبار تغطية يوحنا 1 البحيري، يغطي جدول Copt 23 من 24 حرفًا مستخدمًا في الفصل؛ الحرف ⲯ غير ممثل في جدول Copt الحالي. يغطي جدولا New Athanasius وAthanasius Plain الحروف الأربعة والعشرين المستخدمة في الفصل. لا نضيف مفتاحًا للـⲯ دون التحقق من ترميز الخط الأصلي.
+- الخطوط القديمة تعمل بتحويل العرض. علامات التنفس والجنكم وعلامات الترقيم تبقى مرتبطة بالنص الأصلي، لكن يلزم فحصها على الهاتف في النصوص الطويلة قبل إعلان اكتمال QA البصري.
