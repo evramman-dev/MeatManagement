@@ -131,5 +131,94 @@
     "Validate the mapping against a Coptic Orthodox LXX psalter witness and the Greek LXX reference structure.",
     "Move reader references only after automated coverage and manual review pass.",
     "Re-audit all 10 psalm placeholders after mapping; some apparent gaps may map to different LXX chapter/verse references."
-  ]
+  ],
+  "comparison_witness_structure": {
+    "name": "Coptic Reader Bohairic Psalter",
+    "source_statement": "Labib 1897; the repository metadata says the editor modified diacritical signs for grammatical accuracy. Comparison only, not a source for replacing St George text.",
+    "repository": "pishoyg/coptic",
+    "commit": "7b01dfdf2d86fa33c95982480b755b31adda5eeb",
+    "path": "bible/stshenouda_org/data/raw/Psalms.json",
+    "sections": 152,
+    "lxx_psalm_coverage": 151,
+    "reference_blocks_including_empty": 2462,
+    "reference_blocks_with_coptic_text": 2461,
+    "empty_reference_blocks": [
+      "Psalm 114:1"
+    ],
+    "rows_with_internal_coptic_numeric_markers": 1861,
+    "rows_with_multiple_internal_coptic_numeric_markers": 321,
+    "internal_coptic_numeric_marker_total": 2195,
+    "rows_with_internal_greek_numeric_markers": 2292,
+    "rows_with_multiple_internal_greek_numeric_markers": 43,
+    "internal_greek_numeric_marker_total": 2336,
+    "manually_reviewed_crosswalk_psalms": [
+      1,
+      13,
+      21,
+      22,
+      52,
+      65,
+      72,
+      77,
+      94,
+      104,
+      151
+    ],
+    "examples_of_reference_marker_divergence": [
+      {
+        "reader_ref": "Psalm 3:1",
+        "lxx_refs": [
+          {
+            "psalm": 3,
+            "verse": 1
+          }
+        ],
+        "internal_greek_numeric_markers": [
+          2
+        ]
+      },
+      {
+        "reader_ref": "Psalm 8:1",
+        "lxx_refs": [
+          {
+            "psalm": 8,
+            "verse": 1
+          }
+        ],
+        "internal_greek_numeric_markers": [
+          2
+        ]
+      },
+      {
+        "reader_ref": "Psalm 8:2",
+        "lxx_refs": [
+          {
+            "psalm": 8,
+            "verse": 2
+          }
+        ],
+        "internal_coptic_numeric_markers": [
+          1
+        ],
+        "internal_greek_numeric_markers": []
+      },
+      {
+        "reader_ref": "Psalm 8:3",
+        "lxx_refs": [
+          {
+            "psalm": 8,
+            "verse": 3
+          }
+        ],
+        "internal_coptic_numeric_markers": [
+          2
+        ],
+        "internal_greek_numeric_markers": [
+          3
+        ]
+      }
+    ],
+    "interpretation": "The reader reference block, internal Coptic numeral, and internal Greek numeral are separate evidence fields. A row may contain several internal verse markers or overlap more than one source paragraph. Do not replace a reference block with a numeric marker automatically.",
+    "acceptance_rule": "Use the reader reference-block index and the manually reviewed boundary notes as comparison evidence; retain disagreements as unresolved until independently checked against a printed LXX/Coptic Psalter witness."
+  }
 }
