@@ -478,7 +478,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#parallelVerse').selectOption('1');
   await page.locator('#parallelLoadButton').click();
   await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toBeVisible();
-  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('ⲡⲓϫⲱⲙ ⲉⲑⲟⲩⲁⲃ · ⲙⲉⲧⲣⲉⲙ̀ⲛ̀ⲭⲏⲙⲓ');
+  await expect(page.locator('#parallelTranslations .parallel-verse-card').first()).toContainText('Ⲙⲉⲧⲣⲉⲙ̀ⲛⲭⲏⲙⲓ · البحيري');
 });
 
 test('partial Bohairic Old Testament books are excluded from the practical unified edition', async ({ page }) => {
@@ -953,10 +953,11 @@ test('verse numbers follow each script direction and references preserve chapter
   await expect(paragraph).toBeVisible();
   const paragraphLayout = await paragraph.evaluate(el => ({
     verseCount: el.querySelectorAll('.reader-verse-unit').length,
-    displays: [...el.querySelectorAll('.reader-verse-unit')].slice(0, 3).map(unit => getComputedStyle(unit).display)
+    displays: [...el.querySelectorAll('.reader-verse-unit')].map(unit => getComputedStyle(unit).display)
   }));
   expect(paragraphLayout.verseCount).toBeGreaterThan(1);
-  expect(paragraphLayout.displays).toEqual(['inline', 'inline', 'inline']);
+  expect(paragraphLayout.displays.length).toBeGreaterThan(1);
+  expect(paragraphLayout.displays.every(display => display === 'inline')).toBe(true);
 
   const copticLabel = await page.evaluate(() => {
     parallelSelection.book = 'JHN';
