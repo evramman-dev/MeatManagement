@@ -651,3 +651,18 @@ The ten empty St George references are recorded with their first-pass LXX destin
 The special split of MT Psalm 116 is decisive: source verses 16–19 map to LXX Psalm 115:7–10, not to Psalm 116. The other references follow the established chapter-number offsets. These are destinations for collation, not permission to transplant a verse. The inspected SCRIPTORIUM chapter views did not establish the exact verse boundaries for any of these ten targets. Accordingly, zero readings were imported and all ten St George gaps remain empty.
 
 The SCRIPTORIUM witness is still a digital parallel text attributed in its metadata to Marcion and Hany Takla, not an independent manuscript witness. A verse-level decision still requires isolating the corresponding Coptic segment and checking it against an appropriate printed or manuscript witness.
+
+
+## 2.6 Coptic Reader block-level comparison — 5 December 2026
+
+The pinned Coptic Reader data file was fetched directly from pishoyg/coptic at commit 7b01dfdf2d86fa33c95982480b755b31adda5eeb. All ten LXX destinations have a corresponding reader block candidate. Eight targets have explicit Greek verse numerals in the block's Greek field. Two are identified by the reader block reference only.
+
+Important grouped blocks:
+- LXX 74:10 appears in reader block Psalm 74:9, together with Greek verse 11; the Bohairic field has two internal markers.
+- LXX 115:7 appears in Psalm 115b:6. LXX 115:8–10 are grouped in Psalm 115b:7, where three Greek verse markers share two Coptic internal markers.
+- LXX 133:3 appears in Psalm 133:2 alongside verse 2, without a separate Coptic internal marker for verse 3.
+- LXX 138:24 appears in Psalm 138:23 alongside verse 23, without a separate Coptic internal marker for verse 24.
+
+This is a useful collation witness based on Claudius Labib 1897, not the St George source text and not an independently verified manuscript reading. Its reference blocks, Greek verse markers and Coptic internal numerals must remain separate evidence fields. All ten St George placeholders remain empty. No text has been imported.
+
+The machine-readable record is in PSALM_NUMBERING_AUDIT.json under coptic_reader_placeholder_comparison and each placeholder's coptic_reader_comparison object. Source: https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
