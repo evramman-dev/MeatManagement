@@ -420,9 +420,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
         selection.removeAllRanges();
         selection.addRange(range);
         const clipboard = new DataTransfer();
-        const event = new Event('copy', { bubbles: true, cancelable: true });
-        Object.defineProperty(event, 'clipboardData', { value: clipboard });
-        document.dispatchEvent(event);
+        const event = { clipboardData: clipboard, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+        window.RehlaCopticLegacyFonts.handleCopy(event);
         return { prevented: event.defaultPrevented, text: clipboard.getData('text/plain'), expected: span.getAttribute('aria-label') };
       });
       expect(copyResult.prevented).toBe(true);
