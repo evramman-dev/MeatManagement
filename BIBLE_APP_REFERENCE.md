@@ -3156,3 +3156,21 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 المصدر المعجمي:
 - Coptic Dictionary Online, TLA lemma C4148: https://coptic-dictionary.org/entry.py?tla=C4148
 - Coptic Dictionary Online, TLA lemma C4180 (excluded due to missing explicit B Form ID): https://coptic-dictionary.org/entry.py?tla=C4180
+
+
+## 2026-12-05 — تدقيق شاهدين مرشحين لفجوات المزامير
+
+- أُعيد استخراج ملف Coptic Reader من مستودع `pishoyg/coptic` عند commit ثابت `7b01dfdf2d86fa33c95982480b755b31adda5eeb`، وفُحصت كتل Psalm 55:13 وPsalm 129:7 مباشرة من JSON.
+- في St George Psalm 56:13 ما زال حقل القبطي شرطة، بينما يعرض Coptic Reader نصًا بحيريًا داخل كتلة 55:13 مع علامتين قبطيّتين داخليتين (11 و12) ودون رقم يوناني صريح داخل الحقل. هذا شاهد مرشح لمادة مفقودة أو اختلاف تقسيم، لكنه لا يثبت بمفرده موضع الآية.
+- في St George Psalm 130:7 ما زال حقل القبطي شرطة، بينما يعرض Coptic Reader نصًا بحيريًا مستقلًا في Psalm 129:7، ومعه رقم يوناني صريح (7). هذه قرينة أقوى على وجود قراءة مرشحة، لكنها ليست بعدُ إثباتًا أن النص نفسه يجب نقله إلى ملف St George.
+- بيانات Coptic Reader تعرّف Labib 1897 بوصفه مصدر طبعتها. لذلك لا نعدّ JSON شاهدًا مستقلًا عن طبعة Labib، ولم نعتمد النص في corpus St George.
+- أُضيف النص المستخرج حرفيًا، ومراجع صفحات St George، وحالة مراجعة الطبعة المطبوعة إلى `PSALM_NUMBERING_AUDIT.json`. أضيف اختبار regression يؤكد بقاء الفجوتين وعدم نقل النص قبل فحص الطبعة المطبوعة أو شاهد مستقل.
+- القرار: إبقاء موضعي 56:13 و130:7 فارغين في نص St George، وعدم تغيير أي نص أو ترقيم في القارئ حتى العثور على صفحات طبعة Labib 1897 أو شاهد مخطوطي/مطبوع مستقل ومراجعة علامات التقسيم.
+
+المراجع:
+- Coptic Reader Psalms JSON، commit ثابت: https://raw.githubusercontent.com/pishoyg/coptic/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+- St George Psalm 56: https://stgeorgesaman.com/coptic/coptic-bible/psalms_56/
+- St George Psalm 130: https://stgeorgesaman.com/coptic/coptic-bible/psalms_130/
+- Claremont Coptic Encyclopedia، سيرة ومطبوعات إقلاديوس لبيب: https://ccdl.claremont.edu/digital/api/collection/cce/id/1039/download#page=2
+- IGNCA، مراجعة طبعة المزامير 1897: https://ignca.gov.in/Asi_data/37166.pdf#page=66
+- UCLA bibliography listing Labib 1897: https://escholarship.org/content/qt7hn7g86z/qt7hn7g86z_noSplash_c7890ec5e9ecae32b90a56747f00fd1b.pdf#page=90
