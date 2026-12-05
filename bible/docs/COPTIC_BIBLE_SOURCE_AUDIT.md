@@ -703,4 +703,9 @@ Two further entries were admitted after individual Coptic Dictionary Online veri
 - C8288, ⲁⲛⲟⲙⲓⲁ, Bohairic form CF19167; lawlessness, transgression, act of iniquity. Bohairic attestations: Ezekiel 12, Job 27, Lamentations 4.
 - C8092, ⲁⲇⲓⲕⲓⲁ, Bohairic form CF18384; wrongdoing, injustice, unrighteousness. Bohairic attestations: Job 36, Psalm 72, James 3.
 
-The entries remain distinct from one another and from C8290 (ⲁⲛⲟⲙⲟⲥ). The lexicon now contains 62 unique entries, each with an explicit Bohairic B form and Form ID. Sources: https://coptic-dictionary.org/entry.py?tla=C8288 and https://coptic-dictionary.org/entry.py?tla=C8092.
+The entries remain distinct from one another and from C8290 (ⲁⲛⲟⲙⲟⲥ). The lexicon now contains 63 unique entries. Every entry has a Bohairic B form; 58 have an explicit Form ID, while five older records still lack an explicit Form ID. The three new entries each have an explicit B Form ID. Sources: https://coptic-dictionary.org/entry.py?tla=C8288 and https://coptic-dictionary.org/entry.py?tla=C8092.
+
+
+### Lexicon metadata precision — 5 December 2026
+
+The 63-entry seed contains a Bohairic B form for every entry. 58 entries currently have an explicit Form ID; five older legacy records still have a Bohairic form but no explicit Form ID in the stored record. The three entries admitted in the latest expansion (C8288, C8092 and C10028) each have an explicit B Form ID. The policy for new additions remains strict: do not add a new entry without an explicit B Form ID and a source page.
