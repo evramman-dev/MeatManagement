@@ -629,3 +629,25 @@ https://fontes.page/texts/bohairic-psalms/
 - فحص صفحة St George للمزمور 56 أكد أن 56:13 ما زالت شرطة في المصدر، بينما يوفر SCRIPTORIUM نصًا للجزء الختامي من المزمور على مستوى الفصل. يلزم استخراج TEI أو تحليل حدود الآيات قبل اعتماد صيغة 56:13؛ لم يتم نقل أي نص إلى القاعدة بعد.
 - مواضع المصدر العشرة تظل معلّمة source_placeholder حتى تنتهي المقارنة آية بآية. لا توجد تعبئة آلية.
 - المراجع الرقمية: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_56/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_116/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_126/sahidica/ . ترخيص corpus المعروض CC-BY-SA.
+
+
+## 2.5 Placeholder crosswalk review — 5 December 2026
+
+The ten empty St George references are recorded with their first-pass LXX destinations in PSALM_NUMBERING_AUDIT.json:
+
+| St George source reference (MT) | LXX destination | Review status |
+|---|---|---|
+| 56:13 | 55:13 | Chapter text located; verse boundary not verified |
+| 75:10 | 74:10 | Chapter text located; verse boundary not verified |
+| 116:16 | 115:7 | Chapter text located; verse boundary not verified |
+| 116:17 | 115:8 | Chapter text located; verse boundary not verified |
+| 116:18 | 115:9 | Chapter text located; verse boundary not verified |
+| 116:19 | 115:10 | Chapter text located; verse boundary not verified |
+| 126:6 | 125:6 | Chapter text located; verse boundary not verified |
+| 130:7 | 129:7 | Chapter page not retrieved in this pass |
+| 134:3 | 133:3 | Chapter text located; verse boundary not verified |
+| 139:24 | 138:24 | Chapter text located; verse boundary not verified |
+
+The special split of MT Psalm 116 is decisive: source verses 16–19 map to LXX Psalm 115:7–10, not to Psalm 116. The other references follow the established chapter-number offsets. These are destinations for collation, not permission to transplant a verse. The inspected SCRIPTORIUM chapter views did not establish the exact verse boundaries for any of these ten targets. Accordingly, zero readings were imported and all ten St George gaps remain empty.
+
+The SCRIPTORIUM witness is still a digital parallel text attributed in its metadata to Marcion and Hany Takla, not an independent manuscript witness. A verse-level decision still requires isolating the corresponding Coptic segment and checking it against an appropriate printed or manuscript witness.
