@@ -1010,14 +1010,14 @@ test('Bohairic research lexicon keeps unique source-traceable entries and study 
       count: lexicon.entries.length,
       idsUnique: new Set(lexicon.entries.map(entry => entry.id)).size === lexicon.entries.length,
       allHaveBohairicForm: lexicon.entries.every(entry => entry.forms.some(form => form.dialect === 'B')),
-      newEntryIds: ['C1633', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629'].filter(id => lexicon.entries.some(entry => entry.id === id)),
+      newEntryIds: ['C1633', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629', 'C5204'].filter(id => lexicon.entries.some(entry => entry.id === id)),
       prefixCard: bohairic.cards.find(card => card.id === 'boh-nominal-prefixes')?.source_ids,
       updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details
     };
   });
   expect(result.lexiconStatus).toBe(200);
   expect(result.cardsStatus).toBe(200);
-  expect(result.count).toBe(32);
+  expect(result.count).toBe(35);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
   expect(result.newEntryIds).toHaveLength(9);
