@@ -1176,7 +1176,8 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await page.locator('[data-language-filter="greek"]').click();
   const greekCard = page.locator('#languageStudyRows .study-card').first();
   await expect(greekCard).toContainText('الأبجدية اليونانية الكوينية');
-  await expect(greekCard.locator('.language-alphabet-table tbody tr')).toHaveCount(24);
+  await expect(greekCard.locator('.language-alphabet-table').first().locator('tbody tr')).toHaveCount(24);
+  await expect(greekCard.locator('.language-alphabet-table').nth(1).locator('tbody tr')).toHaveCount(6);
   await expect(greekCard).toContainText('إي مع تدوير الشفتين');
   await expect(greekCard.locator('.language-alphabet-table')).toContainText('ألفا');
   await page.locator('[data-language-filter="hebrew"]').click();
