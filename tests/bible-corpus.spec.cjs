@@ -1051,6 +1051,9 @@ test('St George Bohairic Psalter source numbering is explicitly audited before L
   expect(audit.data.coptic_reader_placeholder_comparison.targets_with_explicit_greek_internal_verse_markers).toBe(8);
   expect(audit.data.placeholder_crosswalk_review.find(item => item.source_ref === '116:19').coptic_reader_comparison.reader_block).toBe('Psalm 115b:7');
   expect(audit.data.placeholder_crosswalk_review.find(item => item.source_ref === '139:24').coptic_reader_comparison.greek_internal_markers).toContain(24);
+  expect(audit.data.placeholder_review_summary.candidate_missing_text_count).toBe(2);
+  expect(audit.data.placeholder_review_summary.candidate_already_covered_by_adjacent_source_record_count).toBe(8);
+  expect(audit.data.placeholder_crosswalk_review.filter(item => item.source_coverage_assessment.assessment === 'candidate_missing_text').map(item => item.source_ref)).toEqual(['56:13', '130:7']);
   expect(audit.data.placeholder_crosswalk_review.map(item => item.source_ref)).toEqual([
     '56:13', '75:10', '116:16', '116:17', '116:18', '116:19', '126:6', '130:7', '134:3', '139:24'
   ]);
