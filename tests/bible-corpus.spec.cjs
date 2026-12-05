@@ -1132,7 +1132,7 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
     'https://coptic-dictionary.org/entry.py?tla=C8011',
     'https://coptic-dictionary.org/entry.py?tla=C2665'
   ]));
-  expect(card.review).toBe('reviewed_against_individual_CDO_entries_including_C8011_C2665');
+  expect(card.review).toBe('reviewed_against_individual_CDO_entries_including_C3438_C10421_C9978');
 });
 
 
