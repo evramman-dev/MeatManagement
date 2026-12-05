@@ -1371,6 +1371,10 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
   expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
   expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  expect(greek.cards.find(item => item.id === 'grc-participles').examples.join(' ')).not.toMatch(/Present Active|Nominative|Plural/);
+  expect(greek.cards.find(item => item.id === 'grc-meletao-g3191').examples.join(' ')).not.toMatch(/Future Active|Aorist Active|Present Active/);
+  expect(boh.cards.find(item => item.id === 'boh-dialect-pronunciation').examples.join(' ')).toContain('شين [ʃ]');
+  expect(boh.cards.find(item => item.id === 'boh-dialect-pronunciation').examples.join(' ')).not.toContain('sh');
   const hebrewBinyanim = hebrew.cards.find(item => item.id === 'heb-verbs-binyanim');
   for (const form of ['קַל', 'נִפְעַל', 'פִּעֵל', 'פֻּעַל', 'הִפְעִיל', 'הָפְעַל', 'הִתְפַּעֵל']) {
     expect(hebrewBinyanim.details).toContain(form);
