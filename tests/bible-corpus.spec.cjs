@@ -1124,7 +1124,7 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
   expect(result.newEntryIds).toHaveLength(62);
-  expect(result.bohairicCardCount).toBe(25);
+  expect(result.bohairicCardCount).toBe(26);
   expect(result.hasTranslationHistoryCard).toBe(true);
   expect(result.hasAlphabetCard).toBe(true);
   expect(result.alphabetLetterCount).toBe(32);
@@ -1147,6 +1147,14 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   const firstCard = page.locator('#languageStudyRows .study-card').first();
   await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
   await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
+  await page.locator('#languageStudyQ').fill('أشكال الفعل الأربعة');
+  const verbCard = page.locator('#languageStudyRows .study-card').first();
+  await expect(verbCard).toContainText('أشكال الفعل الأربعة');
+  await expect(verbCard.locator('.study-stage-label')).toContainText('بنية الكلمة والتصريف');
+  await expect(verbCard).toContainText('hwp');
+  await expect(verbCard).toContainText('hep');
+  await expect(verbCard).toContainText('hop');
+  await expect(verbCard).toContainText('hyp');
 });
 
 test('St George Bohairic Psalter source numbering is explicitly audited before LXX migration', async ({ page }) => {
@@ -1237,7 +1245,7 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   const data = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
   const language = data.languages.find(item => item.id === 'bohairic');
   const card = language.cards.find(item => item.id === 'boh-lexical-attestation-context');
-  expect(language.cards).toHaveLength(25);
+  expect(language.cards).toHaveLength(26);
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
