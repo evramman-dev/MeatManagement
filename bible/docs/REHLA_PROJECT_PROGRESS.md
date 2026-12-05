@@ -3507,3 +3507,12 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - هذا تقدم في تحديد موضع المقارنة فقط، وليس اعتمادًا لنص بديل. بقيت الإضافات النصية المسموح بها صفرًا، والمواضع العشرة فارغة كما وردت في مصدر St George.
 - أضيفت مصفوفة placeholder_crosswalk_review إلى PSALM_NUMBERING_AUDIT.json، وأضيف اختبار يتحقق من الإحالات العشر ومن منع الاستيراد قبل إثبات حدود الآيات.
 - روابط المقارنة: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_55/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_74/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_125/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_129/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_133/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_138/ .
+
+
+## 2026-12-05 — مقارنة كتل الآيات في نسخة Coptic Reader
+
+- جرى فحص ملف المزامير الكامل من مستودع pishoyg/coptic عند commit 7b01dfdf2d86fa33c95982480b755b31adda5eeb، وتحديد كتلة مقارنة لكل واحد من المواضع العشرة.
+- ثمانية مواضع تحمل أرقام آيات يونانية صريحة داخل حقل اليونانية. موضعان يعتمدان على رقم كتلة القارئ فقط.
+- ظهرت حالات تجميع مهمة: LXX 74:10 داخل كتلة Psalm 74:9 مع 74:11، وLXX 115:8–10 داخل كتلة واحدة مع علامتين قبطيّتين فقط، وLXX 133:3 داخل كتلة 133:2، وLXX 138:24 داخل كتلة 138:23.
+- لذلك لا تتطابق إحالة كتلة القارئ دائمًا مع رقم الآية اليونانية أو العلامة القبطية الداخلية. تم تسجيل الحقول الثلاثة منفصلة في سجل التدقيق.
+- النسخة المقارنة منسوبة في بياناتها إلى طبعة Claudius Labib 1897، وهي شاهد موازٍ لا نص St George. لم يُنقل أي نص إلى القاعدة، وما زالت المواضع العشرة فارغة.
