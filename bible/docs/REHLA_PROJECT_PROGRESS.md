@@ -8,8 +8,8 @@
 - لم تتغير نصوص الكتاب أو ترقيم الآيات أو بيانات Supabase. تظل عمليات البحث والنسخ والحفظ على النص Unicode الأصلي.
 
 مصادر الخط:
-- New Athena Unicode، صفحة التنزيل الرسمية وإصدار 5.008: https://apagreekkeys.org/NAUdownload.html
-- نسخة WOFF المستخدمة وخريطة المصدر: https://github.com/SteelWagstaff/new-athena-unicode/tree/cfaa30b98bc55298c3de4202f977e98d9c037fd0
+- New Athena Unicode، صفحة APA الرسمية التي توثق دعم القبطية وإصدارها المنشور 5.008: https://apagreekkeys.org/NAUdownload.html
+- ملف WOFF المحدد في التطبيق من نسخة المستودع المثبتة عند commit `cfaa30b98bc55298c3de4202f977e98d9c037fd0` (اسم الملف `newathu5_5.woff`): https://github.com/SteelWagstaff/new-athena-unicode/tree/cfaa30b98bc55298c3de4202f977e98d9c037fd0
 - ترخيص SIL Open Font License 1.1: https://apagreekkeys.org/pdfs/NAU_OpenFontLicense.pdf
 - توثيق KELLIA يوصي بـ Antinoou ويذكر New Athena Unicode بديلًا يدعم علامات التشكيل: https://kellia.uni-goettingen.de/downloads/KELLIA-white-paper.pdf
 
