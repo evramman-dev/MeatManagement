@@ -3800,3 +3800,16 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - C3673 مدخل اسمي وله Form ID بحيري CF9255، لكن الشواهد لا تثبت المعنى الاسمي على نحو يكفي لإضافته. لا يجوز نقل CF9255 من C3673 إلى الفعل C3669 رغم اتحاد الرسم.
 - لذلك بقيت ⲥⲱⲡ مستبعدة من القاموس. تم توثيق الفصل بين المتجانسات في `bible/data/research/BOHAIRIC_LEXICON_C3673_HOMONYM_AUDIT_20261205.md` وتحديث سبب الاستبعاد داخل `bible/data/BOHAIRIC_LEXICON_SEED.json`.
 - لم يزد عدد مداخل القاموس. هذا قرار تدقيق يمنع إدخال Form ID غير صحيح، وليس تأجيلًا بلا نتيجة.
+
+
+## 2026-12-05 — مراجعة مصدرية تكميلية لبيانات المزامير البحيرية
+
+- تمت مراجعة صفحات Coptic SCRIPTORIUM العامة للمزامير 88 و104 و106 مباشرة، وليس الاكتفاء بمسار الملفات أو نتائج المطابقة الآلية.
+- تعرض بيانات ANNIS المنشورة لهذه الصفحات: corpus=`bohairic.ot`، و`languages=Bohairic Coptic`، وCTS URN من مجموعة `ot.pss.bohairic_ed`، والمصدر المعلن Marcion وHany Takla، والإصدار 6.0.0 بتاريخ 2024-10-31.
+- هذا يضيف طبقة بيانات منشورة يجب تمييزها عن ملاحظة تدقيق رؤوس TEI السابقة التي سجلت `langUsage=Sahidic Coptic` في الملفات 104 و118 و151. لم نحسم بعد سبب التعارض بين ANNIS metadata ورأس TEI، ولا نعتبر وسم صفحة العرض وحده بديلًا عن فحص TEI الخام المثبت على commit المصدر.
+- النتيجة الحالية: لا نسحب تدقيق منشأ TEI السابق، ولا نعمم وصف Sahidic على بيانات ANNIS المنشورة. نسجل التعارض بين طبقتي metadata كمسألة مفتوحة تتطلب مقارنة raw TEI وANNIS metadata عند نفس إصدار corpus.
+- تأكدت صفحة المزمور 88 من أن بياناتها المنشورة تصف النص بأنه Bohairic Coptic؛ كما أظهرت صفحة 104 الوصف نفسه، وكذلك صفحة 106. لم نعتمد بعد مراجعة حدود فقرات هذه المزامير أو crosswalk الآيات.
+- لم يتغير نص كتابي أو ترقيم أو crosswalk أو القاموس. لم يتغير Service Worker، ولا توجد تغييرات في Supabase.
+- المراجع: https://data.copticscriptorium.org/urn:cts:copticLit:ot.pss.bohairic_ed:88 ؛ https://data.copticscriptorium.org/urn:cts:copticLit:ot.pss.bohairic_ed:104 ؛ https://data.copticscriptorium.org/urn:cts:copticLit:ot.pss.bohairic_ed:106
+
+الخطوة التالية: استخراج TEI الخام للإصدار 6.0.0 ومقارنته برؤوس الملفات المثبتة في تقرير التدقيق، ثم مراجعة crosswalk للمزامير 88 و104 و105 و106 على مستوى الفقرة والآية، مع إبقاء كل النتائج بحثية حتى تثبت حدودها من الشاهد.
