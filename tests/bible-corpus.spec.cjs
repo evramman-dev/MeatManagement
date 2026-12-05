@@ -1107,6 +1107,7 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
       updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details,
       bohairicCardCount: bohairic.cards.length,
       hasTranslationHistoryCard: Boolean(bohairic.cards.find(card => card.id === 'boh-bible-translation-base')),
+      alphabetLetterCount: bohairic.cards.find(card => card.id === 'boh-alphabet-basics')?.examples?.length || 0,
       hasAlphabetCard: Boolean(bohairic.cards.find(card => card.id === 'boh-alphabet-basics' && card.learning_stage === 'letters-pronunciation' && card.source_ids.includes('tasbeha-alphabet'))),
       hasNewLexiconCards: ['boh-preposition-esken-c3438', 'boh-flesh-sarx-c10421', 'boh-pathos-c9978', 'boh-supplication-c4148'].every(id => bohairic.cards.some(card => card.id === id))
     };
@@ -1120,6 +1121,7 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
   expect(result.bohairicCardCount).toBe(25);
   expect(result.hasTranslationHistoryCard).toBe(true);
   expect(result.hasAlphabetCard).toBe(true);
+  expect(result.alphabetLetterCount).toBe(32);
   expect(result.hasNewLexiconCards).toBe(true);
   expect(result.verifiedNewEntriesHaveFormIds).toBe(true);
   expect(result.prefixCard).toContain('coptic-dictionary-online');
