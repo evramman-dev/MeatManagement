@@ -1114,8 +1114,14 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   expect(language.cards).toHaveLength(17);
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
-    expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237')
+    expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
+    expect.stringContaining('C8288'), expect.stringContaining('C8092'), expect.stringContaining('C10028')
   ]));
   expect(card.source_ids).toContain('coptic-dictionary-online');
+  expect(card.source_urls).toEqual(expect.arrayContaining([
+    'https://coptic-dictionary.org/entry.py?tla=C8288',
+    'https://coptic-dictionary.org/entry.py?tla=C8092',
+    'https://coptic-dictionary.org/entry.py?tla=C10028'
+  ]));
   expect(card.review).toBe('reviewed_against_individual_CDO_entries');
 });
