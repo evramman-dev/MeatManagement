@@ -684,3 +684,14 @@ The ten empty St George reference positions do not necessarily represent ten mis
 Two positions remain candidates for genuinely absent text: 56:13 and 130:7. For 56:13, St George 56:11 and 56:12 contain duplicate text, while the Labib 1897 comparison block Psalm 55:13 has an additional closing clause. For 130:7, St George 130:6 aligns with LXX 129:6, while the comparison witness has a separate Bohairic block for LXX 129:7.
 
 This assessment changes the work item from “fill ten gaps” to “repair verse segmentation and verify two candidate missing readings.” It does not authorize any text import. The original St George source and an appropriate printed/manuscript witness must decide whether the adjacent records should be split, renumbered, or left as printed. Preserve the raw source and the ten placeholder records until that review is complete.
+
+
+## 2.8 Confirmation on the original St George pages
+
+The original St George chapter pages were reopened for the two candidate missing readings. Both source pages explicitly display a dash in the Bohairic field:
+- Psalm 56:13: dash at the Bohairic field; the same verse page displays the corresponding Greek closing clause. https://stgeorgesaman.com/coptic/coptic-bible/psalms_56/
+- Psalm 130:7: dash at the Bohairic field; the same verse page displays the corresponding Greek LXX 129:7 clause. https://stgeorgesaman.com/coptic/coptic-bible/psalms_130/
+
+A normalized comparison of six adjacent St George records with their matching Coptic Reader blocks produced 100% character-sequence matches after removing display-only verse labels, punctuation/spacing differences and normalizing the Lord abbreviation. These pairs are 75:9 / Psalm 74:9, 116:14 / Psalm 115b:6, 116:15 / Psalm 115b:7, 126:5 / Psalm 125:5, 134:2 / Psalm 133:2, and 139:23 / Psalm 138:23. This strongly supports that the eight apparent missing references are already represented inside adjacent source records, though it does not authorize splitting or renumbering without source review.
+
+The two source dashes remain the only candidate missing textual units. The Coptic Reader supplies comparison candidates, not an automatic replacement. No text has been imported.
