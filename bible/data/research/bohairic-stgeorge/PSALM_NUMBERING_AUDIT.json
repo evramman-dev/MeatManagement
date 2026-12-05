@@ -1,0 +1,135 @@
+{
+  "status": "confirmed_source_uses_masoretic_hebrew_psalm_numbering",
+  "source": "St George Church Bohairic Bible website corpus",
+  "source_url": "https://stgeorgesaman.com/coptic/coptic-bible/",
+  "scope": {
+    "psalms": 151,
+    "new_testament_books": 27,
+    "new_testament_chapters": 260
+  },
+  "target": "Septuagint/LXX numbering required for Coptic Orthodox Psalter display",
+  "evidence": [
+    {
+      "source_ref": "114:1",
+      "incipit": "When Israel went out from Egypt",
+      "target": "LXX 113"
+    },
+    {
+      "source_ref": "115:1",
+      "incipit": "Not unto us, O Lord",
+      "target": "LXX 113"
+    },
+    {
+      "source_ref": "116:1",
+      "incipit": "I love the Lord because he hears my voice",
+      "target": "LXX 114 and 115"
+    },
+    {
+      "source_ref": "117:1",
+      "incipit": "All nations, praise the Lord",
+      "target": "LXX 116"
+    },
+    {
+      "source_ref": "126:1",
+      "incipit": "When the Lord turned back the captivity of Zion",
+      "target": "LXX 125"
+    },
+    {
+      "source_ref": "130:1",
+      "incipit": "Out of the depths I cry to you",
+      "target": "LXX 129"
+    },
+    {
+      "source_ref": "134:1",
+      "incipit": "Behold, bless the Lord",
+      "target": "LXX 133"
+    },
+    {
+      "source_ref": "139:1",
+      "incipit": "Lord, you have searched me and known me",
+      "target": "LXX 138"
+    },
+    {
+      "source_ref": "147:1",
+      "incipit": "Praise the Lord, for it is good to sing praises",
+      "target": "LXX 146 and 147"
+    }
+  ],
+  "standard_chapter_rules": [
+    {
+      "source": "MT 1–8",
+      "target": "LXX 1–8",
+      "rule": "same chapter number"
+    },
+    {
+      "source": "MT 9–10",
+      "target": "LXX 9",
+      "rule": "combined; verse-level crosswalk required"
+    },
+    {
+      "source": "MT 11–113",
+      "target": "LXX 10–112",
+      "rule": "subtract one from chapter number"
+    },
+    {
+      "source": "MT 114–115",
+      "target": "LXX 113",
+      "rule": "combined; verse-level crosswalk required"
+    },
+    {
+      "source": "MT 116:1–9",
+      "target": "LXX 114:1–9",
+      "rule": "first part of split psalm; confirm verse boundaries"
+    },
+    {
+      "source": "MT 116:10–19",
+      "target": "LXX 115:1–10",
+      "rule": "second part of split psalm; confirm verse boundaries"
+    },
+    {
+      "source": "MT 117–146",
+      "target": "LXX 116–145",
+      "rule": "subtract one from chapter number"
+    },
+    {
+      "source": "MT 147:1–11",
+      "target": "LXX 146:1–11",
+      "rule": "first part of split psalm"
+    },
+    {
+      "source": "MT 147:12–20",
+      "target": "LXX 147:1–9",
+      "rule": "second part of split psalm"
+    },
+    {
+      "source": "MT 148–150",
+      "target": "LXX 148–150",
+      "rule": "same chapter number"
+    },
+    {
+      "source": "Psalm 151",
+      "target": "Psalm 151",
+      "rule": "additional Septuagint psalm; retain as separate Psalm 151"
+    }
+  ],
+  "critical_implication": "The current imported chapter labels 1–151 are source (MT) labels, not LXX labels. The fact that there are 151 source chapters does not prove the psalms are in LXX order.",
+  "known_placeholder_refs_in_source": [
+    "56:13",
+    "75:10",
+    "116:16",
+    "116:17",
+    "116:18",
+    "116:19",
+    "126:6",
+    "130:7",
+    "134:3",
+    "139:24"
+  ],
+  "placeholder_handling": "Keep all source placeholders empty until a source-specific verse-level witness and correct LXX reference are established. Do not fill a gap using a same-numbered LXX verse without crosswalk.",
+  "next_actions": [
+    "Generate a verse-level MT-to-LXX crosswalk for all 151 source chapters, including combined Psalms 9/10 and 114/115 and split Psalms 116 and 147.",
+    "Validate the mapping against a Coptic Orthodox LXX psalter witness and the Greek LXX reference structure.",
+    "Move reader references only after automated coverage and manual review pass.",
+    "Re-audit all 10 psalm placeholders after mapping; some apparent gaps may map to different LXX chapter/verse references."
+  ]
+}
