@@ -40,3 +40,11 @@
 - List of Coptic Biblical Manuscripts (LCBM 1.0, 31 March 2021): https://intf.uni-muenster.de/smr/LCBM_1.0_2021.pdf
 - Coptic SCRIPTORIUM, Bohairic Mark digital edition: https://data.copticscriptorium.org/texts/bohairicmark/
 - INTF, Versio Coptica online and Coptic manuscript apparatus: https://ntvmr.manuscriptroom.com/web/guest/intfblog/-/blogs/versio-coptica-online
+
+## قيد مهم في استخدام فهرس LCBM
+
+- أظهر البحث النصي داخل PDF أن النتيجة التي تسرد Mark 9:18–43, 45, 47–50 تخص السجل `sa 156`، أي شاهدًا صعيديًا (Sahidic)، لا بحيريًا. لذلك لا يجوز الاستشهاد بها لإثبات قراءة بحيرية أو غيابها.
+- فهرس LCBM يجمع شواهد قبطية من لهجات متعددة؛ يجب قراءة حقل اللهجة/رمز Horner لكل سجل قبل استخدام نطاق الآيات. مجرد ظهور المرجع في الفهرس لا يثبت أن الشاهد بحيري.
+- لم تُسجل من هذا البحث أي مخطوطة بحيرية تغطي أحد المواضع الستة على نحو يسمح بإثبات نص أو فجوة مادية. يلزم استخراج السجلات الموسومة Bohairic فقط ثم مراجعة صورها أو apparatus Horner.
+
+مرجع نتيجة البحث غير المستخدمة: LCBM 1.0، السجل sa 156، أسطر الفهرس التي تسرد Mark 9:18–43, 45, 47–50. هذه قراءة صعيدية وليست دليلًا بحيريًا.
