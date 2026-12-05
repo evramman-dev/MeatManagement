@@ -1042,3 +1042,21 @@ test('St George Bohairic Psalter source numbering is explicitly audited before L
   ]));
   expect(audit.data.placeholder_handling).toContain('Do not fill a gap using a same-numbered LXX verse');
 });
+
+
+test('Psalter audit keeps reader reference blocks distinct from internal verse markers', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const response = await page.evaluate(async () => {
+    const res = await fetch('data/research/bohairic-stgeorge/PSALM_NUMBERING_AUDIT.json');
+    return { status: res.status, data: await res.json() };
+  });
+  expect(response.status).toBe(200);
+  const witness = response.data.comparison_witness_structure;
+  expect(witness.reference_blocks_with_coptic_text).toBe(2461);
+  expect(witness.internal_greek_numeric_marker_total).toBe(2336);
+  expect(witness.rows_with_multiple_internal_coptic_numeric_markers).toBe(321);
+  expect(witness.examples_of_reference_marker_divergence).toEqual(expect.arrayContaining([
+    expect.objectContaining({ reader_ref: 'Psalm 8:1', internal_greek_numeric_markers: [2] })
+  ]));
+  expect(witness.interpretation).toContain('Do not replace a reference block with a numeric marker automatically');
+});
