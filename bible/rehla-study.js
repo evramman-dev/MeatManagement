@@ -1737,6 +1737,7 @@ function showLanguageStudy(){
  '.language-alphabet-table th,.language-alphabet-table td{padding:7px 5px;border:1px solid var(--line,#dfe5df);vertical-align:middle;text-align:right;overflow-wrap:anywhere;word-break:normal}'+
  '.language-alphabet-table th{background:var(--bg,#f2f5f2);font-weight:700}.language-alphabet-table .language-glyph{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.25rem;font-weight:700;font-family:"Noto Sans Coptic","SBL Hebrew","SBL Greek",serif}'+
  '.language-ipa{display:block;direction:ltr;unicode-bidi:isolate;color:var(--muted,#68736a);font-size:.76rem;text-align:right}.language-pronunciation-note{padding:9px 11px;border-right:3px solid var(--accent,#b89b62);background:var(--bg,#f5f7f5);border-radius:8px;font-size:.88rem;line-height:1.7}'+
+ '.language-example-note{margin:8px 0;padding:8px 10px;border-right:3px solid var(--accent,#b89b62);background:var(--bg,#f5f7f5);border-radius:8px;font-size:.84rem;line-height:1.75;color:var(--muted,#68736a)}'+
  '.language-table-caption{font-size:.8rem;color:var(--muted,#68736a);margin:7px 0 0}'+
  '.language-lesson-goal{margin:12px 0;padding:10px 12px;border-right:3px solid var(--accent,#b89b62);background:var(--bg,#f5f7f5);border-radius:8px;line-height:1.8}'+
  '.language-exercises{margin:14px 0;padding:12px;border:1px solid var(--line,#dfe5df);border-radius:12px;background:var(--bg,#f7f8f7)}'+
