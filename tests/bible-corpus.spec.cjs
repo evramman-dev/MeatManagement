@@ -1010,17 +1010,17 @@ test('Bohairic research lexicon keeps unique source-traceable entries and study 
       count: lexicon.entries.length,
       idsUnique: new Set(lexicon.entries.map(entry => entry.id)).size === lexicon.entries.length,
       allHaveBohairicForm: lexicon.entries.every(entry => entry.forms.some(form => form.dialect === 'B')),
-      newEntryIds: ['C1633', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629', 'C2237', 'C1288', 'C1841', 'C2852', 'C3070', 'C5204', 'C7096', 'C5197'].filter(id => lexicon.entries.some(entry => entry.id === id)),
+      newEntryIds: ['C1633', 'C1632', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629', 'C2237', 'C1288', 'C1841', 'C2852', 'C3070', 'C5204', 'C7096', 'C5197'].filter(id => lexicon.entries.some(entry => entry.id === id)),
       prefixCard: bohairic.cards.find(card => card.id === 'boh-nominal-prefixes')?.source_ids,
       updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details
     };
   });
   expect(result.lexiconStatus).toBe(200);
   expect(result.cardsStatus).toBe(200);
-  expect(result.count).toBe(40);
+  expect(result.count).toBe(41);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
-  expect(result.newEntryIds).toHaveLength(23);
+  expect(result.newEntryIds).toHaveLength(24);
   expect(result.prefixCard).toContain('coptic-dictionary-online');
   expect(result.updatedDiacritics).toContain('50,976');
   expect(result.updatedDiacritics).toContain('7,209');
