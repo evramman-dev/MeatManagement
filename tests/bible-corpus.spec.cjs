@@ -1110,6 +1110,12 @@ test('St George psalm source population and crosswalk conflict diagnostics remai
   expect(diagnostics.conflict_same_psalm_verse_delta_distribution['1']).toBe(199);
   expect(diagnostics.interpretation).toContain('No automatic +1 correction is authorized');
   expect(result.source.missing_verses).toHaveLength(10);
+  const readerComparison = result.audit.coptic_reader_placeholder_comparison;
+  expect(readerComparison.retrieved_blocks).toHaveLength(2);
+  expect(readerComparison.retrieved_blocks.find(item => item.source_ref === '56:13')?.reader_bohairic).toContain('ⲛⲉⲙ ⲛⲁϭⲁⲗⲁⲩϫ');
+  expect(readerComparison.retrieved_blocks.find(item => item.source_ref === '130:7')?.reader_greek).toContain('λύτρωσις');
+  expect(readerComparison.printed_witness_followup.status).toBe('not_yet_independently_collated');
+  expect(readerComparison.printed_witness_followup.decision).toContain('Do not fill St George 56:13 or 130:7');
 });
 
 test('Bohairic lexical attestation study card keeps form, dialect, POS and context distinct', async ({ page }) => {
