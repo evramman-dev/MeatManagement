@@ -947,7 +947,7 @@ function updateReaderOptionState(){
 }
 let readerSelection=loadReaderSelection();
 readerSelection.fontByScript=Object.assign({},readerSelectionDefaults.fontByScript,readerSelection.fontByScript||{});
-const COPTIC_UNICODE_FONTS=new Set(["coptic-noto","coptic-antinoou","coptic-freeserif"]);
+const COPTIC_UNICODE_FONTS=new Set(["coptic-noto","coptic-antinoou","coptic-freeserif","coptic-new-athena"]);
 const COPTIC_LEGACY_FONTS=new Set(["coptic-copt","coptic-new-athanasius","coptic-athanasius-plain"]);
 const COPTIC_FONT_IDS=new Set([...COPTIC_UNICODE_FONTS,...COPTIC_LEGACY_FONTS]);
 if(!COPTIC_FONT_IDS.has(readerSelection.fontByScript.cop))readerSelection.fontByScript.cop="coptic-noto";
