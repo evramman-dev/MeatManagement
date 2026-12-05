@@ -935,6 +935,35 @@ test('St George Bohairic Psalms show source-placeholder verse positions', async 
 });
 
 
+test('Bohairic New Testament source placeholders remain explicit after Horner-source collation', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const [actResponse, markResponse, lukeResponse, manifestResponse] = await Promise.all([
+      fetch('data/research/bohairic-stgeorge/ACT.json'),
+      fetch('data/research/bohairic-stgeorge/MRK.json'),
+      fetch('data/research/bohairic-stgeorge/LUK.json'),
+      fetch('data/COPTIC_UNIFIED_SOURCE_MANIFEST.json')
+    ]);
+    const [act, mark, luke, manifest] = await Promise.all([
+      actResponse.json(), markResponse.json(), lukeResponse.json(), manifestResponse.json()
+    ]);
+    return {
+      act: act.missing_verses.map(row => `${row.chapter}:${row.verse}`),
+      mark: mark.missing_verses.map(row => `${row.chapter}:${row.verse}`),
+      luke: luke.missing_verses.map(row => `${row.chapter}:${row.verse}`),
+      collation: manifest.new_testament_placeholder_collation
+    };
+  });
+  expect(result.act).toEqual(expect.arrayContaining(['8:37', '24:7', '28:29']));
+  expect(result.mark).toEqual(expect.arrayContaining(['9:44', '9:46']));
+  expect(result.luke).toContain('17:36');
+  expect(result.collation.confirmed_placeholder_refs).toEqual(expect.arrayContaining([
+    'ACT 8:37', 'ACT 24:7', 'ACT 28:29', 'MRK 9:44', 'MRK 9:46', 'LUK 17:36'
+  ]));
+  expect(result.collation.status).toBe('HORNER_BASED_SOURCE_OMISSION_CONFIRMED; INDEPENDENT_WITNESS_SEARCH_PENDING');
+  expect(result.collation.decision).toContain('Keep all six verse positions as explicit source placeholders');
+});
+
 test('inline Synaxarium paragraphs inherit reading typography and preserve natural line wrapping', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const layout = await page.evaluate(() => {
