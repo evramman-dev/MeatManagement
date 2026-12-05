@@ -1371,6 +1371,11 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
   expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
   expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  const hebrewBinyanim = hebrew.cards.find(item => item.id === 'heb-verbs-binyanim');
+  for (const form of ['קַל', 'נִפְעַל', 'פִּעֵל', 'פֻּעַל', 'הִפְעִיל', 'הָפְעַל', 'הִתְפַּעֵל']) {
+    expect(hebrewBinyanim.details).toContain(form);
+  }
+  expect(/[\u0400-\u04FF]/.test(JSON.stringify(hebrew.cards))).toBe(false);
   for (const language of curriculum.languages) {
     const stages = language.learning_path.map(stage => stage.id);
     for (const stage of stages) {
