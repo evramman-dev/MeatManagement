@@ -666,3 +666,21 @@ Important grouped blocks:
 This is a useful collation witness based on Claudius Labib 1897, not the St George source text and not an independently verified manuscript reading. Its reference blocks, Greek verse markers and Coptic internal numerals must remain separate evidence fields. All ten St George placeholders remain empty. No text has been imported.
 
 The machine-readable record is in PSALM_NUMBERING_AUDIT.json under coptic_reader_placeholder_comparison and each placeholder's coptic_reader_comparison object. Source: https://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json
+
+
+## 2.7 Source coverage versus placeholder count — critical finding
+
+The ten empty St George reference positions do not necessarily represent ten missing textual units. Direct comparison of the St George neighboring records with the Coptic Reader/Labib 1897 blocks indicates that eight LXX target units are already present inside the immediately preceding St George source record:
+
+| Empty St George reference | Candidate text already present in | LXX target evidence |
+|---|---|---|
+| 75:10 | 75:9 | Reader block Psalm 74:9 contains Greek 74:10–11 |
+| 116:16 | 116:14 | Reader block Psalm 115b:6 contains Greek 115:7 |
+| 116:17–19 | 116:15 | Reader block Psalm 115b:7 contains Greek 115:8–10 |
+| 126:6 | 126:5 | Reader block Psalm 125:5 contains Greek 125:5–6 |
+| 134:3 | 134:2 | Reader block Psalm 133:2 contains Greek 133:2–3 |
+| 139:24 | 139:23 | Reader block Psalm 138:23 contains Greek 138:23–24 |
+
+Two positions remain candidates for genuinely absent text: 56:13 and 130:7. For 56:13, St George 56:11 and 56:12 contain duplicate text, while the Labib 1897 comparison block Psalm 55:13 has an additional closing clause. For 130:7, St George 130:6 aligns with LXX 129:6, while the comparison witness has a separate Bohairic block for LXX 129:7.
+
+This assessment changes the work item from “fill ten gaps” to “repair verse segmentation and verify two candidate missing readings.” It does not authorize any text import. The original St George source and an appropriate printed/manuscript witness must decide whether the adjacent records should be split, renumbered, or left as printed. Preserve the raw source and the ten placeholder records until that review is complete.
