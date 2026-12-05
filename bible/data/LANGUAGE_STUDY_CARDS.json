@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "title": "مادة مراكز دراسة اللغات الأصلية",
   "updated": "2026-12-05",
-  "status": "reviewed_research_cards_not_full_grammar",
-  "policy": "صياغة تعليمية أصلية مختصرة. لا تحل محل المراجع، ولا تعمم قاعدة على لهجة أو طبعة أخرى. كل مثال لغوي يبقى كما ورد في مرجعه.",
+  "status": "structured_curriculum_with_alphabet_tables_and_arabic_pronunciation",
+  "policy": "منهج أصلي متدرج لكل لغة. تُعرض الأبجديات والجداول وفق نظام نطق محدد ومسمّى، مع تقريب عربي وIPA وملاحظات على الاختلافات التاريخية. لا تُحوّل الأمثلة المنقولة إلى نص أصلي دون شاهد. لا تُعامل أي قراءة أو قاعدة على أنها عامة خارج لهجتها وطبقتها الزمنية ومصدرها.",
   "languages": [
     {
       "id": "bohairic",
@@ -14,7 +14,7 @@
           "learning_stage": "letters-pronunciation",
           "title": "الأبجدية القبطية البحيرية: الحروف الـ32",
           "summary": "تتكون الأبجدية القبطية من 32 حرفًا. تنحدر أول 25 حرفًا من الأبجدية اليونانية، وتأتي الحروف السبعة الأخيرة من الكتابة المصرية الأقدم.",
-          "details": "تعرف على شكل الحرف واسمه قبل حفظ صوته. ترتيب الحروف في هذا المدخل: Ⲁ Ⲃ Ⲅ Ⲇ Ⲉ Ⲋ Ⲍ Ⲏ Ⲑ Ⲓ Ⲕ Ⲗ Ⲙ Ⲛ Ⲝ Ⲟ Ⲡ Ⲣ Ⲥ Ⲧ Ⲩ Ⲫ Ⲭ Ⲯ Ⲱ Ϣ Ϥ Ϧ Ϩ Ϫ Ϭ Ϯ. الحروف السبعة الأخيرة هي Ϣ وϤ وϦ وϨ وϪ وϬ وϮ. يختلف نطق بعض الحروف باختلاف نظام القراءة البحيري القديم والقراءة الكنسية المصلحة، لذلك تعرض رِحلة النطق مع تسمية النظام ولا تغير شكل الحرف المكتوب. الجدول التالي يعرض أسماء الحروف وقيمها الصوتية في القراءة البحيرية الكنسية الحديثة بحسب دليل Tasbeha. القيم المتغيرة مثل ⲃ وⲅ وⲑ وⲭ وϫ وϭ مرتبطة بمواضعها أو بأصل الكلمة، وليست مقابلات ثابتة في كل كلمة. استخدم بطاقة النطق المقارن لدراسة القراءة القديمة والاختلافات التاريخية.",
+          "details": "الأبجدية القبطية البحيرية التعليمية تضم 32 علامة مرتبة في الجدول. أول 25 حرفًا من أصل يوناني، وتليها سبعة أحرف من الكتابة المصرية القديمة. يعرض الجدول الحرف الكبير والصغير مع الاسم والنطق العربي والقيمة الصوتية. Ⲋ علامة العدد ستة ولا تؤدي وظيفة حرف صوتي في الكلمات عادة. القيم المشروطة مثل ⲃ وⲅ وⲑ وⲩ وⲭ وϫ وϭ لا تُحفظ كصوت واحد خارج سياقها.",
           "examples": [
             "Ⲁ — Alpha — a [a]",
             "Ⲃ — Vita — v [v]، وقد تنطق b [b] في مواضع محددة",
@@ -65,7 +65,275 @@
             "https://tasbeha.org/hymn_library/pronunciation",
             "https://www.unicode.org/versions/Unicode17.0.0/UnicodeStandard-17.0.pdf"
           ],
-          "review": "reviewed"
+          "review": "reviewed",
+          "alphabet": [
+            {
+              "order": 1,
+              "letter": "Ⲁ ⲁ",
+              "name": "Alpha",
+              "arabic": "أَ",
+              "ipa": "[a]",
+              "note": "ألف مفتوحة مثل بداية «أب»."
+            },
+            {
+              "order": 2,
+              "letter": "Ⲃ ⲃ",
+              "name": "Vita",
+              "arabic": "ڤ، وتصبح ب في مواضع محددة",
+              "ipa": "[v] ~ [b]",
+              "note": "ب في التضعيف أو آخر الكلمة وبعض الأسماء."
+            },
+            {
+              "order": 3,
+              "letter": "Ⲅ ⲅ",
+              "name": "Gamma",
+              "arabic": "ج قاهرية، أو غ، أو ن أنفية",
+              "ipa": "[g] [ɣ] [ŋ]",
+              "note": "ج قبل ⲉ ⲏ ⲓ ⲩ، وغ قبل ⲁ ⲟ ⲱ أو ساكن، ون قبل ⲅ ⲕ ⲭ ⲝ."
+            },
+            {
+              "order": 4,
+              "letter": "Ⲇ ⲇ",
+              "name": "Delta",
+              "arabic": "ذ، وقد تأتي د في الأسماء",
+              "ipa": "[ð] ~ [d]",
+              "note": "صوت ذال في القراءة الكنسية الحديثة."
+            },
+            {
+              "order": 5,
+              "letter": "Ⲉ ⲉ",
+              "name": "Ei",
+              "arabic": "إِه قصيرة",
+              "ipa": "[e]",
+              "note": "قريبة من e في كلمة «مِن» الإنجليزية."
+            },
+            {
+              "order": 6,
+              "letter": "Ⲋ ⲋ",
+              "name": "Sou",
+              "arabic": "سوو",
+              "ipa": "—",
+              "note": "علامة العدد ستة، وليست حرفًا صوتيًا مستعملًا في الكلمات عادة."
+            },
+            {
+              "order": 7,
+              "letter": "Ⲍ ⲍ",
+              "name": "Zita",
+              "arabic": "ز",
+              "ipa": "[z]",
+              "note": "مثل الزاي."
+            },
+            {
+              "order": 8,
+              "letter": "Ⲏ ⲏ",
+              "name": "Ita",
+              "arabic": "إي",
+              "ipa": "[i]",
+              "note": "صوت ياء طويلة."
+            },
+            {
+              "order": 9,
+              "letter": "Ⲑ ⲑ",
+              "name": "Thita",
+              "arabic": "ث، وقد تأتي ت بعد ⲥ أو ϣ",
+              "ipa": "[θ] ~ [t]",
+              "note": "الثاء كما في «ثوب»."
+            },
+            {
+              "order": 10,
+              "letter": "Ⲓ ⲓ",
+              "name": "Yota",
+              "arabic": "إي، وياء في أول الكلمة قبل حركة",
+              "ipa": "[i] ~ [j]",
+              "note": "الياء هنا قد تكون صامتة أو حركة بحسب الموضع."
+            },
+            {
+              "order": 11,
+              "letter": "Ⲕ ⲕ",
+              "name": "Kappa",
+              "arabic": "ك",
+              "ipa": "[k]",
+              "note": "كاف واضحة."
+            },
+            {
+              "order": 12,
+              "letter": "Ⲗ ⲗ",
+              "name": "Lavla",
+              "arabic": "ل",
+              "ipa": "[l]",
+              "note": "لام."
+            },
+            {
+              "order": 13,
+              "letter": "Ⲙ ⲙ",
+              "name": "Mi",
+              "arabic": "م",
+              "ipa": "[m]",
+              "note": "ميم."
+            },
+            {
+              "order": 14,
+              "letter": "Ⲛ ⲛ",
+              "name": "Ni",
+              "arabic": "ن",
+              "ipa": "[n]",
+              "note": "نون."
+            },
+            {
+              "order": 15,
+              "letter": "Ⲝ ⲝ",
+              "name": "Eksi",
+              "arabic": "كْس",
+              "ipa": "[ks]",
+              "note": "صوتان متتابعان: ك ثم س."
+            },
+            {
+              "order": 16,
+              "letter": "Ⲟ ⲟ",
+              "name": "O",
+              "arabic": "أو قصيرة",
+              "ipa": "[o]",
+              "note": "لا تخلط بينها وبين ⲟⲩ التي لها قراءة أخرى."
+            },
+            {
+              "order": 17,
+              "letter": "Ⲡ ⲡ",
+              "name": "Pi",
+              "arabic": "پ",
+              "ipa": "[p]",
+              "note": "مثل p في الإنجليزية، وليست باء عربية."
+            },
+            {
+              "order": 18,
+              "letter": "Ⲣ ⲣ",
+              "name": "Ro",
+              "arabic": "ر",
+              "ipa": "[r]",
+              "note": "راء."
+            },
+            {
+              "order": 19,
+              "letter": "Ⲥ ⲥ",
+              "name": "Sima",
+              "arabic": "س",
+              "ipa": "[s]",
+              "note": "سين."
+            },
+            {
+              "order": 20,
+              "letter": "Ⲧ ⲧ",
+              "name": "Taf",
+              "arabic": "ت",
+              "ipa": "[t]",
+              "note": "تاء."
+            },
+            {
+              "order": 21,
+              "letter": "Ⲩ ⲩ",
+              "name": "Epsilon",
+              "arabic": "إي، وتصبح ڤ بعد ⲁ أو ⲉ أو ⲏ",
+              "ipa": "[i] ~ [v]",
+              "note": "القيمة تتحدد بالتركيب."
+            },
+            {
+              "order": 22,
+              "letter": "Ⲫ ⲫ",
+              "name": "Fi",
+              "arabic": "ف",
+              "ipa": "[f]",
+              "note": "فاء."
+            },
+            {
+              "order": 23,
+              "letter": "Ⲭ ⲭ",
+              "name": "Ki",
+              "arabic": "خ أو ش أو ك",
+              "ipa": "[x] [ʃ] [k]",
+              "note": "خ في كلمات يونانية كثيرة، وش قبل بعض الحركات في كلمات يونانية، وك في كلمات قبطية أصلية."
+            },
+            {
+              "order": 24,
+              "letter": "Ⲯ ⲯ",
+              "name": "Epsi",
+              "arabic": "پْس",
+              "ipa": "[ps]",
+              "note": "پ ثم س."
+            },
+            {
+              "order": 25,
+              "letter": "Ⲱ ⲱ",
+              "name": "Omega",
+              "arabic": "أو",
+              "ipa": "[o]",
+              "note": "حركة o."
+            },
+            {
+              "order": 26,
+              "letter": "Ϣ ϣ",
+              "name": "Shai",
+              "arabic": "ش",
+              "ipa": "[ʃ]",
+              "note": "شين."
+            },
+            {
+              "order": 27,
+              "letter": "Ϥ ϥ",
+              "name": "Fai",
+              "arabic": "ف",
+              "ipa": "[f]",
+              "note": "فاء."
+            },
+            {
+              "order": 28,
+              "letter": "Ϧ ϧ",
+              "name": "Khai",
+              "arabic": "خ",
+              "ipa": "[x]",
+              "note": "خاء."
+            },
+            {
+              "order": 29,
+              "letter": "Ϩ ϩ",
+              "name": "Hori",
+              "arabic": "ه",
+              "ipa": "[h]",
+              "note": "هاء."
+            },
+            {
+              "order": 30,
+              "letter": "Ϫ ϫ",
+              "name": "Janja",
+              "arabic": "ج، وقد تأتي گ قاهرية",
+              "ipa": "[dʒ] ~ [g]",
+              "note": "ج قبل ⲉ ⲏ ⲓ ⲩ، وگ في مواضع أخرى."
+            },
+            {
+              "order": 31,
+              "letter": "Ϭ ϭ",
+              "name": "Chima",
+              "arabic": "تش، وش في لقب الرب",
+              "ipa": "[tʃ] ~ [ʃ]",
+              "note": "تُقرأ ش في ϭⲟⲓⲥ بحسب القراءة الكنسية المعروضة."
+            },
+            {
+              "order": 32,
+              "letter": "Ϯ ϯ",
+              "name": "Ti",
+              "arabic": "تي",
+              "ipa": "[ti]",
+              "note": "حرف مركب مستقل في الأبجدية."
+            }
+          ],
+          "pronunciation_system": "البحيرية الكنسية الحديثة",
+          "pronunciation_note": "هذا الجدول يتبع النطق البحيري الكنسي الحديث كما تعرضه مادة Tasbeha. لا يصف كل قراءة تاريخية؛ فالبحيرية القديمة وبعض البيئات والكلمات لها فروق موثقة. النطق العربي تقريب تعليمي، والرمز بين القوسين هو IPA.",
+          "teaching_steps": [
+            "اقرأ اسم الحرف بالعربية ثم انطق صوته.",
+            "كرر الحرف مع أمثلة من النصوص والصلوات.",
+            "راجع الملاحظات التي تذكر أكثر من صوت للحرف.",
+            "لا تحفظ Ⲋ كحرف صوتي؛ فهو علامة العدد ستة.",
+            "انتقل إلى المقاطع بعد إتقان الحروف والعلامات."
+          ],
+          "lesson_order": 1
         },
         {
           "id": "boh-pronouns",
@@ -91,7 +359,8 @@
             "https://tasbeha.org/learn-coptic/sources"
           ],
           "review": "reviewed",
-          "learning_stage": "word-formation"
+          "learning_stage": "word-formation",
+          "lesson_order": 1
         },
         {
           "id": "boh-converters",
@@ -117,7 +386,8 @@
             "https://tasbeha.org/learn-coptic/sources"
           ],
           "review": "reviewed",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 1
         },
         {
           "id": "boh-articles-demonstratives",
@@ -146,7 +416,8 @@
             "https://www.coptic.org/language/bohairic.pdf#page=10",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed_against_Eccles_Bohairic_morphology_and_Mallon_section_index"
+          "review": "reviewed_against_Eccles_Bohairic_morphology_and_Mallon_section_index",
+          "lesson_order": 2
         },
         {
           "id": "boh-present-future",
@@ -170,7 +441,8 @@
             "https://www.coptic.org/language/bohairic.pdf"
           ],
           "review": "reviewed",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 3
         },
         {
           "id": "boh-verb-four-forms",
@@ -196,7 +468,8 @@
           "source_urls": [
             "https://www.coptic.org/language/bohairic.pdf#page=6"
           ],
-          "review": "reviewed_against_source_outline_of_bohairic_coptic_morphology"
+          "review": "reviewed_against_source_outline_of_bohairic_coptic_morphology",
+          "lesson_order": 2
         },
         {
           "id": "boh-sound-change",
@@ -222,7 +495,8 @@
             "https://tasbeha.org/learn-coptic/sources"
           ],
           "review": "reviewed",
-          "learning_stage": "letters-pronunciation"
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 2
         },
         {
           "id": "boh-dialect-pronunciation",
@@ -248,7 +522,8 @@
             "https://tasbeha.org/learn-coptic/sources"
           ],
           "review": "reviewed",
-          "learning_stage": "letters-pronunciation"
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 3
         },
         {
           "id": "boh-diacritics",
@@ -280,7 +555,8 @@
             "https://stgeorgesaman.com/coptic/coptic-bible/"
           ],
           "review": "reviewed",
-          "learning_stage": "letters-pronunciation"
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 4
         },
         {
           "id": "boh-psalm1-lexicon",
@@ -307,7 +583,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C9737"
           ],
           "review": "reviewed",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 1
         },
         {
           "id": "boh-lexicon-lemma-form",
@@ -337,7 +614,8 @@
             "https://coptic-dictionary.org/entry.cgi?tla=C3377"
           ],
           "review": "reviewed_with_explicit_pos_conflict",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 2
         },
         {
           "id": "boh-behold-interjection",
@@ -361,7 +639,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C987"
           ],
           "review": "reviewed_entry_metadata_contextual_translation",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 3
         },
         {
           "id": "boh-atonement-verb-noun",
@@ -386,7 +665,8 @@
             "https://coptic-dictionary.org/entry.cgi?tla=C3377"
           ],
           "review": "reviewed_entry_metadata_distinction",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 4
         },
         {
           "id": "boh-jinkim-supralinear-abbreviations",
@@ -421,7 +701,8 @@
             "https://stgeorgesaman.com/coptic/coptic-bible/psalms_151/"
           ],
           "review": "reviewed_orthographic_encoding_reference",
-          "learning_stage": "letters-pronunciation"
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 5
         },
         {
           "id": "boh-existential-oun-c5038",
@@ -452,7 +733,8 @@
             "https://coptic-dictionary.org/results.py?quick_search=%E2%B2%9F%E2%B2%A9%E2%B2%9B"
           ],
           "review": "reviewed_bohairic_forms_and_grammatical_distinction",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 5
         },
         {
           "id": "boh-psalm-verse-crosswalk",
@@ -491,7 +773,8 @@
             "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_01/sahidica/"
           ],
           "review": "reviewed_source_metadata_and_automated_verse_crosswalk",
-          "learning_stage": "text-analysis"
+          "learning_stage": "text-analysis",
+          "lesson_order": 1
         },
         {
           "id": "boh-meletan-c9737",
@@ -520,7 +803,8 @@
             "https://fontes.page/texts/bohairic-psalms/"
           ],
           "review": "reviewed_cdo_bohairic_form_and_greek_derived_sense_range",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 6
         },
         {
           "id": "boh-psalm-textual-criticism",
@@ -555,7 +839,8 @@
             "https://github.com/pishoyg/coptic/tree/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw"
           ],
           "review": "reviewed_critical_edition_and_manuscript_history_reference",
-          "learning_stage": "sources-history"
+          "learning_stage": "sources-history",
+          "lesson_order": 1
         },
         {
           "id": "boh-nominal-prefixes",
@@ -583,7 +868,8 @@
             "https://tasbeha.org/learn-coptic/sources"
           ],
           "review": "reviewed_against_individual_CDO_entries",
-          "learning_stage": "word-formation"
+          "learning_stage": "word-formation",
+          "lesson_order": 3
         },
         {
           "id": "boh-lexical-attestation-context",
@@ -637,7 +923,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C4148"
           ],
           "review": "reviewed_against_individual_CDO_entries_including_C4148",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 7
         },
         {
           "id": "boh-thunder-c13008",
@@ -662,7 +949,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C13008"
           ],
           "review": "reviewed_against_individual_CDO_entry",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 8
         },
         {
           "id": "boh-temporal-conjunction-c11182",
@@ -686,7 +974,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C11182"
           ],
           "review": "reviewed_against_individual_CDO_entry",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 4
         },
         {
           "id": "boh-preposition-esken-c3438",
@@ -709,7 +998,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C3438"
           ],
           "review": "reviewed_CDO_B_form_and_Mark_4_10_attestations",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 5
         },
         {
           "id": "boh-flesh-sarx-c10421",
@@ -732,7 +1022,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C10421"
           ],
           "review": "reviewed_CDO_B_form_and_1_Corinthians_1_6_attestations",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 9
         },
         {
           "id": "boh-pathos-c9978",
@@ -756,7 +1047,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C9978"
           ],
           "review": "reviewed_CDO_B_form_and_Bohairic_Lausiac_witness",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 10
         },
         {
           "id": "boh-bible-translation-base",
@@ -789,7 +1081,8 @@
             "https://data.copticscriptorium.org/texts/bohairicot/02_exodus_01/"
           ],
           "review": "reviewed_against_Oxford_Handbook_Claremont_Coptic_Encyclopedia_and_Coptic_Scriptorium_metadata",
-          "learning_stage": "text-comparison"
+          "learning_stage": "text-comparison",
+          "lesson_order": 1
         },
         {
           "id": "boh-supplication-c4148",
@@ -813,7 +1106,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C4148"
           ],
           "review": "reviewed_CDO_B_form_and_Leviticus_16_1_Peter_3_21_attestations",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 11
         },
         {
           "id": "boh-baptize-verb-noun",
@@ -839,37 +1133,59 @@
             "https://coptic-dictionary.org/entry.py?tla=C5485",
             "https://coptic-dictionary.org/entry.py?tla=C5489"
           ],
-          "review": "reviewed"
+          "review": "reviewed",
+          "lesson_order": 12
         }
       ],
       "learning_path": [
         {
           "id": "letters-pronunciation",
-          "title": "الحروف والنطق"
+          "title": "الحروف والنطق",
+          "order": 1,
+          "objective": "تعرّف شكل الحرف واسمه وقيمته الصوتية في القراءة البحيرية الكنسية الحديثة.",
+          "outcome": "اقرأ الحروف والمقاطع مع الانتباه إلى الجنكم والشرطة العلوية والاختلافات القديمة."
         },
         {
           "id": "word-formation",
-          "title": "بنية الكلمة والتصريف"
+          "title": "بنية الكلمة والتصريف",
+          "order": 2,
+          "objective": "حلّل بنية الكلمة والضمائر المتصلة وأشكال الفعل.",
+          "outcome": "ميّز الجذر والصيغة واللواحق قبل ترجمة الكلمة."
         },
         {
           "id": "grammar-syntax",
-          "title": "قواعد اللغة والتركيب"
+          "title": "قواعد اللغة والتركيب",
+          "order": 3,
+          "objective": "افهم وظيفة الأدوات والضمائر والزمن وترتيب الجملة.",
+          "outcome": "حلّل علاقة الفعل بالفاعل والمفعول والأدوات التابعة."
         },
         {
           "id": "vocabulary",
-          "title": "المفردات والجذور"
+          "title": "المفردات والجذور",
+          "order": 4,
+          "objective": "ابنِ المفردات من مداخل موثقة وصيغ مشهودة.",
+          "outcome": "اربط المعنى بالسياق واللهجة ونوع الشاهد."
         },
         {
           "id": "text-analysis",
-          "title": "تحليل النصوص والآيات"
+          "title": "تحليل النصوص والآيات",
+          "order": 5,
+          "objective": "حلّل نصًا بحيريًا آيةً آيةً مع حفظ الرسم والترقيم.",
+          "outcome": "افصل القراءة المباشرة عن التفسير والاحتمال."
         },
         {
           "id": "text-comparison",
-          "title": "مقارنة النصوص والترجمات"
+          "title": "مقارنة النصوص والترجمات",
+          "order": 6,
+          "objective": "قارن البحيرية باليونانية والسبعينية والعبرية عند توفر شاهد مناسب.",
+          "outcome": "سجّل نوع العلاقة ولا تفترض أن التشابه يثبت أصل الترجمة."
         },
         {
           "id": "sources-history",
-          "title": "المراجع والشواهد التاريخية"
+          "title": "المراجع والشواهد التاريخية",
+          "order": 7,
+          "objective": "تعرف على المخطوطات والطبعات وطبقات النص.",
+          "outcome": "قيّم تاريخ الشاهد ومصدره ودرجة موثوقيته."
         }
       ]
     },
@@ -877,6 +1193,288 @@
       "id": "greek",
       "title": "اليونانية الكوينية",
       "cards": [
+        {
+          "id": "grc-alphabet",
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 1,
+          "title": "الأبجدية اليونانية الكوينية: الحروف الـ24",
+          "summary": "ابدأ بالحروف الكبيرة والصغيرة وأسمائها، ثم اربط كل حرف بصوته التقريبي في قراءة الكوينية.",
+          "details": "يعرض الجدول قراءة تعليمية تقريبية لليونانية الكوينية في العصر الروماني، لا اليونانية الحديثة ولا نظامًا إيرازميًا ثابتًا. تغيرت أصوات بعض الحروف في العصر الهلنستي والروماني، واختلفت سرعة التغير بحسب المنطقة. لذلك تعرض الملاحظات قيمًا تقريبية وتذكر التحولات المعروفة بدل تقديم صوت واحد بوصفه حقيقة مطلقة.",
+          "pronunciation_system": "اليونانية الكوينية في العصر الروماني — إعادة بناء تقريبية",
+          "pronunciation_note": "النطق العربي تقريب فقط. أصوات مثل [β] و[ɣ] و[y] لا تطابق حرفًا عربيًا واحدًا. وتوجد اختلافات زمنية وإقليمية، خاصة في β وγ وδ وη وθ وφ وχ.",
+          "alphabet": [
+            {
+              "order": 1,
+              "letter": "Α α",
+              "name": "Alpha",
+              "arabic": "أَ",
+              "ipa": "[a]",
+              "note": "ألفا."
+            },
+            {
+              "order": 2,
+              "letter": "Β β",
+              "name": "Beta",
+              "arabic": "ب رخوة قريبة من ڤ",
+              "ipa": "[β]",
+              "note": "في بعض مراحل الكوينية قد تُسمع أقرب إلى ب أو ڤ."
+            },
+            {
+              "order": 3,
+              "letter": "Γ γ",
+              "name": "Gamma",
+              "arabic": "غ، وقد تلين إلى ي خفيفة قبل بعض الحركات",
+              "ipa": "[ɣ] ~ [ʝ]",
+              "note": "تتغير بحسب الحركة التالية."
+            },
+            {
+              "order": 4,
+              "letter": "Δ δ",
+              "name": "Delta",
+              "arabic": "ذ",
+              "ipa": "[ð]",
+              "note": "تحول صوتي ظهر في مراحل من الكوينية."
+            },
+            {
+              "order": 5,
+              "letter": "Ε ε",
+              "name": "Epsilon",
+              "arabic": "إيه قصيرة",
+              "ipa": "[e]",
+              "note": "حركة أمامية قصيرة."
+            },
+            {
+              "order": 6,
+              "letter": "Ζ ζ",
+              "name": "Zeta",
+              "arabic": "ز",
+              "ipa": "[z]",
+              "note": "قد تختلف التفاصيل التاريخية بحسب المرحلة."
+            },
+            {
+              "order": 7,
+              "letter": "Η η",
+              "name": "Eta",
+              "arabic": "إيه طويلة، ثم مالت إلى إي",
+              "ipa": "[eː] ~ [i]",
+              "note": "الطول الصوتي لا يبقى مميزًا في كل مراحل الكوينية."
+            },
+            {
+              "order": 8,
+              "letter": "Θ θ",
+              "name": "Theta",
+              "arabic": "ت مهموسة مع نفَس",
+              "ipa": "[tʰ]",
+              "note": "في بعض البيئات والفترات اتجهت لاحقًا إلى ث."
+            },
+            {
+              "order": 9,
+              "letter": "Ι ι",
+              "name": "Iota",
+              "arabic": "إي",
+              "ipa": "[i]",
+              "note": "ياء ممدودة."
+            },
+            {
+              "order": 10,
+              "letter": "Κ κ",
+              "name": "Kappa",
+              "arabic": "ك",
+              "ipa": "[k]",
+              "note": "كاف مهموسة."
+            },
+            {
+              "order": 11,
+              "letter": "Λ λ",
+              "name": "Lambda",
+              "arabic": "ل",
+              "ipa": "[l]",
+              "note": "لام."
+            },
+            {
+              "order": 12,
+              "letter": "Μ μ",
+              "name": "Mu",
+              "arabic": "م",
+              "ipa": "[m]",
+              "note": "ميم."
+            },
+            {
+              "order": 13,
+              "letter": "Ν ν",
+              "name": "Nu",
+              "arabic": "ن",
+              "ipa": "[n]",
+              "note": "نون."
+            },
+            {
+              "order": 14,
+              "letter": "Ξ ξ",
+              "name": "Xi",
+              "arabic": "كْس",
+              "ipa": "[ks]",
+              "note": "ك ثم س."
+            },
+            {
+              "order": 15,
+              "letter": "Ο ο",
+              "name": "Omicron",
+              "arabic": "أو قصيرة",
+              "ipa": "[o]",
+              "note": "تمييز الطول عن أوميغا في النظم الأقدم."
+            },
+            {
+              "order": 16,
+              "letter": "Π π",
+              "name": "Pi",
+              "arabic": "پ",
+              "ipa": "[p]",
+              "note": "مثل p الإنجليزية."
+            },
+            {
+              "order": 17,
+              "letter": "Ρ ρ",
+              "name": "Rho",
+              "arabic": "ر",
+              "ipa": "[r]",
+              "note": "راء مهتزة."
+            },
+            {
+              "order": 18,
+              "letter": "Σ σ ς",
+              "name": "Sigma",
+              "arabic": "س",
+              "ipa": "[s]",
+              "note": "الشكل ς يأتي في آخر الكلمة."
+            },
+            {
+              "order": 19,
+              "letter": "Τ τ",
+              "name": "Tau",
+              "arabic": "ت",
+              "ipa": "[t]",
+              "note": "تاء مهموسة."
+            },
+            {
+              "order": 20,
+              "letter": "Υ υ",
+              "name": "Upsilon",
+              "arabic": "إي مع تدوير الشفتين",
+              "ipa": "[y]",
+              "note": "لا يوجد مقابل عربي مطابق؛ قرّب الشفتين كما في الواو مع نطق ياء."
+            },
+            {
+              "order": 21,
+              "letter": "Φ φ",
+              "name": "Phi",
+              "arabic": "پ مهموسة مع نفَس",
+              "ipa": "[pʰ]",
+              "note": "تحولت في مراحل لاحقة إلى ف."
+            },
+            {
+              "order": 22,
+              "letter": "Χ χ",
+              "name": "Chi",
+              "arabic": "ك مهموسة مع نفَس",
+              "ipa": "[kʰ]",
+              "note": "قد تقترب من خ في مراحل لاحقة."
+            },
+            {
+              "order": 23,
+              "letter": "Ψ ψ",
+              "name": "Psi",
+              "arabic": "پْس",
+              "ipa": "[ps]",
+              "note": "پ ثم س."
+            },
+            {
+              "order": 24,
+              "letter": "Ω ω",
+              "name": "Omega",
+              "arabic": "أو طويلة",
+              "ipa": "[oː]",
+              "note": "الفرق في الطول تقلص في مراحل لاحقة."
+            }
+          ],
+          "combinations": [
+            {
+              "order": 1,
+              "letter": "αι",
+              "name": "ai",
+              "arabic": "إيه قصيرة",
+              "ipa": "[e]",
+              "note": "اتجهت إلى صوت أحادي في مراحل الكوينية."
+            },
+            {
+              "order": 2,
+              "letter": "ει",
+              "name": "ei",
+              "arabic": "إي",
+              "ipa": "[i]",
+              "note": "تغيرت من صوت مزدوج إلى حركة واحدة."
+            },
+            {
+              "order": 3,
+              "letter": "οι",
+              "name": "oi",
+              "arabic": "إي مع تدوير الشفتين",
+              "ipa": "[y]",
+              "note": "القيمة تختلف بحسب المرحلة."
+            },
+            {
+              "order": 4,
+              "letter": "ου",
+              "name": "ou",
+              "arabic": "أو/و",
+              "ipa": "[u]",
+              "note": "صوت حركة خلفية مستديرة."
+            },
+            {
+              "order": 5,
+              "letter": "αυ",
+              "name": "au",
+              "arabic": "أَڤ أو أَف",
+              "ipa": "[aβ] ~ [aɸ]",
+              "note": "يتأثر الصوت التالي بطبيعة الصامت."
+            },
+            {
+              "order": 6,
+              "letter": "ευ",
+              "name": "eu",
+              "arabic": "إِڤ أو إِف",
+              "ipa": "[eβ] ~ [eɸ]",
+              "note": "يتأثر الصوت التالي بطبيعة الصامت."
+            }
+          ],
+          "teaching_steps": [
+            "احفظ شكل الحرف الكبير والصغير واسمه.",
+            "انطق الصوت منفردًا ثم داخل مقطع.",
+            "تدرّب على الأصوات المزدوجة αι وει وοι وου وαυ وευ.",
+            "افصل بين اسم الحرف وصوته داخل الكلمة.",
+            "اقرأ كلمات من RP 2018 مع علامات النبر والتنفس."
+          ],
+          "examples": [
+            "Α α — Alpha — أَ",
+            "Β β — Beta — ب رخوة قريبة من ڤ",
+            "Γ γ — Gamma — غ أو ي خفيفة بحسب السياق",
+            "Θ θ — Theta — ت مهموسة مع نفَس",
+            "Φ φ — Phi — پ مهموسة مع نفَس"
+          ],
+          "learning_points": [
+            "لا تستخدم نطق اليونانية الحديثة لقراءة الكوينية دون تنبيه.",
+            "احفظ أن بعض الحروف تغيرت أصواتها عبر الزمن.",
+            "لا تخلط اسم الحرف بالقيمة الصوتية التي يمثلها داخل الكلمة."
+          ],
+          "source_ids": [
+            "roman-period-koine-phonology",
+            "buth-koine-pronunciation"
+          ],
+          "source_urls": [
+            "https://www.ffzg.unizg.hr/fonet/govorscan/GOVOR_UVEZANI/GOVOR-2016-33-2.pdf",
+            "https://ntgreeketal.com/wp-content/uploads/2020/04/buth_koine-pronunciation-2012.pdf"
+          ],
+          "review": "reviewed_against_roman_period_koine_phonology_and_reconstructed_koine_handout"
+        },
         {
           "id": "grc-cases",
           "title": "الحالات الإعرابية الخمس",
@@ -902,7 +1500,8 @@
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
           "review": "reviewed",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 1
         },
         {
           "id": "grc-verbs",
@@ -930,7 +1529,8 @@
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
           "review": "reviewed",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 2
         },
         {
           "id": "grc-adjectives",
@@ -952,7 +1552,8 @@
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
           "review": "reviewed",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 3
         },
         {
           "id": "grc-compounds",
@@ -977,7 +1578,8 @@
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
           "review": "reviewed",
-          "learning_stage": "word-formation"
+          "learning_stage": "word-formation",
+          "lesson_order": 1
         },
         {
           "id": "grc-accents",
@@ -1005,7 +1607,8 @@
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
           "review": "reviewed_against_textbook_sections_on_accent_and_breathing",
-          "learning_stage": "letters-pronunciation"
+          "learning_stage": "letters-pronunciation",
+          "lesson_order": 2
         },
         {
           "id": "grc-participles",
@@ -1035,7 +1638,8 @@
             "https://biblehub.com/text/matthew/5-4.htm"
           ],
           "review": "reviewed_textbook_example_and_morphology_crosscheck",
-          "learning_stage": "grammar-syntax"
+          "learning_stage": "grammar-syntax",
+          "lesson_order": 4
         },
         {
           "id": "grc-meletao-g3191",
@@ -1070,7 +1674,8 @@
             "https://coptic-dictionary.org/entry.py?tla=C9737"
           ],
           "review": "reviewed_stepbible_lexicon_and_lxx_morphology",
-          "learning_stage": "vocabulary"
+          "learning_stage": "vocabulary",
+          "lesson_order": 1
         },
         {
           "id": "grc-matthew-five-analysis",
@@ -1091,7 +1696,8 @@
             "https://github.com/byztxt/byzantine-majority-text",
             "https://biblehub.com/text/matthew/5-4.htm"
           ],
-          "review": "reviewed_rp2018_matthew_5_4_morphology"
+          "review": "reviewed_rp2018_matthew_5_4_morphology",
+          "lesson_order": 1
         },
         {
           "id": "grc-lxx-text-comparison",
@@ -1113,7 +1719,8 @@
             "https://www.stepbible.org/",
             "https://github.com/openscriptures/morphhb"
           ],
-          "review": "reviewed_comparative_textual_method"
+          "review": "reviewed_comparative_textual_method",
+          "lesson_order": 1
         },
         {
           "id": "grc-manuscripts-history",
@@ -1135,37 +1742,59 @@
             "https://github.com/byztxt/byzantine-majority-text",
             "https://byzantinetext.com/study/editions/robinson-pierpont/"
           ],
-          "review": "reviewed_intf_and_rp2018_provenance"
+          "review": "reviewed_intf_and_rp2018_provenance",
+          "lesson_order": 1
         }
       ],
       "learning_path": [
         {
           "id": "letters-pronunciation",
-          "title": "الحروف والنطق"
+          "title": "الحروف والنطق",
+          "order": 1,
+          "objective": "تعرّف الحروف اليونانية وأسماءها وقيمها في الكوينية.",
+          "outcome": "اقرأ المقاطع والتنفس والنبر دون خلط الكوينية باليونانية الحديثة."
         },
         {
           "id": "word-formation",
-          "title": "بنية الكلمة والتصريف"
+          "title": "بنية الكلمة والتصريف",
+          "order": 2,
+          "objective": "حلّل الجذور واللواحق والسوابق وأوزان الكلمات.",
+          "outcome": "تعرف كيف تتكون الكلمة قبل تحديد معناها."
         },
         {
           "id": "grammar-syntax",
-          "title": "قواعد اللغة والتركيب"
+          "title": "قواعد اللغة والتركيب",
+          "order": 3,
+          "objective": "ادرس الحالات الإعرابية والأفعال والصفات والمشاركات.",
+          "outcome": "اربط العلامة الصرفية بوظيفتها في الجملة."
         },
         {
           "id": "vocabulary",
-          "title": "المفردات والجذور"
+          "title": "المفردات والجذور",
+          "order": 4,
+          "objective": "ابنِ مفردات من الجذور والمعاجم والشواهد.",
+          "outcome": "ميّز بين المعنى المعجمي والمعنى السياقي."
         },
         {
           "id": "text-analysis",
-          "title": "تحليل النصوص والآيات"
+          "title": "تحليل النصوص والآيات",
+          "order": 5,
+          "objective": "حلّل نص العهد الجديد من RP 2018 كلمةً كلمة.",
+          "outcome": "اربط الصرف والنحو بسياق الآية."
         },
         {
           "id": "text-comparison",
-          "title": "مقارنة النصوص والترجمات"
+          "title": "مقارنة النصوص والترجمات",
+          "order": 6,
+          "objective": "قارن نص العهد الجديد بالسبعينية أو الترجمات عند الحاجة.",
+          "outcome": "حدد نوع الاختلاف دون افتراض تطابق المصادر."
         },
         {
           "id": "sources-history",
-          "title": "المراجع والشواهد التاريخية"
+          "title": "المراجع والشواهد التاريخية",
+          "order": 7,
+          "objective": "تعرف على النصوص النقدية والمخطوطات وتاريخ النقل.",
+          "outcome": "ميّز بين النص النقدي والشاهد المخطوط والطبعة."
         }
       ]
     },
@@ -1175,31 +1804,52 @@
       "learning_path": [
         {
           "id": "letters-pronunciation",
-          "title": "الحروف والنطق"
+          "title": "الحروف والنطق",
+          "order": 1,
+          "objective": "تعرّف الحروف الساكنة وأشكالها النهائية وعلامات الحركات.",
+          "outcome": "اقرأ نص WLC مع التمييز بين الحرف والحركة والنبر."
         },
         {
           "id": "word-formation",
-          "title": "بنية الكلمة والتصريف"
+          "title": "بنية الكلمة والتصريف",
+          "order": 2,
+          "objective": "حلّل الجذر الثلاثي والاشتقاق وأبنية الفعل.",
+          "outcome": "حدد الجذر والبناء واللواحق قبل الترجمة."
         },
         {
           "id": "grammar-syntax",
-          "title": "قواعد اللغة والتركيب"
+          "title": "قواعد اللغة والتركيب",
+          "order": 3,
+          "objective": "ادرس الاسم والجنس والعدد والإضافة وتصريف الأفعال.",
+          "outcome": "حلّل الجملة بحسب ترتيبها وعلاماتها."
         },
         {
           "id": "vocabulary",
-          "title": "المفردات والجذور"
+          "title": "المفردات والجذور",
+          "order": 4,
+          "objective": "ابنِ مفردات عبرية من الجذور والمعاجم.",
+          "outcome": "اربط رقم Strong's بالمدخل دون اعتباره معنى مستقلًا."
         },
         {
           "id": "text-analysis",
-          "title": "تحليل النصوص والآيات"
+          "title": "تحليل النصوص والآيات",
+          "order": 5,
+          "objective": "حلّل نص WLC مع العلامات الماسورية.",
+          "outcome": "افصل بين القراءة والتحليل الصرفي والتفسير."
         },
         {
           "id": "text-comparison",
-          "title": "مقارنة النصوص والترجمات"
+          "title": "مقارنة النصوص والترجمات",
+          "order": 6,
+          "objective": "قارن النص الماسوري بالسبعينية والشواهد القديمة.",
+          "outcome": "سجّل الاختلاف النصي ومصدر كل قراءة."
         },
         {
           "id": "sources-history",
-          "title": "المراجع والشواهد التاريخية"
+          "title": "المراجع والشواهد التاريخية",
+          "order": 7,
+          "objective": "تعرف على تاريخ النص الماسوري والتقاليد القديمة.",
+          "outcome": "قيّم الشاهد وطبقته وتاريخ نقله."
         }
       ],
       "cards": [
@@ -1208,7 +1858,7 @@
           "learning_stage": "letters-pronunciation",
           "title": "الأبجدية العبرية والحركات",
           "summary": "ابدأ بتمييز الحروف الساكنة وعلامات الحركات والنقط المميزة لبعض الحروف.",
-          "details": "يعرض النص العبري في طبعة WLC بالحروف العبرية مع العلامات الماسورية. افصل بين الحرف الأساسي وعلامة الحركة أو النبر عند القراءة، ولا تحذف العلامات من النص المصدر عند المقارنة أو النسخ.",
+          "details": "العبرية تكتب 22 حرفًا أساسيًا، وهي في الأصل حروف صامتة. تظهر خمسة أحرف بصور نهائية في آخر الكلمة. يضاف إليها نظام الحركات الماسوري (النيقود)، وهو علامات توضع حول الحروف ولا تعد حروفًا مستقلة. يعرض هذا الدرس تقريبًا لقيم الحروف والحركات في تقليد القراءة التيبيري، مع التنبيه إلى اختلاف التقاليد التاريخية.",
           "examples": [
             "בְּרֵאשִׁית — تكوين 1:1",
             "בָּרָא — تكوين 1:1"
@@ -1220,9 +1870,329 @@
           ],
           "source_urls": [
             "https://www.tanach.us/Tanach.xml",
-            "https://github.com/openscriptures/morphhb"
+            "https://github.com/openscriptures/morphhb",
+            "https://www.openbookpublishers.com/books/10.11647/obp.0210",
+            "https://www.sbl-site.org/wp-content/uploads/2024/11/9781628375084_OA.pdf"
           ],
-          "review": "reviewed_wlc_text_and_oshb_source"
+          "review": "reviewed_wlc_text_and_oshb_source",
+          "alphabet": [
+            {
+              "order": 1,
+              "letter": "א",
+              "name": "Aleph",
+              "arabic": "ألف",
+              "ipa": "[ʔ]",
+              "note": "همزة خفيفة، وقد تعمل حاملًا للحركة."
+            },
+            {
+              "order": 2,
+              "letter": "ב",
+              "name": "Bet",
+              "arabic": "بيت",
+              "ipa": "[b] ~ [v]",
+              "note": "باء مع الداجش، وصوت احتكاكي قريب من ڤ في مواضع بلا داجش."
+            },
+            {
+              "order": 3,
+              "letter": "ג",
+              "name": "Gimel",
+              "arabic": "جيمِل",
+              "ipa": "[g] ~ [ɣ]",
+              "note": "گ/ج قاهرية، وقد تلين في القراءة التيبيرية."
+            },
+            {
+              "order": 4,
+              "letter": "ד",
+              "name": "Dalet",
+              "arabic": "دالِت",
+              "ipa": "[d] ~ [ð]",
+              "note": "دال، وقد تلين إلى ذال."
+            },
+            {
+              "order": 5,
+              "letter": "ה",
+              "name": "He",
+              "arabic": "هيه",
+              "ipa": "[h]",
+              "note": "هاء."
+            },
+            {
+              "order": 6,
+              "letter": "ו",
+              "name": "Waw",
+              "arabic": "واو",
+              "ipa": "[w]",
+              "note": "واو صامتة، وقد تساعد في كتابة حركات o وu."
+            },
+            {
+              "order": 7,
+              "letter": "ז",
+              "name": "Zayin",
+              "arabic": "زايِن",
+              "ipa": "[z]",
+              "note": "زاي."
+            },
+            {
+              "order": 8,
+              "letter": "ח",
+              "name": "Het",
+              "arabic": "حيت",
+              "ipa": "[ħ]",
+              "note": "حاء حلقية."
+            },
+            {
+              "order": 9,
+              "letter": "ט",
+              "name": "Tet",
+              "arabic": "طيت",
+              "ipa": "[tˤ]",
+              "note": "طاء مفخمة."
+            },
+            {
+              "order": 10,
+              "letter": "י",
+              "name": "Yod",
+              "arabic": "يود",
+              "ipa": "[j]",
+              "note": "ياء صامتة."
+            },
+            {
+              "order": 11,
+              "letter": "כ",
+              "name": "Kaf",
+              "arabic": "كاف",
+              "ipa": "[k] ~ [x]",
+              "note": "كاف مع الداجش، وخاء في صورتها الاحتكاكية."
+            },
+            {
+              "order": 12,
+              "letter": "ל",
+              "name": "Lamed",
+              "arabic": "لامِد",
+              "ipa": "[l]",
+              "note": "لام."
+            },
+            {
+              "order": 13,
+              "letter": "מ",
+              "name": "Mem",
+              "arabic": "ميم",
+              "ipa": "[m]",
+              "note": "ميم."
+            },
+            {
+              "order": 14,
+              "letter": "נ",
+              "name": "Nun",
+              "arabic": "نون",
+              "ipa": "[n]",
+              "note": "نون."
+            },
+            {
+              "order": 15,
+              "letter": "ס",
+              "name": "Samekh",
+              "arabic": "سامِخ",
+              "ipa": "[s]",
+              "note": "سين."
+            },
+            {
+              "order": 16,
+              "letter": "ע",
+              "name": "Ayin",
+              "arabic": "عايِن",
+              "ipa": "[ʕ]",
+              "note": "عين حلقية."
+            },
+            {
+              "order": 17,
+              "letter": "פ",
+              "name": "Pe",
+              "arabic": "پيه",
+              "ipa": "[p] ~ [f]",
+              "note": "پاء مع الداجش، وفاء في صورتها الاحتكاكية."
+            },
+            {
+              "order": 18,
+              "letter": "צ",
+              "name": "Tsadi",
+              "arabic": "تسادي",
+              "ipa": "[sˤ]",
+              "note": "صاد مفخمة تقريبًا."
+            },
+            {
+              "order": 19,
+              "letter": "ק",
+              "name": "Qof",
+              "arabic": "قوف",
+              "ipa": "[q]",
+              "note": "قاف."
+            },
+            {
+              "order": 20,
+              "letter": "ר",
+              "name": "Resh",
+              "arabic": "ريش",
+              "ipa": "[r]",
+              "note": "راء، وتختلف تفاصيلها بين تقاليد القراءة."
+            },
+            {
+              "order": 21,
+              "letter": "שׁ / שׂ",
+              "name": "Shin / Sin",
+              "arabic": "شين / سين",
+              "ipa": "[ʃ] / [s]",
+              "note": "النقطة فوق اليمين تعطي ش، وفوق اليسار تعطي س."
+            },
+            {
+              "order": 22,
+              "letter": "ת",
+              "name": "Tav",
+              "arabic": "تاڤ",
+              "ipa": "[t] ~ [θ]",
+              "note": "تاء مع الداجش، وصوت احتكاكي قريب من ث في بعض المواضع التيبيرية."
+            }
+          ],
+          "vowels": [
+            {
+              "order": 1,
+              "symbol": "ַ",
+              "name": "Pataḥ",
+              "arabic": "فتحة قصيرة",
+              "ipa": "[a]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 2,
+              "symbol": "ָ",
+              "name": "Qamats",
+              "arabic": "ألف/فتحة طويلة تقريبًا",
+              "ipa": "[ɔː] ~ [aː]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 3,
+              "symbol": "ֶ",
+              "name": "Segol",
+              "arabic": "إيه قصيرة مفتوحة",
+              "ipa": "[ɛ]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 4,
+              "symbol": "ֵ",
+              "name": "Tsere",
+              "arabic": "إيه طويلة",
+              "ipa": "[eː]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 5,
+              "symbol": "ִ",
+              "name": "Ḥiriq",
+              "arabic": "كسرة أو ياء قصيرة",
+              "ipa": "[i]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 6,
+              "symbol": "ֹ",
+              "name": "Ḥolam",
+              "arabic": "أو طويلة",
+              "ipa": "[oː]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 7,
+              "symbol": "ֻ",
+              "name": "Qubuts",
+              "arabic": "ضمة قصيرة",
+              "ipa": "[u]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 8,
+              "symbol": "וּ",
+              "name": "Shuruq",
+              "arabic": "واو مدية",
+              "ipa": "[u]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 9,
+              "symbol": "ְ",
+              "name": "Shewa",
+              "arabic": "سكون أو حركة مختزلة بحسب الموضع",
+              "ipa": "[ə] / Ø",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 10,
+              "symbol": "ֲ",
+              "name": "Ḥaṭaf Pataḥ",
+              "arabic": "فتحة خاطفة",
+              "ipa": "[ă]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 11,
+              "symbol": "ֱ",
+              "name": "Ḥaṭaf Segol",
+              "arabic": "كسرة/إيه خاطفة",
+              "ipa": "[ĕ]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            },
+            {
+              "order": 12,
+              "symbol": "ֳ",
+              "name": "Ḥaṭaf Qamats",
+              "arabic": "ضمة/أو خاطفة",
+              "ipa": "[ŏ]",
+              "note": "قيمة تقريبية ضمن تقليد القراءة التيبيري، ويحدد السياق نوع الحركة."
+            }
+          ],
+          "final_forms": [
+            {
+              "base": "כ",
+              "final": "ך",
+              "name": "Kaf",
+              "arabic": "ك / خ"
+            },
+            {
+              "base": "מ",
+              "final": "ם",
+              "name": "Mem",
+              "arabic": "م"
+            },
+            {
+              "base": "נ",
+              "final": "ן",
+              "name": "Nun",
+              "arabic": "ن"
+            },
+            {
+              "base": "פ",
+              "final": "ף",
+              "name": "Pe",
+              "arabic": "پ / ف"
+            },
+            {
+              "base": "צ",
+              "final": "ץ",
+              "name": "Tsadi",
+              "arabic": "ص"
+            }
+          ],
+          "pronunciation_system": "تقليد القراءة الماسوري التيبيري",
+          "pronunciation_note": "يعرض الجدول تقريبًا لقيم الحروف والحركات في تقليد القراءة التيبيري المرتبط بعلامات النص الماسوري. هذا التقليد لا يساوي تلقائيًا النطق اليومي للعبرية في زمن كتابة الأسفار. الحروف بגדכפת لها صور انفجارية واحتكاكية تتأثر بالموضع والداجش.",
+          "teaching_steps": [
+            "احفظ الحروف الـ22 من اليمين إلى اليسار.",
+            "تعلّم الأشكال النهائية الخمسة في آخر الكلمة.",
+            "ميّز بين الحروف الساكنة وعلامات الحركات.",
+            "تدرّب على الشوا والداجش وعلامات النبر.",
+            "اقرأ كلمات من تكوين 1 مع المحافظة على العلامات الماسورية."
+          ],
+          "lesson_order": 1
         },
         {
           "id": "heb-roots-and-words",
@@ -1243,7 +2213,8 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.stepbible.org/"
           ],
-          "review": "reviewed_oshb_and_stepbible_morphology"
+          "review": "reviewed_oshb_and_stepbible_morphology",
+          "lesson_order": 1
         },
         {
           "id": "heb-nouns-and-construct",
@@ -1264,7 +2235,8 @@
             "https://www.stepbible.org/",
             "https://github.com/openscriptures/morphhb"
           ],
-          "review": "reviewed_reference_examples"
+          "review": "reviewed_reference_examples",
+          "lesson_order": 1
         },
         {
           "id": "heb-verbs-binyanim",
@@ -1285,7 +2257,8 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.stepbible.org/"
           ],
-          "review": "reviewed_oshb_morphology"
+          "review": "reviewed_oshb_morphology",
+          "lesson_order": 2
         },
         {
           "id": "heb-lexicon-context",
@@ -1306,7 +2279,8 @@
             "https://www.stepbible.org/",
             "https://github.com/STEPBible/STEPBible-Data"
           ],
-          "review": "reviewed_local_hebrew_lexicon_and_stepbible"
+          "review": "reviewed_local_hebrew_lexicon_and_stepbible",
+          "lesson_order": 1
         },
         {
           "id": "heb-genesis-analysis",
@@ -1327,7 +2301,8 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.tanach.us/Tanach.xml"
           ],
-          "review": "reviewed_wlc_genesis_1"
+          "review": "reviewed_wlc_genesis_1",
+          "lesson_order": 1
         },
         {
           "id": "heb-textual-comparison",
@@ -1348,7 +2323,8 @@
             "https://www.stepbible.org/",
             "https://www.septuagint.bible/"
           ],
-          "review": "reviewed_textual_method_reference"
+          "review": "reviewed_textual_method_reference",
+          "lesson_order": 1
         },
         {
           "id": "heb-witnesses-history",
@@ -1370,7 +2346,8 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.stepbible.org/"
           ],
-          "review": "reviewed_source_provenance_reference"
+          "review": "reviewed_source_provenance_reference",
+          "lesson_order": 1
         }
       ]
     }
