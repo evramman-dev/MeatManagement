@@ -127,10 +127,11 @@
   ],
   "placeholder_handling": "Keep all source placeholders empty until a source-specific verse-level witness and correct LXX reference are established. Do not fill a gap using a same-numbered LXX verse without crosswalk.",
   "next_actions": [
-    "Generate a verse-level MT-to-LXX crosswalk for all 151 source chapters, including combined Psalms 9/10 and 114/115 and split Psalms 116 and 147.",
-    "Validate the mapping against a Coptic Orthodox LXX psalter witness and the Greek LXX reference structure.",
-    "Move reader references only after automated coverage and manual review pass.",
-    "Re-audit all 10 psalm placeholders after mapping; some apparent gaps may map to different LXX chapter/verse references."
+    "Review the verse segmentation of the eight apparent merged references against the original St George page and a printed Bohairic/LXX Psalter; do not create duplicate text rows.",
+    "Collate St George Psalm 56:13 against the candidate closing clause in Coptic Reader Psalm 55:13 and an independent printed or manuscript witness.",
+    "Collate St George Psalm 130:7 against Coptic Reader Psalm 129:7 and an independent printed or manuscript witness.",
+    "Keep source placeholders and raw PSA.json unchanged until the editorial decision is approved and the exact Coptic segmentation is established.",
+    "Only after the verse-level crosswalk and source segmentation are reviewed, regenerate the reader-facing Psalm reference map and run the full corpus tests."
   ],
   "comparison_witness_structure": {
     "name": "Coptic Reader Bohairic Psalter",
@@ -293,7 +294,10 @@
         "adjacent_contains_target": false,
         "reader_block": "Psalm 55:13",
         "evidence": "St George 56:11 and 56:12 duplicate the same text; the Coptic Reader block Psalm 55:13 contains an additional closing clause not present in St George 56:12.",
-        "candidate_action": "Hold as a possible missing source reading; do not import from Labib 1897 without source-level confirmation."
+        "candidate_action": "Hold as a possible missing source reading; do not import from Labib 1897 without source-level confirmation.",
+        "source_page_placeholder_confirmed": true,
+        "source_page_url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_56/",
+        "source_page_evidence": "Verse 13 shows a dash in the Bohairic field; the Greek field contains the corresponding closing clause."
       }
     },
     {
@@ -321,7 +325,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 74:9",
         "evidence": "St George 75:9 matches the Coptic Reader Bohairic block whose Greek field contains LXX 74:10 and 74:11.",
-        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only."
+        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "75:9",
+        "reader_record": "Psalm 74:9"
       }
     },
     {
@@ -347,7 +354,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 115b:6",
         "evidence": "St George 116:14 matches the Coptic Reader block carrying Greek LXX 115:7.",
-        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation."
+        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "116:14",
+        "reader_record": "Psalm 115b:6"
       }
     },
     {
@@ -376,7 +386,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 115b:7",
         "evidence": "St George 116:15 matches the Coptic Reader block carrying Greek LXX 115:8–10.",
-        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation."
+        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "116:15",
+        "reader_record": "Psalm 115b:7"
       }
     },
     {
@@ -405,7 +418,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 115b:7",
         "evidence": "St George 116:15 matches the Coptic Reader block carrying Greek LXX 115:8–10.",
-        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation."
+        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "116:15",
+        "reader_record": "Psalm 115b:7"
       }
     },
     {
@@ -434,7 +450,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 115b:7",
         "evidence": "St George 116:15 matches the Coptic Reader block carrying Greek LXX 115:8–10.",
-        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation."
+        "candidate_action": "The placeholder does not represent a proven missing reading; inspect source verse segmentation.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "116:15",
+        "reader_record": "Psalm 115b:7"
       }
     },
     {
@@ -458,7 +477,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 125:5",
         "evidence": "St George 126:5 matches the Coptic Reader block whose Greek field contains LXX 125:5 and 125:6.",
-        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only."
+        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "126:5",
+        "reader_record": "Psalm 125:5"
       }
     },
     {
@@ -484,7 +506,10 @@
         "adjacent_contains_target": false,
         "reader_block": "Psalm 129:7",
         "evidence": "St George 130:6 matches LXX 129:6; the Coptic Reader has a separate Bohairic block for LXX 129:7 that is not present in St George 130:6.",
-        "candidate_action": "Hold as a possible missing source reading; do not import from Labib 1897 without source-level confirmation."
+        "candidate_action": "Hold as a possible missing source reading; do not import from Labib 1897 without source-level confirmation.",
+        "source_page_placeholder_confirmed": true,
+        "source_page_url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_130/",
+        "source_page_evidence": "Verse 7 shows a dash in the Bohairic field; the Greek field contains the corresponding LXX 129:7 text."
       }
     },
     {
@@ -509,7 +534,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 133:2",
         "evidence": "St George 134:2 matches the Coptic Reader block whose Greek field contains LXX 133:2 and 133:3.",
-        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only."
+        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "134:2",
+        "reader_record": "Psalm 133:2"
       }
     },
     {
@@ -536,7 +564,10 @@
         "adjacent_contains_target": true,
         "reader_block": "Psalm 138:23",
         "evidence": "St George 139:23 matches the Coptic Reader block whose Greek field contains LXX 138:23 and 138:24.",
-        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only."
+        "candidate_action": "Do not duplicate this material as a new verse; review verse splitting only.",
+        "normalized_text_match_percent": 100,
+        "adjacent_record": "139:23",
+        "reader_record": "Psalm 138:23"
       }
     }
   ],
@@ -551,7 +582,9 @@
     "explicit_greek_internal_verse_markers_found": 8,
     "candidate_missing_text_count": 2,
     "candidate_already_covered_by_adjacent_source_record_count": 8,
-    "interpretation": "Ten source reference placeholders do not equal ten missing textual units. Eight LXX target units appear to be included in the immediately preceding St George source record when compared with the Labib 1897 Coptic Reader witness; two (56:13 and 130:7) remain candidate missing readings. All conclusions are provisional until checked against the original St George page/source and an appropriate printed or manuscript witness."
+    "interpretation": "Ten source reference placeholders do not equal ten missing textual units. Eight LXX target units appear to be included in the immediately preceding St George source record when compared with the Labib 1897 Coptic Reader witness; two (56:13 and 130:7) remain candidate missing readings. All conclusions are provisional until checked against the original St George page/source and an appropriate printed or manuscript witness.",
+    "source_page_placeholders_confirmed": 2,
+    "normalized_exact_adjacent_text_matches": 6
   },
   "coptic_reader_placeholder_comparison": {
     "repository": "pishoyg/coptic",
