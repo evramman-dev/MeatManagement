@@ -602,5 +602,58 @@
       "Psalm 138:23"
     ],
     "decision": "Comparison only. The blocks demonstrate where candidate Bohairic material occurs, but the reader reference block, Greek verse markers and Coptic internal markers do not have a one-to-one relationship. Do not transplant text into St George corpus until exact Coptic segmentation and source equivalence are established."
+  },
+  "tei_corpus_boundary_audit": {
+    "pinned_repository": "https://github.com/CopticScriptorium/corpora/tree/6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+    "corpus_version": "6.0.0",
+    "version_date": "2024-10-31",
+    "declared_sources": [
+      "Marcion",
+      "Hany Takla"
+    ],
+    "translation_reference": "L.C.L. Brenton, Septuagint, 1851",
+    "license": "CC BY-SA",
+    "files": [
+      {
+        "st_george_ref": "56:13",
+        "lxx_ref": "55:13",
+        "file": "bohairic.ot/bohairic.ot_TEI/19_Psalmi_055.xml",
+        "file_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+        "paragraph_numbers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "interpretation": "p n=0 is the psalm superscription; p n=1..12 contain verses 1..12. No p n=13 exists, so this TEI edition does not supply LXX 55:13.",
+        "decision": "Keep source placeholder; no import."
+      },
+      {
+        "st_george_ref": "130:7",
+        "lxx_ref": "129:7",
+        "file": "bohairic.ot/bohairic.ot_TEI/19_Psalmi_129.xml",
+        "file_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+        "paragraph_numbers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "interpretation": "p n=0 is the psalm superscription; p n=1..5 contain verses 1..5. No p n=6..8 exists, so this TEI edition does not supply LXX 129:7.",
+        "decision": "Keep source placeholder; no import."
+      }
+    ],
+    "updated": "2026-12-05"
   }
 }
