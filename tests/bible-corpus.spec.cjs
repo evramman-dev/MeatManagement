@@ -994,7 +994,7 @@ test('inline Synaxarium preamble keeps the shared reading-preamble typography', 
 });
 
 
-test('Bohairic research lexicon keeps unique source-traceable entries and study cards', async ({ page }) => {
+test('Bohairic research lexicon keeps 41 unique source-traceable entries and study cards', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
     const [lexiconResponse, cardsResponse] = await Promise.all([
