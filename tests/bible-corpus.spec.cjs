@@ -372,6 +372,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy', legacy: true, fontId: 'coptic-new-athanasius', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
     { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy', legacy: true, fontId: 'coptic-athanasius-plain', sample: 'Ⲁⲃⲅ ⲇⲉⲍ' }
   ];
+  const fontScreenshots = [];
   for (let index = 0; index < copticFonts.length; index++) {
     const font = copticFonts[index];
     const fontResponsePromise = font.id === 'antinoou'
@@ -441,12 +442,14 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     }
     await page.locator('#readerOptionsClose').click();
     await expect(page.locator('#readerOptionsModal')).toBeHidden();
-    await copticVerse.screenshot({ path: 'test-results/coptic-font-' + font.id + '.png' });
+    const visualScreenshot = await copticVerse.screenshot({ path: 'test-results/coptic-font-' + font.id + '.png' });
+    fontScreenshots.push(visualScreenshot);
     if (index < copticFonts.length - 1) {
       await page.locator('#readerOptionsButton').click();
       await expect(page.locator('#readerOptionsModal')).toBeVisible();
     }
   }
+  expect(new Set(fontScreenshots.map(buffer => buffer.toString('base64'))).size).toBe(copticFonts.length);
 
   // Multilingual comparison groups each available translation under the same verse number.
   await page.locator('[data-view="translations"]').click();
