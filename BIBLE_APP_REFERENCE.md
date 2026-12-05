@@ -3133,3 +3133,6 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - https://coptic-dictionary.org/entry.py?tla=C3438
 - https://coptic-dictionary.org/entry.py?tla=C10421
 - https://coptic-dictionary.org/entry.py?tla=C9978
+
+
+- كشف فحص CI الأول أن اختبار قاموس العبرية/اليونانية ما زال يثبت إصدار بيانات المصادر عند 19، بينما رُفع الإصدار إلى 20 لإضافة تاريخ مصدر الترجمة البحيرية. عُدّل توقع الاختبار إلى 20 فقط، دون تغيير بيانات Strong's أو القواميس العبرية واليونانية.
