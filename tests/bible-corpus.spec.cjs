@@ -1115,13 +1115,40 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
-    expect.stringContaining('C8288'), expect.stringContaining('C8092'), expect.stringContaining('C10028')
+    expect.stringContaining('C8288'), expect.stringContaining('C8092'), expect.stringContaining('C10028'),
+    expect.stringContaining('C8011')
   ]));
   expect(card.source_ids).toContain('coptic-dictionary-online');
   expect(card.source_urls).toEqual(expect.arrayContaining([
     'https://coptic-dictionary.org/entry.py?tla=C8288',
     'https://coptic-dictionary.org/entry.py?tla=C8092',
-    'https://coptic-dictionary.org/entry.py?tla=C10028'
+    'https://coptic-dictionary.org/entry.py?tla=C10028',
+    'https://coptic-dictionary.org/entry.py?tla=C8011'
   ]));
-  expect(card.review).toBe('reviewed_against_individual_CDO_entries');
+  expect(card.review).toBe('reviewed_against_individual_CDO_entries_including_C8011');
+});
+
+
+test('Bohairic psalm TEI boundary audit does not mistake superscriptions for verses or fill missing readings', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const audit = await page.evaluate(async () => {
+    const response = await fetch('data/research/bohairic-stgeorge/PSALM_NUMBERING_AUDIT.json');
+    return { status: response.status, data: await response.json() };
+  });
+  expect(audit.status).toBe(200);
+  const tei = audit.data.tei_corpus_boundary_audit;
+  expect(tei.corpus_version).toBe('6.0.0');
+  expect(tei.files).toEqual(expect.arrayContaining([
+    expect.objectContaining({
+      st_george_ref: '56:13', lxx_ref: '55:13', paragraph_numbers: [0,1,2,3,4,5,6,7,8,9,10,11,12],
+      decision: 'Keep source placeholder; no import.'
+    }),
+    expect.objectContaining({
+      st_george_ref: '130:7', lxx_ref: '129:7', paragraph_numbers: [0,1,2,3,4,5],
+      decision: 'Keep source placeholder; no import.'
+    })
+  ]));
+  expect(tei.files[0].interpretation).toContain('p n=0 is the psalm superscription');
+  expect(tei.files[0].interpretation).toContain('No p n=13 exists');
+  expect(tei.files[1].interpretation).toContain('No p n=6..8 exists');
 });
