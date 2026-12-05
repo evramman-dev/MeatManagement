@@ -368,7 +368,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic', legacy: false },
     { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou', legacy: false },
     { id: 'freeserif', button: '#readerFontCopticFreeSerif', className: 'reader-font-coptic-freeserif', family: 'Rehla FreeSerif', legacy: false },
-    { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy', legacy: true, fontId: 'coptic-copt', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
+    { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy', legacy: true, fontId: 'coptic-copt', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ ⲯ' },
     { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy', legacy: true, fontId: 'coptic-new-athanasius', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
     { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy', legacy: true, fontId: 'coptic-athanasius-plain', sample: 'Ⲁⲃⲅ ⲇⲉⲍ' }
   ];
@@ -412,6 +412,12 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
           return window.RehlaCopticLegacyFonts.decode(encoded, 'coptic-copt');
         });
         expect(overline).toBe('ⲛⲓⲙⲓⲛ ⲡ̅ⲛ̅ⲁ̅');
+        const psiMapping = await page.evaluate(() => {
+          const encoded = window.RehlaCopticLegacyFonts.encode('ⲯ', 'coptic-copt');
+          return { encoded, decoded: window.RehlaCopticLegacyFonts.decode(encoded, 'coptic-copt') };
+        });
+        expect(psiMapping.encoded).toBe('"');
+        expect(psiMapping.decoded).toBe('ⲯ');
       }
       const copyResult = await page.evaluate(() => {
         const span = document.querySelector('#chapterContent .coptic-legacy-run');
