@@ -1,5 +1,5 @@
 {
-  "audit_date": "2026-12-03",
+  "audit_date": "2026-12-05",
   "edition_id": "COP-BOHAIRIC-UNIFIED",
   "principle": "The reader presents one Bohairic Coptic edition. Availability is tracked per canonical book and is never filled by Arabic, Greek, or machine translation.",
   "sources": [
@@ -83,7 +83,9 @@
   },
   "new_testament": {
     "complete": true,
-    "source": "Horner 1898-1905, with Bohairica standardized digital witness available for implementation review"
+    "source": "Horner 1898-1905, with Bohairica standardized digital witness available for implementation review",
+    "source_placeholders": 6,
+    "placeholder_policy": "The six dash-only source rows remain explicit gaps. Horner-based source comparison confirms the absence of Coptic text in the cited edition, not universal absence from all Bohairic manuscripts."
   },
   "implementation_policy": {
     "one_ui_translation": true,
@@ -357,5 +359,107 @@
       "release_update": "Coptic SCRIPTORIUM has a newer v6.3.0 release than the v6.0.0 source previously pinned in the project. Before replacing the current pinned source, the project will pin an exact commit and rerun the book-level coverage audit."
     },
     "recommended_next_source": "COPTIC_SCRIPTORIUM_V6_3_PLUS_EBIBLE_COPBHC"
+  },
+  "new_testament_source_placeholder_collation": {
+    "date": "2026-12-05",
+    "method": "Compared the six missing_verses rows in the St George reader corpus with the pinned Coptic Reader source data and its per-book source metadata. The Coptic Reader files identify Horner 1898-1905 as the Bohairic source and state that diacritical signs were modified by the editor. Acts was additionally checked against the St Shenouda Coptic Society Bohairic/English transcription of Horner.",
+    "confirmed_placeholder_refs": [
+      "MRK 9:44",
+      "MRK 9:46",
+      "LUK 17:36",
+      "ACT 8:37",
+      "ACT 24:7",
+      "ACT 28:29"
+    ],
+    "references": [
+      {
+        "ref": "MRK 9:44",
+        "book": "MRK",
+        "chapter": 9,
+        "verse": 44,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "Omitted",
+        "decision": "retain_placeholder"
+      },
+      {
+        "ref": "MRK 9:46",
+        "book": "MRK",
+        "chapter": 9,
+        "verse": 46,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "Omitted",
+        "decision": "retain_placeholder"
+      },
+      {
+        "ref": "LUK 17:36",
+        "book": "LUK",
+        "chapter": 17,
+        "verse": 36,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "no Bohairic reading in the source row",
+        "decision": "retain_placeholder"
+      },
+      {
+        "ref": "ACT 8:37",
+        "book": "ACT",
+        "chapter": 8,
+        "verse": 37,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "Omitted",
+        "horner_printed_edition": "no Coptic text in the Bohairic column; English-facing column is not a Coptic witness",
+        "decision": "retain_placeholder"
+      },
+      {
+        "ref": "ACT 24:7",
+        "book": "ACT",
+        "chapter": 24,
+        "verse": 7,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "Omitted",
+        "horner_printed_edition": "no Coptic text in the Bohairic column",
+        "decision": "retain_placeholder"
+      },
+      {
+        "ref": "ACT 28:29",
+        "book": "ACT",
+        "chapter": 28,
+        "verse": 29,
+        "reader_status": "source_placeholder",
+        "horner_based_coptic_reader": "verse marker only; no Bohairic words",
+        "english_column": "Omitted",
+        "horner_printed_edition": "no Coptic text in the Bohairic column",
+        "decision": "retain_placeholder"
+      }
+    ],
+    "coptic_reader_source": {
+      "repository": "pishoyg/coptic",
+      "commit": "4dc6c97c1feaa239960404e3691ec83c992811ec",
+      "paths": [
+        "bible/stshenouda_org/data/input/Gospel of St. Mark.json",
+        "bible/stshenouda_org/data/input/Gospel of St. Luke.json",
+        "bible/stshenouda_org/data/input/Acts of the Apostles.json"
+      ],
+      "source_metadata_paths": [
+        "bible/stshenouda_org/data/input/Sources/Gospel of St. Mark_Sources.json",
+        "bible/stshenouda_org/data/input/Sources/Gospel of St. Luke_Sources.json",
+        "bible/stshenouda_org/data/input/Sources/Acts of the Apostles_Sources.json"
+      ],
+      "source_note": "Mark: Horner vol.1, pp.282-481; listed footnote additions are Mk 6:37, 7:16, 11:26, 15:28. Luke: Horner vol.2, pp.2-329; listed footnote additions are Lk 4:17, 14:27, 22:43-44, 23:17, 23:34, 23:38. Acts: Horner vol.4, pp.146-443. The six placeholder verses are not among the cited footnote additions."
+    },
+    "acts_printed_edition_check": {
+      "title": "The Coptic New Testament: Acts of the Apostles",
+      "publisher": "St Shenouda Coptic Society",
+      "source_manuscript": "British Library OR.424, dated 1307 AD, as stated in the edition notes",
+      "printed_edition": "George Horner, The Coptic Version of the New Testament in the Northern Dialect, vol.4, 1898-1905",
+      "url": "https://bishoysblog.com/wp-content/uploads/2015/01/the-book-of-acts-coptic.pdf",
+      "finding": "Acts 8:37, 24:7 and 28:29 have no Bohairic text in the Coptic column. The facing English column does not supply a Coptic reading. This is a Horner-based transcription, not an independent manuscript witness."
+    },
+    "decision": "Keep all six verse positions as explicit source placeholders. Do not insert English, Greek, Arabic, Sahidic, or conjectural Coptic text. Continue searching for independent Bohairic manuscript witnesses; a blank in this Horner-based edition does not prove absence from every Bohairic witness.",
+    "status": "HORNER_BASED_SOURCE_OMISSION_CONFIRMED; INDEPENDENT_WITNESS_SEARCH_PENDING"
   }
 }
