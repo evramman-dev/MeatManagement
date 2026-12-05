@@ -1,3 +1,18 @@
+## 2026-12-05 — إضافة خيار New Athena Unicode لمعالجة اختلافات الخطوط القبطية القديمة
+
+- راجعت خرائط التحويل الحالية للخطوط الثلاثة وقارنتها بمصفوفة StMarkus المنشورة. لا يصح تعديل رسم الحروف داخل ملفات الخطوط القديمة اعتمادًا على التخمين؛ فهذه ملفات Legacy ذات ترميز خاص، وأي تعديل غير موثق قد يستبدل حرفًا قبطيًا بحرف آخر.
+- أبقيت خيارات Copt وNew Athanasius وAthanasius Plain متاحة، مع توضيح أنها خطوط Legacy وقد تختلف أشكال بعض الحروف بحسب تصميم ملفاتها.
+- أضفت خيار New Athena Unicode بخط Serif قبطي يعمل على النص Unicode مباشرة، دون تحويل الأحرف إلى مفاتيح لاتينية. يدعم الخط علامات Coptic المركبة وميزات OpenType اللازمة لتشكيلها.
+- أضفت اختبار متصفح لتحميل الخط الجديد، والتحقق من تطبيقه في القارئ والمعاينة، ومقارنة صور الخطوط للتأكد من أن كل اختيار يعرض شكلًا مستقلًا.
+- حدّثت Service Worker إلى `rehla-v370` وأضفت الخط إلى التخزين المؤقت للقراءة دون اتصال.
+- لم تتغير نصوص الكتاب أو ترقيم الآيات أو بيانات Supabase. تظل عمليات البحث والنسخ والحفظ على النص Unicode الأصلي.
+
+مصادر الخط:
+- New Athena Unicode، صفحة APA الرسمية التي توثق دعم القبطية وإصدارها المنشور 5.008: https://apagreekkeys.org/NAUdownload.html
+- ملف WOFF المحدد في التطبيق من نسخة المستودع المثبتة عند commit `cfaa30b98bc55298c3de4202f977e98d9c037fd0` (اسم الملف `newathu5_5.woff`): https://github.com/SteelWagstaff/new-athena-unicode/tree/cfaa30b98bc55298c3de4202f977e98d9c037fd0
+- ترخيص SIL Open Font License 1.1: https://apagreekkeys.org/pdfs/NAU_OpenFontLicense.pdf
+- توثيق KELLIA يوصي بـ Antinoou ويذكر New Athena Unicode بديلًا يدعم علامات التشكيل: https://kellia.uni-goettingen.de/downloads/KELLIA-white-paper.pdf
+
 # سجل مشروع رِحلة | الكتاب المقدس
 
 آخر تحديث: 2026-12-05
