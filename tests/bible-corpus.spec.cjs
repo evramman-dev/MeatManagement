@@ -1021,7 +1021,7 @@ test('Bohairic research lexicon keeps 65 unique source-traceable entries and stu
   expect(result.count).toBe(65);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
-  expect(result.newEntryIds).toHaveLength(47);
+  expect(result.newEntryIds).toHaveLength(48);
   expect(result.verifiedNewEntriesHaveFormIds).toBe(true);
   expect(result.prefixCard).toContain('coptic-dictionary-online');
   expect(result.updatedDiacritics).toContain('50,976');
