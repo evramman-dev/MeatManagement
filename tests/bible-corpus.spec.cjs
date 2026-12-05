@@ -1082,3 +1082,17 @@ test('St George psalm source population and crosswalk conflict diagnostics remai
   expect(diagnostics.interpretation).toContain('No automatic +1 correction is authorized');
   expect(result.source.missing_verses).toHaveLength(10);
 });
+
+test('Bohairic lexical attestation study card keeps form, dialect, POS and context distinct', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const data = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
+  const language = data.languages.find(item => item.id === 'bohairic');
+  const card = language.cards.find(item => item.id === 'boh-lexical-attestation-context');
+  expect(language.cards).toHaveLength(17);
+  expect(card).toBeTruthy();
+  expect(card.examples).toEqual(expect.arrayContaining([
+    expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237')
+  ]));
+  expect(card.source_ids).toContain('coptic-dictionary-online');
+  expect(card.review).toBe('reviewed_against_individual_CDO_entries');
+});
