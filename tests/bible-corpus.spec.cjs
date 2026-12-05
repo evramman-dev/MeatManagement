@@ -1128,6 +1128,19 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
 });
 
 
+test('Bohairic study curriculum displays the alphabet lesson in the first learning stage', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await expect(page.locator('#study')).toBeVisible();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="languages"]').click();
+  await page.locator('[data-language-filter="bohairic"]').click();
+  const firstCard = page.locator('#languageStudyRows .study-card').first();
+  await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
+  await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
+});
+
 test('St George Bohairic Psalter source numbering is explicitly audited before LXX migration', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const audit = await page.evaluate(async () => {
