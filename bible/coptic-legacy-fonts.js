@@ -93,6 +93,13 @@
     root.dataset.copticLegacyPaint=fontId;
     return painted;
   }
+  function textWithBreaks(node){
+    if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||"";
+    if(node.nodeType!==Node.ELEMENT_NODE&&node.nodeType!==Node.DOCUMENT_FRAGMENT_NODE)return "";
+    const text=Array.from(node.childNodes).map(textWithBreaks).join("");
+    const isBlock=node.nodeType===Node.ELEMENT_NODE&&["DIV","P","LI","SECTION"].includes(node.tagName);
+    return isBlock&&text&&!text.endsWith("\n")?text+"\n":text;
+  }
   function handleCopy(event){
     const selection=window.getSelection();
     if(!selection||selection.isCollapsed||!event.clipboardData)return;
@@ -104,7 +111,7 @@
       }
       const holder=document.createElement("div");
       holder.append(fragment);
-      event.clipboardData.setData("text/plain",holder.innerText||holder.textContent||"");
+      event.clipboardData.setData("text/plain",textWithBreaks(fragment));
       event.preventDefault();
       return;
     }
