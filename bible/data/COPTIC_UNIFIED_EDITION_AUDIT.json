@@ -1,7 +1,7 @@
 {
   "edition_id": "COP-BOHAIRIC-UNIFIED",
   "audit_date": "2026-12-05",
-  "policy": "one UI edition, Unicode Coptic text, no legacy glyph conversion",
+  "policy": "One user-facing Bohairic edition; preserve the source Unicode sequence exactly, including case, punctuation, jinkim and abbreviation marks. No NFC/NFD normalization or legacy glyph conversion is applied to stored scripture text.",
   "sources": [
     {
       "name": "Coptic SCRIPTORIUM",
@@ -36,7 +36,7 @@
     ],
     "unified_id": "COP-BOHAIRIC-UNIFIED",
     "legacy_conversion_removed": true,
-    "unicode_normalization": "NFC",
+    "unicode_normalization": "none_preserve_source_codepoint_sequence",
     "case_preservation": true,
     "punctuation_preservation": true,
     "font_switch_changes_glyph_shape_only": true,
