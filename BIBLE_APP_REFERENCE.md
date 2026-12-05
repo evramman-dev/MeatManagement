@@ -2982,3 +2982,13 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - فحص صفحة St George للمزمور 56 أكد أن 56:13 ما زالت شرطة في المصدر، بينما يوفر SCRIPTORIUM نصًا للجزء الختامي من المزمور على مستوى الفصل. يلزم استخراج TEI أو تحليل حدود الآيات قبل اعتماد صيغة 56:13؛ لم يتم نقل أي نص إلى القاعدة بعد.
 - مواضع المصدر العشرة تظل معلّمة source_placeholder حتى تنتهي المقارنة آية بآية. لا توجد تعبئة آلية.
 - المراجع الرقمية: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_56/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_116/ وhttps://data.copticscriptorium.org/texts/bohairicot/19_psalmi_126/sahidica/ . ترخيص corpus المعروض CC-BY-SA.
+
+
+## 2026-12-05 — مراجعة إحالات مواضع المزامير العشرة الناقصة
+
+- أُنشئت إحالة أولية لكل موضع مصدر ناقص من ترقيم St George إلى ترقيم السبعينية، بدل البحث في المزمور ذي الرقم نفسه.
+- الإحالات: 56:13 ← LXX 55:13، 75:10 ← LXX 74:10، 116:16–19 ← LXX 115:7–10، 126:6 ← LXX 125:6، 130:7 ← LXX 129:7، 134:3 ← LXX 133:3، 139:24 ← LXX 138:24.
+- عُثر على صفحات الفصول المقابلة في Coptic SCRIPTORIUM لتسعة من المواضع العشرة. صفحة LXX 129 لم تُسترجع في هذه الجولة. صفحات الفصول المتاحة تعرض النص على مستوى الفصل أو مقاطع غير مرقمة في العرض الذي أمكن فحصه؛ لذلك لم نثبت حدّ الآية المطلوبة في أي موضع.
+- هذا تقدم في تحديد موضع المقارنة فقط، وليس اعتمادًا لنص بديل. بقيت الإضافات النصية المسموح بها صفرًا، والمواضع العشرة فارغة كما وردت في مصدر St George.
+- أضيفت مصفوفة placeholder_crosswalk_review إلى PSALM_NUMBERING_AUDIT.json، وأضيف اختبار يتحقق من الإحالات العشر ومن منع الاستيراد قبل إثبات حدود الآيات.
+- روابط المقارنة: https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_55/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_74/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_125/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_129/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_133/ ، https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_138/ .
