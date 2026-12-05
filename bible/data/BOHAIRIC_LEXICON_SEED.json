@@ -1280,6 +1280,57 @@
       "attestation": "CDO records the Bohairic conjunction form CF31019 and a Bohairic Gospel of Mark 14 example in a temporal clause.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C11182",
       "notes": "The dictionary distinguishes temporal clauses concerning future events, past events, and recurring events. The Bohairic Mark 14 example illustrates a temporal use. Translate from clause context rather than assigning one fixed Arabic equivalent."
+    },
+    {
+      "id": "C3438",
+      "lemma": "ⲉⲥⲕⲉⲛ-",
+      "forms": [
+        {
+          "form": "ⲉⲥⲕⲉⲛ-",
+          "dialect": "B",
+          "form_id": "CF8776"
+        }
+      ],
+      "part_of_speech": "preposition",
+      "arabic_gloss": "بجانب، إلى جوار، بمحاذاة",
+      "english_gloss": "beside; alongside",
+      "attestation": "Coptic Dictionary Online records the explicit Bohairic form CF8776 and Bohairic examples in Mark 4 (by the sea) and Mark 10 (beside the road).",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3438",
+      "notes": "The entry is a Bohairic preposition. The Mark 4 and Mark 10 examples show spatial relation to a place or object. The hyphen in the dictionary lemma marks its bound/prepositional form; preserve it in lexical metadata and do not treat it as punctuation in running text."
+    },
+    {
+      "id": "C10421",
+      "lemma": "ⲥⲁⲣⲝ",
+      "forms": [
+        {
+          "form": "ⲥⲁⲣⲝ",
+          "dialect": "B",
+          "form_id": "CF27878"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "لحم، جسد، بشر أو إنسانية بحسب السياق",
+      "english_gloss": "flesh; body; human being",
+      "attestation": "CDO records Bohairic examples in 1 Corinthians 1 (no flesh should boast before God) and 1 Corinthians 6 (the two shall become one flesh).",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C10421",
+      "notes": "This Greek loanword (σάρξ) has a contextual semantic range. In 1 Corinthians 1 the reference is humanity/persons; in 1 Corinthians 6 it is the bodily/relational expression 'one flesh'. Do not translate every occurrence mechanically as لحم."
+    },
+    {
+      "id": "C9978",
+      "lemma": "ⲡⲁⲑⲟⲥ",
+      "forms": [
+        {
+          "form": "ⲡⲁⲑⲟⲥ",
+          "dialect": "B",
+          "form_id": "CF26044"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "انفعال، نزعة، شهوة، أو معاناة جسدية بحسب السياق",
+      "english_gloss": "passion; impulse; suffering",
+      "attestation": "CDO records the Bohairic form CF26044 and examples in the Bohairic Lausiac History, part 1, describing passions/impulses and indulgent eating.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C9978",
+      "notes": "A Greek loanword from πάθος. The currently cited Bohairic examples are ecclesiastical-literary rather than biblical. The semantic range includes passion/impulse and, in a distinct documented sense, physical suffering. Do not equate it automatically with the theological term 'Passion of Christ'."
     }
   ],
   "excluded_candidates": [
@@ -1296,10 +1347,30 @@
       "form": "ϫⲓⲛⲛⲁⲓ",
       "reason": "CDO candidate C2366 has Bohairic form CF6486, but the entry page reviewed in this pass did not expose a direct Bohairic textual attestation. Excluded from the seed until a verifiable Bohairic witness is located.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C2366"
+    },
+    {
+      "form": "ⲥⲱⲡ",
+      "reason": "Candidate C3673 has Bohairic Form ID CF9255, but the indexed Bohairic examples in Job 34 and Mark 14 do not clearly support the dictionary's displayed sense 'kohl-stick'. Excluded until the lemma/example alignment is resolved.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3673"
+    },
+    {
+      "form": "ϫⲓⲟⲩⲁ",
+      "reason": "Candidate C4886 has a Sahidic Form ID, while its Bohairic row is supplied from Coptic Scriptorium without an explicit Bohairic Form ID. Excluded under the current strict admission rule.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C4886"
+    },
+    {
+      "form": "ⲧⲏⲣ⸗",
+      "reason": "Candidate C4445 has Bohairic Coptic Scriptorium attestations but no explicit Bohairic Form ID in the entry's form table. Excluded until an exact B Form ID is documented.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C4445"
+    },
+    {
+      "form": "ⲭⲱ",
+      "reason": "Candidate C1070 has Bohairic examples but the displayed explicit Form ID belongs to Sahidic; the Bohairic form is attributed to Coptic Scriptorium without an explicit B Form ID.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C1070"
     }
   ],
   "next_steps": [
-    "استكمال التوسعة بعد 67 مدخلًا، مع قبول المدخل الجديد فقط عند ثبوت Form ID بحيري B صريح.",
+    "استكمال التوسعة بعد 70 مدخلًا، مع قبول المدخل الجديد فقط عند ثبوت Form ID بحيري B صريح وشاهد بحيري مباشر.",
     "مراجعة المداخل ذات الصيغ المتعددة أو الفروق بين اللهجات قبل ربطها بأمثلة كتابية.",
     "مقارنة المداخل المتقاربة مع Crum وMallon دون دمج اللهجات أو افتراض التطابق الدلالي.",
     "عدم ربط القاموس آليًا بنص القارئ قبل المراجعة اللغوية وإظهار المصدر والسياق."
@@ -1398,6 +1469,16 @@
       ],
       "total_entries": 67,
       "method": "Two individual Coptic Dictionary Online entries verified for explicitly labelled Bohairic forms and Form IDs, grammatical categories, senses and Bohairic biblical attestations: thunder in Mark 3/Revelation 10/John 12, and the temporal conjunction in Mark 14."
+    },
+    {
+      "date": "2026-12-05",
+      "added_entries": [
+        "C3438",
+        "C10421",
+        "C9978"
+      ],
+      "total_entries": 70,
+      "method": "Three Coptic Dictionary Online entries individually checked for explicit Bohairic B Form IDs, grammatical category, senses and Bohairic witnesses. C3438 has Mark 4/10 examples; C10421 has 1 Corinthians 1/6 examples; C9978 has a Bohairic Lausiac History witness, explicitly labelled literary rather than biblical."
     }
   ]
 }
