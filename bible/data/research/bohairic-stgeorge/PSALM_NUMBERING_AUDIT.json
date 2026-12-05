@@ -127,10 +127,11 @@
   ],
   "placeholder_handling": "Keep all source placeholders empty until a source-specific verse-level witness and correct LXX reference are established. Do not fill a gap using a same-numbered LXX verse without crosswalk.",
   "next_actions": [
-    "Review the verse segmentation of the eight apparent merged references against the original St George page and a printed Bohairic/LXX Psalter; do not create duplicate text rows.",
-    "Collate St George Psalm 56:13 against the candidate closing clause in Coptic Reader Psalm 55:13 and an independent printed or manuscript witness.",
-    "Collate St George Psalm 130:7 against Coptic Reader Psalm 129:7 and an independent printed or manuscript witness.",
-    "Keep source placeholders and raw PSA.json unchanged until the editorial decision is approved and the exact Coptic segmentation is established.",
+    "Locate and inspect the original printed Labib 1897 Psalter pages corresponding to MT 56:13/LXX 55:13 and MT 130:7/LXX 129:7; record page numbers and a reproducible image/source reference.",
+    "If the printed Labib pages confirm the Coptic Reader blocks, compare the exact Coptic verse markers and typography before deciding whether St George has omissions or a different segmentation.",
+    "Seek an independent Bohairic manuscript or edition for both candidate readings; do not treat the Coptic Reader transcription and its Labib 1897 source as independent witnesses.",
+    "Review the verse segmentation of the eight apparent merged references against a complete verse-aligned edition; do not create duplicate text rows.",
+    "Keep source placeholders and raw PSA.json unchanged until the source-level witness and exact Coptic segmentation are established.",
     "Only after the verse-level crosswalk and source segmentation are reviewed, regenerate the reader-facing Psalm reference map and run the full corpus tests."
   ],
   "comparison_witness_structure": {
@@ -601,7 +602,76 @@
       "Psalm 133:2",
       "Psalm 138:23"
     ],
-    "decision": "Comparison only. The blocks demonstrate where candidate Bohairic material occurs, but the reader reference block, Greek verse markers and Coptic internal markers do not have a one-to-one relationship. Do not transplant text into St George corpus until exact Coptic segmentation and source equivalence are established."
+    "decision": "Comparison only. The blocks demonstrate where candidate Bohairic material occurs, but the reader reference block, Greek verse markers and Coptic internal markers do not have a one-to-one relationship. Do not transplant text into St George corpus until exact Coptic segmentation and source equivalence are established.",
+    "retrieved_blocks": [
+      {
+        "source_ref": "56:13",
+        "lxx_ref": "55:13",
+        "reader_ref": "Psalm 55:13",
+        "st_george_page_url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_56/",
+        "st_george_bohairic_field": "-",
+        "st_george_greek_field": "Corresponding Greek closing clause is present on the source page.",
+        "reader_bohairic": "(ⲓ︦ⲅ︦) (11) ⲛⲉⲙ ⲛⲁϭⲁⲗⲁⲩϫ ⲉ̀ⲃⲟⲗ ϧⲉⲛ ⲡⲓⲥⲗⲁⲧⲗⲉⲧ. (12) ⲉⲓⲉ̀ⲣⲁⲛⲁϥ ⲙ̀ⲫϯ ⲙ̀ⲡⲉϥⲙ̀ⲑⲟ ϧⲉⲛ ⲫⲟⲩⲱⲓⲛⲓ ⲛ̀ⲧⲉ ⲛⲏ ⲉⲧⲟⲛϧ.",
+        "reader_greek": "καὶ τοὺς πόδας µου ἐξ ὀλισθήµατος τοῦ εὐαρεστῆσαι ἐνώπιον τοῦ θεοῦ ἐν φωτὶ ζώντων.",
+        "reader_coptic_internal_markers": [
+          11,
+          12
+        ],
+        "reader_greek_internal_markers": [],
+        "evidence": "The Coptic Reader block contains the candidate closing clause corresponding to LXX 55:13, while the St George source page displays a dash in Bohairic verse 56:13. The Reader block's internal Coptic numerals are 11 and 12, not a one-to-one verse 13 marker.",
+        "decision": "Keep the St George placeholder. Coptic Reader metadata identifies Labib 1897, but the original printed Labib page has not yet been independently inspected. Do not transplant the Reader text until its printed witness and exact segmentation are collated."
+      },
+      {
+        "source_ref": "130:7",
+        "lxx_ref": "129:7",
+        "reader_ref": "Psalm 129:7",
+        "st_george_page_url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_130/",
+        "st_george_bohairic_field": "-",
+        "st_george_greek_field": "Corresponding LXX 129:7 Greek text is present on the source page.",
+        "reader_bohairic": "(ⲍ︦) (5) ϫⲉ ⲫⲛⲁⲓ ϧⲁⲧⲉⲛ ⲡϭ̅ⲥ̅ ⲟⲩⲟϩ ⲟⲩⲛⲓϣϯ ⲡⲉ ⲡⲉϥⲥⲱϯ:",
+        "reader_greek": "(7) ὅτι παρὰ τῷ κυρίῳ τὸ ἔλεος, καὶ πολλὴ παρ’ αὐτῷ λύτρωσις,",
+        "reader_coptic_internal_markers": [
+          5
+        ],
+        "reader_greek_internal_markers": [
+          7
+        ],
+        "evidence": "The Coptic Reader has a distinct Bohairic block for LXX 129:7; the St George source page displays a dash in Bohairic verse 130:7.",
+        "decision": "Keep the St George placeholder. The Reader text is a strong candidate but its metadata points to Labib 1897; until the original print page or an independent manuscript witness is collated, it remains comparison evidence rather than an authorized replacement."
+      }
+    ],
+    "printed_witness_followup": {
+      "status": "not_yet_independently_collated",
+      "identified_edition": "Iqladiyus (Claudius) Labib, The Book of the Psalms of David the Prophet and the King with the Odes, Cairo, 1897; metadata says revised/corrected by Hegumenos Abd al-Masih Salib al-Masu'di and edited by Labib and Macarius, Archbishop of Asyut.",
+      "caution": "The Coptic Reader repository identifies Labib 1897 as its source edition. Its digitized text is therefore a useful comparison witness, but not an independent witness until the actual printed pages are inspected. A bibliographic description that the edition was printed from a text prepared by al-Masu'di is not a substitute for collating the page.",
+      "sources": [
+        {
+          "title": "Coptic Reader Psalms JSON at pinned repository commit",
+          "url": "https://raw.githubusercontent.com/pishoyg/coptic/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw/Psalms.json"
+        },
+        {
+          "title": "St George Bohairic Psalm 56 source page",
+          "url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_56/"
+        },
+        {
+          "title": "St George Bohairic Psalm 130 source page",
+          "url": "https://stgeorgesaman.com/coptic/coptic-bible/psalms_130/"
+        },
+        {
+          "title": "Claremont Coptic Encyclopedia, Iqladiyus Labib bibliography",
+          "url": "https://ccdl.claremont.edu/digital/api/collection/cce/id/1039/download#page=2"
+        },
+        {
+          "title": "IGNCA Coptic Studies bibliography and review of the 1897 Psalter edition",
+          "url": "https://ignca.gov.in/Asi_data/37166.pdf#page=66"
+        },
+        {
+          "title": "UCLA dissertation bibliography listing Labib 1897",
+          "url": "https://escholarship.org/content/qt7hn7g86z/qt7hn7g86z_noSplash_c7890ec5e9ecae32b90a56747f00fd1b.pdf#page=90"
+        }
+      ],
+      "decision": "Do not fill St George 56:13 or 130:7 from the Reader JSON at this stage. Seek and inspect the original 1897 printed pages or an independent Bohairic manuscript/edition, then review each source reference separately."
+    }
   },
   "tei_corpus_boundary_audit": {
     "pinned_repository": "https://github.com/CopticScriptorium/corpora/tree/6fb51458e7156dd5387c2b2dca207aac1692e4d0",
