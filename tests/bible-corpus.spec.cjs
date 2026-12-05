@@ -1331,6 +1331,7 @@ test('foundational original-language lessons include guided exercises and prereq
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('#homeStudyButton').click();
+  await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="languages"]').click();
   await expect(page.locator('.language-study-track')).toHaveCount(3);
   await expect(page.locator('.language-exercises')).toHaveCount(7);
