@@ -3706,3 +3706,14 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - StMarkus Coptic font converter v2.0.0: https://github.com/StMarkus/coptic-font-unicode-converter/tree/00bee1f7a0cc2965d77acba6219c3af09d0b7647
 - Coptic font matrix source: https://github.com/StMarkus/coptic-font-unicode-converter/blob/00bee1f7a0cc2965d77acba6219c3af09d0b7647/fontMatrix.json
 - FreeSerif font asset and notice source: https://github.com/Jovo-Jovi/learn-coptic/tree/main/src/app/fonts
+
+
+## 2026-12-05 — تحقق الحالة بعد إصدار الخطوط البحيرية v351
+
+- تمت مراجعة الفرع `main` مباشرة. آخر commit هو `23edb5a4251e07f823a5dc9fbdf4016e4864d746`، ورسالة التغيير تفعّل خطوط Copt وNew Athanasius وAthanasius Plain مع عرض يحافظ على Unicode وإرجاع النص الأصلي عند النسخ، وتضيف FreeSerif.
+- تم التحقق من إصدار Service Worker المنشور في المصدر: ثابت الكاش `rehla-v351`. تعليق الملف ما زال يذكر v350، وهو اختلاف توثيقي فقط ولا يغير قيمة الكاش أو سلوك التثبيت.
+- نجحت فحوص commit الرئيسي الأربعة: فحص JavaScript، واختبارات corpus للكتاب المقدس، واختبارات المتصفح السحابية، ونشر أسفار العهد القديم البحيرية المتحققة من Coptic SCRIPTORIUM v6.
+- PR #910 (تدقيق فجوات العهد الجديد الست) اجتاز فحص JavaScript واختبارات المتصفح على رأس فرعه، لكنه ما زال مفتوحًا ويشير إلى قاعدة أقدم من main، وحالة الدمج غير جاهزة. لم يُدمج ولم تتغير نصوص الآيات.
+- PR #898 (مطابقة ترقيم المزامير MT/LXX) ما زال Draft بحثيًا، واجتاز اختبار المتصفح المتاح. يظل ممنوعًا نقل المطابقة أو إعادة ترقيم المزامير قبل إكمال مراجعة المواضع المتعارضة والشاهد القبطي المطبوع.
+- لا نعلن نجاح النشر الفعلي على GitHub Pages اعتمادًا على نجاح CI وحده. يلزم التحقق من الصفحة المنشورة بعد وصول commit، ثم اختبار تغيير الخطوط والنسخ على الهاتف.
+- الأولوية التالية: إعادة تأسيس PR #910 على أحدث main مع الحفاظ على فحوصه، ثم مواصلة البحث المستقل عن شواهد الفجوات الست؛ وبالتوازي استكمال crosswalk آية بآية للمزامير ومراجعة حدود الآيات الثماني والموضعين 56:13 و130:7 دون تخمين.
