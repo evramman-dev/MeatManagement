@@ -12,7 +12,7 @@
     "data_license": "CC BY-SA 4.0",
     "interface_license": "Apache 2.0",
     "license_note": "The lexicon data and the search-interface software have separate licenses. This file reuses lexical facts only, with attribution. Any adapted database built from the lexicon must retain CC BY-SA 4.0 and attribution.",
-    "accessed": "2026-12-04"
+    "accessed": "2026-12-05"
   },
   "entry_policy": {
     "dialect": "Include only entries with an explicitly recorded Bohairic (B) form or a clearly marked Bohairic textual attestation.",
@@ -563,6 +563,113 @@
       "attestation": "CDO records Bohairic noun form CF5847 and documents the prefixes ⲙⲛⲧ- and ⲣⲉϥ- in its morphological notes.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C2076",
       "notes": "The prefix notes belong to this source analysis; do not apply them mechanically to all compounds."
+    },
+    {
+      "id": "C9119",
+      "lemma": "ⲍⲱⲛⲏ",
+      "forms": [
+        {
+          "form": "ⲍⲱⲛⲏ",
+          "dialect": "B",
+          "form_id": "CF22614"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "حزام، منطقة",
+      "english_gloss": "belt",
+      "attestation": "CDO records Bohairic form CF22614 and an example in Acts 21.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C9119",
+      "notes": "The entry also records non-Bohairic forms. Retain the explicit B form and its distinct Form ID."
+    },
+    {
+      "id": "C10470",
+      "lemma": "ⲥⲕⲉⲡⲓ",
+      "forms": [
+        {
+          "form": "ⲥⲕⲉⲡⲓ",
+          "dialect": "B",
+          "form_id": "CF28047"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "ستر، حماية، ملجأ",
+      "english_gloss": "shelter; protection",
+      "attestation": "CDO records Bohairic form CF28047 and an example from the Life of Shenoute, part 1.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C10470",
+      "notes": "Keep the Bohairic form distinct from the Sahidic form ⲥⲕⲉⲡⲏ."
+    },
+    {
+      "id": "C10059",
+      "lemma": "ⲡⲁⲣⲁⲗⲓⲁ",
+      "forms": [
+        {
+          "form": "ⲡⲁⲣⲁⲗⲓⲁ",
+          "dialect": "B",
+          "form_id": "CF26371"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "ساحل البحر، الشاطئ",
+      "english_gloss": "seacoast",
+      "attestation": "CDO records Bohairic form CF26371 and an example in Isaiah 9.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C10059",
+      "notes": "The lemma is a Greek loanword. Preserve the Bohairic spelling and the source's dialect label."
+    },
+    {
+      "id": "C11135",
+      "lemma": "ϩⲓⲡⲡⲉⲩⲥ",
+      "forms": [
+        {
+          "form": "ϩⲓⲡⲉⲩⲥ",
+          "dialect": "B",
+          "form_id": "CF30783"
+        },
+        {
+          "form": "ϩⲩⲡⲉⲩⲥ",
+          "dialect": "B",
+          "form_id": "CF30786"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "فارس، شخص يمتطي حصانًا، جندي راكب",
+      "english_gloss": "equestrian; horseman; mounted soldier",
+      "attestation": "CDO records two Bohairic forms and an example in Acts 23.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C11135",
+      "notes": "Keep both attested Bohairic forms and their separate Form IDs. The source distinguishes the headword form from its variant."
+    },
+    {
+      "id": "C10884",
+      "lemma": "ⲫⲣⲁⲅⲉⲗⲗⲓⲟⲛ",
+      "forms": [
+        {
+          "form": "ⲫⲣⲁⲅⲉⲗⲗⲓⲟⲛ",
+          "dialect": "B",
+          "form_id": "CF29685"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "سوط، كرباج",
+      "english_gloss": "whip; lash",
+      "attestation": "CDO records Bohairic form CF29685 and an example in John 2.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C10884",
+      "notes": "The source identifies this as a Greek loanword. Keep the source spelling."
+    },
+    {
+      "id": "C8629",
+      "lemma": "ⲃⲟⲏⲑⲓⲛ",
+      "forms": [
+        {
+          "form": "ⲃⲟⲏⲑⲓⲛ",
+          "dialect": "B",
+          "form_id": "CF20391"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يساعد، يعين",
+      "english_gloss": "help; assist",
+      "attestation": "CDO records Bohairic form CF20391 and an example from the Life of Shenoute, part 2.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C8629",
+      "notes": "The dictionary distinguishes more than one sense. Choose the Arabic gloss from the construction and context."
     }
   ],
   "excluded_candidates": [
@@ -572,11 +679,10 @@
     }
   ],
   "next_steps": [
-    "استكمال القائمة تدريجيًا نحو 50 مدخلًا، مع التحقق من كل مدخل في صفحة CDO الفردية قبل إضافته.",
-    "مراجعة المداخل ذات الخلاف في التصنيف النحوي مثل C2914 وC6043 وعدم استخدامها لتعليم نوع الكلمة قبل حل الخلاف.",
-    "مقارنة المداخل ذات الصيغ المتقاربة مع Crum وMallon، مع عدم دمج اللهجات.",
-    "الاحتفاظ بالفروق بين المدخل الاسمي والمدخل الفعلي عند وجود رسم متشابه، مثل C3376/C3377 وC5123/C5124.",
-    "عدم إدخال هذا البحث إلى التطبيق قبل المراجعة اللغوية وإظهار نسبة المصدر والترخيص."
+    "استكمال القائمة تدريجيًا نحو 50 مدخلًا، مع التحقق من كل صفحة CDO فردية.",
+    "مراجعة المداخل التي تحتوي صيغًا متعددة أو فروقًا بين اللهجات قبل ربطها بأمثلة كتابية.",
+    "مقارنة المداخل ذات الصيغ المتقاربة مع Crum وMallon دون دمج اللهجات.",
+    "عدم إدخال البحث إلى التطبيق قبل المراجعة اللغوية وإظهار نسبة المصدر والترخيص."
   ],
   "updated": "2026-12-05",
   "expansion_log": [
@@ -595,6 +701,19 @@
       ],
       "total_entries": 26,
       "method": "Individual CDO entry verification; explicit Bohairic form or Bohairic attestation required; no long examples copied."
+    },
+    {
+      "date": "2026-12-05",
+      "added_entries": [
+        "C9119",
+        "C10470",
+        "C10059",
+        "C11135",
+        "C10884",
+        "C8629"
+      ],
+      "total_entries": 32,
+      "method": "Individual CDO entry pages checked for explicit Bohairic B forms, Form IDs, grammatical category, and Bohairic textual attestations; concise Arabic glosses prepared from the English senses."
     }
   ]
 }
