@@ -1047,6 +1047,10 @@ test('St George Bohairic Psalter source numbering is explicitly audited before L
   ]);
   expect(audit.data.placeholder_review_summary.verse_boundaries_verified).toBe(0);
   expect(audit.data.placeholder_review_summary.text_imports_authorized).toBe(0);
+  expect(audit.data.placeholder_crosswalk_review.map(item => item.source_ref)).toEqual([
+    '56:13', '75:10', '116:16', '116:17', '116:18', '116:19', '126:6', '130:7', '134:3', '139:24'
+  ]);
+  expect(audit.data.placeholder_crosswalk_review.every(item => item.decision.includes('Keep source placeholder') || item.decision.includes('Mapped to LXX'))).toBe(true);
 });
 
 
