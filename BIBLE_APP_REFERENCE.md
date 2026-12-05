@@ -3157,3 +3157,6 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 المراجع:
 - Coptic Reader source repository, pinned commit: https://github.com/pishoyg/coptic/tree/4dc6c97c1feaa239960404e3691ec83c992811ec/bible/stshenouda_org/data/input
 - St Shenouda Coptic Society, The Coptic New Testament: Acts of the Apostles: https://bishoysblog.com/wp-content/uploads/2015/01/the-book-of-acts-coptic.pdf
+
+
+- تمت مراجعة اتساق سجلات المصدر مع التنفيذ الفعلي. كان حقل الحالة الأعلى في manifest ما زال يصف corpus بأنه جاهز للدمج رغم دمجه في القارئ، وتم تحديثه إلى حالة انتظار التحقق من النشر. كما صُحح سجل التدقيق القديم الذي كان يذكر NFC؛ السياسة الفعلية الآن هي عدم إجراء أي Unicode normalization والحفاظ على ترتيب code points كما ورد في المصدر.
