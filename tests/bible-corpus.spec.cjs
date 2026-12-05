@@ -1041,6 +1041,12 @@ test('St George Bohairic Psalter source numbering is explicitly audited before L
     expect.objectContaining({ source: 'MT 147:12–20', target: 'LXX 147:1–9' })
   ]));
   expect(audit.data.placeholder_handling).toContain('Do not fill a gap using a same-numbered LXX verse');
+  expect(audit.data.placeholder_crosswalk_review).toHaveLength(10);
+  expect(audit.data.placeholder_crosswalk_review.map(item => item.lxx_ref)).toEqual([
+    '55:13', '74:10', '115:7', '115:8', '115:9', '115:10', '125:6', '129:7', '133:3', '138:24'
+  ]);
+  expect(audit.data.placeholder_review_summary.verse_boundaries_verified).toBe(0);
+  expect(audit.data.placeholder_review_summary.text_imports_authorized).toBe(0);
 });
 
 
