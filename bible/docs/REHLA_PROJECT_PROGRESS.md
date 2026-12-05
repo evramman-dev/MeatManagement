@@ -4195,3 +4195,11 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - تحديث ملف القراءة إلى `rehla-study.js?v=578` وذاكرة Service Worker إلى `rehla-v369`.
 - اختبار المتصفح يتحقق من اسم الخيار، وتحميل Noto Sans Coptic، وبقاء علامات النص القبطية والاختبارات البصرية لبقية الخطوط.
 - المراجع: https://tasbeha.org/hymn_library/alphabet وhttps://tasbeha.org/community/discussion/17105/coptic-unicode-font-why-how-to-display-correctly-on-screen
+
+
+## 2026-12-06 — فحص الخطوط القبطية المرفقة
+- تم فحص الملفات `copt.ttf` و`NEWATH.ttf` و`CSAvaVeni-Regular.ttf` مباشرة.
+- الملفان الأول والثاني مطابقان بايتًا لبايت لخطّي Copt Legacy وNew Athanasius Legacy الموجودين بالفعل داخل القارئ. لذلك لا نكرر تخزينهما أو خياراتهما.
+- الملف الثالث CS Ava Veni جديد، ويستخدم Unicode للقبطية. فحصه أظهر 86 محرفًا قبطيًا وميزات OpenType للتشكيل والربط والاختصارات.
+- الخطوة التالية: إدراج نسخة WOFF2 محسّنة من CS Ava Veni كخيار Unicode جديد، وربطها بالقارئ والمعاينة والقراءة المتوازية، ثم إجراء اختبار بصري ونصي على الهاتف.
+- لم تتغير ملفات التطبيق أو النصوص الكتابية أو أرقام الآيات أو بيانات Supabase في هذه المراجعة. لا يُعد خيار CS Ava Veni مدمجًا حتى إدراج ملف الخط داخل `bible/fonts/` واجتياز اختبارات العرض.
