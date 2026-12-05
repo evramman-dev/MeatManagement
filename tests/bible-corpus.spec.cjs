@@ -1371,6 +1371,11 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
   expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
   expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  const hebrewBinyanim = hebrew.cards.find(item => item.id === 'heb-verbs-binyanim');
+  for (const form of ['קַל', 'נִפְעַל', 'פִּעֵל', 'פֻּעַל', 'הִפְעִיל', 'הָפְעַל', 'הִתְפַּעֵל']) {
+    expect(hebrewBinyanim.details).toContain(form);
+  }
+  expect(/[\u0400-\u04FF]/.test(JSON.stringify(hebrew.cards))).toBe(false);
   for (const language of curriculum.languages) {
     const stages = language.learning_path.map(stage => stage.id);
     for (const stage of stages) {
@@ -1380,8 +1385,17 @@ test('foundational original-language lessons include guided exercises and prereq
     }
     for (const card of language.cards) {
       for (const prerequisite of card.prerequisite_ids || []) {
-        expect(language.cards.some(item => item.id === prerequisite)).toBe(true);
+        const prerequisiteCard = language.cards.find(item => item.id === prerequisite);
+        expect(prerequisiteCard).toBeTruthy();
         expect(prerequisite).not.toBe(card.id);
+        const prerequisiteStage = stages.indexOf(prerequisiteCard.learning_stage);
+        const currentStage = stages.indexOf(card.learning_stage);
+        expect(prerequisiteStage).toBeGreaterThanOrEqual(0);
+        expect(currentStage).toBeGreaterThanOrEqual(0);
+        expect(
+          prerequisiteStage < currentStage ||
+          (prerequisiteStage === currentStage && prerequisiteCard.lesson_order < card.lesson_order)
+        ).toBe(true);
       }
     }
   }
