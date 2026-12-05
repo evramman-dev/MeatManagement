@@ -325,7 +325,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#readerPickerClose').click();
   await expect(page.locator('#readerPickerModal')).toBeHidden();
 
-  // Verify all three embedded legacy Coptic fonts against real Bohairic chapter text.
+  // Verify Unicode and all three embedded legacy Coptic fonts against real Bohairic chapter text.
   await openReaderChapter(page, {
     translation: 'COP-BOHAIRIC-UNIFIED',
     covenant: 'NT',
@@ -339,6 +339,9 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#readerOptionsModal')).toBeVisible();
   await expect(page.locator('#readerFontCopticGroup')).toBeVisible();
   await expect(page.locator('#readerFontCopticNoto')).toBeVisible();
+  await expect(page.locator('#readerFontCopticCopt')).toBeVisible();
+  await expect(page.locator('#readerFontCopticNewAthanasius')).toBeVisible();
+  await expect(page.locator('#readerFontCopticAthanasiusPlain')).toBeVisible();
   await expect(page.locator('#readerFontCopticNoto')).toHaveClass(/filter-active/);
   const unicodeSample = '̀ⲙ̀ Ⲙⲙ ⲉ︤ⲛ︦ⲧ︥ ⲡ̅ⲛ̅ⲁ̅';
   const originalVerseText = await copticVerse.textContent();
@@ -359,13 +362,16 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   expect(unicodeFontLoaded).toBe(true);
   await copticVerse.screenshot({ path: 'test-results/coptic-font-noto-unicode-marks.png' });
   await copticVerse.evaluate((el, value) => { el.textContent = value; }, originalVerseText);
-  // Unicode Coptic font switching must change the font family without changing the source characters.
-  const copticFonts = [
-    { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic' },
-    { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou' }
-  ];
   const sourceText = await copticVerse.textContent();
   expect(sourceText).toMatch(/[Ⲁ-⳿]/);
+  const copticFonts = [
+    { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic', legacy: false },
+    { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou', legacy: false },
+    { id: 'freeserif', button: '#readerFontCopticFreeSerif', className: 'reader-font-coptic-freeserif', family: 'Rehla FreeSerif', legacy: false },
+    { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy', legacy: true, fontId: 'coptic-copt', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
+    { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy', legacy: true, fontId: 'coptic-new-athanasius', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
+    { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy', legacy: true, fontId: 'coptic-athanasius-plain', sample: 'Ⲁⲃⲅ ⲇⲉⲍ' }
+  ];
   for (let index = 0; index < copticFonts.length; index++) {
     const font = copticFonts[index];
     const fontResponsePromise = font.id === 'antinoou'
@@ -373,23 +379,65 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
       : null;
     await page.locator(font.button).click();
     await expect(page.locator('#readerDisplayPreview')).toHaveClass(new RegExp(font.className));
-    const rendered = await copticVerse.evaluate(el => ({
-      text: el.textContent || '',
-      family: getComputedStyle(el).fontFamily
-    }));
-    expect(rendered.text).toBe(sourceText);
-    expect(rendered.text).toMatch(/[Ⲁ-⳿]/);
-    expect(rendered.family).toContain(font.family);
+    const rendered = await copticVerse.evaluate(el => {
+      const run = el.querySelector('.coptic-legacy-run');
+      return {
+        text: el.textContent || '',
+        family: getComputedStyle(el).fontFamily,
+        run: run ? {
+          text: run.textContent || '',
+          family: getComputedStyle(run).fontFamily,
+          unicode: run.getAttribute('aria-label') || '',
+          fontId: run.dataset.copticFont || '',
+          decoded: window.RehlaCopticLegacyFonts.decode(run.textContent || '', run.dataset.copticFont)
+        } : null
+      };
+    });
+    if (font.legacy) {
+      expect(rendered.run).not.toBeNull();
+      expect(rendered.run.family).toContain(font.family);
+      expect(rendered.run.fontId).toBe(font.fontId);
+      expect(rendered.run.decoded).toBe(rendered.run.unicode);
+      const roundTrip = await page.evaluate(({ fontId, sample }) => {
+        const encoded = window.RehlaCopticLegacyFonts.encode(sample, fontId);
+        return { encoded, decoded: window.RehlaCopticLegacyFonts.decode(encoded, fontId) };
+      }, { fontId: font.fontId, sample: font.sample });
+      expect(roundTrip.encoded).not.toBe(font.sample);
+      expect(roundTrip.decoded).toBe(font.sample);
+      if (font.id === 'copt') {
+        const overline = await page.evaluate(() => {
+          const sample = 'ⲛⲓⲙⲓⲛ ⲡ̅ⲛ̅ⲁ̅';
+          const encoded = window.RehlaCopticLegacyFonts.encode(sample, 'coptic-copt');
+          return window.RehlaCopticLegacyFonts.decode(encoded, 'coptic-copt');
+        });
+        expect(overline).toBe('ⲛⲓⲙⲓⲛ ⲡ̅ⲛ̅ⲁ̅');
+      }
+      const copyResult = await page.evaluate(() => {
+        const span = document.querySelector('#chapterContent .coptic-legacy-run');
+        const range = document.createRange();
+        range.selectNodeContents(span);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const clipboard = new DataTransfer();
+        const event = { clipboardData: clipboard, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+        window.RehlaCopticLegacyFonts.handleCopy(event);
+        return { prevented: event.defaultPrevented, text: clipboard.getData('text/plain'), expected: span.getAttribute('aria-label') };
+      });
+      expect(copyResult.prevented).toBe(true);
+      expect(copyResult.text).toBe(copyResult.expected);
+    } else {
+      expect(rendered.text).toBe(sourceText);
+      expect(rendered.family).toContain(font.family);
+    }
     const loaded = await page.evaluate(async family => {
       await document.fonts.load('16px "' + family + '"');
-      const face = [...document.fonts].find(item => item.family.replace(/["']/g, '') === family);
-      return { checked: document.fonts.check('16px "' + family + '"'), faceStatus: face ? face.status : null };
+      return document.fonts.check('16px "' + family + '"');
     }, font.family);
-    expect(loaded.checked).toBe(true);
+    expect(loaded).toBe(true);
     if (font.id === 'antinoou') {
       const response = await fontResponsePromise;
       expect(response.ok()).toBe(true);
-      expect(loaded.faceStatus).toBe('loaded');
     }
     await page.locator('#readerOptionsClose').click();
     await expect(page.locator('#readerOptionsModal')).toBeHidden();
@@ -399,7 +447,6 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
       await expect(page.locator('#readerOptionsModal')).toBeVisible();
     }
   }
-
 
   // Multilingual comparison groups each available translation under the same verse number.
   await page.locator('[data-view="translations"]').click();

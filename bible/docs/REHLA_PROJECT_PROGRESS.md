@@ -3688,3 +3688,21 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - Claremont Coptic Encyclopedia، سيرة ومطبوعات إقلاديوس لبيب: https://ccdl.claremont.edu/digital/api/collection/cce/id/1039/download#page=2
 - IGNCA، مراجعة طبعة المزامير 1897: https://ignca.gov.in/Asi_data/37166.pdf#page=66
 - UCLA bibliography listing Labib 1897: https://escholarship.org/content/qt7hn7g86z/qt7hn7g86z_noSplash_c7890ec5e9ecae32b90a56747f00fd1b.pdf#page=90
+
+
+## 2026-12-05 — تشغيل خطوط البحيرية القديمة فعليًا
+
+- فُعّلت الخطوط الثلاثة الموجودة أصلًا داخل `bible/index.html` بدل تركها غير مستخدمة: `Copt Legacy`، و`New Athanasius Legacy`، و`Athanasius Plain Legacy`.
+- أضيف محوّل عرض من Unicode إلى ترميز كل خط وفق خرائط COPTIC وNEW_ATHANASIUS وATHANASIUS. التحويل يحدث في DOM المعروض فقط؛ ملفات الآيات والبحث والدراسة تظل Unicode.
+- أضيفت معالجة نسخ تعيد النص القبطي Unicode من النص المعروض بالترميز القديم، مع الاحتفاظ بعلامات الجنكم وعلامات الأرقام التي يدعمها كل ملف خط. أي حرف أو علامة لا تدعمها خريطة الخط تبقى Unicode وتظهر من خط fallback بدل حذفها.
+- أضيف خيار Unicode إضافي `FreeSerif` بجانب Noto Sans Coptic وAntinoou، مع تضمين ملف الخط وإشعار المصدر والترخيص.
+- أصبحت مجموعة الخطوط تظهر فقط عند اختيار الترجمة القبطية البحيرية، وتُحفظ تفضيلات الخط ضمن إعدادات لغة القراءة.
+- أضيفت اختبارات browser للتحقق من تحميل الخطوط الثلاثة، وتغيير family فعليًا، وتحويل النص ذهابًا وإيابًا، واستعادة Unicode عند النسخ، بالإضافة إلى استمرار عرض Unicode fonts دون تغيير النص.
+- أضيفت ملفات `coptic-font-matrix.js` و`coptic-legacy-fonts.js`، مع توثيق ترخيص مصفوفة التحويل (StMarkus converter v2.0.0 / ISC) وترخيص FreeSerif.
+- رُفع Service Worker إلى `rehla-v351` وأضيفت ملفات المحوّل والخريطة وخط FreeSerif إلى precache، مع تحديث رابط تسجيل Service Worker في الصفحة.
+- لم يتغير أي نص كتابي أو تقسيم آيات أو ترقيم للمزامير.
+
+مراجع تنفيذ الخطوط:
+- StMarkus Coptic font converter v2.0.0: https://github.com/StMarkus/coptic-font-unicode-converter/tree/00bee1f7a0cc2965d77acba6219c3af09d0b7647
+- Coptic font matrix source: https://github.com/StMarkus/coptic-font-unicode-converter/blob/00bee1f7a0cc2965d77acba6219c3af09d0b7647/fontMatrix.json
+- FreeSerif font asset and notice source: https://github.com/Jovo-Jovi/learn-coptic/tree/main/src/app/fonts
