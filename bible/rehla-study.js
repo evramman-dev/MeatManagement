@@ -1743,7 +1743,7 @@ function showLanguageStudy(){
  let groups=[],active='all';
  const stageOrder=['letters-pronunciation','word-formation','grammar-syntax','vocabulary','text-analysis','text-comparison','sources-history'];
  const table=(title,rows,kind)=>{if(!Array.isArray(rows)||!rows.length)return '';let headers=[],cells=[];
-  if(kind==='alphabet'){headers=['الحرف','اسم الحرف','النطق بالعربية','ملاحظة'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.letter)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'<span class="language-ipa">'+esc(x.ipa||'')+'</span></td><td>'+esc(x.note||'')+'</td></tr>')}
+  if(kind==='alphabet'){headers=['الحرف','اسم الحرف','النطق بالعربية','ملاحظة'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.letter)+'</td><td>'+esc(x.name_ar||x.name)+'<span class="language-ipa">'+esc(x.name||'')+'</span></td><td>'+esc(x.arabic)+'<span class="language-ipa">'+esc(x.ipa||'')+'</span></td><td>'+esc(x.note||'')+'</td></tr>')}
   else if(kind==='final'){headers=['الشكل الأساسي','الشكل النهائي','اسم الحرف','النطق'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.base)+'</td><td class="language-glyph" dir="ltr">'+esc(x.final)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'</td></tr>')}
   else if(kind==='vowel'){headers=['العلامة','الاسم','النطق بالعربية','القيمة الصوتية'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.symbol)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'</td><td><span dir="ltr">'+esc(x.ipa||'')+'</span></td></tr>')}
   else{headers=['التركيب','الاسم','النطق بالعربية','ملاحظة'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.letter)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'<span class="language-ipa">'+esc(x.ipa||'')+'</span></td><td>'+esc(x.note||'')+'</td></tr>')}
@@ -1768,7 +1768,7 @@ function showLanguageStudy(){
    const stages=path.map((stage,index)=>{
     const items=groupCards.filter(card=>card.learning_stage===stage.id).sort((a,b)=>(a.lesson_order||999)-(b.lesson_order||999)||a.title.localeCompare(b.title,'ar'));
     if(!items.length)return '';
-    return '<section class="language-stage"><h4>'+esc(stage.order||index+1)+'. '+esc(stage.title)+'</h4>'+(stage.objective?'<p>'+esc(stage.objective)+' '+esc(stage.outcome||'')+'</p>':'')+'<div class="study-grid">'+items.map(renderCard).join('')+'</div></section>';
+    return '<section class="language-stage"><h4>'+esc(stage.order||index+1)+'. '+esc(stage.title)+'</h4>'+(stage.objective?'<p>'+esc(stage.objective)+' '+esc(stage.outcome||'')+'</p>':'')+'<div class="study-grid">'+items.map(card=>renderCard({...card,learningStageTitle:stage.title})).join('')+'</div></section>';
    }).join('');
    return '<section class="language-study-track"><div class="language-track-head"><div><h3>'+esc(group.title)+'</h3><p>'+groupCards.length+' درسًا في المسار المعروض</p></div></div><div class="language-path">'+path.map((stage,index)=>'<div class="language-path-step"><b>'+esc(stage.order||index+1)+'. '+esc(stage.title)+'</b><span>'+esc(stage.outcome||'')+'</span></div>').join('')+'</div>'+stages+'</section>';
   }).join('');
