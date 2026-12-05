@@ -339,6 +339,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#readerOptionsModal')).toBeVisible();
   await expect(page.locator('#readerFontCopticGroup')).toBeVisible();
   await expect(page.locator('#readerFontCopticNoto')).toBeVisible();
+  await expect(page.locator('#readerFontCopticNewAthena')).toBeVisible();
   await expect(page.locator('#readerFontCopticCopt')).toBeVisible();
   await expect(page.locator('#readerFontCopticNewAthanasius')).toBeVisible();
   await expect(page.locator('#readerFontCopticAthanasiusPlain')).toBeVisible();
@@ -369,6 +370,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     { id: 'noto', button: '#readerFontCopticNoto', className: 'reader-font-coptic-noto', family: 'Noto Sans Coptic', legacy: false },
     { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou', legacy: false },
     { id: 'freeserif', button: '#readerFontCopticFreeSerif', className: 'reader-font-coptic-freeserif', family: 'Rehla FreeSerif', legacy: false },
+    { id: 'new-athena', button: '#readerFontCopticNewAthena', className: 'reader-font-coptic-new-athena', family: 'New Athena Unicode', legacy: false },
     { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy', legacy: true, fontId: 'coptic-copt', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ ⲯ' },
     { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy', legacy: true, fontId: 'coptic-new-athanasius', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
     { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy', legacy: true, fontId: 'coptic-athanasius-plain', sample: 'Ⲁⲃⲅ ⲇⲉⲍ' }
@@ -378,7 +380,9 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     const font = copticFonts[index];
     const fontResponsePromise = font.id === 'antinoou'
       ? page.waitForResponse(response => response.url().includes('antinoou-webfont.woff'), { timeout: 30000 })
-      : null;
+      : font.id === 'new-athena'
+        ? page.waitForResponse(response => response.url().includes('newathu5_5.woff'), { timeout: 30000 })
+        : null;
     await page.locator(font.button).click();
     await expect(page.locator('#readerDisplayPreview')).toHaveClass(new RegExp(font.className));
     const rendered = await copticVerse.evaluate(el => {
@@ -443,7 +447,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
       return document.fonts.check('16px "' + family + '"');
     }, font.family);
     expect(loaded).toBe(true);
-    if (font.id === 'antinoou') {
+    if (font.id === 'antinoou' || font.id === 'new-athena') {
       const response = await fontResponsePromise;
       expect(response.ok()).toBe(true);
     }
