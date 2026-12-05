@@ -1724,14 +1724,57 @@ function showDict(){
 }
 function showLanguageStudy(){
  const p=document.getElementById('studyPanel');
- p.innerHTML='<div class="card"><div class="eyebrow">مركز اللغات الأصلية</div><h2>العبرية واليونانية والقبطية</h2><p class="note">منهج متدرج يبدأ بالحروف والنطق، ثم بنية الكلمة والقواعد والمفردات، وينتهي بتحليل النصوص والمقارنة والمراجع. اختر اللغة أو ابحث في جميع المواد.</p><div class="study-search"><input id="languageStudyQ" type="search" placeholder="ابحث في القواعد أو المفردات"><button id="languageStudyGo" class="primary">بحث</button></div><div class="study-actions" style="margin:10px 0"><button type="button" class="secondary" data-language-filter="all">الكل</button><button type="button" class="secondary" data-language-filter="hebrew">العبرية</button><button type="button" class="secondary" data-language-filter="greek">اليونانية</button><button type="button" class="secondary" data-language-filter="bohairic">القبطية البحيرية</button></div><div id="languageStudyRows" class="study-grid"></div></div>';
- let cards=[],active='all';
+ p.innerHTML='<style>'+
+ '.language-study-track{margin:18px 0 24px;padding:14px;border:1px solid var(--line,#dfe5df);border-radius:16px;background:var(--surface,#fff)}'+
+ '.language-track-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}'+
+ '.language-track-head h3{margin:0}.language-track-head p{margin:5px 0 0;color:var(--muted,#68736a);font-size:.9rem}'+
+ '.language-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:12px 0 18px}'+
+ '.language-path-step{border:1px solid var(--line,#dfe5df);border-radius:10px;padding:8px;font-size:.8rem;background:var(--bg,#f6f8f6)}'+
+ '.language-path-step b{display:block;margin-bottom:3px}.language-stage{margin:16px 0}.language-stage>h4{margin:0 0 5px;font-size:1rem}.language-stage>p{margin:0 0 10px;color:var(--muted,#68736a);font-size:.88rem}'+
+ '.language-alphabet-block{margin:14px 0;padding:12px;border:1px solid var(--line,#dfe5df);border-radius:12px;background:var(--surface,#fff)}'+
+ '.language-alphabet-block h4{margin:0 0 8px;font-size:1rem}.language-table-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}'+
+ '.language-alphabet-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.82rem;line-height:1.55}'+
+ '.language-alphabet-table th,.language-alphabet-table td{padding:7px 5px;border:1px solid var(--line,#dfe5df);vertical-align:middle;text-align:right;overflow-wrap:anywhere;word-break:normal}'+
+ '.language-alphabet-table th{background:var(--bg,#f2f5f2);font-weight:700}.language-alphabet-table .language-glyph{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.25rem;font-weight:700;font-family:"Noto Sans Coptic","SBL Hebrew","SBL Greek",serif}'+
+ '.language-ipa{display:block;direction:ltr;unicode-bidi:isolate;color:var(--muted,#68736a);font-size:.76rem;text-align:right}.language-pronunciation-note{padding:9px 11px;border-right:3px solid var(--accent,#b89b62);background:var(--bg,#f5f7f5);border-radius:8px;font-size:.88rem;line-height:1.7}'+
+ '.language-table-caption{font-size:.8rem;color:var(--muted,#68736a);margin:7px 0 0}'+
+ '@media(max-width:420px){.language-alphabet-table{font-size:.76rem}.language-alphabet-table th,.language-alphabet-table td{padding:6px 3px}.language-alphabet-table .language-glyph{font-size:1.12rem}}'+
+ '</style><div class="card"><div class="eyebrow">مركز اللغات الأصلية</div><h2>العبرية واليونانية والقبطية</h2><p class="note">منهج متدرج مستقل لكل لغة. يبدأ بالحروف والنطق، ثم بناء الكلمة والقواعد والمفردات، ثم تحليل النصوص ومقارنة الشواهد وتاريخها.</p><div class="study-search"><input id="languageStudyQ" type="search" placeholder="ابحث في القواعد أو المفردات"><button id="languageStudyGo" class="primary">بحث</button></div><div class="study-actions" style="margin:10px 0"><button type="button" class="secondary" data-language-filter="all">الكل</button><button type="button" class="secondary" data-language-filter="hebrew">العبرية</button><button type="button" class="secondary" data-language-filter="greek">اليونانية</button><button type="button" class="secondary" data-language-filter="bohairic">القبطية البحيرية</button></div><div id="languageStudyRows" class="study-grid"></div></div>';
+ let groups=[],active='all';
+ const stageOrder=['letters-pronunciation','word-formation','grammar-syntax','vocabulary','text-analysis','text-comparison','sources-history'];
+ const table=(title,rows,kind)=>{if(!Array.isArray(rows)||!rows.length)return '';let headers=[],cells=[];
+  if(kind==='alphabet'){headers=['الحرف','اسم الحرف','النطق بالعربية','ملاحظة'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.letter)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'<span class="language-ipa">'+esc(x.ipa||'')+'</span></td><td>'+esc(x.note||'')+'</td></tr>')}
+  else if(kind==='final'){headers=['الشكل الأساسي','الشكل النهائي','اسم الحرف','النطق'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.base)+'</td><td class="language-glyph" dir="ltr">'+esc(x.final)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'</td></tr>')}
+  else if(kind==='vowel'){headers=['العلامة','الاسم','النطق بالعربية','القيمة الصوتية'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.symbol)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'</td><td><span dir="ltr">'+esc(x.ipa||'')+'</span></td></tr>')}
+  else{headers=['التركيب','الاسم','النطق بالعربية','ملاحظة'];cells=rows.map(x=>'<tr><td class="language-glyph" dir="ltr">'+esc(x.letter)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.arabic)+'<span class="language-ipa">'+esc(x.ipa||'')+'</span></td><td>'+esc(x.note||'')+'</td></tr>')}
+  return '<div class="language-alphabet-block"><h4>'+esc(title)+'</h4><div class="language-table-scroll"><table class="language-alphabet-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+cells.join('')+'</tbody></table></div></div>';
+ };
+ const renderAlphabet=(card)=>{if(!card.alphabet&&!card.vowels&&!card.final_forms&&!card.combinations)return '';
+  return '<div class="language-pronunciation-note"><b>نظام النطق:</b> '+esc(card.pronunciation_system||'')+'<br>'+esc(card.pronunciation_note||'')+'</div>'+
+  (card.alphabet?table('جدول الأبجدية',card.alphabet,'alphabet'):'')+
+  (card.combinations?table('الأصوات المزدوجة',card.combinations,'combination'):'')+
+  (card.vowels?table('علامات الحركات',card.vowels,'vowel'):'')+
+  (card.final_forms?table('الأشكال النهائية للحروف',card.final_forms,'final'):'')+
+  (card.teaching_steps?.length?'<div class="study-original"><b>طريقة التدريب</b><ol>'+card.teaching_steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'');
+ };
+ const renderCard=(card)=>'<article class="study-card"><span class="study-section-kicker study-stage-label">'+esc(card.learningStageTitle)+'</span><h3>'+esc(card.title)+'</h3><p>'+esc(card.summary)+'</p><p>'+esc(card.details)+'</p>'+renderAlphabet(card)+(card.examples?.length?'<div class="study-original" dir="auto"><b>أمثلة</b><ul>'+card.examples.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+(card.learning_points?.length?'<div><b>نقاط الدراسة</b><ul>'+card.learning_points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<div class="study-source-links"><small>المراجع</small><p>'+(card.source_urls||[]).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">مرجع '+(i+1)+'</a>').join(' · ')+'</p><small>حالة المراجعة: '+esc(card.review||'draft')+'</small></div></article>';
  const render=()=>{
   const q=searchKey(document.getElementById('languageStudyQ').value.trim());
-  const visible=cards.filter(group=>(active==='all'||group.id===active)).flatMap(group=>group.cards.map(card=>({...card,languageTitle:group.title,languageId:group.id,learningStageTitle:(group.learning_path||[]).find(stage=>stage.id===card.learning_stage)?.title||'تحليل وتطبيق'}))).sort((a,b)=>{const order=['letters-pronunciation','word-formation','grammar-syntax','vocabulary','text-analysis','text-comparison','sources-history'];return (order.indexOf(a.learning_stage)-order.indexOf(b.learning_stage))||a.title.localeCompare(b.title,'ar')}).filter(card=>!q||searchKey([card.title,card.summary,card.details,...(card.examples||[]),...(card.learning_points||[])].join(' ')).includes(q));
-  document.getElementById('languageStudyRows').innerHTML=visible.map(card=>'<article class="study-card"><span class="study-section-kicker study-stage-label">'+esc(card.languageTitle)+' · '+esc(card.learningStageTitle)+'</span><h3>'+esc(card.title)+'</h3><p>'+esc(card.summary)+'</p><p>'+esc(card.details)+'</p>'+(card.examples?.length?'<div class="study-original" dir="auto"><b>أمثلة</b><ul>'+card.examples.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+(card.learning_points?.length?'<div><b>نقاط الدراسة</b><ul>'+card.learning_points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<div class="study-source-links"><small>المراجع</small><p>'+(card.source_urls||[]).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">مرجع '+(i+1)+'</a>').join(' · ')+'</p><small>حالة المراجعة: '+esc(card.review||'draft')+'</small></div></article>').join('')||'<div class="study-empty">لا توجد مادة مطابقة للبحث في هذا القسم.</div>';
+  const visibleGroups=groups.filter(group=>active==='all'||group.id===active);
+  const output=visibleGroups.map(group=>{
+   const groupCards=(group.cards||[]).filter(card=>!q||searchKey([card.title,card.summary,card.details,...(card.examples||[]),...(card.learning_points||[]),...(card.teaching_steps||[]),...(card.alphabet||[]).flatMap(x=>[x.letter,x.name,x.arabic,x.note]),...(card.vowels||[]).flatMap(x=>[x.symbol,x.name,x.arabic])].join(' ')).includes(q));
+   if(!groupCards.length)return '';
+   const path=group.learning_path||[];
+   const stages=path.map((stage,index)=>{
+    const items=groupCards.filter(card=>card.learning_stage===stage.id).sort((a,b)=>(a.lesson_order||999)-(b.lesson_order||999)||a.title.localeCompare(b.title,'ar'));
+    if(!items.length)return '';
+    return '<section class="language-stage"><h4>'+esc(stage.order||index+1)+'. '+esc(stage.title)+'</h4>'+(stage.objective?'<p>'+esc(stage.objective)+' '+esc(stage.outcome||'')+'</p>':'')+'<div class="study-grid">'+items.map(renderCard).join('')+'</div></section>';
+   }).join('');
+   return '<section class="language-study-track"><div class="language-track-head"><div><h3>'+esc(group.title)+'</h3><p>'+groupCards.length+' درسًا في المسار المعروض</p></div></div><div class="language-path">'+path.map((stage,index)=>'<div class="language-path-step"><b>'+esc(stage.order||index+1)+'. '+esc(stage.title)+'</b><span>'+esc(stage.outcome||'')+'</span></div>').join('')+'</div>'+stages+'</section>';
+  }).join('');
+  document.getElementById('languageStudyRows').innerHTML=output||'<div class="study-empty">لا توجد مادة مطابقة للبحث في هذا القسم.</div>';
  };
- const load=async()=>{try{const r=await fetch('./data/LANGUAGE_STUDY_CARDS.json',{cache:'force-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();cards=Array.isArray(data.languages)?data.languages:[];render()}catch(e){document.getElementById('languageStudyRows').innerHTML='<div class="study-empty">تعذر تحميل مواد دراسة اللغات. حاول تحديث الصفحة.</div>'}};
+ const load=async()=>{try{const r=await fetch('./data/LANGUAGE_STUDY_CARDS.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();groups=Array.isArray(data.languages)?data.languages:[];render()}catch(e){document.getElementById('languageStudyRows').innerHTML='<div class="study-empty">تعذر تحميل مواد دراسة اللغات. حاول تحديث الصفحة.</div>'}};
  document.getElementById('languageStudyGo').onclick=render;
  document.getElementById('languageStudyQ').oninput=render;
  p.querySelectorAll('[data-language-filter]').forEach(b=>b.onclick=()=>{active=b.dataset.languageFilter;render()});
