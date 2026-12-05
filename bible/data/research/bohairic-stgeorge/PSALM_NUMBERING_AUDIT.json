@@ -654,6 +654,108 @@
         "decision": "Keep source placeholder; no import."
       }
     ],
-    "updated": "2026-12-05"
+    "updated": "2026-12-05",
+    "merged_verse_coverage_probe": {
+      "corpus_commit": "6fb51458e7156dd5387c2b2dca207aac1692e4d0",
+      "method": "Inspect p n attributes in the retrieved TEI files; p n=0 is the superscription and p n>=1 are verse-aligned paragraphs in the file.",
+      "observations": [
+        {
+          "lxx_psalm": 74,
+          "targets": [
+            10,
+            11
+          ],
+          "observed_paragraph_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "target_paragraphs_present": [],
+          "implication": "The retrieved file does not expose the target paragraphs; it cannot adjudicate the proposed LXX 74:10–11 grouping."
+        },
+        {
+          "lxx_psalm": 115,
+          "targets": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "observed_paragraph_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_paragraphs_present": [],
+          "implication": "The retrieved file does not expose the target paragraphs; it cannot adjudicate the proposed LXX 115:7–10 grouping."
+        },
+        {
+          "lxx_psalm": 125,
+          "targets": [
+            6
+          ],
+          "observed_paragraph_numbers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_paragraphs_present": [],
+          "implication": "The retrieved file does not expose the target paragraph; it cannot adjudicate LXX 125:6."
+        },
+        {
+          "lxx_psalm": 133,
+          "targets": [
+            3
+          ],
+          "observed_paragraph_numbers": [
+            0,
+            1,
+            2
+          ],
+          "target_paragraphs_present": [],
+          "implication": "The retrieved file does not expose the target paragraph; it cannot adjudicate LXX 133:3."
+        },
+        {
+          "lxx_psalm": 138,
+          "targets": [
+            24
+          ],
+          "observed_paragraph_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "target_paragraphs_present": [],
+          "implication": "The retrieved file does not expose the target paragraph; it cannot adjudicate LXX 138:24."
+        }
+      ],
+      "decision": "Do not split, duplicate, or import any of the eight source references on the basis of these partial TEI file views. Retain the current St George text and placeholders until a complete verse-aligned edition or printed witness is inspected.",
+      "updated": "2026-12-05"
+    }
   }
 }
