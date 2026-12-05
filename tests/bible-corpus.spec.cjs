@@ -1152,6 +1152,7 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(firstCard.locator('.language-alphabet-table tbody tr')).toHaveCount(32);
   await expect(firstCard.locator('.language-pronunciation-note')).toContainText('البحيرية الكنسية الحديثة');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ج قاهرية');
+  await expect(firstCard.locator('.language-alphabet-table')).toContainText('ألفا');
   await page.locator('#languageStudyQ').fill('أشكال الفعل الأربعة');
   const verbCard = page.locator('#languageStudyRows .study-card').first();
   await expect(verbCard).toContainText('أشكال الفعل الأربعة');
@@ -1177,6 +1178,7 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(greekCard).toContainText('الأبجدية اليونانية الكوينية');
   await expect(greekCard.locator('.language-alphabet-table tbody tr')).toHaveCount(24);
   await expect(greekCard).toContainText('إي مع تدوير الشفتين');
+  await expect(greekCard.locator('.language-alphabet-table')).toContainText('ألفا');
   await page.locator('[data-language-filter="hebrew"]').click();
   const hebrewCard = page.locator('#languageStudyRows .study-card').first();
   await expect(hebrewCard).toContainText('الأبجدية العبرية والحركات');
@@ -1184,6 +1186,7 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(hebrewCard.locator('.language-alphabet-table').nth(1).locator('tbody tr')).toHaveCount(12);
   await expect(hebrewCard.locator('.language-alphabet-table').nth(2).locator('tbody tr')).toHaveCount(5);
   await expect(hebrewCard).toContainText('تقليد القراءة الماسوري التيبيري');
+  await expect(hebrewCard.locator('.language-alphabet-table').first()).toContainText('أليف');
 });
 
 test('St George Bohairic Psalter source numbering is explicitly audited before LXX migration', async ({ page }) => {
