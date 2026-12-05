@@ -695,3 +695,12 @@ The original St George chapter pages were reopened for the two candidate missing
 A normalized comparison of six adjacent St George records with their matching Coptic Reader blocks produced 100% character-sequence matches after removing display-only verse labels, punctuation/spacing differences and normalizing the Lord abbreviation. These pairs are 75:9 / Psalm 74:9, 116:14 / Psalm 115b:6, 116:15 / Psalm 115b:7, 126:5 / Psalm 125:5, 134:2 / Psalm 133:2, and 139:23 / Psalm 138:23. This strongly supports that the eight apparent missing references are already represented inside adjacent source records, though it does not authorize splitting or renumbering without source review.
 
 The two source dashes remain the only candidate missing textual units. The Coptic Reader supplies comparison candidates, not an automatic replacement. No text has been imported.
+
+
+## Lexicon additions — 5 December 2026
+
+Two further entries were admitted after individual Coptic Dictionary Online verification:
+- C8288, ⲁⲛⲟⲙⲓⲁ, Bohairic form CF19167; lawlessness, transgression, act of iniquity. Bohairic attestations: Ezekiel 12, Job 27, Lamentations 4.
+- C8092, ⲁⲇⲓⲕⲓⲁ, Bohairic form CF18384; wrongdoing, injustice, unrighteousness. Bohairic attestations: Job 36, Psalm 72, James 3.
+
+The entries remain distinct from one another and from C8290 (ⲁⲛⲟⲙⲟⲥ). The lexicon now contains 62 unique entries, each with an explicit Bohairic B form and Form ID. Sources: https://coptic-dictionary.org/entry.py?tla=C8288 and https://coptic-dictionary.org/entry.py?tla=C8092.
