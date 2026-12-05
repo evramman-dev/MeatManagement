@@ -711,9 +711,31 @@
             "https://tasbeha.org/hymn_library/pronunciation",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed",
+          "review": "reviewed | guided content review 2026-12-05",
           "learning_stage": "letters-pronunciation",
-          "lesson_order": 3
+          "lesson_order": 3,
+          "goal": "أن تفرق بين نظام النطق البحيري الكنسي الحديث والوصف التاريخي للأصوات، وأن تحدد ما يمكن الجزم به وما يحتاج إلى شاهد مؤرخ.",
+          "teaching_steps": [
+            "حدد نظام النطق الذي يصفه كل مرجع قبل مقارنة الأصوات.",
+            "قارن ⲃ وⲇ وⲑ وϣ في المراجع الحديثة والتاريخية دون افتراض تطابقها.",
+            "افصل بين قيمة الحرف في نظام القراءة وبين تاريخ تطور الصوت.",
+            "اكتب النتيجة مع اسم النظام أو الفترة، ولا تعممها على كل العصور."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل يكفي وصف نطق ⲃ في القراءة الكنسية الحديثة لإثبات أن الصوت نفسه استُخدم في كل مراحل البحيرية؟",
+              "answer": "لا.",
+              "explanation": "الوصف الحديث يخص نظامًا محددًا، ولا يثبت وحده النطق التاريخي."
+            },
+            {
+              "prompt": "ما المعلومة التي يجب تسجيلها قبل مقارنة نطق ⲇ وⲑ بين مرجعين؟",
+              "answer": "نظام النطق أو الفترة التاريخية التي يصفها كل مرجع.",
+              "explanation": "قد تختلف القراءة الكنسية الحديثة عن إعادة بناء النطق الأقدم."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-alphabet-basics"
+          ]
         },
         {
           "id": "boh-diacritics",
@@ -793,9 +815,31 @@
             "https://coptic-dictionary.org/entry.cgi?tla=C2165",
             "https://coptic-dictionary.org/entry.py?tla=C9737"
           ],
-          "review": "reviewed",
+          "review": "reviewed | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 2
+          "lesson_order": 2,
+          "goal": "أن تستخرج معنى المفردة البحيرية من المعجم، ثم تختبره في سياق المزمور الأول دون مساواة المعنى المعجمي بالترجمة السياقية.",
+          "teaching_steps": [
+            "اقرأ الصيغة القبطية كما وردت في المثال وحدد مدخلها في CDO أو TLA.",
+            "سجل رقم المدخل ورقم الصيغة واللهجة إن توفرت.",
+            "قارن المقابل المعجمي بتركيب الآية التي وردت فيها الكلمة.",
+            "اختر معنى عربيًا يناسب السياق، واذكر البدائل عند الحاجة."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما الفرق بين معنى ⲙⲉⲗⲉⲧⲁⲛ في القاموس ومعناها في المزمور 1:2؟",
+              "answer": "القاموس يعرض مجالًا دلاليًا أوسع، بينما يحدد سياق المزمور معنى التأمل والتدبر في ناموس الرب.",
+              "explanation": "لا تختزل كل استعمالات المفردة في ترجمة واحدة."
+            },
+            {
+              "prompt": "هل يكفي ظهور مقابل عربي بجوار ⲟⲩⲟϩ لاعتماد الترجمة دون قراءة الجملة؟",
+              "answer": "لا.",
+              "explanation": "يجب فحص وظيفة أداة الربط وعلاقتها بما قبلها وما بعدها."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-alphabet-basics"
+          ]
         },
         {
           "id": "boh-lexicon-lemma-form",
@@ -870,9 +914,31 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C987"
           ],
-          "review": "reviewed_entry_metadata_contextual_translation",
+          "review": "reviewed_entry_metadata_contextual_translation | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 3
+          "lesson_order": 3,
+          "goal": "أن تتعرف إلى ϩⲏⲡⲡⲉ ⲓⲥ بوصفها أداة تنبيه، وأن تختار مقابلها العربي من وظيفة العبارة وسياقها.",
+          "teaching_steps": [
+            "حدد الصيغة القبطية كاملة ولا تفصل أجزاءها دون سند معجمي.",
+            "راجع تصنيف CDO للمدخل C987.",
+            "قارن مقابلات مثل هوذا وها هو وانظر بوظيفة العبارة في السياق.",
+            "ميّز أداة التنبيه من الاسم أو الفعل الذي يليها."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما التصنيف النحوي المسجل للصيغة ϩⲏⲡⲡⲉ ⲓⲥ في الدرس؟",
+              "answer": "أداة تنبيه أو تعجب (interjection).",
+              "explanation": "التصنيف يصف وظيفة الصيغة في العبارة، ولا يجعلها اسمًا أو فعلًا."
+            },
+            {
+              "prompt": "هل يجب ترجمة الصيغة دائمًا بكلمة «هوذا»؟",
+              "answer": "لا، يحدد السياق المقابل الأنسب مثل «هوذا» أو «ها هو» أو «انظر».",
+              "explanation": "المقابلات العربية تقريب لوظيفة التنبيه وليست بدائل متطابقة في كل موضع."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-atonement-verb-noun",
@@ -896,9 +962,31 @@
             "https://coptic-dictionary.org/entry.cgi?tla=C3376",
             "https://coptic-dictionary.org/entry.cgi?tla=C3377"
           ],
-          "review": "reviewed_entry_metadata_distinction",
+          "review": "reviewed_entry_metadata_distinction | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 4
+          "lesson_order": 4,
+          "goal": "أن تميز بين الفعل ⲥⲉⲥⲃⲟϩ والاسم المماثل له رسمًا، وأن تستخدم التصنيف الصرفي ورقم الصيغة لتحديد الوظيفة.",
+          "teaching_steps": [
+            "ابدأ برقم المدخل ولا تعتمد على تشابه الرسم وحده.",
+            "قارن C3376 وC3377 ورقمي الصيغتين CF8645 وCF8647.",
+            "حدد هل الكلمة تؤدي وظيفة الفعل أم الاسم في التركيب.",
+            "اختر المقابل العربي بعد تحديد الوظيفة والسياق."
+          ],
+          "exercises": [
+            {
+              "prompt": "أي المدخلين في الدرس يسجل الفعل بمعنى يقدّم كفارة؟",
+              "answer": "C3376، وصيغته CF8645.",
+              "explanation": "هذا هو المدخل الفعلي، ويجب عدم دمجه مع المدخل الاسمي."
+            },
+            {
+              "prompt": "لماذا لا ندمج C3376 وC3377 في مدخل واحد؟",
+              "answer": "لأن الأول فعل والثاني اسم، ولكل منهما رقم صيغة ووظيفة نحوية مختلفة رغم تشابه الرسم.",
+              "explanation": "التصنيف النحوي والسياق جزء من هوية المدخل."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-jinkim-supralinear-abbreviations",
@@ -929,9 +1017,32 @@
             "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-7/",
             "https://stgeorgesaman.com/coptic/coptic-bible/psalms_151/"
           ],
-          "review": "reviewed_orthographic_encoding_reference",
+          "review": "reviewed_orthographic_encoding_reference | guided content review 2026-12-05",
           "learning_stage": "letters-pronunciation",
-          "lesson_order": 5
+          "lesson_order": 5,
+          "goal": "أن تفرق بين الجنكم والخطوط العلوية وعلامات الاختصار، وأن تحفظ شكل العلامة وترميزها كما يورده الشاهد.",
+          "teaching_steps": [
+            "حدد الرمز Unicode لكل علامة قبل وصف وظيفتها.",
+            "قارن U+0304 وU+0305 وU+FE24–U+FE26 ولا تعاملها كرمز واحد.",
+            "افحص امتداد العلامة على حرف واحد أو مجموعة حروف في الشاهد.",
+            "لا تضف علامات التنفس أو الاختصار إلى نص لا يثبتها المصدر."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل U+0304 وU+0305 وU+FE26 رموز متطابقة؟",
+              "answer": "لا، هي نقاط Unicode مختلفة وقد تؤدي أدوارًا طباعية مختلفة.",
+              "explanation": "يجب الحفاظ على الرمز الفعلي وترتيبه كما في الشاهد."
+            },
+            {
+              "prompt": "متى نضيف علامة تنفس إلى نص قبطي؟",
+              "answer": "عندما يثبتها الشاهد الذي ننقله، لا لمجرد وجود الرمز في معيار Unicode.",
+              "explanation": "وجود الرمز في Unicode لا يثبت استخدامه في كل تقليد كتابي."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-alphabet-basics",
+            "boh-diacritics"
+          ]
         },
         {
           "id": "boh-existential-oun-c5038",
@@ -961,9 +1072,32 @@
             "https://coptic-dictionary.org/entry/C5038",
             "https://coptic-dictionary.org/results.py?quick_search=%E2%B2%9F%E2%B2%A9%E2%B2%9B"
           ],
-          "review": "reviewed_bohairic_forms_and_grammatical_distinction",
+          "review": "reviewed_bohairic_forms_and_grammatical_distinction | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 5
+          "lesson_order": 5,
+          "goal": "أن تميز صيغة الوجود ⲟⲩⲟⲛ عن أداة الربط ⲟⲩⲛ وصيغة الملكية ⲟⲩⲛⲧⲉ-، وأن تفسر كل صيغة من تركيبها.",
+          "teaching_steps": [
+            "حدد الصيغة كما تظهر في الجملة ولا تكتفِ بتشابه بدايتها.",
+            "اربط ⲟⲩⲟⲛ بالوجود أو معنى يوجد بحسب السياق.",
+            "افصل ⲟⲩⲛ بوصفها أداة ربط عن ⲟⲩⲛⲧⲉ- الدالة على الملكية.",
+            "اختبر الترجمة بقراءة الجملة كاملة وتحديد ما إذا كانت تثبت وجودًا أم تربط كلامًا أم تنسب ملكية."
+          ],
+          "exercises": [
+            {
+              "prompt": "أي صيغة يسجلها الدرس تحت C5038 للدلالة على الوجود؟",
+              "answer": "ⲟⲩⲟⲛ، ومن صيغها المسجلة ⲟⲩⲟⲛⲧⲁ وⲟⲩⲟⲛⲧⲉ.",
+              "explanation": "هذه الصيغ مرتبطة بمدخل الوجود في المعجم."
+            },
+            {
+              "prompt": "هل ⲟⲩⲛ وⲟⲩⲛⲧⲉ- لهما الوظيفة نفسها؟",
+              "answer": "لا، الأولى أداة ربط، والثانية صيغة ملكية بمعنى لديه أو يملك.",
+              "explanation": "تشابه الرسم لا يلغي اختلاف الوظيفة النحوية."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-converters",
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-psalm-verse-crosswalk",
@@ -1052,10 +1186,34 @@
             "https://coptic-dictionary.org/entry.py?tla=C9737",
             "https://fontes.page/texts/bohairic-psalms/"
           ],
-          "review": "reviewed_cdo_bohairic_form_and_greek_derived_sense_range",
+          "review": "reviewed_cdo_bohairic_form_and_greek_derived_sense_range | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
           "lesson_order": 6,
-          "examples_note": "ⲙⲉⲗⲉⲧⲁⲛ والصيغ الأخرى المكتوبة بالخط القبطي هي أمثلة بحيرية. أما μελετάω فهو الأصل اليوناني المقارن عمدًا، وPsalm وActs أسماء مراجع مكتوبة باللاتينية وليست كلمات من النص القبطي."
+          "examples_note": "ⲙⲉⲗⲉⲧⲁⲛ والصيغ الأخرى المكتوبة بالخط القبطي هي أمثلة بحيرية. أما μελετάω فهو الأصل اليوناني المقارن عمدًا، وPsalm وActs أسماء مراجع مكتوبة باللاتينية وليست كلمات من النص القبطي.",
+          "goal": "أن تشرح المجال الدلالي للفعل ⲙⲉⲗⲉⲧⲁⲛ، وأن تفسر معناه في المزمور 1:2 وأعمال الرسل 4:25 بحسب السياق.",
+          "teaching_steps": [
+            "حدد الصيغة البحيرية ورقمها CF25102 ومدخلها C9737.",
+            "قارن المجال الدلالي في المعجم دون اختزال المعاني في مقابل واحد.",
+            "اقرأ صيغة المزمور 1:2 في سياق التأمل في ناموس الرب.",
+            "قارنها باستعمال أعمال الرسل 4:25 حيث يتغير المعنى بحسب سياق التدبير والتفكير في الباطل.",
+            "افصل بين النص القبطي والنص اليوناني المقارن والترجمة الإنجليزية المرجعية."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما المقابل العربي الأنسب للفعل في المزمور 1:2 بحسب سياق ناموس الرب؟",
+              "answer": "يتأمل ويتدبر.",
+              "explanation": "السياق يتحدث عن دوام التأمل في الناموس، لا عن التخطيط لعمل شرير."
+            },
+            {
+              "prompt": "لماذا لا ننقل ترجمة المزمور نفسها آليًا إلى أعمال الرسل 4:25؟",
+              "answer": "لأن سياق أعمال الرسل يتحدث عن تدبير الأمم للأمور الباطلة، فتتغير الدلالة المناسبة.",
+              "explanation": "المجال الدلالي للكلمة أوسع من مقابل عربي واحد."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-psalm1-lexicon",
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-psalm-textual-criticism",
@@ -1089,9 +1247,32 @@
             "https://fontes.page/texts/bohairic-psalms/",
             "https://github.com/pishoyg/coptic/tree/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/raw"
           ],
-          "review": "reviewed_critical_edition_and_manuscript_history_reference",
+          "review": "reviewed_critical_edition_and_manuscript_history_reference | guided content review 2026-12-05",
           "learning_stage": "sources-history",
-          "lesson_order": 1
+          "lesson_order": 1,
+          "goal": "أن تفرق بين الطبعة المطبوعة والمخطوط والشاهد الرقمي، وأن تصف حدود كل مصدر قبل استخدامه في دراسة نص المزامير البحيري.",
+          "teaching_steps": [
+            "حدد ما إذا كان المصدر طبعة نقدية أو إعادة إصدار أو مخطوطًا أو تفريغًا رقميًا.",
+            "تعرف إلى صلة طبعة Burmester–Dévaud بطبعة de Lagarde، ولا تنسب إليهما استقلالًا غير مثبت.",
+            "قارن نتائج Chappell عن العائلات النصية مع الشواهد التي درسها.",
+            "افصل بين قيمة Coptic SCRIPTORIUM الرقمية وترخيصها وبين حدود التحليل الآلي.",
+            "سجل تعديلات Labib التحريرية بوصفها سمة للشاهد لا قراءة مخطوطية أصلية."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل إعادة إصدار Burmester–Dévaud سنة 1925 طبعة مستقلة تمامًا عن de Lagarde 1875؟",
+              "answer": "لا، يصفها الدرس بأنها إعادة إصدار لطبعة de Lagarde بالحروف القبطية.",
+              "explanation": "يجب تسجيل علاقة الطبعات قبل الاستشهاد بها."
+            },
+            {
+              "prompt": "هل التحليل الصرفي الآلي في Coptic SCRIPTORIUM يكفي وحده لحسم قراءة مخطوطية؟",
+              "answer": "لا.",
+              "explanation": "الوسوم والتحليلات الآلية تحتاج إلى مراجعة الشاهد والنص، ولا تحل محل التحقيق النقدي."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-bible-translation-base"
+          ]
         },
         {
           "id": "boh-nominal-prefixes",
@@ -1118,9 +1299,32 @@
             "https://coptic-dictionary.org/entry.py?tla=C2076",
             "https://tasbeha.org/learn-coptic/sources"
           ],
-          "review": "reviewed_against_individual_CDO_entries",
+          "review": "reviewed_against_individual_CDO_entries | guided content review 2026-12-05",
           "learning_stage": "word-formation",
-          "lesson_order": 3
+          "lesson_order": 3,
+          "goal": "أن تتعرف إلى بعض المقدمات التي تسهم في تكوين الأسماء، وأن تميز بين المثال الموثق والقاعدة العامة.",
+          "teaching_steps": [
+            "اقرأ الكلمة كاملة وحدد المقدمة المحتملة دون فصل آلي.",
+            "راجع المدخل C5489 لتكوين اسم المعمودية، ولاحظ وظيفة ϭⲓⲛ-.",
+            "راجع C2076 وحدد وظيفة ⲙⲛⲧ- وⲣⲉϥ- كما يعرضها المعجم.",
+            "قارن أمثلة أخرى قبل تعميم وظيفة المقدمة على كل الكلمات."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما نوع الصيغة ϫⲓⲛϭⲓⲱⲙⲥ في المثال؟",
+              "answer": "اسم يدل على المعمودية، مسجل في CDO تحت C5489.",
+              "explanation": "المثال يوضح تكوين اسم، ولا يعني أن كل ظهور للمقطع ϭⲓⲛ- له المعنى نفسه."
+            },
+            {
+              "prompt": "لماذا لا نستنتج معنى أي كلمة بمجرد رؤية ⲙⲛⲧ- أو ⲣⲉϥ-؟",
+              "answer": "لأن وظيفة المقدمة تحتاج إلى فحص الكلمة كاملة وشاهدها وتصنيفها المعجمي.",
+              "explanation": "المقدمات تساعد في التحليل لكنها لا تغني عن المعجم والسياق."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexicon-lemma-form",
+            "boh-atonement-verb-noun"
+          ]
         },
         {
           "id": "boh-lexical-attestation-context",
@@ -1173,10 +1377,38 @@
             "https://coptic-dictionary.org/entry.py?tla=C9978",
             "https://coptic-dictionary.org/entry.py?tla=C4148"
           ],
-          "review": "reviewed_against_individual_CDO_entries_including_C4148",
+          "review": "reviewed_against_individual_CDO_entries_including_C4148 | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
           "lesson_order": 7,
-          "examples_note": "الصيغ القبطية مكتوبة بحروفها القبطية. بعض الكلمات ذات أصل يوناني لكنها مُمثلة هنا بتهجئتها القبطية، وليست إدراجًا للكلمة اليونانية الأصلية. أسماء الأسفار والأرقام ومعرّفات CDO بيانات توثيقية."
+          "examples_note": "الصيغ القبطية مكتوبة بحروفها القبطية. بعض الكلمات ذات أصل يوناني لكنها مُمثلة هنا بتهجئتها القبطية، وليست إدراجًا للكلمة اليونانية الأصلية. أسماء الأسفار والأرقام ومعرّفات CDO بيانات توثيقية.",
+          "goal": "أن توثق المفردة البحيرية من رأس المدخل حتى الشاهد، وأن تفرق بين الصيغة واللهجة والتصنيف النحوي والسياق.",
+          "teaching_steps": [
+            "سجل رقم المدخل ورأسه وصيغته البحيرية ورقم Form ID كلًا في خانة مستقلة.",
+            "حدد التصنيف النحوي قبل كتابة المقابل العربي.",
+            "صنف الشاهد إلى كتابي أو أدبي، وسجل المرجع بدقة.",
+            "قارن موضعين للكلمة نفسها ولاحظ تغير المقابل العربي مع السياق.",
+            "احتفظ بالتعبير المركب وبالفروق بين الاسم والفعل ولا تدمج المداخل المتشابهة رسمًا."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما البيانات التي يجب ألا تخلط بينها عند توثيق مدخل CDO؟",
+              "answer": "رأس المدخل، والصيغة اللهجية، ورقم Form ID، والتصنيف النحوي، والشاهد.",
+              "explanation": "كل حقل يجيب عن سؤال مختلف في وصف المفردة."
+            },
+            {
+              "prompt": "إذا وردت صيغة في تاريخ Lausiac، هل يجوز وصفها تلقائيًا بأنها شاهد كتابي؟",
+              "answer": "لا، يجب وصفها بأنها شاهد أدبي من المصدر المذكور.",
+              "explanation": "نوع المصدر جزء من قيمة الشاهد ولا يجوز تغييره."
+            },
+            {
+              "prompt": "لماذا تختلف ترجمة ⲥⲁⲣⲝ بين 1 كورنثوس 1 و1 كورنثوس 6 في أمثلة الدرس؟",
+              "answer": "لأن السياق الأول يدل على البشر، بينما الثاني يدل على الجسد.",
+              "explanation": "لا يثبت المعجم مقابلًا عربيًا واحدًا لكل موضع."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-thunder-c13008",
@@ -1200,9 +1432,31 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C13008"
           ],
-          "review": "reviewed_against_individual_CDO_entry",
+          "review": "reviewed_against_individual_CDO_entry | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 8
+          "lesson_order": 8,
+          "goal": "أن تتعرف إلى الصيغة البحيرية ϧⲁⲣⲁⲃⲁⲓ، وأن تقارن شواهدها الكتابية دون الخلط بين الكلمة والتفسير السياقي.",
+          "teaching_steps": [
+            "سجل المدخل C13008 والصيغتين البحيريتين ورقميهما.",
+            "اقرأ الشواهد في مرقس 3 ورؤيا 10 ويوحنا 12 كلًا في سياقه.",
+            "حدد هل يشير الموضع إلى الرعد بوصفه ظاهرة أو إلى صوت فُسر بأنه رعد.",
+            "لا تخلط بين الصيغة القبطية وبين الاسم اليوناني المنقول داخل النص."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما المعنى المعجمي الأساسي للصيغة ϧⲁⲣⲁⲃⲁⲓ في C13008؟",
+              "answer": "الرعد.",
+              "explanation": "تظهر الصيغة في أكثر من سياق كتابي متعلق بالرعد."
+            },
+            {
+              "prompt": "لماذا نقرأ شاهد يوحنا 12 مع الجملة المحيطة به؟",
+              "answer": "لأن الجمع ظن الصوت رعدًا، والسياق يوضح أنه وصف للصوت كما فهمه السامعون.",
+              "explanation": "يجب التمييز بين الحدث وتفسير الشخصيات له."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexical-attestation-context"
+          ]
         },
         {
           "id": "boh-temporal-conjunction-c11182",
@@ -1225,9 +1479,32 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C11182"
           ],
-          "review": "reviewed_against_individual_CDO_entry",
+          "review": "reviewed_against_individual_CDO_entry | guided content review 2026-12-05",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 4
+          "lesson_order": 4,
+          "goal": "أن تفسر ϩⲟⲧⲁⲛ بوصفها أداة زمنية، وأن تختار المقابل العربي بحسب زمن الحدث وتكراره.",
+          "teaching_steps": [
+            "تعرف إلى المدخل C11182 والصيغة CF31019.",
+            "حدد الفعل الرئيسي في الجملة قبل ترجمة الأداة.",
+            "افحص هل الحدث مستقبل أم ماضٍ أم متكرر.",
+            "اختر بين حين وعندما وكلما وفق العلاقة الزمنية في السياق."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل تترجم ϩⲟⲧⲁⲛ دائمًا بكلمة «عندما»؟",
+              "answer": "لا، قد تناسبها «حين» أو «عندما» أو «كلما» بحسب علاقة الحدثين.",
+              "explanation": "زمن الفعل وتكرار الحدث يحددان المقابل."
+            },
+            {
+              "prompt": "ما الذي تفحصه قبل اختيار ترجمة الأداة الزمنية؟",
+              "answer": "الفعل الرئيسي وعلاقة الحدث الزمني به، وهل الحدث مستقبل أو ماضٍ أو متكرر.",
+              "explanation": "الأداة وحدها لا تكفي لتحديد المعنى."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-converters",
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-preposition-esken-c3438",
@@ -1249,9 +1526,32 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C3438"
           ],
-          "review": "reviewed_CDO_B_form_and_Mark_4_10_attestations",
+          "review": "reviewed_CDO_B_form_and_Mark_4_10_attestations | guided content review 2026-12-05",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 5
+          "lesson_order": 5,
+          "goal": "أن تتعرف إلى ⲉⲥⲕⲉⲛ- بوصفها حرف جر، وأن تفسر علاقتها بالمكان في الشاهد.",
+          "teaching_steps": [
+            "اقرأ الصيغة مع الشرطة النهائية كما سجلها المعجم.",
+            "حدد الاسم أو العبارة التي تتصل بها في الجملة.",
+            "قارن موضعي مرقس 4 ومرقس 10.",
+            "اختر المقابل المكاني المناسب مثل بجانب أو إلى جوار، ولا تحذف الشرطة من رأس المدخل عند التوثيق."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما التصنيف النحوي للصيغة ⲉⲥⲕⲉⲛ- في C3438؟",
+              "answer": "حرف جر.",
+              "explanation": "يسجل المعجم الصيغة بهذه الوظيفة مع شواهد مكانية."
+            },
+            {
+              "prompt": "ماذا تشير الشرطة في نهاية ⲉⲥⲕⲉⲛ- داخل رأس المدخل؟",
+              "answer": "إلى طريقة عرض الصيغة المعجمية المرتبطة، وليست علامة ترقيم داخل نص الآية.",
+              "explanation": "حافظ على شكل المدخل كما يورده المعجم."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-temporal-conjunction-c11182",
+            "boh-lexicon-lemma-form"
+          ]
         },
         {
           "id": "boh-flesh-sarx-c10421",
@@ -1273,9 +1573,31 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C10421"
           ],
-          "review": "reviewed_CDO_B_form_and_1_Corinthians_1_6_attestations",
+          "review": "reviewed_CDO_B_form_and_1_Corinthians_1_6_attestations | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 9
+          "lesson_order": 9,
+          "goal": "أن تميز دلالات ⲥⲁⲣⲝ في الشاهدين، وأن تختار بين اللحم والجسد والبشر وفق تركيب النص.",
+          "teaching_steps": [
+            "تعرف إلى الصيغة البحيرية CF27878 وأصلها اليوناني.",
+            "اقرأ موضع 1 كورنثوس 1 وحدد دلالة البشر في العبارة.",
+            "اقرأ موضع 1 كورنثوس 6 وحدد دلالة الجسد في التركيب.",
+            "اكتب سبب اختيار المقابل العربي ولا تكتفِ بذكر معنى القاموس."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما المقابل السياقي لـ ⲥⲁⲣⲝ في 1 كورنثوس 1 بحسب الدرس؟",
+              "answer": "البشر أو الإنسان.",
+              "explanation": "العبارة تتحدث عن افتخار أي بشر أمام الله."
+            },
+            {
+              "prompt": "ما المقابل السياقي في تعبير «جسد واحد» في 1 كورنثوس 6؟",
+              "answer": "الجسد.",
+              "explanation": "التركيب يحدد الدلالة ولا يفرض معنى البشر في كل المواضع."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexical-attestation-context"
+          ]
         },
         {
           "id": "boh-pathos-c9978",
@@ -1298,9 +1620,31 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C9978"
           ],
-          "review": "reviewed_CDO_B_form_and_Bohairic_Lausiac_witness",
+          "review": "reviewed_CDO_B_form_and_Bohairic_Lausiac_witness | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 10
+          "lesson_order": 10,
+          "goal": "أن تحدد مجال دلالة ⲡⲁⲑⲟⲥ في الشواهد الأدبية البحيرية، وأن تتجنب نسبتها إلى شاهد كتابي غير موجود في المادة.",
+          "teaching_steps": [
+            "سجل الصيغة البحيرية CF26044 وأصلها اليوناني πάθος.",
+            "حدد المعاني التي يسجلها المعجم مثل الانفعال والنزعة والشهوة والمعاناة الجسدية.",
+            "راجع نوع الشواهد المذكورة وتأكد أنها من تاريخ Lausiac.",
+            "اختر المقابل العربي وفق السياق ولا تنسب الشاهد إلى سفر كتابي دون توثيق."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما نوع الشواهد البحيرية المعروضة في هذا الدرس للصيغة ⲡⲁⲑⲟⲥ؟",
+              "answer": "شواهد أدبية من تاريخ Lausiac، وليست شواهد كتابية مباشرة في المادة المعروضة.",
+              "explanation": "نوع الشاهد يجب أن يبقى واضحًا في التوثيق."
+            },
+            {
+              "prompt": "هل تقتصر دلالة ⲡⲁⲑⲟⲥ على «الشهوة»؟",
+              "answer": "لا، تشمل الانفعال والنزعة والشهوة، وقد ترد بمعنى المعاناة الجسدية بحسب الاستعمال.",
+              "explanation": "المعنى يتحدد من السياق ولا يختزل في مقابل واحد."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexical-attestation-context"
+          ]
         },
         {
           "id": "boh-bible-translation-base",
@@ -1332,9 +1676,30 @@
             "https://ccdl.claremont.edu/digital/collection/cce/id/1432/",
             "https://data.copticscriptorium.org/texts/bohairicot/02_exodus_01/"
           ],
-          "review": "reviewed_against_Oxford_Handbook_Claremont_Coptic_Encyclopedia_and_Coptic_Scriptorium_metadata",
+          "review": "reviewed_against_Oxford_Handbook_Claremont_Coptic_Encyclopedia_and_Coptic_Scriptorium_metadata | guided content review 2026-12-05",
           "learning_stage": "text-comparison",
-          "lesson_order": 1
+          "lesson_order": 1,
+          "goal": "أن تشرح المصدر النصي العام للترجمة البحيرية في العهدين، وأن تميز بين الأصل اليوناني وشواهد الترجمة والطبعات المرجعية الحديثة.",
+          "teaching_steps": [
+            "افصل بين العهد القديم والعهد الجديد عند وصف مصدر الترجمة.",
+            "اذكر أن نماذج العهد القديم البحيرية ترتبط باليونانية، ويغلب عليها تقليد السبعينية، لا ترجمة مباشرة من الماسوري.",
+            "حدد أن نص العهد الجديد القبطي ينقل تقليدًا يونانيًا، مع دراسة خصائصه النصية على حدة.",
+            "ميز بين النص القبطي وبين الترجمة الإنجليزية المستخدمة للمحاذاة أو الشرح.",
+            "اكتب درجة اليقين لكل استنتاج، خاصة عند الحديث عن تاريخ النسخة واستقلالها عن الصعيدية."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل تصف المادة الترجمة البحيرية للعهد القديم بأنها ترجمة مباشرة من النص العبري الماسوري؟",
+              "answer": "لا، تصفها بأنها من نماذج يونانية يغلب عليها تقليد السبعينية.",
+              "explanation": "يجب التمييز بين الأصل اليوناني والشواهد العبرية التي قد تقارن بها الدراسة."
+            },
+            {
+              "prompt": "هل استخدام Brenton في محاذاة نص قبطي يثبت أن المترجم القبطي اعتمد ترجمة Brenton؟",
+              "answer": "لا.",
+              "explanation": "Brenton ترجمة إنجليزية حديثة للسبعينية، وقد تستخدم مرجعًا للمقارنة دون أن تكون مصدر الترجمة القبطية."
+            }
+          ],
+          "prerequisite_ids": []
         },
         {
           "id": "boh-supplication-c4148",
@@ -1357,9 +1722,31 @@
           "source_urls": [
             "https://coptic-dictionary.org/entry.py?tla=C4148"
           ],
-          "review": "reviewed_CDO_B_form_and_Leviticus_16_1_Peter_3_21_attestations",
+          "review": "reviewed_CDO_B_form_and_Leviticus_16_1_Peter_3_21_attestations | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 11
+          "lesson_order": 11,
+          "goal": "أن تميز الاسم ϫⲓⲛⲧⲱⲃϩ عن الفعل ⲧⲱⲃϩ، وأن تختار معنى التضرع أو الالتماس بحسب تركيب الشاهد.",
+          "teaching_steps": [
+            "حدد المدخل C4148 والصيغة CF10241 وتصنيفها اسمًا.",
+            "قارنها بالفعل ⲧⲱⲃϩ ولا تخلط بين الاسم والفعل.",
+            "اقرأ شاهدي اللاويين 16 و1 بطرس 3:21 في سياقهما.",
+            "اختر المقابل العربي الذي يناسب العبارة، واذكر سبب الاختيار."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما التصنيف النحوي للصيغة ϫⲓⲛⲧⲱⲃϩ في C4148؟",
+              "answer": "اسم.",
+              "explanation": "المعجم يميزها عن الفعل ⲧⲱⲃϩ."
+            },
+            {
+              "prompt": "ما المقابلات العربية الممكنة للاسم بحسب سياق الشاهد؟",
+              "answer": "التضرع أو الابتهال أو الالتماس.",
+              "explanation": "يختار الدارس المقابل من وظيفة العبارة في الموضع."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexical-attestation-context"
+          ]
         },
         {
           "id": "boh-baptize-verb-noun",
@@ -1385,8 +1772,31 @@
             "https://coptic-dictionary.org/entry.py?tla=C5485",
             "https://coptic-dictionary.org/entry.py?tla=C5489"
           ],
-          "review": "reviewed",
-          "lesson_order": 12
+          "review": "reviewed | guided content review 2026-12-05",
+          "lesson_order": 12,
+          "goal": "أن تميز بين فعل التعميد ϯⲱⲙⲥ واسم المعمودية ϫⲓⲛϭⲓⲱⲙⲥ، وأن تربط كل صيغة بمدخلها المعجمي.",
+          "teaching_steps": [
+            "سجل C5485 وCF12943 للفعل، وC5489 وCF12951 للاسم.",
+            "لاحظ اختلاف الرسم والتركيب بين الصيغتين.",
+            "اقرأ شاهدي مرقس 1:8 و1 كورنثوس 1:17 للفعل.",
+            "لا تنقل معنى الاسم إلى الفعل أو العكس عند الترجمة."
+          ],
+          "exercises": [
+            {
+              "prompt": "أي صيغة تمثل الفعل «يعمّد» في الدرس؟",
+              "answer": "ϯⲱⲙⲥ، المدخل C5485 ورقم الصيغة CF12943.",
+              "explanation": "هذه صيغة فعلية موثقة في الشواهد المذكورة."
+            },
+            {
+              "prompt": "أي صيغة تمثل اسم «المعمودية»؟",
+              "answer": "ϫⲓⲛϭⲓⲱⲙⲥ، المدخل C5489 ورقم الصيغة CF12951.",
+              "explanation": "هذا اسم، ولا يحل محل الفعل في التحليل."
+            }
+          ],
+          "prerequisite_ids": [
+            "boh-lexicon-lemma-form",
+            "boh-atonement-verb-noun"
+          ]
         }
       ],
       "learning_path": [
@@ -1889,9 +2299,31 @@
           "source_urls": [
             "https://teach.eu.com/wp-content/uploads/2024/11/مدخل-إلى-اللغة-اليونانية-نسخة-جديدة-جدا-2-النبرات-والتعديلات.pdf"
           ],
-          "review": "reviewed",
+          "review": "reviewed | guided content review 2026-12-05",
           "learning_stage": "grammar-syntax",
-          "lesson_order": 3
+          "lesson_order": 3,
+          "goal": "أن تميز الصفة اليونانية من الاسم الذي تصفه، وأن تراعي المطابقة في الجنس والعدد والحالة.",
+          "teaching_steps": [
+            "حدد الاسم الذي تتعلق به الصفة في المثال.",
+            "قارن نهاية الصفة بنهاية الاسم من حيث الجنس والعدد والحالة.",
+            "لاحظ أن الصفة قد تأتي قبل الاسم أو بعده بحسب التركيب.",
+            "ترجم العلاقة بين الصفة والاسم ولا تترجم الصفة منفصلة عن موصوفها."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما الكلمة المعروضة في المثال بوصفها صفة؟",
+              "answer": "ἀγαθός.",
+              "explanation": "يعرض المثال صيغة الصفة، ويجب فحص الاسم الذي تصفه في أي جملة كاملة."
+            },
+            {
+              "prompt": "ما الجوانب التي تفحصها عند مطابقة الصفة للاسم؟",
+              "answer": "الجنس والعدد والحالة الإعرابية.",
+              "explanation": "تساعد النهايات في إظهار العلاقة النحوية بين الصفة والاسم."
+            }
+          ],
+          "prerequisite_ids": [
+            "grc-cases"
+          ]
         },
         {
           "id": "grc-compounds",
@@ -2076,9 +2508,33 @@
             "https://www.openbible.com/text/1_timothy/4-15.htm",
             "https://coptic-dictionary.org/entry.py?tla=C9737"
           ],
-          "review": "reviewed_stepbible_lexicon_and_lxx_morphology",
+          "review": "reviewed_stepbible_lexicon_and_lxx_morphology | guided content review 2026-12-05",
           "learning_stage": "vocabulary",
-          "lesson_order": 1
+          "lesson_order": 1,
+          "goal": "أن تحلل صيغ الفعل μελετάω في الشواهد الثلاثة، وأن تفرق بين الزمن والصيغة والشخص والعدد والمعنى السياقي.",
+          "teaching_steps": [
+            "حدد الجذر المعجمي μελετάω ورقم Strong G3191.",
+            "حلل μελετήσει في المزمور 1:2 من حيث المستقبل والصوت والصيغة والشخص والعدد.",
+            "قارن ἐμελέτησαν في أعمال الرسل 4:25 بوصفها صيغة ماضٍ بسيط في السياق.",
+            "اقرأ μελέτα في 1 تيموثاوس 4:15 بوصفها أمرًا حاضرًا.",
+            "قارن المقابلات العربية ولا تفرض معنى «يتأمل» على كل الشواهد."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما الفرق الصرفي بين μελετήσει وἐμελέτησαν في أمثلة الدرس؟",
+              "answer": "الأولى مستقبل معلوم للغائب المفرد، والثانية ماضٍ بسيط معلوم للغائب الجمع.",
+              "explanation": "اختلاف الزمن والشخص والعدد يؤثر في فهم الجملة."
+            },
+            {
+              "prompt": "لماذا تُترجم μελέτα في 1 تيموثاوس 4:15 بمعنى اعتنِ أو مارس أو داوم؟",
+              "answer": "لأنها صيغة أمر، وسياق النص يحث على المواظبة والممارسة.",
+              "explanation": "السياق يحدد المقابل العربي، وليس معنى المزمور وحده."
+            }
+          ],
+          "prerequisite_ids": [
+            "grc-verbs",
+            "grc-cases"
+          ]
         },
         {
           "id": "grc-matthew-five-analysis",
@@ -2099,8 +2555,32 @@
             "https://github.com/byztxt/byzantine-majority-text",
             "https://biblehub.com/text/matthew/5-4.htm"
           ],
-          "review": "reviewed_rp2018_matthew_5_4_morphology",
-          "lesson_order": 1
+          "review": "reviewed_rp2018_matthew_5_4_morphology | guided content review 2026-12-05",
+          "lesson_order": 1,
+          "goal": "أن تحلل عبارة οἱ πενθοῦντες في متى 5:4، وأن تربط اسم الفاعل بالمبتدأ وبمعنى التطويب.",
+          "teaching_steps": [
+            "اقرأ العبارة كاملة ولا تفصل οἱ عن πενθοῦντες.",
+            "حدد وظيفة أداة التعريف οἱ وعلاقتها باسم الفاعل.",
+            "حلل πενθοῦντες من حيث الزمن والصوت والصيغة والجنس والعدد والحالة.",
+            "اربط العبارة بوعد متى 5:4 ثم صغ ترجمة عربية مفهومة."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما وظيفة οἱ في عبارة οἱ πενθοῦντες؟",
+              "answer": "أداة تعريف مذكرة جمع في حالة الرفع، وتدخل مع اسم الفاعل لتكوين عبارة اسمية.",
+              "explanation": "لا تترجم الأداة بمعزل عن الصيغة التي تليها."
+            },
+            {
+              "prompt": "ما الفكرة التي تعبر عنها πενθοῦντες في متى 5:4؟",
+              "answer": "الذين يحزنون أو ينوحون.",
+              "explanation": "السياق هو التطويب والوعد بالتعزية."
+            }
+          ],
+          "prerequisite_ids": [
+            "grc-cases",
+            "grc-verbs",
+            "grc-participles"
+          ]
         },
         {
           "id": "grc-lxx-text-comparison",
@@ -2166,8 +2646,31 @@
             "https://github.com/byztxt/byzantine-majority-text",
             "https://byzantinetext.com/study/editions/robinson-pierpont/"
           ],
-          "review": "reviewed_intf_and_rp2018_provenance",
-          "lesson_order": 1
+          "review": "reviewed_intf_and_rp2018_provenance | guided content review 2026-12-05",
+          "lesson_order": 1,
+          "goal": "أن تفرق بين الطبعة النقدية والمخطوطة وقاعدة بيانات المخطوطات، وأن تستخدم كل مورد في السؤال الذي يستطيع الإجابة عنه.",
+          "teaching_steps": [
+            "تعرف إلى RP2018 بوصفه طبعة نصية لا مخطوطة مادية.",
+            "افتح مورد INTF NTVMR لتحديد بيانات الشواهد المخطوطية.",
+            "ميز بين قراءة الطبعة وبين قراءة مخطوط بعينه.",
+            "سجل رقم المخطوط وموضعه وتاريخ تقديره ومصدر الصورة عند المقارنة.",
+            "لا تستنتج تاريخ النص من طبعة حديثة وحدها."
+          ],
+          "exercises": [
+            {
+              "prompt": "هل RP2018 مخطوطة يونانية قديمة؟",
+              "answer": "لا، هو إصدار نصي حديث.",
+              "explanation": "الطبعة تجمع قراءات وتقدم نصًا محررًا، وليست شاهدًا ماديًا."
+            },
+            {
+              "prompt": "ما نوع المعلومات التي يساعد INTF NTVMR في الوصول إليها؟",
+              "answer": "بيانات الشواهد والمخطوطات اليونانية للعهد الجديد ومواضعها وصورها المتاحة.",
+              "explanation": "هو مورد بحثي للمخطوطات، وليس بديلًا عن قراءة الشاهد نفسه."
+            }
+          ],
+          "prerequisite_ids": [
+            "grc-lxx-text-comparison"
+          ]
         }
       ],
       "learning_path": [
@@ -2940,12 +3443,36 @@
             "https://github.com/openscriptures/morphhb",
             "https://www.stepbible.org/"
           ],
-          "review": "reviewed_source_provenance_reference",
-          "lesson_order": 1
+          "review": "reviewed_source_provenance_reference | guided content review 2026-12-05",
+          "lesson_order": 1,
+          "goal": "أن تميز بين النص الماسوري المطبوع والشاهد المخطوطي، وأن تقارن مخطوطة لينينغراد بشواهد البحر الميت دون افتراض التطابق.",
+          "teaching_steps": [
+            "حدد دور مخطوطة لينينغراد B19A في النص العبري المستخدم في WLC.",
+            "تعرف إلى طبيعة مخطوطات البحر الميت وتواريخها التقريبية.",
+            "قارن القراءة في الموضع نفسه ولا تكتفِ باختلاف تاريخ الشاهد.",
+            "سجل ما إذا كان الفرق إملائيًا أو لفظيًا أو ترتيبًا أو قراءة نصية.",
+            "افصل بين اختلاف الشاهد وبين تفسير سبب الاختلاف."
+          ],
+          "exercises": [
+            {
+              "prompt": "ما المخطوطة التي يعتمد عليها WLC أساسًا في تمثيل النص الماسوري؟",
+              "answer": "مخطوطة لينينغراد B19A.",
+              "explanation": "هي شاهد ماسوري وسيط، وليست أقدم شاهد عبري معروف."
+            },
+            {
+              "prompt": "هل كل اختلاف بين مخطوطة من البحر الميت والنص الماسوري يعني وجود نص مختلف بالكامل؟",
+              "answer": "لا.",
+              "explanation": "قد يكون الاختلاف إملائيًا أو جزئيًا، ويجب فحص الموضع قبل تصنيفه."
+            }
+          ],
+          "prerequisite_ids": [
+            "heb-textual-comparison"
+          ]
         }
       ]
     }
   ],
   "curriculum_policy": "تُعرض المواد في مسار متدرج مشترك بين اللغات، مع اختلاف المحتوى بحسب خصائص كل لغة. كل بطاقة تحمل مرحلة تعليمية ومراجعها، ولا تُعامل أمثلة لغة بوصفها قاعدة عامة دون مصدر.",
-  "content_review_policy": "تُوسم أي صيغة منقولة بحروف لاتينية أو يونانية أو من نظام IPA بوضوح، ولا تُعرض بوصفها تهجئة من لغة الدرس. لا يُحوّل النقل بين الأبجديات إلى نص أصلي دون شاهد أو جدول مقابلة موثق."
+  "content_review_policy": "تُوسم أي صيغة منقولة بحروف لاتينية أو يونانية أو من نظام IPA بوضوح، ولا تُعرض بوصفها تهجئة من لغة الدرس. لا يُحوّل النقل بين الأبجديات إلى نص أصلي دون شاهد أو جدول مقابلة موثق.",
+  "content_review": "دفعة المراجعة التعليمية الأولى: استكمال أهداف التعلم وخطوات الشرح والتدريبات والمتطلبات السابقة للبطاقات التي كانت تفتقر إليها، مع ربط كل تدريب بالمعلومة الواردة في الدرس وعدم تحويل الشاهد الأدبي إلى كتابي أو النص المقارن إلى أصل."
 }
