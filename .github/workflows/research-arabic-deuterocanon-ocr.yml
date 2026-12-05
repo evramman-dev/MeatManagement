@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feature/rehla-english-translations-*"
+      - "feature/rehla-arabic-deutero-ocr-1870-20261129"
     paths:
       - bible/tools/research_arabic_deuterocanon_ocr.py
       - .github/workflows/research-arabic-deuterocanon-ocr.yml
