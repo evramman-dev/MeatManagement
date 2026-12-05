@@ -1231,7 +1231,7 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   const data = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
   const language = data.languages.find(item => item.id === 'bohairic');
   const card = language.cards.find(item => item.id === 'boh-lexical-attestation-context');
-  expect(language.cards).toHaveLength(24);
+  expect(language.cards).toHaveLength(25);
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
