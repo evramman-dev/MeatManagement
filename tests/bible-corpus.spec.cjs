@@ -1380,8 +1380,17 @@ test('foundational original-language lessons include guided exercises and prereq
     }
     for (const card of language.cards) {
       for (const prerequisite of card.prerequisite_ids || []) {
-        expect(language.cards.some(item => item.id === prerequisite)).toBe(true);
+        const prerequisiteCard = language.cards.find(item => item.id === prerequisite);
+        expect(prerequisiteCard).toBeTruthy();
         expect(prerequisite).not.toBe(card.id);
+        const prerequisiteStage = stages.indexOf(prerequisiteCard.learning_stage);
+        const currentStage = stages.indexOf(card.learning_stage);
+        expect(prerequisiteStage).toBeGreaterThanOrEqual(0);
+        expect(currentStage).toBeGreaterThanOrEqual(0);
+        expect(
+          prerequisiteStage < currentStage ||
+          (prerequisiteStage === currentStage && prerequisiteCard.lesson_order < card.lesson_order)
+        ).toBe(true);
       }
     }
   }
