@@ -128,6 +128,7 @@
     decode,
     paintElement,
     isLegacyFont:fontId=>Boolean(profile(fontId)),
-    familyFor:fontId=>profile(fontId)?.family||""
+    familyFor:fontId=>profile(fontId)?.family||"",
+    handleCopy
   };
 })();
