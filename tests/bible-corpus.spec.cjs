@@ -1150,7 +1150,8 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
   await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
   await expect(firstCard.locator('.language-alphabet-table tbody tr')).toHaveCount(32);
-  await expect(firstCard.locator('.language-pronunciation-note').first()).toContainText('البحيرية الكنسية الحديثة');
+  await expect(firstCard.locator('.language-lesson-goal')).toContainText('الحروف الـ32');
+  await expect(firstCard.locator('.language-pronunciation-note')).toContainText('البحيرية الكنسية الحديثة');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ج قاهرية');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ألفا');
   await page.locator('#languageStudyQ').fill('أشكال الفعل الأربعة');
@@ -1334,8 +1335,8 @@ test('foundational original-language lessons include guided exercises and prereq
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="languages"]').click();
   await expect(page.locator('.language-study-track')).toHaveCount(3);
-  await expect(page.locator('.language-exercises')).toHaveCount(7);
-  await expect(page.locator('.language-exercise')).toHaveCount(18);
+  await expect(page.locator('.language-exercises')).toHaveCount(24);
+  await expect(page.locator('.language-exercise')).toHaveCount(52);
   const first = page.locator('.language-exercise').first();
   await first.locator('summary').click();
   await expect(first.locator('.language-exercise-answer')).toBeVisible();
@@ -1350,4 +1351,15 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(greek.cards.find(item => item.id === 'grc-alphabet').exercises).toHaveLength(3);
   const hebrew = curriculum.languages.find(item => item.id === 'hebrew');
   expect(hebrew.cards.find(item => item.id === 'heb-alphabet-vowels').exercises).toHaveLength(3);
+  expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
+  expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
+  expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  for (const language of curriculum.languages) {
+    const stages = language.learning_path.map(stage => stage.id);
+    for (const stage of stages) {
+      const lessonOrders = language.cards.filter(card => card.learning_stage === stage).map(card => card.lesson_order);
+      expect(lessonOrders.every(Number.isInteger)).toBe(true);
+      expect(new Set(lessonOrders).size).toBe(lessonOrders.length);
+    }
+  }
 });
