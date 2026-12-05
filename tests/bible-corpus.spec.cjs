@@ -1325,3 +1325,28 @@ test('Bohairic psalm TEI boundary audit does not mistake superscriptions for ver
   expect(coverage.observations.every(item => item.target_paragraphs_present.length === 0)).toBe(true);
   expect(coverage.decision).toContain('Do not split, duplicate, or import');
 });
+
+
+test('foundational original-language lessons include guided exercises and prerequisite sequencing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#homeStudyButton').click();
+  await page.locator('[data-library-tab="languages"]').click();
+  await expect(page.locator('.language-study-track')).toHaveCount(3);
+  await expect(page.locator('.language-exercises')).toHaveCount(7);
+  await expect(page.locator('.language-exercise')).toHaveCount(18);
+  const first = page.locator('.language-exercise').first();
+  await first.locator('summary').click();
+  await expect(first.locator('.language-exercise-answer')).toBeVisible();
+  await expect(first).toContainText('التفسير');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+  const curriculum = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
+  const boh = curriculum.languages.find(item => item.id === 'bohairic');
+  expect(boh.cards.find(item => item.id === 'boh-pronouns').prerequisite_ids).toContain('boh-alphabet-basics');
+  expect(boh.cards.find(item => item.id === 'boh-verb-four-forms').exercises).toHaveLength(3);
+  const greek = curriculum.languages.find(item => item.id === 'greek');
+  expect(greek.cards.find(item => item.id === 'grc-alphabet').exercises).toHaveLength(3);
+  const hebrew = curriculum.languages.find(item => item.id === 'hebrew');
+  expect(hebrew.cards.find(item => item.id === 'heb-alphabet-vowels').exercises).toHaveLength(3);
+});
