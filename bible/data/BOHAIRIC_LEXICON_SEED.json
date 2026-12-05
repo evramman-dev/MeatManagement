@@ -1367,8 +1367,9 @@
     },
     {
       "form": "ⲥⲱⲡ",
-      "reason": "Candidate C3673 has Bohairic Form ID CF9255, but the indexed Bohairic examples in Job 34 and Mark 14 do not clearly support the dictionary's displayed sense 'kohl-stick'. Excluded until the lemma/example alignment is resolved.",
-      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3673"
+      "reason": "Detailed CDO homonym review separates C3669 (verb 'dip/soak') from C3673 (noun with Bohairic Form ID CF9255). C3669 has direct Bohairic corpus attestations in Exodus 12:22 and Leviticus 4:6, 4:17 and 9:9, but its Bohairic form ⲥⲱⲡ has no explicit Form ID (CF9247 belongs to Sahidic). C3673 has the explicit Bohairic Form ID CF9255, but its grammar is nominal and the linked examples do not securely attest the noun sense. Do not transfer CF9255 from C3673 to the verb C3669. Keep excluded until C3669 receives a verified Bohairic Form ID or C3673 gains a direct Bohairic nominal attestation.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3673",
+      "audit_report": "bible/data/research/BOHAIRIC_LEXICON_C3673_HOMONYM_AUDIT_20261205.md"
     },
     {
       "form": "ϫⲓⲟⲩⲁ",
@@ -1395,7 +1396,8 @@
     "استكمال التوسعة بعد 71 مدخلًا، مع قبول المدخل الجديد فقط عند ثبوت Form ID بحيري B صريح وشاهد بحيري مباشر.",
     "مراجعة المداخل ذات الصيغ المتعددة أو الفروق بين اللهجات قبل ربطها بأمثلة كتابية.",
     "مقارنة المداخل المتقاربة مع Crum وMallon دون دمج اللهجات أو افتراض التطابق الدلالي.",
-    "عدم ربط القاموس آليًا بنص القارئ قبل المراجعة اللغوية وإظهار المصدر والسياق."
+    "عدم ربط القاموس آليًا بنص القارئ قبل المراجعة اللغوية وإظهار المصدر والسياق.",
+    "Resolve homonymous CDO entries C3669 (verb) and C3673 (noun) before admitting ⲥⲱⲡ; never transfer CF9255 across entries."
   ],
   "updated": "2026-12-05",
   "expansion_log": [
