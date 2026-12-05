@@ -1156,6 +1156,40 @@
       "attestation": "CDO records the Bohairic form CF24717 and examples in the Life of Isaac of Alexandria and Life of Shenoute, part 1.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C9651",
       "notes": "Greek loanword λόγος. This entry is documented from Bohairic literary witnesses, not presented as a direct Bible verse. Its semantic range includes word, discourse and teaching; context determines the Arabic rendering."
+    },
+    {
+      "id": "C8288",
+      "lemma": "ⲁⲛⲟⲙⲓⲁ",
+      "forms": [
+        {
+          "form": "ⲁⲛⲟⲙⲓⲁ",
+          "dialect": "B",
+          "form_id": "CF19167"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "لاشرعية، إثم، تعدٍّ، عمل مخالف للناموس",
+      "english_gloss": "lawlessness; transgression; act of iniquity",
+      "attestation": "CDO records Bohairic examples in Ezekiel 12, Job 27 and Lamentations 4.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C8288",
+      "notes": "Greek loanword ἀνομία. CDO distinguishes general lawlessness from a lawless deed or transgression. Keep distinct from ⲁⲛⲟⲙⲟⲥ, which describes a lawless person or one without law."
+    },
+    {
+      "id": "C8092",
+      "lemma": "ⲁⲇⲓⲕⲓⲁ",
+      "forms": [
+        {
+          "form": "ⲁⲇⲓⲕⲓⲁ",
+          "dialect": "B",
+          "form_id": "CF18384"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "ظلم، جور، إثم، عدم استقامة",
+      "english_gloss": "wrongdoing; injustice; unrighteousness",
+      "attestation": "CDO records Bohairic examples in Job 36, Psalm 72 and James 3.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C8092",
+      "notes": "Greek loanword ἀδικία. Distinguish injustice or wrongdoing from ⲁⲛⲟⲙⲓⲁ, which emphasizes lawlessness or transgression. Context determines whether Arabic 'ظلم' or 'إثم' is the better rendering."
     }
   ],
   "excluded_candidates": [
@@ -1165,10 +1199,10 @@
     }
   ],
   "next_steps": [
-    "استكمال القائمة تدريجيًا نحو 50 مدخلًا، مع التحقق من كل صفحة CDO فردية.",
-    "مراجعة المداخل التي تحتوي صيغًا متعددة أو فروقًا بين اللهجات قبل ربطها بأمثلة كتابية.",
-    "مقارنة المداخل ذات الصيغ المتقاربة مع Crum وMallon دون دمج اللهجات.",
-    "عدم إدخال البحث إلى التطبيق قبل المراجعة اللغوية وإظهار نسبة المصدر والترخيص."
+    "استكمال التوسعة بعد 60 مدخلًا، مع قبول المدخل فقط عند ثبوت Form ID بحيري B صريح.",
+    "مراجعة المداخل ذات الصيغ المتعددة أو الفروق بين اللهجات قبل ربطها بأمثلة كتابية.",
+    "مقارنة المداخل المتقاربة مع Crum وMallon دون دمج اللهجات أو افتراض التطابق الدلالي.",
+    "عدم ربط القاموس آليًا بنص القارئ قبل المراجعة اللغوية وإظهار المصدر والسياق."
   ],
   "updated": "2026-12-05",
   "expansion_log": [
@@ -1222,6 +1256,15 @@
       ],
       "total_entries": 40,
       "method": "Five individual Coptic Dictionary Online entry pages checked for exact Bohairic B form, Form ID, primary grammatical category, English gloss, and Bohairic attestation."
+    },
+    {
+      "date": "2026-12-05",
+      "added_entries": [
+        "C8288",
+        "C8092"
+      ],
+      "total_entries": 62,
+      "method": "Two individual Coptic Dictionary Online entries verified for explicit Bohairic B forms and Form IDs, POS, semantic range and Bohairic biblical attestations; distinctions between ἀνομία and ἀδικία documented."
     }
   ]
 }
