@@ -1335,8 +1335,8 @@ test('foundational original-language lessons include guided exercises and prereq
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="languages"]').click();
   await expect(page.locator('.language-study-track')).toHaveCount(3);
-  await expect(page.locator('.language-exercises')).toHaveCount(24);
-  await expect(page.locator('.language-exercise')).toHaveCount(52);
+  await expect(page.locator('.language-exercises')).toHaveCount(47);
+  await expect(page.locator('.language-exercise')).toHaveCount(99);
   const first = page.locator('.language-exercise').first();
   await first.locator('summary').click();
   await expect(first.locator('.language-exercise-answer')).toBeVisible();
