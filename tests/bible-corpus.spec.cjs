@@ -994,7 +994,7 @@ test('inline Synaxarium preamble keeps the shared reading-preamble typography', 
 });
 
 
-test('Bohairic research lexicon keeps 64 unique source-traceable entries and study cards after cache refresh — final corpus check (CI baseline)', async ({ page }) => {
+test('Bohairic research lexicon keeps 65 unique source-traceable entries and study cards after cache refresh — final corpus check (CI baseline)', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
     const [lexiconResponse, cardsResponse] = await Promise.all([
@@ -1010,15 +1010,15 @@ test('Bohairic research lexicon keeps 64 unique source-traceable entries and stu
       count: lexicon.entries.length,
       idsUnique: new Set(lexicon.entries.map(entry => entry.id)).size === lexicon.entries.length,
       allHaveBohairicForm: lexicon.entries.every(entry => entry.forms.some(form => form.dialect === 'B')),
-      verifiedNewEntriesHaveFormIds: ['C8288', 'C8092', 'C10028', 'C8011'].every(id => lexicon.entries.find(entry => entry.id === id)?.forms.some(form => form.dialect === 'B' && Boolean(form.form_id))),
-      newEntryIds: ['C1633', 'C1632', 'C9455', 'C9651', 'C8290', 'C3693', 'C9600', 'C4811', 'C10030', 'C2870', 'C2147', 'C2090', 'C2991', 'C673', 'C3695', 'C3646', 'C10460', 'C10772', 'C9850', 'C10632', 'C9141', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629', 'C2237', 'C1288', 'C1841', 'C2852', 'C3070', 'C5204', 'C7096', 'C5197', 'C8288', 'C8092', 'C10028', 'C8011'].filter(id => lexicon.entries.some(entry => entry.id === id)),
+      verifiedNewEntriesHaveFormIds: ['C8288', 'C8092', 'C10028', 'C8011', 'C2665'].every(id => lexicon.entries.find(entry => entry.id === id)?.forms.some(form => form.dialect === 'B' && Boolean(form.form_id))),
+      newEntryIds: ['C1633', 'C1632', 'C9455', 'C9651', 'C8290', 'C3693', 'C9600', 'C4811', 'C10030', 'C2870', 'C2147', 'C2090', 'C2991', 'C673', 'C3695', 'C3646', 'C10460', 'C10772', 'C9850', 'C10632', 'C9141', 'C4076', 'C1937', 'C5489', 'C5124', 'C5123', 'C3855', 'C5212', 'C2076', 'C9119', 'C10470', 'C10059', 'C11135', 'C10884', 'C8629', 'C2237', 'C1288', 'C1841', 'C2852', 'C3070', 'C5204', 'C7096', 'C5197', 'C8288', 'C8092', 'C10028', 'C8011', 'C2665'].filter(id => lexicon.entries.some(entry => entry.id === id)),
       prefixCard: bohairic.cards.find(card => card.id === 'boh-nominal-prefixes')?.source_ids,
       updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details
     };
   });
   expect(result.lexiconStatus).toBe(200);
   expect(result.cardsStatus).toBe(200);
-  expect(result.count).toBe(64);
+  expect(result.count).toBe(65);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
   expect(result.newEntryIds).toHaveLength(47);
@@ -1116,16 +1116,17 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
     expect.stringContaining('C8288'), expect.stringContaining('C8092'), expect.stringContaining('C10028'),
-    expect.stringContaining('C8011')
+    expect.stringContaining('C8011'), expect.stringContaining('C2665')
   ]));
   expect(card.source_ids).toContain('coptic-dictionary-online');
   expect(card.source_urls).toEqual(expect.arrayContaining([
     'https://coptic-dictionary.org/entry.py?tla=C8288',
     'https://coptic-dictionary.org/entry.py?tla=C8092',
     'https://coptic-dictionary.org/entry.py?tla=C10028',
-    'https://coptic-dictionary.org/entry.py?tla=C8011'
+    'https://coptic-dictionary.org/entry.py?tla=C8011',
+    'https://coptic-dictionary.org/entry.py?tla=C2665'
   ]));
-  expect(card.review).toBe('reviewed_against_individual_CDO_entries_including_C8011');
+  expect(card.review).toBe('reviewed_against_individual_CDO_entries_including_C8011_C2665');
 });
 
 
