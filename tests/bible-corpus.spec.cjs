@@ -1361,5 +1361,11 @@ test('foundational original-language lessons include guided exercises and prereq
       expect(lessonOrders.every(Number.isInteger)).toBe(true);
       expect(new Set(lessonOrders).size).toBe(lessonOrders.length);
     }
+    for (const card of language.cards) {
+      for (const prerequisite of card.prerequisite_ids || []) {
+        expect(language.cards.some(item => item.id === prerequisite)).toBe(true);
+        expect(prerequisite).not.toBe(card.id);
+      }
+    }
   }
 });
