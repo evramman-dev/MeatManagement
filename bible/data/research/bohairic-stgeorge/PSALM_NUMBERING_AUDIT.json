@@ -269,5 +269,95 @@
     "interpretation": "A high textual similarity paired with a shifted reference block may reflect different handling of headings, internal verse markers, or source paragraph boundaries. The Coptic Reader audit proves internal markers and reference blocks are not interchangeable. No automatic +1 correction is authorized.",
     "next_review": "Compare the exact source text and Coptic Reader block text for each affected psalm against a printed LXX/Coptic Psalter witness; record each boundary decision individually."
   },
-  "updated": "2026-12-05"
+  "updated": "2026-12-05",
+  "placeholder_crosswalk_review": [
+    {
+      "source_ref": "56:13",
+      "lxx_ref": "55:13",
+      "mapping_rule": "MT 11–113 to LXX 10–112; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_55/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Keep source placeholder; inspected chapter view does not expose explicit verse labels."
+    },
+    {
+      "source_ref": "75:10",
+      "lxx_ref": "74:10",
+      "mapping_rule": "MT 11–113 to LXX 10–112; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_74/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Keep source placeholder; verse-10 boundary is not verified."
+    },
+    {
+      "source_ref": "116:16",
+      "lxx_ref": "115:7",
+      "mapping_rule": "MT 116:10–19 to LXX 115:1–10; subtract nine from verse number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Mapped to LXX Psalm 115, not Psalm 116; do not copy from same-numbered chapter."
+    },
+    {
+      "source_ref": "116:17",
+      "lxx_ref": "115:8",
+      "mapping_rule": "MT 116:10–19 to LXX 115:1–10; subtract nine from verse number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Mapped to LXX Psalm 115, not Psalm 116; do not copy from same-numbered chapter."
+    },
+    {
+      "source_ref": "116:18",
+      "lxx_ref": "115:9",
+      "mapping_rule": "MT 116:10–19 to LXX 115:1–10; subtract nine from verse number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Mapped to LXX Psalm 115, not Psalm 116; do not copy from same-numbered chapter."
+    },
+    {
+      "source_ref": "116:19",
+      "lxx_ref": "115:10",
+      "mapping_rule": "MT 116:10–19 to LXX 115:1–10; subtract nine from verse number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_115/analytic/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Mapped to LXX Psalm 115, not Psalm 116; do not copy from same-numbered chapter."
+    },
+    {
+      "source_ref": "126:6",
+      "lxx_ref": "125:6",
+      "mapping_rule": "MT 117–146 to LXX 116–145; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_125/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Keep source placeholder until exact verse boundary is confirmed."
+    },
+    {
+      "source_ref": "130:7",
+      "lxx_ref": "129:7",
+      "mapping_rule": "MT 117–146 to LXX 116–145; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_129/",
+      "status": "chapter_page_not_retrieved_in_this_pass",
+      "decision": "LXX chapter mapping is known; comparison page could not be retrieved in this pass. Keep source placeholder."
+    },
+    {
+      "source_ref": "134:3",
+      "lxx_ref": "133:3",
+      "mapping_rule": "MT 117–146 to LXX 116–145; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_133/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Keep source placeholder until exact verse boundary is confirmed."
+    },
+    {
+      "source_ref": "139:24",
+      "lxx_ref": "138:24",
+      "mapping_rule": "MT 117–146 to LXX 116–145; subtract one from psalm number",
+      "comparison_url": "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_138/",
+      "status": "chapter_text_found_verse_boundary_unverified",
+      "decision": "Keep source placeholder until exact verse boundary is confirmed."
+    }
+  ],
+  "placeholder_review_summary": {
+    "total_source_placeholders": 10,
+    "mapped_to_lxx": 10,
+    "chapter_level_comparison_pages_found": 9,
+    "verse_boundaries_verified": 0,
+    "text_imports_authorized": 0,
+    "policy": "The chapter mapping identifies where to inspect the parallel LXX-numbered Coptic corpus. It does not establish a verse-level reading. Keep all ten St George source gaps empty until the relevant Coptic segment is isolated and independently checked."
+  }
 }
