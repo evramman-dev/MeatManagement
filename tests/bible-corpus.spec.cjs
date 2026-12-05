@@ -1150,7 +1150,7 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
   await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
   await expect(firstCard.locator('.language-alphabet-table tbody tr')).toHaveCount(32);
-  await expect(firstCard.locator('.language-pronunciation-note')).toContainText('البحيرية الكنسية الحديثة');
+  await expect(firstCard.locator('.language-pronunciation-note').first()).toContainText('البحيرية الكنسية الحديثة');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ج قاهرية');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ألفا');
   await page.locator('#languageStudyQ').fill('أشكال الفعل الأربعة');
