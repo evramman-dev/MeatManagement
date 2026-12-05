@@ -1060,3 +1060,25 @@ test('Psalter audit keeps reader reference blocks distinct from internal verse m
   ]));
   expect(witness.interpretation).toContain('Do not replace a reference block with a numeric marker automatically');
 });
+
+
+test('St George psalm source population and crosswalk conflict diagnostics remain explicit', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const [auditResponse, sourceResponse] = await Promise.all([
+      fetch('data/research/bohairic-stgeorge/PSALM_NUMBERING_AUDIT.json'),
+      fetch('data/research/bohairic-stgeorge/PSA.json')
+    ]);
+    return { audit: await auditResponse.json(), source: await sourceResponse.json() };
+  });
+  const population = result.audit.source_population_reconciliation;
+  expect(population.source_populated_verse_records).toBe(2458);
+  expect(population.source_placeholder_records).toBe(10);
+  expect(population.total_reference_records).toBe(2468);
+  expect(population.placeholder_refs).toContain('116:19');
+  const diagnostics = result.audit.crosswalk_candidate_diagnostics;
+  expect(diagnostics.status_counts.high_similarity_but_reference_conflict).toBe(235);
+  expect(diagnostics.conflict_same_psalm_verse_delta_distribution['1']).toBe(199);
+  expect(diagnostics.interpretation).toContain('No automatic +1 correction is authorized');
+  expect(result.source.missing_verses).toHaveLength(10);
+});
