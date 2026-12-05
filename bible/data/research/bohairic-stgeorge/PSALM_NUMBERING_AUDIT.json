@@ -220,5 +220,54 @@
     ],
     "interpretation": "The reader reference block, internal Coptic numeral, and internal Greek numeral are separate evidence fields. A row may contain several internal verse markers or overlap more than one source paragraph. Do not replace a reference block with a numeric marker automatically.",
     "acceptance_rule": "Use the reader reference-block index and the manually reviewed boundary notes as comparison evidence; retain disagreements as unresolved until independently checked against a printed LXX/Coptic Psalter witness."
-  }
+  },
+  "source_population_reconciliation": {
+    "source_populated_verse_records": 2458,
+    "source_placeholder_records": 10,
+    "total_reference_records": 2468,
+    "placeholder_refs": [
+      "56:13",
+      "75:10",
+      "116:16",
+      "116:17",
+      "116:18",
+      "116:19",
+      "126:6",
+      "130:7",
+      "134:3",
+      "139:24"
+    ],
+    "placeholder_status": "source_placeholder",
+    "crosswalk_candidate_records": 2458,
+    "crosswalk_scope": "Only populated source verse records; the ten source placeholders are not crosswalk candidates and remain unresolved.",
+    "reconciliation_note": "The figure 2,458 refers to populated source verse records, not the total reference rows when the ten placeholder records are included."
+  },
+  "crosswalk_candidate_diagnostics": {
+    "candidate_records": 2458,
+    "status_counts": {
+      "strong_textual_support": 2085,
+      "textual_support_review_similarity": 104,
+      "high_similarity_but_reference_conflict": 235,
+      "manual_review_required": 34
+    },
+    "conflict_same_psalm_verse_delta_distribution": {
+      "1": 199,
+      "2": 5,
+      "3": 14,
+      "-2": 2,
+      "-6": 2,
+      "chapter_or_missing": 5,
+      "-4": 1,
+      "-8": 1,
+      "-7": 2,
+      "-12": 1,
+      "-13": 2,
+      "-23": 1
+    },
+    "dominant_pattern": "199 of 235 high-similarity reference conflicts have a best candidate one verse later within the same psalm. This is a diagnostic pattern only; it does not establish which source or reader verse numbering is correct.",
+    "affected_psalm_count": 38,
+    "interpretation": "A high textual similarity paired with a shifted reference block may reflect different handling of headings, internal verse markers, or source paragraph boundaries. The Coptic Reader audit proves internal markers and reference blocks are not interchangeable. No automatic +1 correction is authorized.",
+    "next_review": "Compare the exact source text and Coptic Reader block text for each affected psalm against a printed LXX/Coptic Psalter witness; record each boundary decision individually."
+  },
+  "updated": "2026-12-05"
 }
