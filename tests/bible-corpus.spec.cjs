@@ -1351,6 +1351,18 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(greek.cards.find(item => item.id === 'grc-alphabet').exercises).toHaveLength(3);
   const hebrew = curriculum.languages.find(item => item.id === 'hebrew');
   expect(hebrew.cards.find(item => item.id === 'heb-alphabet-vowels').exercises).toHaveLength(3);
+  const bohAlphabet = boh.cards.find(item => item.id === 'boh-alphabet-basics').alphabet;
+  const greekAlphabet = greek.cards.find(item => item.id === 'grc-alphabet');
+  const hebrewAlphabet = hebrew.cards.find(item => item.id === 'heb-alphabet-vowels');
+  expect(bohAlphabet).toHaveLength(32);
+  expect(greekAlphabet.alphabet).toHaveLength(24);
+  expect(greekAlphabet.combinations).toHaveLength(6);
+  expect(hebrewAlphabet.alphabet).toHaveLength(22);
+  expect(hebrewAlphabet.vowels).toHaveLength(12);
+  expect(hebrewAlphabet.final_forms).toHaveLength(5);
+  for (const alphabet of [bohAlphabet, greekAlphabet.alphabet, hebrewAlphabet.alphabet]) {
+    expect(alphabet.every(letter => letter.arabic && letter.ipa)).toBe(true);
+  }
   expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
   expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
   expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
