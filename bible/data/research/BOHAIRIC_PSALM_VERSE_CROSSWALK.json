@@ -6,7 +6,22 @@
       "repository": "CopticScriptorium/corpora",
       "commit": "d6332e37c7f92c737f51deb4f6e7ee872bfd603f",
       "path": "bohairic.ot/bohairic.ot_TEI/19_Psalmi_*.xml",
-      "edition": "Bohairic Coptic Psalter, v6.0.0"
+      "edition": "Bohairic Coptic Psalter, v6.0.0",
+      "metadata_audit": {
+        "status": "SOURCE_METADATA_CONFLICT_NOT_A_VERIFIED_MANUSCRIPT_WITNESS",
+        "checked_files": [
+          "19_Psalmi_104.xml",
+          "19_Psalmi_118.xml",
+          "19_Psalmi_151.xml"
+        ],
+        "corpus_path": "bohairic.ot/bohairic.ot_TEI",
+        "cts_namespace": "urn:cts:copticLit:ot.pss.bohairic_ed",
+        "tei_langUsage": "Sahidic Coptic",
+        "source_credit": "Marcion; Hany Takla",
+        "manuscript_fields": "msName, repository, collection, idno and origin fields are none in the inspected files",
+        "implication": "Use for text and paragraph segmentation research only; do not call it an independent manuscript witness or use it alone to approve canonical remapping.",
+        "report": "bible/data/research/BOHAIRIC_TEI_METADATA_AUDIT_20261205.md"
+      }
     },
     "reader": {
       "repository": "pishoyg/coptic",
@@ -463,7 +478,7 @@
           "Psalm 118:160"
         ]
       },
-      "evidence": "For each listed TEI p@n, the independent reader data contains multiple adjacent Coptic reference blocks carrying the same internal parenthetical paragraph marker, and those blocks have distinct LXX/Greek reference labels. The grouped refs are therefore a paragraph-span candidate, not a one-to-one verse mapping. The TEI <s style> English snippets do not consistently match the Bohairic text and were not used to assign boundaries. This is a cross-source structural comparison only: the reader metadata names Labib 1897, while the TEI file path is in the Bohairic OT corpus but its TEI langUsage incorrectly or ambiguously labels the language as Sahidic Coptic. Resolve that metadata conflict and inspect edition/manuscript provenance before treating the TEI as an independent Bohairic witness or approving any canonical remapping. Automated scores and unmapped counts remain unchanged."
+      "evidence": "For each listed TEI p@n, the Coptic Reader data contains multiple adjacent reference blocks carrying the same internal parenthetical paragraph marker, and those blocks have distinct LXX/Greek reference labels. The grouped refs are paragraph-span candidates, not one-to-one verse mappings. TEI <s style> English snippets do not consistently match the Coptic text and were not used to assign boundaries. Critical provenance limitation: inspected TEI files 19_Psalmi_104.xml, 19_Psalmi_118.xml and 19_Psalmi_151.xml all credit Marcion/Hany Takla, have msName and origin fields set to none, and label langUsage as Sahidic Coptic despite their Bohairic corpus path and CTS namespace. Coptic Reader metadata names Labib 1897. These are digital text sources, not verified independent manuscript witnesses. Resolve the corpus metadata and source provenance before any canonical remapping. Automated scores and unmapped counts remain unchanged."
     },
     "151": {
       "status": "manually_reviewed_candidate",
