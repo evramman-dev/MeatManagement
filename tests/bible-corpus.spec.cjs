@@ -1150,6 +1150,7 @@ test('Bohairic study curriculum displays the alphabet lesson in the first learni
   await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
   await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
   await expect(firstCard.locator('.language-alphabet-table tbody tr')).toHaveCount(32);
+  await expect(firstCard.locator('.language-lesson-goal')).toContainText('الحروف الـ32');
   await expect(firstCard.locator('.language-pronunciation-note')).toContainText('البحيرية الكنسية الحديثة');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ج قاهرية');
   await expect(firstCard.locator('.language-alphabet-table')).toContainText('ألفا');
@@ -1324,4 +1325,59 @@ test('Bohairic psalm TEI boundary audit does not mistake superscriptions for ver
   expect(coverage.observations).toHaveLength(5);
   expect(coverage.observations.every(item => item.target_paragraphs_present.length === 0)).toBe(true);
   expect(coverage.decision).toContain('Do not split, duplicate, or import');
+});
+
+
+test('foundational original-language lessons include guided exercises and prerequisite sequencing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#homeStudyButton').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="languages"]').click();
+  await expect(page.locator('.language-study-track')).toHaveCount(3);
+  await expect(page.locator('.language-exercises')).toHaveCount(24);
+  await expect(page.locator('.language-exercise')).toHaveCount(52);
+  const first = page.locator('.language-exercise').first();
+  await first.locator('summary').click();
+  await expect(first.locator('.language-exercise-answer')).toBeVisible();
+  await expect(first).toContainText('التفسير');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+  const curriculum = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
+  const boh = curriculum.languages.find(item => item.id === 'bohairic');
+  expect(boh.cards.find(item => item.id === 'boh-pronouns').prerequisite_ids).toContain('boh-alphabet-basics');
+  expect(boh.cards.find(item => item.id === 'boh-verb-four-forms').exercises).toHaveLength(3);
+  const greek = curriculum.languages.find(item => item.id === 'greek');
+  expect(greek.cards.find(item => item.id === 'grc-alphabet').exercises).toHaveLength(3);
+  const hebrew = curriculum.languages.find(item => item.id === 'hebrew');
+  expect(hebrew.cards.find(item => item.id === 'heb-alphabet-vowels').exercises).toHaveLength(3);
+  const bohAlphabet = boh.cards.find(item => item.id === 'boh-alphabet-basics').alphabet;
+  const greekAlphabet = greek.cards.find(item => item.id === 'grc-alphabet');
+  const hebrewAlphabet = hebrew.cards.find(item => item.id === 'heb-alphabet-vowels');
+  expect(bohAlphabet).toHaveLength(32);
+  expect(greekAlphabet.alphabet).toHaveLength(24);
+  expect(greekAlphabet.combinations).toHaveLength(6);
+  expect(hebrewAlphabet.alphabet).toHaveLength(22);
+  expect(hebrewAlphabet.vowels).toHaveLength(12);
+  expect(hebrewAlphabet.final_forms).toHaveLength(5);
+  for (const alphabet of [bohAlphabet, greekAlphabet.alphabet, hebrewAlphabet.alphabet]) {
+    expect(alphabet.every(letter => letter.arabic && letter.ipa)).toBe(true);
+  }
+  expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
+  expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
+  expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  for (const language of curriculum.languages) {
+    const stages = language.learning_path.map(stage => stage.id);
+    for (const stage of stages) {
+      const lessonOrders = language.cards.filter(card => card.learning_stage === stage).map(card => card.lesson_order);
+      expect(lessonOrders.every(Number.isInteger)).toBe(true);
+      expect(new Set(lessonOrders).size).toBe(lessonOrders.length);
+    }
+    for (const card of language.cards) {
+      for (const prerequisite of card.prerequisite_ids || []) {
+        expect(language.cards.some(item => item.id === prerequisite)).toBe(true);
+        expect(prerequisite).not.toBe(card.id);
+      }
+    }
+  }
 });
