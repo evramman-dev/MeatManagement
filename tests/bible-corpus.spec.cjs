@@ -1152,4 +1152,8 @@ test('Bohairic psalm TEI boundary audit does not mistake superscriptions for ver
   expect(tei.files[0].interpretation).toContain('p n=0 is the psalm superscription');
   expect(tei.files[0].interpretation).toContain('No p n=13 exists');
   expect(tei.files[1].interpretation).toContain('No p n=6..8 exists');
+  const coverage = tei.merged_verse_coverage_probe;
+  expect(coverage.observations).toHaveLength(5);
+  expect(coverage.observations.every(item => item.target_paragraphs_present.length === 0)).toBe(true);
+  expect(coverage.decision).toContain('Do not split, duplicate, or import');
 });
