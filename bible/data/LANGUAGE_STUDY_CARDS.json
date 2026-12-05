@@ -932,6 +932,71 @@
           ],
           "review": "reviewed_stepbible_lexicon_and_lxx_morphology",
           "learning_stage": "vocabulary"
+        },
+        {
+          "id": "grc-matthew-five-analysis",
+          "learning_stage": "text-analysis",
+          "title": "تحليل اليونانية في متى 5:4",
+          "summary": "حلل العبارة οἱ πενθοῦντες من حيث الأداة والاسم الفاعل وحالة الرفع والجمع.",
+          "details": "تبدأ العبارة بالأداة οἱ ثم اسم الفاعل πενθοῦντες من الفعل πενθέω. تُقرأ الصيغة في السياق على أنها جمع مذكر في حالة الرفع، وتعمل بوصفها اسمًا فاعلًا: الذين يحزنون أو ينوحون. اربط التحليل الصرفي بالتركيب الكامل وبالمعنى في التطويبة، ولا تجعل معنى المعجم وحده يحدد الترجمة.",
+          "examples": [
+            "οἱ πενθοῦντες — متى 5:4",
+            "μακάριοι οἱ πενθοῦντες — متى 5:4"
+          ],
+          "learning_points": [
+            "حدد الأداة والاسم الفاعل كلًا على حدة.",
+            "استخرج الجنس والعدد والحالة من التحليل الصرفي.",
+            "اربط صيغة الفعل بوظيفتها داخل الجملة."
+          ],
+          "source_urls": [
+            "https://github.com/byztxt/byzantine-majority-text",
+            "https://biblehub.com/text/matthew/5-4.htm"
+          ],
+          "review": "reviewed_rp2018_matthew_5_4_morphology"
+        },
+        {
+          "id": "grc-lxx-text-comparison",
+          "learning_stage": "text-comparison",
+          "title": "مقارنة السبعينية بالنص العبري",
+          "summary": "قارن نصًا يونانيًا من السبعينية بنظيره العبري، وسجل اختلافات الترجمة والقراءة.",
+          "details": "استخدم النص العبري WLC والنص اليوناني للسبعينية في الموضع نفسه. ميّز بين اختلاف المفردات، وترتيب الكلمات، والتفسير، وبين اختلاف Vorlage العبري الذي ربما كان أمام المترجم. لا تفترض أن كل اختلاف يوناني يعكس مخطوطة عبرية مختلفة؛ قد يكون اختيارًا ترجميًا أو أسلوبًا يونانيًا.",
+          "examples": [
+            "مزمور 1:2 في النص العبري والسبعينية.",
+            "قارن المفردات والتركيب قبل الرجوع إلى ترجمة عربية."
+          ],
+          "learning_points": [
+            "ثبت المرجع والترقيم في النسختين.",
+            "افصل بين الاختلاف اللفظي والتفسير.",
+            "سجل فرضية اختلاف Vorlage بوصفها احتمالًا يحتاج إلى شاهد."
+          ],
+          "source_urls": [
+            "https://www.septuagint.bible/",
+            "https://www.stepbible.org/",
+            "https://github.com/openscriptures/morphhb"
+          ],
+          "review": "reviewed_comparative_textual_method"
+        },
+        {
+          "id": "grc-manuscripts-history",
+          "learning_stage": "sources-history",
+          "title": "المخطوطات اليونانية وتاريخ النص",
+          "summary": "تعرف على الفرق بين المخطوطة اليونانية والطبعة النقدية والنص الإلكتروني.",
+          "details": "المخطوطة شاهد مادي أو رقمي لنص منقول باليد، أما RP2018 فهي طبعة محررة تمثل اختيارًا نصيًا مبنيًا على تقويم الشواهد البيزنطية. يوفر INTF New Testament Virtual Manuscript Room بيانات وصورًا ونصوصًا مرتبطة بمخطوطات العهد الجديد. عند دراسة اختلاف، سجل رقم المخطوطة ونوع الشاهد وتاريخه وموضع القراءة قبل مقارنته بنص الطبعة.",
+          "examples": [
+            "RP2018 طبعة نصية وليست مخطوطة.",
+            "INTF NTVMR مورد للبحث في مخطوطات العهد الجديد اليونانية."
+          ],
+          "learning_points": [
+            "لا تساوِ بين رقم الطبعة ورقم المخطوطة.",
+            "افحص الشاهد وتاريخه ونوعه قبل الاستشهاد به.",
+            "ميّز بين النص الرئيسي والجهاز النقدي والقراءات البديلة."
+          ],
+          "source_urls": [
+            "https://ntvmr.uni-muenster.de/",
+            "https://github.com/byztxt/byzantine-majority-text",
+            "https://byzantinetext.com/study/editions/robinson-pierpont/"
+          ],
+          "review": "reviewed_intf_and_rp2018_provenance"
         }
       ],
       "learning_path": [
