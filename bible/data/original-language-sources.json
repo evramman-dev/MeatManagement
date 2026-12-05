@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 19,
+    "version": 20,
     "description": "مصادر دراسة النص الأصلي في تطبيق رِحلة",
     "purpose": "تسجيل مصادر النص اليوناني والمعاجم والمورفولوجيا وترخيص كل مصدر قبل إدخال بيانات محلية موسعة"
   },
@@ -274,5 +274,49 @@
     "source_basis": "Based on Abbott-Smith; the STEP dictionary guide distinguishes TBESG brief definitions from the separate full LSJ layer.",
     "license": "CC BY 4.0",
     "usage_note": "Credit STEP Bible and keep TBESG distinct from TFLSJ/LSJ. Do not attribute the brief gloss to LSJ."
+  },
+  "bohairicBibleTextualHistory": {
+    "oldTestament": {
+      "base": "Greek models largely representing the Septuagint (LXX); not a direct translation from the Masoretic Hebrew Old Testament.",
+      "bohairicAndSahidic": "The classical Bohairic version is likely independent of Sahidic, but the 2023 Claremont update states that definitive proof has not been provided. Later Bohairic translation work associated with St Macarius in the seventh/eighth centuries is understood as translating directly from Greek and reflecting a different Greek manuscript tradition from Sahidic.",
+      "metadataCaution": "Coptic SCRIPTORIUM records Brenton 1851 as an English translation/alignment reference for its Bohairic OT digital edition. This is not evidence that the Coptic translation was made from Brenton or that Brenton was its Vorlage.",
+      "sources": [
+        {
+          "title": "Oxford Handbook of the Septuagint, chapter 45: Coptic, Arabic, and Ethiopic Versions",
+          "url": "https://academic.oup.com/edited-volume/34470/chapter-abstract/292469774"
+        },
+        {
+          "title": "Claremont Coptic Encyclopedia, Old Testament, Coptic Versions of",
+          "url": "https://ccdl.claremont.edu/digital/api/collection/cce/id/1480/download#page=4"
+        },
+        {
+          "title": "Frank Feder, Old Testament, Coptic Versions of: Update (22 November 2023)",
+          "url": "https://ccdl.claremont.edu/digital/api/collection/cce/id/2188/download#page=23"
+        },
+        {
+          "title": "Claremont Coptic Encyclopedia, Literature, Coptic: Update",
+          "url": "https://ccdl.claremont.edu/digital/collection/cce/id/2175/rec/4"
+        },
+        {
+          "title": "Coptic SCRIPTORIUM Bohairic Exodus 1 metadata",
+          "url": "https://data.copticscriptorium.org/texts/bohairicot/02_exodus_01/"
+        }
+      ]
+    },
+    "newTestament": {
+      "base": "Greek New Testament textual tradition.",
+      "textualCharacter": "The Bohairic version's textual affinities are chiefly Alexandrian, with some revision toward the Byzantine text.",
+      "sources": [
+        {
+          "title": "Claremont Coptic Encyclopedia, New Testament, Coptic Versions of",
+          "url": "https://ccdl.claremont.edu/digital/collection/cce/id/1432/"
+        },
+        {
+          "title": "Bohairic New Testament in Standardized Form (based on Horner)",
+          "url": "https://ebible.org/pdf/copbhc/copbhc_all.pdf"
+        }
+      ]
+    },
+    "editorialRule": "Do not infer the Vorlage of an individual Bohairic book solely from the general history. Record book-specific manuscript evidence and textual variants when available."
   }
 }
