@@ -1107,6 +1107,8 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
       updatedDiacritics: bohairic.cards.find(card => card.id === 'boh-diacritics')?.details,
       bohairicCardCount: bohairic.cards.length,
       hasTranslationHistoryCard: Boolean(bohairic.cards.find(card => card.id === 'boh-bible-translation-base')),
+      alphabetLetterCount: bohairic.cards.find(card => card.id === 'boh-alphabet-basics')?.examples?.length || 0,
+      hasAlphabetCard: Boolean(bohairic.cards.find(card => card.id === 'boh-alphabet-basics' && card.learning_stage === 'letters-pronunciation' && card.source_ids.includes('tasbeha-alphabet'))),
       hasNewLexiconCards: ['boh-preposition-esken-c3438', 'boh-flesh-sarx-c10421', 'boh-pathos-c9978', 'boh-supplication-c4148'].every(id => bohairic.cards.some(card => card.id === id))
     };
   });
@@ -1116,8 +1118,10 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
   expect(result.newEntryIds).toHaveLength(62);
-  expect(result.bohairicCardCount).toBe(24);
+  expect(result.bohairicCardCount).toBe(25);
   expect(result.hasTranslationHistoryCard).toBe(true);
+  expect(result.hasAlphabetCard).toBe(true);
+  expect(result.alphabetLetterCount).toBe(32);
   expect(result.hasNewLexiconCards).toBe(true);
   expect(result.verifiedNewEntriesHaveFormIds).toBe(true);
   expect(result.prefixCard).toContain('coptic-dictionary-online');
@@ -1125,6 +1129,19 @@ test('Bohairic research lexicon keeps 79 unique source-traceable entries and stu
   expect(result.updatedDiacritics).toContain('7,209');
 });
 
+
+test('Bohairic study curriculum displays the alphabet lesson in the first learning stage', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await expect(page.locator('#study')).toBeVisible();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="languages"]').click();
+  await page.locator('[data-language-filter="bohairic"]').click();
+  const firstCard = page.locator('#languageStudyRows .study-card').first();
+  await expect(firstCard).toContainText('الأبجدية القبطية البحيرية');
+  await expect(firstCard.locator('.study-stage-label')).toContainText('الحروف والنطق');
+});
 
 test('St George Bohairic Psalter source numbering is explicitly audited before LXX migration', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
@@ -1214,7 +1231,7 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   const data = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
   const language = data.languages.find(item => item.id === 'bohairic');
   const card = language.cards.find(item => item.id === 'boh-lexical-attestation-context');
-  expect(language.cards).toHaveLength(24);
+  expect(language.cards).toHaveLength(25);
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
