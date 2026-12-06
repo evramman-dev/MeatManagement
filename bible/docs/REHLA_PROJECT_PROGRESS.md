@@ -4212,3 +4212,12 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - لم أضف CS Ava Veni إلى الواجهة بعد. الملف المرفق متاح في جلسة العمل، لكنه لم يُرفع إلى المستودع؛ كما لم أعثر على مصدر عام موثق لنسخة قابلة للاستضافة. لن أفعّل اختيارًا لا يستطيع المتصفح تحميل ملفه.
 - الخطوة التالية: إدراج ملف CS Ava Veni المرفق بصيغة ويب مع الاحتفاظ بميزات OpenType، ثم ربطه بالقارئ والمعاينة والقراءة المتوازية واختبار تحميله وعلاماته المركبة.
 - لم تتغير نصوص الكتاب أو ترقيم الآيات أو بيانات Supabase.
+
+
+## 2026-12-07 — اجتياز اختبارات إصلاح الخطوط ونشره
+- نجحت جميع مسارات CI التي شغّلها commit رقم `755ee6e3fcb39e6ff9b7450d8eaa076c49541d3a`: اختبارات المتصفح، فحص نصوص الكتاب، التحقق من JavaScript، ونشر GitHub Pages.
+- روابط النتائج: https://github.com/evramman-dev/MeatManagement/actions/runs/47575799161 وhttps://github.com/evramman-dev/MeatManagement/actions/runs/47575799202 وhttps://github.com/evramman-dev/MeatManagement/actions/runs/47575799121 وhttps://github.com/evramman-dev/MeatManagement/actions/runs/47575798303.
+- إصلاح New Athena Unicode منشور، وإصدار Service Worker الحالي `rehla-v372`.
+- ما زال CS Ava Veni غير مضاف فعليًا إلى واجهة البرنامج؛ ملف TTF موجود في مساحة العمل فقط. موصل GitHub المتاح لا يدعم نقل ملف ثنائي من مسار محلي، فلا نفعّل خيارًا قبل إدراج ملف WOFF2/WOFF صالح في `bible/fonts/`.
+- بيانات الخط تشير إلى حقوق نشر محفوظة وعلامة تجارية، لذا تُحفظ بيانات المؤلف والعلامة كما هي عند الدمج.
+- لم يحدث تعديل على نصوص الكتاب أو ترقيم الآيات أو بيانات Supabase.
