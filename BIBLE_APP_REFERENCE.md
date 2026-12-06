@@ -3657,3 +3657,11 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - رفعت ذاكرة Service Worker إلى `rehla-v372` لتجديد نسخة الهاتف.
 - لم أفعّل CS Ava Veni بعد؛ ملف الخط غير موجود في المستودع، ولا توجد نسخة عامة موثقة يمكن الاعتماد عليها بدل الملف الذي أرسله المستخدم. لن أضع خيارًا يشير إلى ملف غير موجود.
 - لا تغيير في نصوص الآيات أو ترقيمها أو بيانات Supabase.
+
+
+## 2026-12-07 — نتائج التحقق من إصلاح الخطوط
+- اكتملت بنجاح اختبارات `MeatManagement cloud browser tests` و`Rehla Bible corpus browser QA` و`Validate MeatManagement inline JavaScript` و`Publish verified Bohairic OT books from Coptic SCRIPTORIUM v6` على commit الإصلاح.
+- اكتمل بنجاح نشر GitHub Pages. رابط فحص المتصفح: https://github.com/evramman-dev/MeatManagement/actions/runs/47575799161 ورابط فحص النصوص: https://github.com/evramman-dev/MeatManagement/actions/runs/47575799202 ورابط النشر: https://github.com/evramman-dev/MeatManagement/actions/runs/47575798303.
+- فحص بيانات `CSAvaVeni-Regular.ttf` أكد الاسم CS Ava Veni والإصدار 1.006، و651 محرفًا إجمالًا منها 86 محرفًا قبطيًا، وميزات GSUB/GPOS للتشكيل والربط والتموضع. بيانات الخط تنص صراحة على حقوق نشر محفوظة وعلامة تجارية باسم Ashraf Joseph؛ يجب حفظ بيانات المؤلف والعلامة عند تضمينه وعدم إزالة بياناته.
+- بقيت إضافة ملف الخط إلى المستودع وربطه بالواجهة. الملف متاح في بيئة العمل، لكن موصل GitHub المتاح لا يقبل مسار ملف محلي أو رفعًا ثنائيًا مباشرًا؛ لذلك لم أزعم رفعه أو تفعيل خيار غير مكتمل.
+- لم تتغير النصوص أو بيانات Supabase. النسخة المنشورة تتضمن إصلاح استمرار اختيار New Athena Unicode وذاكرة `rehla-v372`.
