@@ -1642,6 +1642,40 @@
       "attestation": "CDO records Bohairic form CF12873 and an automatically extracted Bohairic literary example from the Life of Isaac of Alexandria. ANNIS reports zero indexed word-form and lemma frequency; retain the witness citation but do not infer biblical usage.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C5451",
       "notes": "The example is from a Bohairic hagiographic text, not a biblical book. Mark the source type clearly when presenting the word in lessons."
+    },
+    {
+      "id": "C2251",
+      "lemma": "ⲙⲟⲉⲓⲧ ⲙⲙⲟⲟϣⲉ",
+      "forms": [
+        {
+          "form": "ⲙⲱⲓⲧ ⲙⲙⲟϣⲓ",
+          "dialect": "B",
+          "form_id": "CF6223"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "طريق، مسار، رحلة",
+      "english_gloss": "road; journey",
+      "attestation": "Lexicon-only in the current CDO/ANNIS display; no Bohairic corpus token is reported for this form.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C2251",
+      "notes": "The source explicitly labels the form Bohairic and supplies CF6223. The displayed ANNIS frequency is zero, so this is retained as a lexicon-only entry and is not assigned a biblical reference. The lemma is a multiword expression; do not collapse it into a standalone form ⲙⲱⲓⲧ."
+    },
+    {
+      "id": "C9592",
+      "lemma": "ⲗⲁⲙⲡⲁⲥ",
+      "forms": [
+        {
+          "form": "ⲗⲁⲙⲡⲁⲥ",
+          "dialect": "B",
+          "form_id": "CF24488"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "مصباح، سراج، شعلة",
+      "english_gloss": "lamp; torch",
+      "attestation": "Bohairic examples in Matthew 25, the Life of Shenoute part 1, and the Life of Isaac of Alexandria part 3.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C9592",
+      "notes": "Greek loanword from λαμπάς. Keep the Bohairic Form ID CF24488 distinct from the Sahidic CF24490 and other dialect forms. The Matthew 25 example concerns lamps and oil; literary witnesses are retained as additional attestations, not conflated with biblical ones."
     }
   ],
   "excluded_candidates": [
@@ -1864,7 +1898,16 @@
       ],
       "total_entries": 88,
       "method": "Two CDO entries checked for explicit Bohairic Form IDs, grammatical category and Bohairic examples. C305 has biblical attestations in Numbers 7 and 29; C5451 has a literary Bohairic witness only and is explicitly not assigned a biblical reference."
+    },
+    {
+      "date": "2026-12-07",
+      "added_entries": [
+        "C2251",
+        "C9592"
+      ],
+      "total_entries": 90,
+      "method": "Two individual CDO pages checked. C2251 has explicit Bohairic CF6223 but zero ANNIS tokens and is marked lexicon-only; C9592 has explicit Bohairic CF24488, noun POS, glosses lamp/torch, and Bohairic witnesses including Matthew 25 and two literary texts. No cross-dialect Form IDs were reused."
     }
   ],
-  "next": "Continue to 90 verified entries. Prefer biblical Bohairic attestations, preserve multiple Form IDs and source distinctions, and label literary or lexicon-only entries."
+  "next": "Continue from 90 verified entries toward 100. Prioritize explicit Bohairic Form IDs and biblical attestations; retain lexicon-only and literary entries with their status clearly marked."
 }

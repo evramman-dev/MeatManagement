@@ -3851,3 +3851,16 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - تقرير التفاصيل: `bible/docs/REHLA_PSALM_22_BOHAIRIC_WITNESS_CROSSCHECK_20261207.md`.
 
 المصدر: https://raw.githubusercontent.com/CopticScriptorium/corpora/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml (CC-BY 4.0).
+
+
+## 2026-12-07 — توسعة القاموس البحيري إلى 90 مدخلًا
+
+أضيف مدخلان بعد مراجعة صفحتي CDO:
+- C2251: الصيغة البحيرية `ⲙⲱⲓⲧ ⲙⲙⲟϣⲓ`، Form ID `CF6223`، بمعنى طريق/مسار/رحلة. يعرض المصدر صفرًا من شواهد ANNIS لهذه الصيغة؛ لذلك سُجل المدخل بوصفه lexicon-only دون إحالة كتابية.
+- C9592: `ⲗⲁⲙⲡⲁⲥ`، Form ID البحيري `CF24488`، بمعنى مصباح/سراج/شعلة. له شاهد بحيري في متى 25 وشواهد أدبية في حياة شنوده وحياة إسحق. فُصل Form ID البحيري عن الصعيدي CF24490.
+
+الحالة: 90 مدخلًا. القاموس ما زال بذرة بحثية منفصلة عن بيانات القارئ، ولا تغيير على نصوص الكتاب أو Supabase.
+
+المراجع:
+- https://coptic-dictionary.org/entry.py?tla=C2251
+- https://coptic-dictionary.org/entry.py?tla=C9592
