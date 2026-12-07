@@ -1518,6 +1518,91 @@
       "attestation": "CDO lists Bohairic examples in Jonah 3, Psalm 108, and Ezekiel 10. The displayed tokens are inflected/variant forms; the page reports word-form frequency 0 and lemma frequency 0.32 per 10,000.",
       "source_url": "https://coptic-dictionary.org/entry/C7200",
       "notes": "Keep distinct from the other homonymous/related senses listed under ϫⲱⲗϩ (cut/prune; draw/scoop). The cited Bohairic examples concern clothing or covering. CDO marks its examples as automatically extracted, so treat the references as leads for corpus-level verification rather than as a manually collated critical apparatus."
+    },
+    {
+      "id": "C1402",
+      "lemma": "ϯⲕⲁϯ",
+      "forms": [
+        {
+          "form": "ϯⲕⲁϯ",
+          "dialect": "B",
+          "form_id": "CF4225"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يعلّم، يلقّن، يوجّه",
+      "english_gloss": "instruct",
+      "attestation": "CDO records a Bohairic form and a Bohairic Psalms 15 witness (Psalm 15:7 in the Bohairic corpus): the speaker blesses the Lord who instructed him.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C1402",
+      "notes": "The cited Psalter example is an automatically extracted corpus example; verify its exact printed-edition wording before attaching a detailed verse explanation. Keep distinct from the homonymous/simple verb ϯ (give, pay, sell)."
+    },
+    {
+      "id": "C7174",
+      "lemma": "ϭⲱⲗⲕ",
+      "forms": [
+        {
+          "form": "ϭⲱⲗⲕ",
+          "dialect": "B",
+          "form_id": "CF16407"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "شدّ، توتر، إجهاد؛ وقد يدل على المثابرة أو الضغط بحسب السياق",
+      "english_gloss": "strain; tension",
+      "attestation": "CDO records Bohairic attestations in Habakkuk 3 and the Bohairic Lausiac History, with a nonzero Bohairic corpus frequency.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C7174",
+      "notes": "The CDO gloss is strain/tension. Do not confuse this noun with related verbal or adverbial entries listed under See also. Context determines whether the Arabic rendering is physical strain, tension, or persistence."
+    },
+    {
+      "id": "C3041",
+      "lemma": "ⲭⲁⲣⲱϥ ⲉⲡϣⲱⲓ",
+      "forms": [
+        {
+          "form": "ⲭⲁⲣⲱϥ ⲉⲡϣⲱⲓ",
+          "dialect": "B",
+          "form_id": "CF7953"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يرفع صوته، يفتح فاه إلى أعلى",
+      "english_gloss": "open mouth upward; lift up voice",
+      "attestation": "CDO explicitly lists Bohairic form CF7953. ANNIS reports zero Bohairic word-form and lemma tokens in the currently indexed corpus; no biblical reference is assigned.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3041",
+      "notes": "Lexicon-only entry. The source form is an idiomatic compound; preserve its full expression and do not reduce it to a generic verb meaning 'speak'."
+    },
+    {
+      "id": "C3518",
+      "lemma": "ⲣⲉⲙⲥⲙⲏ",
+      "forms": [
+        {
+          "form": "ⲣⲉⲙⲥⲙⲏ",
+          "dialect": "B",
+          "form_id": "CF8939"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "شخص مشهور، إنسان ذائع الصيت",
+      "english_gloss": "famous person",
+      "attestation": "CDO explicitly lists Bohairic form CF8939. No Bohairic corpus frequency or verse-specific attestation is displayed in the entry.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C3518",
+      "notes": "Lexicon-only entry. Do not confuse the nominal compound with related entries concerning hearing, voice, or listening."
+    },
+    {
+      "id": "C1408",
+      "lemma": "ⲙⲉⲧⲕⲁⲧϩⲏⲧ",
+      "forms": [
+        {
+          "form": "ⲙⲉⲧⲕⲁⲧϩⲏⲧ",
+          "dialect": "B",
+          "form_id": "CF4237"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "فهم، إدراك، معرفة",
+      "english_gloss": "understanding",
+      "attestation": "CDO explicitly lists Bohairic form CF4237 and classifies it as a noun. ANNIS reports zero Bohairic corpus tokens for this form; no biblical reference is assigned.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C1408",
+      "notes": "Lexicon-only entry. Keep distinct from C1407, the related compound verbal entry meaning to be wise or act wisely."
     }
   ],
   "excluded_candidates": [
@@ -1569,7 +1654,7 @@
     "Separate homonyms and dialect forms; never transfer a Form ID between related entries.",
     "Keep the research seed separate from reader dictionary data until the application import format and editorial review are complete."
   ],
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "expansion_log": [
     {
       "date": "2026-12-05",
@@ -1719,9 +1804,19 @@
       ],
       "total_entries": 81,
       "method": "Verified the individual Coptic Dictionary Online entry for explicitly labelled Bohairic form CF16459, verbal POS, semantic range 'swathe/clothe/cover', and displayed Bohairic witnesses in Jonah 3, Psalm 108 and Ezekiel 10. Recorded the source's zero word-form frequency and nonzero lemma frequency without conflating them; homonymous senses remain distinguished."
+    },
+    {
+      "date": "2026-12-07",
+      "added_entries": [
+        "C1402",
+        "C7174",
+        "C3041",
+        "C3518",
+        "C1408"
+      ],
+      "total_entries": 86,
+      "method": "Five individual Coptic Dictionary Online entries checked for exact Bohairic B Form IDs, part of speech and source gloss. C1402 has a Psalter witness; C7174 has Bohairic corpus attestations; C3041, C3518 and C1408 are explicitly marked lexicon-only because the current ANNIS corpus displays no Bohairic tokens. No biblical references were invented."
     }
   ],
-  "next": [
-    "Prioritize explicit Bohairic lexical forms whose CDO pages distinguish dialect and Form ID, but mark entries with zero ANNIS tokens as lexicon-only."
-  ]
+  "next": "Continue toward 100 entries in verified batches. Prioritize Bohairic biblical frequency and Psalter attestations. Keep lexicon-only entries labelled and unresolved dialect/POS conflicts excluded."
 }
