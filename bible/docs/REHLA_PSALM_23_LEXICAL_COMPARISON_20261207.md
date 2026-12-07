@@ -145,3 +145,19 @@
 - Scholars Gateway، نص السبعينية للمزمور: https://scholarsgateway.com/search/LXX/Psalm/23
 - Orthodox Church of the Mother of God، جدول اختلاف ترقيم المزامير: https://churchmotherofgod.org/terminologies/septuagint-numbering-of-psalms/
 
+## 9. ضبط مصدر الشاهد القبطي الخارجي
+
+تم التحقق من بيانات Coptic SCRIPTORIUM مباشرة، ويجب التمييز بين مصدرين لا يجوز دمجهما:
+
+1. النص البحيري `urn:cts:copticLit:ot.pss.bohairic_ed:22`، بعنوان `19_Psalmi_22`، ضمن corpus `bohairic.ot`، ومصدره المعلن Marcion وHany Takla، إصدار 6.0.0 بتاريخ 2024-10-31. بيانات الصفحة تذكر Brenton 1851 في خانة الترجمة. هذا شاهد بحيري مستقل للمقارنة، وليس نسخة Labib 1897.
+2. نص المزمور القبطي المحلي المستخرج في المشروع، والمنسوب في سجل مصدره إلى Claudius Labib 1897 عبر مجموعة Coptic Reader. لا يُفترض التطابق بينه وبين شاهد SCRIPTORIUM قبل مقابلة نصية مباشرة.
+
+كما أن صفحة Fontes الخاصة بالمزامير البحيرية توضح أن النص والوسوم والتحليل الآلي مستندة إلى corpus Coptic SCRIPTORIUM، وأن المعجم المستخدم هو Comprehensive Coptic Lexicon v1.2، وأن البيانات منشورة بترخيص CC BY-SA 4.0. يمكن استخدام هذا المصدر لتوجيه استخراج الكلمات والمعاني، مع حفظ الإسناد والترخيص وعدم نسخ واجهة Fontes أو افتراض صحة الوسم الآلي دون مراجعة.
+
+**تصحيح منهجي:** الإشارة السابقة إلى Coptic SCRIPTORIUM بوصفه مرجعًا خارجيًا صحيحة، لكن لا يجوز وصفه بأنه مطابق لنسخة Labib المحلية. كما أن دراسة المزمور الحالية تظل أولية إلى حين مقابلة النصين حرفيًا.
+
+مراجع التحقق:
+- https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/
+- https://fontes.page/texts/bohairic-psalms/
+- URN: `urn:cts:copticLit:ot.pss.bohairic_ed:22`
+
