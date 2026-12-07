@@ -8,7 +8,7 @@ from __future__ import annotations
 import gzip, hashlib, json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "bible" / "data"
 OUT_JSON = DATA / "research" / "PSALM_23_FOUR_WITNESS_EXTRACT.json"
 OUT_MD = ROOT / "bible" / "docs" / "REHLA_PSALM_23_FOUR_WITNESS_COMPARISON_20261207.md"
