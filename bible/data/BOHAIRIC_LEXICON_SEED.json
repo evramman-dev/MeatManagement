@@ -1603,6 +1603,45 @@
       "attestation": "CDO explicitly lists Bohairic form CF4237 and classifies it as a noun. ANNIS reports zero Bohairic corpus tokens for this form; no biblical reference is assigned.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C1408",
       "notes": "Lexicon-only entry. Keep distinct from C1407, the related compound verbal entry meaning to be wise or act wisely."
+    },
+    {
+      "id": "C305",
+      "lemma": "ⲁϭⲛⲓ",
+      "forms": [
+        {
+          "form": "ⲁϭⲛⲓ",
+          "dialect": "B",
+          "form_id": "CF1325"
+        },
+        {
+          "form": "ⲁϫⲛⲓ",
+          "dialect": "B",
+          "form_id": "CF1326"
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "عيب، لطخة، دنس؛ وبحسب السياق بلا عيب",
+      "english_gloss": "blemish; stain",
+      "attestation": "CDO records Bohairic forms CF1325 and CF1326. Bohairic biblical examples occur in Numbers 29 and Numbers 7 in sacrificial regulations describing offerings without blemish.",
+      "source_url": "https://coptic-dictionary.org/entry.cgi?tla=C305",
+      "notes": "The entry has two closely related Bohairic spellings/Form IDs. Preserve the distinction as recorded. In sacrificial contexts the phrase means without blemish; do not use the negative gloss as the base meaning in every context."
+    },
+    {
+      "id": "C5451",
+      "lemma": "ⲱⲗⲓ (ⲛ)-",
+      "forms": [
+        {
+          "form": "ⲱⲗⲓ (ⲛ)-",
+          "dialect": "B",
+          "form_id": "CF12873"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يأتي بـ، يحضر إلى، يجلب",
+      "english_gloss": "bring to",
+      "attestation": "CDO records Bohairic form CF12873 and an automatically extracted Bohairic literary example from the Life of Isaac of Alexandria. ANNIS reports zero indexed word-form and lemma frequency; retain the witness citation but do not infer biblical usage.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C5451",
+      "notes": "The example is from a Bohairic hagiographic text, not a biblical book. Mark the source type clearly when presenting the word in lessons."
     }
   ],
   "excluded_candidates": [
@@ -1816,7 +1855,16 @@
       ],
       "total_entries": 86,
       "method": "Five individual Coptic Dictionary Online entries checked for exact Bohairic B Form IDs, part of speech and source gloss. C1402 has a Psalter witness; C7174 has Bohairic corpus attestations; C3041, C3518 and C1408 are explicitly marked lexicon-only because the current ANNIS corpus displays no Bohairic tokens. No biblical references were invented."
+    },
+    {
+      "date": "2026-12-07",
+      "added_entries": [
+        "C305",
+        "C5451"
+      ],
+      "total_entries": 88,
+      "method": "Two CDO entries checked for explicit Bohairic Form IDs, grammatical category and Bohairic examples. C305 has biblical attestations in Numbers 7 and 29; C5451 has a literary Bohairic witness only and is explicitly not assigned a biblical reference."
     }
   ],
-  "next": "Continue toward 100 entries in verified batches. Prioritize Bohairic biblical frequency and Psalter attestations. Keep lexicon-only entries labelled and unresolved dialect/POS conflicts excluded."
+  "next": "Continue to 90 verified entries. Prefer biblical Bohairic attestations, preserve multiple Form IDs and source distinctions, and label literary or lexicon-only entries."
 }
