@@ -3839,3 +3839,15 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - دُمج PR #971 للمقابلة الموضعية الأولى بين النص القبطي المحلي وشاهد SCRIPTORIUM. الالتزام الحالي `39c1e150c092ddb0e6326ab08f74720ae63bca84`.
 - حالة القاموس: 88 مدخلًا بحثيًا، ولا يزال `RESEARCH_SEED_NOT_APP_DATA`. لم يتغير نص القارئ أو بيانات Supabase.
 
+
+
+## 2026-12-07 — استخراج TEI لشاهد SCRIPTORIUM وملاحظة metadata
+
+- تم استخراج ملف TEI XML الكامل للمزمور 22 البحيري من مستودع Coptic SCRIPTORIUM عند commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`، من المسار `bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml`.
+- الملف يحمل URN البحيري وموضعه ضمن corpus البحيري، لكن حقل اللغة في رأس TEI يذكر Sahidic Coptic. سُجل هذا كتعارض metadata يحتاج تأكيدًا من الناشر، ولا يُستخدم لتغيير تصنيف النص.
+- ثبت أن TEI يقسم المزمور إلى سبع وحدات نصية بعد وحدة العنوان، بينما المصدر المحلي يحفظه في ست فقرات. الوحدات ليست متطابقة واحدًا لواحد، لذلك تعتمد المقابلة على امتداد النص وليس رقم الفقرة.
+- TEI يتيح lemmas ووسومًا صرفية/نحوية، لكنه لا يضع TLA lemma IDs أو CDO Form IDs في الملف. لا يجوز توليد معرفات القاموس من التخمين.
+- لم يتغير النص القبطي المحلي أو نصوص القارئ أو بيانات Supabase. القاموس ما زال 88 مدخلًا إلى حين التحقق من مدخلين إضافيين بمعرفات بحيرية صريحة.
+- تقرير التفاصيل: `bible/docs/REHLA_PSALM_22_BOHAIRIC_WITNESS_CROSSCHECK_20261207.md`.
+
+المصدر: https://raw.githubusercontent.com/CopticScriptorium/corpora/6fb51458e7156dd5387c2b2dca207aac1692e4d0/bohairic.ot/bohairic.ot_TEI/19_Psalmi_022.xml (CC-BY 4.0).
