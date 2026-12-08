@@ -1423,12 +1423,19 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
-  await expect(page.locator('.pilot-study-unit').first()).toContainText('المعلومة');
-  await expect(page.locator('.pilot-study-unit').first()).toContainText('الشرح');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('المعنى والتفسير');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('للتأمل');
-  await expect(page.locator('.pilot-study-note').first()).toContainText('قيد المراجعة');
+  await expect(page.locator('.pilot-study-note').first()).toContainText('يلزم الآن تدقيق الادعاءات');
   await expect(page.locator('.pilot-study-sources a').first()).toHaveAttribute('href', /.+/);
-  await expect(page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' })).toHaveCount(1);
+  const beatitudes = page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' });
+  await expect(beatitudes).toHaveCount(1);
+  await beatitudes.locator('summary').click();
+  await expect(beatitudes.locator('[data-pilot-layer]')).toHaveCount(5);
+  await expect(beatitudes.locator('[data-pilot-panel]').first()).toBeVisible();
+  await beatitudes.locator('[data-pilot-layer]').filter({ hasText: 'المعنى والتفسير' }).click();
+  await expect(beatitudes.locator('[data-pilot-panel]').nth(1)).toBeVisible();
+  await expect(beatitudes.locator('[data-pilot-ref]')).toHaveAttribute('data-pilot-ref', 'مت 5:1');
   await expect(page.locator('.pilot-study-unit').filter({ hasText: 'الغضب والمصالحة: عمق الوصية' })).toHaveCount(1);
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
