@@ -611,6 +611,7 @@ export const REHLA_STUDY_PILOTS = {
         reference: { masoretic: "مزمور 23:1-3", septuagint: "مزمور 22:1-3", bohairic: "مزمور 22:1-3 source records" },
         information: "تتحرك الوحدة من صورة الرب الراعي وعدم الاحتياج، إلى المرعى والمياه، ثم إلى استعادة النفس والهداية في طرق البر.",
         explanation: "تجمع الأعداد الثلاثة بين الرعاية والقيادة. وتظهر المقارنة اللفظية اختلافًا في بناء بعض الأفعال بين العبري واليوناني والعربي والقبطي، لذلك يجب شرح كل شاهد بحسب عبارته، لا افتراض تطابق حرفي بين الترجمات.",
+        languageAnalysis: "في العبري، יַרְבִּיצֵנִי في العدد 2 صيغة Hiphil yiqtol للغائب المفرد مع ضمير المفعول «ني»، ومعناها «يجعلني أربض». أما יְנַהֲלֵנִי فصيغة Piel yiqtol للغائب المفرد مع الضمير نفسه، ومعناها «يقودني/يرشدني». في العدد 3، יְשׁוֹבֵב صيغة yiqtol من שוב، وتختلف أدوات التحليل في تصنيفها بين Polel وPiel؛ ودلالتها هنا «يردّ النفس/ينعشها». لا نستنتج معنى التكرار أو التكثيف من اسم البناء وحده. وיַנְחֵנִי صيغة Hiphil yiqtol من נחה مع ضمير المفعول، أي «يهديني». في اليونانية، ἐξέθρεψέν με في العدد 2 فعل ماضٍ معلوم من ἐκτρέφω، يبرز معنى التغذية/الإنعاش بدل المطابقة الحرفية لفعل القيادة العبري. في القبطي، ⲯⲩⲭⲏ اقتراض يوناني واضح، لكن تحليل بقية الأفعال البحيرية يحتاج مقابلة معجمية وصرفية مستقلة قبل اعتماد بطاقات الكلمات.",
         reflection: "لا يصف النص الرعاية باعتبارها توفيرًا فقط. فهو يربطها أيضًا بالهداية واستعادة النفس والسير في طريق مستقيم.",
         application: {
           prompt: "أي جانب من صور الرعاية في هذا المقطع تحتاج أن تتوقف عنده: الاحتياج أم الراحة أم الهداية؟",
@@ -619,6 +620,9 @@ export const REHLA_STUDY_PILOTS = {
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:1-3; Brenton 22:1-3; Van Dyck 23:1-3; Bohairic source records 22:1-3", status: "text-extract-verified" },
           { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "sections 2-3", status: "preliminary-analysis" },
+          { sourceId: "hebrew-psalm23-2-morphology", url: "https://biblehub.com/text/psalms/23-2.htm", scope: "Psalm 23:2, Hebrew morphology", locator: "יַרְבִּיצֵנִי Hiphil yiqtol; יְנַהֲלֵנִי Piel yiqtol", status: "morphology-cross-checked-review-required" },
+          { sourceId: "hebrew-psalm23-3-morphology", url: "https://biblehub.com/text/psalms/23-3.htm", scope: "Psalm 23:3, Hebrew morphology", locator: "יְשׁוֹבֵב yiqtol; classification differs between Piel and Polel references", status: "morphology-cross-checked-review-required" },
+          { sourceId: "bdb-shub-psalm23-3", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2426", scope: "Root שוב, Psalm 23:3", locator: "BDB entry, restore/refresh sense", status: "lexicon-locator-verified-review-required" },
           { sourceId: "crum-coptic-path", url: "https://remnqymi.com/crum/construction.html", scope: "ⲙⲱⲓⲧ, Bohairic noun road/path", locator: "Crum entry 316", status: "lexicon-locator-verified-review-required" },
           { sourceId: "coptic-scriptorium-bohairic-psalm22", url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/", scope: "Independent Bohairic Psalm 22 witness, not the local Labib witness", locator: "URN urn:cts:copticLit:ot.pss.bohairic_ed:22, version 6.0.0", status: "independent-witness-metadata-verified" },
           { sourceId: "rahlfs-hanhart-lxx-psalm22", url: "https://www.die-bibel.de/en/bible/LXX/PSA.22", scope: "Rahlfs-Hanhart 2006, Psalm 22:1-6", locator: "full Psalm 22 text; especially vv. 2, 5-6", status: "edition-text-cross-checked" },
@@ -627,7 +631,7 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "section «Holy Bible Study — The Lord is my Shepherd», page 87; identifies it as a Psalm of the Third Hour", status: "coptic-liturgical-context-verified-review-required" },
           { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; whole Psalm 22 followed by identification «Psalm xxiii (xxii). The Lord is my shepherd»; edition 1902 from Coptic-Arabic manuscript dated 1307", status: "historical-liturgical-witness-verified" }
         ],
-        review: { status: "preliminary", notes: "يلزم استكمال التحليل الصرفي للعبري واليوناني والقبطي قبل اعتماد شرح الكلمات. صُحح رابط أغسطينوس إلى الموضع الذي يحمل عنوان Enarratio in Psalmum XXII ويشرح المزمور «الرب يرعاني»؛ وتُعرض قراءته المعمودية والكنسية بوصفها تفسيرًا آبائيًا لا معنى معجميًا للنص." }
+        review: { status: "lexical-review-stage-2", notes: "أضيف تحليل صرفي أولي موثق لأفعال العبري في العددين 2-3، وسُجل اختلاف تصنيف יְשׁוֹבֵב بين Polel وPiel. حُذف الاستنتاج الآلي بأنه تكراري/تكثيفي. أضيفت طبقة اللغة إلى الوحدة. ما زال التحليل القبطي للأفعال غير مكتمل، لذلك لا تعتمد الوحدة نهائيًا." }
       },
       {
         id: "psa23-04-presence",
@@ -636,6 +640,7 @@ export const REHLA_STUDY_PILOTS = {
         reference: { masoretic: "مزمور 23:4", septuagint: "مزمور 22:4", bohairic: "مزمور 22:4 source paragraph" },
         information: "ينتقل الخطاب من الحديث عن الرب بضمير الغائب إلى مخاطبته مباشرة: «أنت معي». وتظهر العصا والعكاز في نهاية العدد ضمن صورة الراعي.",
         explanation: "هذا التحول في ضمير الخطاب عنصر بنائي في المزمور. أما التعبير العبري צַלְמָוֶת فله نقاش معجمي حول «ظل الموت» و«الظلمة العميقة»، فلا يحسم هذا الدرس الخلاف قبل مراجعة المعاجم والدراسات. الفقرة القبطية المصدرية تضم أكثر من علامة رقمية داخلية، ولا يجوز مساواتها بآية واحدة.",
+        languageAnalysis: "العبري צַלְמָוֶת موضع خلاف معجمي: يسجل BDB قراءة «ظل الموت/الظل العميق» ويعرض قراءة بديلة «الظلمة العميقة». والسبعينية σκιᾶς θανάτου تعكس قراءة «ظل الموت»، لكنها لا تحسم وحدها اشتقاق اللفظ العبري. في اليونانية، πορευθῶ تابع لأداة الشرط ἐὰν، ثم يأتي οὐ φοβηθήσομαι بصيغة المستقبل، ويتحول الخطاب إلى «أنت معي» في σὺ μετ’ ἐμοῦ εἶ. في القبطي، الفقرة المصدرية الرابعة تجمع علامتي (3) و(4)، كما تبدأ الفقرة التالية بالعلامة (4)، لذلك نحفظ تقسيم المصدر ولا ننشئ مقابلة آية بآية بالتخمين.",
         reflection: "لا يَعِد المقطع بأن الطريق يخلو من الوادي، بل يجعل محور الطمأنينة هو حضور الله مع المتكلم داخله.",
         application: {
           prompt: "كيف يغير الانتقال من «هو» إلى «أنت» طريقة الصلاة في هذا العدد؟",
@@ -650,7 +655,7 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "page 87, Psalm of the Third Hour; source offers modern church educational framing", status: "coptic-liturgical-context-verified-review-required" },
           { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; Psalm xxiii (xxii)", status: "historical-liturgical-witness-verified" }
         ],
-        review: { status: "lexical-and-context-sources-checked-not-approved", notes: "تم التحقق من BDB وNET، ومن موضع أغسطينوس الصحيح في Enarrationes in Psalmum XXII، مع وجود شاهد ثيودوريتي افتتاحي للمزمور. يظل خلاف ظل الموت/الظلمة العميقة مفتوحًا. يلزم تحليل صرفي ونحوي للشواهد ومراجعة آبائية تحريرية قبل اعتماد التأمل." }
+        review: { status: "lexical-review-stage-2", notes: "تمت مراجعة نطاق צַלְמָוֶת في BDB، ومقابلة صياغة السبعينية σκιᾶς θανάτου، مع إبقاء الخلاف مفتوحًا. أضيف تحليل التحول إلى المخاطب في اليونانية، وحُفظت حدود الفقرات القبطية دون crosswalk تخميني. يلزم استكمال التحليل القبطي ومراجعة الشاهدين الآبائيين في سياقهما قبل الاعتماد." }
       },
       {
         id: "psa23-05-06-table-home",
@@ -659,6 +664,7 @@ export const REHLA_STUDY_PILOTS = {
         reference: { masoretic: "مزمور 23:5-6", septuagint: "مزمور 22:5-6", bohairic: "مزمور 22:5-6 source records" },
         information: "تنتقل الصور من الراعي إلى المضيف الذي يهيئ مائدة ويدهن الرأس، ثم إلى الخير والرحمة والسكن في بيت الرب.",
         explanation: "تجمع الوحدة بين صورة الضيافة وصورة السكن الدائم. وتحتاج عبارة الكأس في Brenton، وكذلك مقابلات الخير والرحمة في اليوناني والقبطي، إلى دراسة لفظية مستقلة؛ لا يكفي نقل صياغة فان دايك إلى بقية الشواهد.",
+        languageAnalysis: "في اليونانية، ἡτοίμασας وἐλίπανας فعلان ماضيان معلومـان للمخاطب المفرد. ويسجل Crum للفعل البحيري ⲑⲱϩⲥ معنى «يدهن/يمسح بالزيت»، ويورد مزمور 22:5 في الشواهد السعيدية والبحيرية مع المقابل λιπαίνω؛ كما يسجل ⲛⲉϩ بمعنى «زيت». أما μεθύσκον في نص السبعينية فهو وصف للكأس من الفعل μεθύσκω، ولا يبرر وحده ترجمة «يفيض»؛ ويجب فصل تفسير أغسطينوس الروحي للكأس عن التحليل الصرفي. في العبري، טוֹב וָחֶסֶד اسمان يتبعهما الفعل الجمع יִרְדְּפוּנִי، بينما صياغة السبعينية τὸ ἔλεός σου καταδιώξεταί με مفردة. وفي القبطي، ⲡⲉⲕⲛⲁⲓ تُقرأ مبدئيًا «رحمتك/شفقتك»، أما ⲁⲙⲁϩⲓ في تركيب الكأس فما زالت وظيفتها النحوية غير محسومة؛ لذلك لا نترجمها «فيضًا» ولا نخلطها بالفعل ⲙⲟϩ.",
         reflection: "ينتهي المزمور بصورة علاقة مستمرة: الخير والرحمة يرافقان المتكلم، وبيت الرب هو جهة السكن والرجاء.",
         application: {
           prompt: "ما الفرق بين أن ترى عطايا الله أحداثًا منفصلة وأن تقرأها داخل علاقة مستمرة معه؟",
@@ -678,7 +684,7 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "page 87, Psalm of the Third Hour", status: "coptic-liturgical-context-verified-review-required" },
           { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; Psalm xxiii (xxii)", status: "historical-liturgical-witness-verified" }
         ],
-        review: { status: "lexical-liturgical-sources-checked-not-approved", notes: "تم التحقق من BDB وNET وCrum ص 240b، ومن موضع أغسطينوس الصحيح للأعداد 5-6. كما وُثق استخدام المزمور في الساعة الثالثة وشاهد تاريخي من رتبة تكريس المذبح القبطية. لا يثبت معنى ⲛⲉϩ وحده تحليل العبارة. يلزم استكمال النحو اليوناني والقبطي ومراجعة النص الآبائي في سياقه قبل اعتماد التأمل." }
+        review: { status: "lexical-review-stage-2", notes: "ثُبتت دلالة ⲑⲱϩⲥ وⲛⲉϩ من Crum، مع توضيح أن Crum يورد Psalm 22:5 S B مقابل λιπαίνω. تمت مقابلة نص Rahlfs-Hanhart، وتوثق مواضع أغسطينوس للأعداد 5-6 وافتتاح تفسير ثيودوريت للمزمور. لم يُحسم تركيب ⲁⲙⲁϩⲓ، ولم يُعتمد معنى «يفيض». يلزم تحليل نحوي أدق للكأس والقبطي، ومراجعة تحريرية للشواهد الآبائية قبل اعتماد الوحدة." }
       }
     ]
   }
