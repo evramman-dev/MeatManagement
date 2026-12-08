@@ -510,3 +510,12 @@
 - النص القبطي من بيانات Labib 1897 المنقولة في مستودع pishoyg/coptic عند commit `7b01dfdf2d86fa33c95982480b755b31adda5eeb`. أُبقي مرجع الفقرة كما في المصدر ولم يُعد تقسيم النص أو ضبطه.
 - المراجع: https://coptic-dictionary.org/entry.py?tla=C9737 وhttps://github.com/pishoyg/coptic/blob/7b01dfdf2d86fa33c95982480b755b31adda5eeb/bible/stshenouda_org/data/input/Psalms.json
 - لا تغيير في نصوص الكتاب أو بيانات القاموس أو خطوط العرض. البطاقة مادة تعليمية موثقة وليست إضافة إلى corpus النص.
+
+
+## 2026-12-08 — مرجعية تاريخية لتدريس نصوص العهد القديم القبطية
+- ابدأ الدروس بتوضيح أن الترجمات القبطية للعهد القديم مرتبطة عمومًا بالسبعينية اليونانية، وليست ترجمة عامة مباشرة عن النص العبري الماسوري.
+- علّم الطالب التمييز بين Old Bohairic وClassical Bohairic والشواهد الليتورجية والمزامير. لا تعرضها بوصفها إصدارًا واحدًا أو سلسلة نقل محسومة.
+- عند المقارنة، اعرض النص اليوناني/السبعيني بوصفه المرجع المتوقع أولًا، ثم أضف الشاهد القبطي المحدد مع تعريف مخطوطته وتاريخه ولهجته. أضف النص العبري للمقارنة النصية فقط، لا باعتباره الأصل المباشر المفترض للقبطية.
+- لا تُنشئ نصًا بحيريًا مفقودًا بالترجمة العكسية أو بالاستبدال من الصعيدية. كل قراءة يجب أن تحمل مصدرها وحدودها.
+- يظل نطاق التطبيق البحيري العملي الحالي: العهد الجديد كاملًا والمزامير الـ151. لا يتغير النطاق بناءً على الخلفية التاريخية وحدها.
+- المراجع: Frank Feder (Claremont Coptic Encyclopedia, 2023) https://ccdl.claremont.edu/digital/api/collection/cce/id/2188/download ؛ Piquer Otero (Oxford Handbook of the Septuagint, 2021) https://academic.oup.com/edited-volume/34470/chapter-abstract/292469774 ؛ Göttingen Coptic Old Testament project https://adw-goe.de/en/research/research-projects-within-the-academies-programme/coptic-old-testament/.
