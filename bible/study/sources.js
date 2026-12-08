@@ -385,8 +385,8 @@ export const REHLA_SOURCE_REGISTRY = [
     name: "Augustine — Enarrationes in Psalmum XXII",
     type: "patristic-commentary",
     language: "la",
-    url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/25/",
-    scope: "Latin exposition titled In Psalmum XXII Enarratio, Septuagint Psalm 22, verses 1-6; begins Dominus pascit me; edition Patrologia Latina 36 through Corpus Corporum",
+    url: "https://theofons.net/la/enps/22/1",
+    scope: "Augustine, Enarrationes in Psalmum XXII, sections 1-6; Latin text with explicit section locators, including baptismal reading of the waters, discipline as rod/staff, and spiritual interpretation of the cup; digital text attributed to Augustine, 418",
     access: "digitized-patristic-text",
     reuse: "research-and-original-synthesis; verify translation before Arabic quotation"
   },
@@ -399,6 +399,57 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Psalm 22, opening exposition of the shepherd and mystical feast; English and Greek text displayed",
     access: "digitized-patristic-text",
     reuse: "research-and-original-synthesis; verify critical edition and context"
+  },
+
+  {
+    id: "rahlfs-hanhart-lxx-psalm22",
+    name: "Septuaginta — Rahlfs–Hanhart 2006, Psalm 22",
+    type: "critical-edition-text",
+    language: "grc",
+    url: "https://www.die-bibel.de/en/bible/LXX/PSA.22",
+    scope: "Greek Septuagint Psalm 22:1-6; edition explicitly identified as Rahlfs, revised second edition by Hanhart (2006)",
+    access: "publisher-hosted-text",
+    reuse: "citation-and-original-synthesis; do not reproduce full text"
+  },
+  {
+    id: "crum-coptic-psalm22-anointing",
+    name: "W. E. Crum — Coptic Dictionary, ⲑⲱϩⲥ",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/246.html",
+    scope: "Bohairic verb ⲑⲱϩⲥ, anoint; Crum p. 461b explicitly cites Psalm 22:5 B and Greek λιπαίνω",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "crum-coptic-head",
+    name: "W. E. Crum — Coptic Dictionary, ⲁⲫⲉ",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/anatomy.html",
+    scope: "Bohairic noun ⲁⲫⲉ, head; Crum entry 522",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "crum-coptic-path",
+    name: "W. E. Crum — Coptic Dictionary, ⲙⲱⲓⲧ",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/construction.html",
+    scope: "Bohairic noun ⲙⲱⲓⲧ, road/path; Crum entry 316",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "coptic-scriptorium-bohairic-psalm22",
+    name: "Coptic SCRIPTORIUM — 19_Psalmi_22",
+    type: "independent-bohairic-text-witness",
+    language: "cop-boh",
+    url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/",
+    scope: "Bohairic Psalm 22, URN urn:cts:copticLit:ot.pss.bohairic_ed:22; source Marcion and Hany Takla, version 6.0.0 (2024-10-31); not the local Labib 1897 witness",
+    access: "CC-BY-SA-4.0",
+    reuse: "cite URN and version; preserve attribution and share-alike terms"
   },
   {
     id: "coptic-psalm22-liturgical-use",
