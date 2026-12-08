@@ -1418,6 +1418,25 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
     await page.locator('#studyLocationApply').click();
     await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', bookId);
     await page.locator('[data-book-main="units"]').click();
+  await expect(page.locator('[data-book-main-screen="units"]')).toBeVisible();
+  await expect(page.locator('[data-book-main-screen="verses"]')).toBeHidden();
+  const studyNavBounds = await page.locator('.study-book-main-nav button').evaluateAll(buttons =>
+    buttons.map(button => {
+      const rect = button.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, width: rect.width };
+    })
+  );
+  expect(studyNavBounds).toHaveLength(3);
+  for (const bounds of studyNavBounds) {
+    expect(bounds.left).toBeGreaterThanOrEqual(0);
+    expect(bounds.right).toBeLessThanOrEqual(391);
+    expect(bounds.width).toBeGreaterThan(0);
+  }
+  await page.locator('[data-book-main="verses"]').click();
+  await expect(page.locator('[data-book-main-screen="verses"]')).toBeVisible();
+  await expect(page.locator('[data-book-main-screen="units"]')).toBeHidden();
+  await page.locator('[data-book-main="units"]').click();
+  await expect(page.locator('[data-book-main-screen="units"]')).toBeVisible();
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
