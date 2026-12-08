@@ -1437,6 +1437,21 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(beatitudes.locator('[data-pilot-panel]').nth(1)).toBeVisible();
   await expect(beatitudes.locator('[data-pilot-ref]')).toHaveAttribute('data-pilot-ref', 'مت 5:1');
   await expect(page.locator('.pilot-study-unit').filter({ hasText: 'الغضب والمصالحة: عمق الوصية' })).toHaveCount(1);
+  const newMatthewFiveUnits = [
+    ['نقاوة القلب وضبط ما يقود إلى الخطية', 'متى 5:27'],
+    ['الطلاق ومسؤولية العهد الزوجي', 'متى 5:31'],
+    ['الصدق في الكلام والوفاء بالوعد', 'متى 5:33'],
+    ['رفض الانتقام ومبادرة الخير', 'متى 5:38'],
+    ['محبة الأعداء والكمال في المحبة', 'متى 5:43']
+  ];
+  for (const [title, reference] of newMatthewFiveUnits) {
+    const unit = page.locator('.pilot-study-unit').filter({ hasText: title });
+    await expect(unit).toHaveCount(1);
+    await expect(unit).toContainText(reference);
+    await expect(unit).toContainText('المعنى والتفسير');
+    await expect(unit.locator('.pilot-study-sources a').first()).toHaveAttribute('href', /.+/);
+  }
+
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
