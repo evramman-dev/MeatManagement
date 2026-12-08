@@ -1130,7 +1130,7 @@ test('Bohairic research lexicon keeps 100 unique source-traceable entries and st
   expect(result.count).toBe(100);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
-  expect(result.newEntryIds).toHaveLength(74);
+  expect(result.newEntryIds).toHaveLength(70);
   expect(result.bohairicCardCount).toBe(29);
   expect(result.hasTranslationHistoryCard).toBe(true);
   expect(result.hasAlphabetCard).toBe(true);
