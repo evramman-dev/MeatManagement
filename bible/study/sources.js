@@ -603,14 +603,54 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "cite URN, version and attribution; follow CC-BY 4.0 attribution requirements; do not merge with Labib 1897 witness"
   },
   {
-    id: "kellia-tla-c110-amahi",
-    name: "KELLIA — Coptic Dictionary Online, TLA lemma C110",
+    id: "kellia-tla-amahi-sahidic",
+    name: "KELLIA — Coptic Dictionary Online, related Sahidic lemmas C111 and C114",
     type: "digital-lexicon",
+    language: "en-cop-sah",
+    url: "https://coptic-dictionary.org/entry.cgi?tla=C111",
+    scope: "Sahidic verbal entries ⲁⲙⲁϩⲧⲉ (ⲉϫⲛ-) and ⲁⲙⲁϩⲧⲉ (ϩⲓϫⲛ-), with senses around ruling, possessing, mastering and holding. These are related comparative forms, not direct evidence for the Bohairic Psalm token ⲁⲙⲁϩⲓ.",
+    access: "CC-BY-SA-4.0",
+    reuse: "cite the exact TLA lemma and dialect; do not merge Sahidic and Bohairic forms or infer the Psalm sense from the Sahidic entry alone"
+  },
+  {
+    id: "lambdin-bohairic-conditional",
+    name: "T. O. Lambdin — Bohairic grammar, Lesson 29.1",
+    type: "grammar",
+    language: "en-cop-boh",
+    url: "https://coptic.wiki/lambdin_bohairic/",
+    scope: "Conditional conjugation and clauses; third-person masculine form ⲁϥϣⲁⲛ-; conditional verbal slot and infinitive usage",
+    access: "open digital transcription of a work in progress",
+    reuse: "cite section 29.1; verify against the printed grammar and independent examples"
+  },
+  {
+    id: "coptic-scriptorium-tagging-guidelines",
+    name: "Coptic SCRIPTORIUM — Part of speech in conversion",
+    type: "annotation-guidelines",
     language: "en-cop",
-    url: "https://coptic-dictionary.org/entry.py?tla=C110",
-    scope: "ⲁⲙⲁϩⲧⲉ and Bohairic form ⲁⲙⲁϩⲓ; verbal lemma, with senses including grasp, hold, possess, prevail; contextual syntax in Psalm 22:5 remains unresolved",
-    access: "CC-BY-SA",
-    reuse: "cite TLA lemma C110; do not infer a contextual translation from the lemma alone"
+    url: "https://copticscriptorium.org/download/copticscriptorium-HD-51907-14-whitepaper-rev.pdf#page=48",
+    scope: "Explains that infinitives following an article may be tagged as NOUN when used nominally; relevant to ⲛ̀ⲟⲩⲁⲙⲁϩⲓ",
+    access: "open-reference",
+    reuse: "cite the annotation convention; distinguish POS tag from lexical category"
+  },
+  {
+    id: "fontes-bohairic-psalms-methodology",
+    name: "Fontes — Psalms (Bohairic), text and annotation notes",
+    type: "digital-text-and-methodology",
+    language: "en-cop-boh",
+    url: "https://fontes.page/texts/bohairic-psalms/",
+    scope: "Describes the Bohairic Psalter as translated from Greek; warns that tokenization, lemmas and POS annotations are automatic and that no published accuracy figures were found for the Bohairic tools",
+    access: "open-reference",
+    reuse: "use as a secondary methodological description; do not treat automatic annotations as hand-verified"
+  },
+  {
+    id: "coptic-compass-amahi",
+    name: "Coptic Compass — Bohairic ⲁⲙⲁϩⲓ",
+    type: "digital-lexicon",
+    language: "en-cop-boh",
+    url: "https://www.copticcompass.com/en/dictionary",
+    scope: "Search result lists ⲁⲙⲁϩⲓ as a Bohairic verb with a semantic field including prevailing, ruling, possessing and holding; exploratory lexical evidence",
+    access: "open-reference",
+    reuse: "record search date and dialect; confirm senses against printed lexica and contextual attestations"
   },
 
 ];
