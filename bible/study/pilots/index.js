@@ -20,7 +20,7 @@ export const REHLA_STUDY_PILOTS = {
     id: "pilot-book-matthew",
     bookCode: "MAT",
     title: "إنجيل متى",
-    scope: "متى 1:1-25 — افتتاح الإنجيل وسجل النسب وميلاد المسيح",
+    scope: "متى 1:1-25 و2:1-23 — الافتتاح وسجل النسب والميلاد والمجوس والهروب والعودة",
     status: "draft-needs-source-review",
     introduction: {
       information: "يفتتح الإنجيل بتقديم يسوع المسيح من خلال نسبه، ثم يروي ميلاده وبداية خدمته. يضع هذا الافتتاح يسوع داخل تاريخ إسرائيل قبل الانتقال إلى أحداث حياته وتعليمه.",
@@ -83,6 +83,80 @@ export const REHLA_STUDY_PILOTS = {
           status: "source-checked-not-approved",
           notes: "تم التحقق من تقسيم تادرس يعقوب ملطي للآيات 18 و19-24 و25، ومن وجود شرح أنطونيوس فكري للآيات 18-25. تحتاج الوحدة إلى مراجعة مستقلة لسياق إشعياء 7:14 في موضعه التاريخي، وللعلاقة بين النص العبري والسبعينية واقتباس متى، قبل اعتماد أي استنتاج لغوي أو تفسيري."
         }
+      }
+    ],
+    chapterUnits: [
+      {
+        id: "mat-02-01-06-magi-arrival",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 2, verseStart: 1, chapterEnd: 2, verseEnd: 6 },
+        title: "المجوس في أورشليم: سؤال الملك وقراءة النبوة",
+        information: "يروي متى وصول مجوس من المشرق إلى أورشليم وسؤالهم عن المولود ملك اليهود. يذكر اضطراب هيرودس وأورشليم، واجتماع رؤساء الكهنة والكتبة، وإجابتهم بأن بيت لحم هي موضع الميلاد بحسب ما كُتب بالنبي.",
+        explanation: "يجمع السرد بين سؤال المجوس، ورد فعل السلطة، والرجوع إلى نص ميخا 5:2 في تحديد بيت لحم. يميز الدرس بين ما يقوله النص عن المجوس وبين التفاصيل التي أضافتها تقاليد أو تفاسير لاحقة؛ فالنص لا يحدد عددهم ولا أسماءهم ولا يصفهم صراحة بأنهم ملوك.",
+        reflection: "يضع المقطع أمام القارئ استجابتين مختلفتين للخبر: باحثون يقطعون الطريق للسؤال عن الملك، وسلطة تنزعج من احتمال منافسة سلطتها. أما معرفة النص النبوي فتحتاج أن تتحول إلى استجابة لا إلى معلومة محفوظة فقط.",
+        application: {
+          prompt: "كيف يختلف موقف من يبحث عن المسيح عن موقف من يسمع عنه ويكتفي بالمعلومة؟",
+          action: "اقرأ متى 2:1-6، ثم اقرأ ميخا 5:2 في سياقه. اكتب ما يذكره متى صراحة، وما لا يذكره عن المجوس."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-2-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-002-tadros-malaty/", scope: "متى 2:1-6", locator: "الأصحاح الثاني، القسم 1 «مجيء المجوس»، الأعداد 1-6", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-2", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html", scope: "متى 2:1-6", locator: "الآيات 1-6، سؤال المجوس وإجابة رؤساء الكهنة والكتبة", status: "locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم التحقق من تقسيم تادرس يعقوب ملطي ومناقشة أنطونيوس فكري. يلزم تدقيق اقتباس ميخا 5:2 في النص العبري والسبعيني، ومراجعة الخلفية التاريخية للمجوس دون تحويل احتمالات التفسير إلى حقائق." }
+      },
+      {
+        id: "mat-02-07-12-magi-worship",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 2, verseStart: 7, chapterEnd: 2, verseEnd: 12 },
+        title: "سجود المجوس: الهدايا والطريق الآخر",
+        information: "يدعو هيرودس المجوس سرًا ويسألهم عن زمن ظهور النجم، ثم يرسلهم إلى بيت لحم. يتبع المجوس النجم حتى موضع الصبي، فيسجدون له ويقدمون هداياهم، ثم يتلقون تحذيرًا في حلم ألا يرجعوا إلى هيرودس، فيعودون إلى بلادهم من طريق آخر.",
+        explanation: "تتحول حركة السرد من أورشليم إلى بيت لحم، ومن سؤال المجوس إلى سجودهم. يذكر النص الذهب واللبان والمر، لكنه لا يشرح في هذا الموضع وحده رمزية تفصيلية ثابتة لكل هدية؛ لذلك تُعرض الرموز الروحية بوصفها قراءات تفسيرية منسوبة إلى مصادرها لا باعتبارها تصريحًا مباشرًا من متى.",
+        reflection: "تنتهي رحلة المجوس بتغيير الطريق بعد التحذير. يربط النص بين اللقاء والاستجابة، لكنه لا يطلب من القارئ أن يفرض على كل تفصيل رمزية واحدة.",
+        application: {
+          prompt: "ما الفرق بين أن تقدم للمسيح شيئًا، وأن تسمح للقاء به أن يغير طريقك؟",
+          action: "اقرأ متى 2:7-12. سجل الأفعال التي ينسبها النص للمجوس، ثم افصل بينها وبين أي تفسير رمزي تسمعه عن الهدايا."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-2-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-002-tadros-malaty/", scope: "متى 2:7-12", locator: "الأقسام 2 «ثورة هيرودس» و3 «سجود المجوس» و4 «انصراف المجوس»، الأعداد 7-12", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-2", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html", scope: "متى 2:7-12", locator: "الآيات 7-12، سؤال هيرودس وسجود المجوس وانصرافهم", status: "locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع الأقسام في تفسير تادرس يعقوب ملطي ومواضع الآيات في تفسير أنطونيوس فكري. يلزم إسناد أي تفسير رمزي للهدايا إلى مصدره، مع إبقاء نص متى منفصلًا عن التأمل." }
+      },
+      {
+        id: "mat-02-13-18-flight",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 2, verseStart: 13, chapterEnd: 2, verseEnd: 18 },
+        title: "الهروب إلى مصر: حماية الطفل وصرخة بيت لحم",
+        information: "بعد انصراف المجوس يظهر ملاك الرب ليوسف في حلم ويأمره أن يأخذ الصبي وأمه إلى مصر. يذكر متى تنفيذ يوسف للأمر، ثم غضب هيرودس وقتله أطفال بيت لحم وما حولها، ويربط بكاء الأمهات بكلمات إرميا النبي.",
+        explanation: "يجاور المقطع بين حفظ حياة الطفل يسوع والعنف الذي يصيب أطفال بيت لحم. لا ينبغي أن يحول الشرح مأساة الأطفال إلى تفصيل رمزي يتجاهل ألمها، ولا أن ينسب إلى النص تفسيرًا تاريخيًا يتجاوز ما يصرح به. كما يجب قراءة اقتباس إرميا 31:15 داخل سياقه في إرميا، ثم ملاحظة طريقة متى في توظيفه.",
+        reflection: "لا يخفي السرد الألم الواقع على الأبرياء. ويضع أمام القارئ خبر الهروب إلى مصر وصوت البكاء معًا، فلا ينفصل الرجاء في عمل الله عن الاعتراف بوجع الضحايا.",
+        application: {
+          prompt: "كيف تقرأ خبر الحماية الإلهية في المقطع دون أن تتجاهل بكاء الأمهات وألم الأطفال؟",
+          action: "اقرأ متى 2:13-18 ثم إرميا 31:15-17. اكتب ما يقوله كل سياق عن الحزن والرجاء، وتجنب اختزال المأساة في تفسير سريع."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-2-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-002-tadros-malaty/", scope: "متى 2:13-18", locator: "القسم 5 «الهروب إلى مصر» للأعداد 13-15، والقسم 6 «قتل أطفال بيت لحم» للأعداد 16-18", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-2", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html", scope: "متى 2:13-18", locator: "الآيات 13-18، الهروب إلى مصر ومقتل أطفال بيت لحم واقتباس إرميا", status: "locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم التحقق من مواضع تفسير الهروب إلى مصر وقتل أطفال بيت لحم. يلزم فحص إرميا 31:15-17 في سياقه، وتوثيق الخلفية التاريخية لهيرودس ومجزرة الأطفال من مصادر تاريخية مستقلة قبل إضافة أي تفاصيل خارج نص الإنجيل." }
+      },
+      {
+        id: "mat-02-19-23-return",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 2, verseStart: 19, chapterEnd: 2, verseEnd: 23 },
+        title: "العودة إلى أرض إسرائيل والاستقرار في الناصرة",
+        information: "بعد موت هيرودس يظهر ملاك الرب ليوسف في حلم ويأمره بالعودة. يسمع يوسف أن أرخيلاوس يملك على اليهودية فيخاف الذهاب إلى هناك، ثم يتلقى تحذيرًا في حلم وينصرف إلى نواحي الجليل، ويسكن في مدينة الناصرة. ويذكر متى أن ذلك ارتبط بما قيل بالأنبياء إنه سيدعى ناصريًا.",
+        explanation: "ينهي الإصحاح سلسلة الانتقالات الجغرافية: مصر، ثم أرض إسرائيل، ثم الجليل والناصرة. يربط متى مكان الإقامة بإتمام ما قيل بالأنبياء. وتحتاج عبارة «ناصريًا» إلى دراسة مستقلة لأن متى لا يسندها هنا إلى اقتباس واحد باسم نبي محدد؛ فلا يصح اختراع نص مباشر أو حسم أصل العبارة دون بحث.",
+        reflection: "يتابع يوسف الاستجابة لما يتلقاه من إرشاد في ظروف متغيرة. ويختم متى الإصحاح بمكان نشأة يسوع، مع إبقاء القارئ منتبهًا إلى صلة الأحداث بتاريخ إسرائيل ونصوصه.",
+        application: {
+          prompt: "ما الذي يلفت انتباهك في تتابع قرارات يوسف، وكيف تفرق بين ما يصرح به النص وما تحتاج إلى بحثه؟",
+          action: "اقرأ متى 2:19-23، وحدد انتقالات الأسرة وأسبابها كما يذكرها النص. ثم ضع عبارة «يدعى ناصريًا» في قائمة الأسئلة التي تحتاج مراجعة كتابية وتاريخية."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-2-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-002-tadros-malaty/", scope: "متى 2:19-23", locator: "القسم 7 «العودة إلى الناصرة»، الأعداد 19-23", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-2", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html", scope: "متى 2:19-23", locator: "الآيات 19-23، العودة من مصر والسكن في الناصرة", status: "locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "مواضع المصادر محددة. عبارة «ناصريًا» تحتاج مقارنة بالنصوص النبوية المقترحة في التفاسير وبالدلالة التاريخية للاسم، دون تقديم فرضية واحدة كأنها محسومة." }
       }
     ]
   },
