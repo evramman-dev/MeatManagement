@@ -20,7 +20,7 @@ export const REHLA_STUDY_PILOTS = {
     id: "pilot-book-matthew",
     bookCode: "MAT",
     title: "إنجيل متى",
-    scope: "متى 1:1-25 و2:1-23 و3:1-17 — الافتتاح وسجل النسب والميلاد والمجوس والهروب والعودة وخدمة يوحنا ومعمودية يسوع",
+    scope: "متى 1:1-25 و2:1-23 و3:1-17 و4:1-25 — الافتتاح والميلاد والتجربة وبداية الخدمة ودعوة التلاميذ والكرازة",
     status: "draft-needs-source-review",
     introduction: {
       information: "يفتتح الإنجيل بتقديم يسوع المسيح من خلال نسبه، ثم يروي ميلاده وبداية خدمته. يضع هذا الافتتاح يسوع داخل تاريخ إسرائيل قبل الانتقال إلى أحداث حياته وتعليمه.",
@@ -212,7 +212,191 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "antonios-fikry-matthew-3", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html", scope: "متى 3:13-17", locator: "شرح متى 3، الآيات 13-17، حوار يوحنا ويسوع وانفتاح السماوات", status: "locator-verified-review-required" },
           { sourceId: "biblical-context-matthew-3", url: "https://www.biblegateway.com/passage/?search=Psalm%202%3A7%3B%20Isaiah%2042%3A1%3B%20Mark%201%3A9-11%3B%20Luke%203%3A21-22%3B%20John%201%3A29-34&version=NKJV", scope: "مزمور 2:7؛ إشعياء 42:1؛ مرقس 1:9-11؛ لوقا 3:21-22؛ يوحنا 1:29-34", locator: "نصوص المقارنة لإعلان الابن والعبد المختار وروايات العماد في الأناجيل", status: "scripture-context-reference-review-required" }
         ],
-        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع تادرس يعقوب ملطي وأنطونيوس فكري. يلزم تحليل عبارة «نكمّل كل بر» في سياق متى، ومقارنة صياغة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، وفصل الوصف السردي عن التفسير الثالوثي والشرح الأسراري اللاحق." }
+        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع تادرس يعقوب ملطي وأنطونيوس فكري. يلزم تحليل عبارة «نكمّل كل بر» في سياق متى، ومقارنة صياغة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، وفصل الوصف السردي عن التفسير الثالوثي والشرح الأسراري اللاحق." },
+      {
+        id: "mat-04-01-11-temptation",
+        type: "literary-unit",
+        reference: {
+          bookCode: "MAT",
+          chapterStart: 4,
+          verseStart: 1,
+          chapterEnd: 4,
+          verseEnd: 11
+        },
+        title: "تجربة يسوع والانتصار بكلمة الله",
+        information: "يقود الروح يسوع إلى البرية، حيث يصوم أربعين يومًا وأربعين ليلة ثم يجوع. يواجه ثلاث تجارب تتعلق بتحويل الحجارة إلى خبز، وإلقاء نفسه من جناح الهيكل، وقبول ممالك العالم مقابل السجود للمجرّب. يرد يسوع في كل مرة بنص كتابي، ثم يتركه إبليس وتأتي ملائكة تخدمه.",
+        explanation: "يعرض متى التجارب الثلاث في ترتيب يختلف عن ترتيب لوقا، ويجعل إجابات يسوع مرتبطة بنصوص من تثنية 8:3 و6:16 و6:13. يجب قراءة هذه الاقتباسات في سياق خطاب موسى عن البرية والعهد والعبادة، لا باعتبارها عبارات منفصلة. كما ينبغي التمييز بين رواية متى وتفاصيل لوقا، وعدم تحويل التجربة إلى وصفة آلية تضمن غياب الألم أو المرض.",
+        reflection: "تظهر استجابة يسوع ارتباط الثقة بالله بالطاعة لكلمته، ورفض تحويل البنوة إلى استعراض أو استخدام السلطة لتحقيق مصلحة ذاتية.",
+        application: {
+          prompt: "ما الذي تكشفه إجابات يسوع عن الثقة بالله وعن طريقة استخدام النص الكتابي؟",
+          action: "اقرأ متى 4:1-11 ثم تثنية 6 و8. سجّل كل اقتباس كتابي، وحدد معناه في سياقه الأول قبل ملاحظة طريقة استخدام متى له."
+        },
+        sourceRefs: [
+          {
+            sourceId: "tadros-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-tadros-malaty/",
+            scope: "متى 4:1-11",
+            locator: "الأعداد 1-11، قسم «التجربة»؛ مع تفصيل التجارب الثلاث والردود الكتابية",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "antonios-fikry-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-antonios-fekry/",
+            scope: "متى 4:1-11",
+            locator: "الأصحاح الرابع، «تجربة المسيح»؛ الشرح المتتابع للآيات 1-11، مع تقسيم التجارب الثلاث",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "biblical-context-matthew-4",
+            url: "https://www.biblegateway.com/passage/?search=Deuteronomy%208%3A1-3%3B%206%3A10-16%3B%20Isaiah%209%3A1-2%3B%20Psalm%2091%3A11-12%3B%20Mark%201%3A12-20%3B%20Luke%204%3A1-15%3B%20Luke%205%3A1-11&version=NKJV",
+            scope: "تثنية 8:1-3؛ 6:10-16؛ مزمور 91:11-12؛ مرقس 1:12-13؛ لوقا 4:1-13",
+            locator: "المواضع الكتابية المقارنة المسجلة بحسب الوحدة؛ يجب مراجعة كل إحالة في سياقها",
+            status: "scripture-context-reference-review-required"
+          }
+        ],
+        review: {
+          status: "source-checked-not-approved",
+          notes: "يلزم التحقق من ترتيب التجارب واختلاف روايتي متى ولوقا، ومن سياق تثنية 6 و8. لا تُستخدم مزمور 91 لتقرير أن الوعد بالحفظ يبرر تعريض النفس للخطر. لا يُختزل الصوم إلى ضمان آلي للنصرة أو سبب وحيد لكل تجربة."
+        }
+      },
+      {
+        id: "mat-04-12-17-galilee-light",
+        type: "literary-unit",
+        reference: {
+          bookCode: "MAT",
+          chapterStart: 4,
+          verseStart: 12,
+          chapterEnd: 4,
+          verseEnd: 17
+        },
+        title: "بداية الخدمة في الجليل والنور في الظلمة",
+        information: "بعد سماع يسوع خبر تسليم يوحنا، ينصرف إلى الجليل، ويترك الناصرة ليسكن في كفرناحوم الواقعة في تخوم زبولون ونفتاليم. يربط متى انتقاله باقتباس إشعياء عن الشعب الجالس في الظلمة ورؤية نور عظيم. ومنذ ذلك الوقت يبدأ يسوع يكرز بالتوبة لأن ملكوت السماوات قد اقترب.",
+        explanation: "يجمع المقطع بين حدث جغرافي وبداية إعلان يسوع، ثم يفسره متى من خلال إشعياء 8:23–9:2 بحسب ترقيم شائع، مع اختلاف ترقيم الإصحاح بين الطبعات. يجب فحص النص العبري والسبعينية وصياغة متى قبل تقرير طبيعة الاقتباس. ولا ينبغي تحميل أسماء الأماكن أو عبارة «جليل الأمم» تفاصيل ديموغرافية قاطعة من دون مصدر تاريخي مستقل.",
+        reflection: "يقدم النص انتقال يسوع إلى الجليل بوصفه بداية ظهور النور وإعلان اقتراب الملكوت، ويربط الدعوة إلى التوبة بمركز خدمته.",
+        application: {
+          prompt: "كيف يربط متى بين المكان الذي بدأ فيه يسوع خدمته وبين صورة النور في إشعياء؟",
+          action: "اقرأ متى 4:12-17 وإشعياء 8:23–9:2 في ترجمتين. دوّن أوجه التشابه والاختلاف، ثم اكتب معنى دعوة التوبة كما يظهر في المقطع."
+        },
+        sourceRefs: [
+          {
+            sourceId: "tadros-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-tadros-malaty/",
+            scope: "متى 4:12-17",
+            locator: "الأعداد 12-17، قسم «انصرافه إلى الجليل» وشرح اقتباس إشعياء",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "antonios-fikry-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-antonios-fekry/",
+            scope: "متى 4:12-17",
+            locator: "الأصحاح الرابع، شرح متى 4:12-17 وبداية خدمة المسيح في الجليل",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "biblical-context-matthew-4",
+            url: "https://www.biblegateway.com/passage/?search=Deuteronomy%208%3A1-3%3B%206%3A10-16%3B%20Isaiah%209%3A1-2%3B%20Psalm%2091%3A11-12%3B%20Mark%201%3A12-20%3B%20Luke%204%3A1-15%3B%20Luke%205%3A1-11&version=NKJV",
+            scope: "إشعياء 8:23–9:2؛ مرقس 1:14-15؛ لوقا 4:14-21",
+            locator: "المواضع الكتابية المقارنة المسجلة بحسب الوحدة؛ يجب مراجعة كل إحالة في سياقها",
+            status: "scripture-context-reference-review-required"
+          }
+        ],
+        review: {
+          status: "source-checked-not-approved",
+          notes: "يلزم ضبط اختلاف ترقيم إشعياء بين الطبعات، ومقارنة النص العبري والسبعينية وصياغة متى. لا تعتمد الوحدة معلومات جغرافية أو سكانية من تفسير قديم دون تحقق تاريخي."
+        }
+      },
+      {
+        id: "mat-04-18-22-first-disciples",
+        type: "literary-unit",
+        reference: {
+          bookCode: "MAT",
+          chapterStart: 4,
+          verseStart: 18,
+          chapterEnd: 4,
+          verseEnd: 22
+        },
+        title: "دعوة الصيادين واتباع يسوع",
+        information: "يمشي يسوع عند بحر الجليل فيرى سمعان المدعو بطرس وأندراوس يلقيان شبكة في البحر، فيدعوهما إلى اتباعه ويعدهما بأن يجعلهما صيادي الناس. فيتركان الشباك ويتبعانه. ثم يرى يعقوب بن زبدي ويوحنا مع أبيهما في السفينة، فيدعوهما، فيتركان السفينة وأباهما ويتبعانه.",
+        explanation: "يركز السرد على مبادرة يسوع وعلى استجابة التلاميذ الفورية. ويجب قراءة هذا المقطع إلى جوار مرقس 1:16-20 ولوقا 5:1-11 مع الانتباه إلى اختلاف التفاصيل والسياق، وعدم دمج الروايات في قصة واحدة أو افتراض أن كل إنجيلي يصف اللحظة نفسها بالطريقة ذاتها. عبارة «صيادي الناس» صورة دعوة ورسالة، ولا ينبغي تحويلها إلى تبرير للإكراه أو التعامل مع الناس كأهداف.",
+        reflection: "يضع النص الاستجابة للدعوة في صورة اتباع عملي يغيّر الأولويات ويبدأ مسارًا من التعلم والخدمة.",
+        application: {
+          prompt: "ما الذي يبرزه متى في سرعة استجابة الصيادين، وما الذي لا يخبرنا به النص عن تفاصيل حياتهم السابقة؟",
+          action: "قارن متى 4:18-22 بمرقس 1:16-20 ولوقا 5:1-11. اكتب نقطتين مشتركتين واختلافًا واحدًا دون دمج الروايات."
+        },
+        sourceRefs: [
+          {
+            sourceId: "tadros-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-tadros-malaty/",
+            scope: "متى 4:18-22",
+            locator: "الأعداد 18-22، قسم «دعوة التلاميذ»",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "antonios-fikry-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-antonios-fekry/",
+            scope: "متى 4:18-22",
+            locator: "الأصحاح الرابع، شرح دعوة التلاميذ في الآيات 18-22",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "biblical-context-matthew-4",
+            url: "https://www.biblegateway.com/passage/?search=Deuteronomy%208%3A1-3%3B%206%3A10-16%3B%20Isaiah%209%3A1-2%3B%20Psalm%2091%3A11-12%3B%20Mark%201%3A12-20%3B%20Luke%204%3A1-15%3B%20Luke%205%3A1-11&version=NKJV",
+            scope: "مرقس 1:16-20؛ لوقا 5:1-11؛ يوحنا 1:35-42",
+            locator: "المواضع الكتابية المقارنة المسجلة بحسب الوحدة؛ يجب مراجعة كل إحالة في سياقها",
+            status: "scripture-context-reference-review-required"
+          }
+        ],
+        review: {
+          status: "source-checked-not-approved",
+          notes: "توجد اختلافات سردية بين الأناجيل في مشاهد الدعوة الأولى والصيد العجيب. لا تدمجها ولا تقرر تسلسلًا زمنيًا تفصيليًا من دون دراسة مستقلة. لا تُنسب تفاصيل دعوة أندراوس في يوحنا إلى مشهد متى."
+        }
+      },
+      {
+        id: "mat-04-23-25-teaching-healing",
+        type: "literary-unit",
+        reference: {
+          bookCode: "MAT",
+          chapterStart: 4,
+          verseStart: 23,
+          chapterEnd: 4,
+          verseEnd: 25
+        },
+        title: "تعليم الملكوت والكرازة والشفاء",
+        information: "يجول يسوع في كل الجليل يعلم في مجامعهم ويكرز ببشارة الملكوت ويشفي كل مرض وكل ضعف في الشعب. ينتشر خبره في سورية، فيأتون إليه بمرضى ومتألمين وممسوسين ومصروعين ومفلوجين فيشفيهم. وتتسع الجموع القادمة من الجليل والعشر المدن وأورشليم واليهودية ومن عبر الأردن.",
+        explanation: "يلخص المقطع نطاق خدمة يسوع في ثلاثة أفعال مترابطة: التعليم والكرازة والشفاء. ويهيئ هذا الملخص للخطاب الطويل في الإصحاحات التالية. يجب الحفاظ على وصف النص دون تحويل قائمة الأمراض القديمة إلى تشخيصات طبية حديثة، ودون اختزال الشفاء الجسدي إلى رمز روحي فقط أو الادعاء بأن كل مريض سيُشفى بالطريقة نفسها.",
+        reflection: "يجمع النص بين إعلان الملكوت والاقتراب من المتألمين، فلا يعرض الخدمة تعليمًا مجردًا ولا شفاءً منفصلًا عن الرسالة.",
+        application: {
+          prompt: "كيف يربط متى بين تعليم يسوع وإعلانه للملكوت وشفائه للمتألمين؟",
+          action: "اقرأ متى 4:23-25 ثم راجع متى 9:35. استخرج أفعال الخدمة الثلاثة، واكتب كيف يحافظ الدرس على حضور المرضى وكرامتهم داخل القراءة."
+        },
+        sourceRefs: [
+          {
+            sourceId: "tadros-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-tadros-malaty/",
+            scope: "متى 4:23-25",
+            locator: "الأعداد 23-25، قسم «الكرازة والعمل»",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "antonios-fikry-matthew-4-coptic-treasures",
+            url: "https://coptic-treasures.com/chapter/matthew-004-antonios-fekry/",
+            scope: "متى 4:23-25",
+            locator: "الأصحاح الرابع، خاتمة الإصحاح عن التعليم والكرازة والشفاء",
+            status: "locator-verified-review-required"
+          },
+          {
+            sourceId: "biblical-context-matthew-4",
+            url: "https://www.biblegateway.com/passage/?search=Deuteronomy%208%3A1-3%3B%206%3A10-16%3B%20Isaiah%209%3A1-2%3B%20Psalm%2091%3A11-12%3B%20Mark%201%3A12-20%3B%20Luke%204%3A1-15%3B%20Luke%205%3A1-11&version=NKJV",
+            scope: "متى 9:35؛ لوقا 4:16-21؛ إشعياء 35:5-6",
+            locator: "المواضع الكتابية المقارنة المسجلة بحسب الوحدة؛ يجب مراجعة كل إحالة في سياقها",
+            status: "scripture-context-reference-review-required"
+          }
+        ],
+        review: {
+          status: "source-checked-not-approved",
+          notes: "لا تُحوّل أسماء الأمراض القديمة إلى تشخيصات حديثة دون دراسة تاريخ الطب واللغة. لا تُقدّم الشفاء باعتباره وعدًا فرديًا مضمونًا لكل قارئ، ولا تختزل معاناة المرضى إلى استعارة روحية."
+        }
+      }
       }
     ]
   },
