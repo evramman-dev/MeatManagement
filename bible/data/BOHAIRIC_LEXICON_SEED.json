@@ -1778,6 +1778,74 @@
       "attestation": "CDO explicitly lists Bohairic form CF10151 and glosses the lemma as purity. ANNIS frequency is zero in the displayed record; retain as lexicon-only unless an independent Bohairic corpus witness is located.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C4103",
       "notes": "The abstract noun is formed with the nominal prefix ⲙⲉⲧ-. Do not infer a biblical citation from related forms of the verb 'be pure'; this record is lexicon-only on the current evidence."
+    },
+    {
+      "id": "C2485",
+      "lemma": "ϫⲉⲙⲛⲟⲙϯ",
+      "forms": [
+        {
+          "form": "ϫⲉⲙⲛⲟⲙϯ",
+          "dialect": "B",
+          "form_id": "CF6752"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يتشدد، يتقوى، يتعزى؛ ويَرِد في سياق غلبة المجاعة",
+      "english_gloss": "find strength; take comfort; prevail",
+      "attestation": "CDO records Bohairic biblical examples in Genesis 43 and 1 Corinthians 14, as well as a Bohairic Lausiac History witness. The Genesis example uses the form in the sense of famine prevailing; the New Testament example is rendered as exhortation/encouragement.",
+      "source_url": "https://coptic-dictionary.org/entry/C2485",
+      "notes": "Preserve the contextual range. Do not force one Arabic gloss into every occurrence; the source also links related senses of strength and consolation."
+    },
+    {
+      "id": "C6401",
+      "lemma": "ϯϩⲟ",
+      "forms": [
+        {
+          "form": "ϯϩⲟ",
+          "dialect": "B",
+          "form_id": "CF14827"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يتوسل، يطلب، يشفع؛ ويأتي بمعنى يشجع",
+      "english_gloss": "beg; encourage; plead",
+      "attestation": "CDO records Bohairic examples in Mark 5 and 1 Corinthians 1 and 16. The examples include asking someone to leave a region and Paul's appeal to the brethren.",
+      "source_url": "https://coptic-dictionary.org/entry/C6401",
+      "notes": "The lemma has several related senses in CDO. Choose the Arabic rendering from the construction and context; do not reduce every occurrence to a single gloss."
+    },
+    {
+      "id": "C7642",
+      "lemma": "ϭⲗⲟ",
+      "forms": [
+        {
+          "form": "ϭⲗⲟ",
+          "dialect": "B",
+          "form_id": "CF17348"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يحيط، يسد، يحاصر",
+      "english_gloss": "surround; block; besiege",
+      "attestation": "CDO records Bohairic biblical examples in Isaiah 5 and Isaiah 37. The Isaiah 5 witness uses the word for removing the hedge around a vineyard; Isaiah 37 uses it in the image of a siege rampart.",
+      "source_url": "https://coptic-dictionary.org/entry/C7642",
+      "notes": "The source distinguishes the related senses surround, block and besiege. The biblical examples are automatically extracted and should be checked against the edition before detailed quotation."
+    },
+    {
+      "id": "C7761",
+      "lemma": "ϭⲛⲟ",
+      "forms": [
+        {
+          "form": "ϭⲛⲟ",
+          "dialect": "B",
+          "form_id": "CF17587"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يكون صلبًا أو قويًا؛ يثبت",
+      "english_gloss": "be hard; be firm",
+      "attestation": "CDO records Bohairic examples in Titus 2, 1 Peter 3 and Luke 10, with nonzero ANNIS frequency. The source's displayed English gloss is 'be hard'; some automatically extracted biblical contexts are translated with a sense of being subject, so the exact contextual relation needs separate textual review.",
+      "source_url": "https://coptic-dictionary.org/entry/C7761",
+      "notes": "Keep the dictionary's core gloss distinct from the English rendering of the automatically extracted passages. Do not teach the contextual syntax as settled from the snippet alone."
     }
   ],
   "excluded_candidates": [
@@ -1829,7 +1897,7 @@
     "Separate homonyms and dialect forms; never transfer a Form ID between related entries.",
     "Keep the research seed separate from reader dictionary data until the application import format and editorial review are complete."
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "expansion_log": [
     {
       "date": "2026-12-05",
@@ -2009,7 +2077,18 @@
       ],
       "total_entries": 90,
       "method": "Two individual CDO pages checked. C2251 has explicit Bohairic CF6223 but zero ANNIS tokens and is marked lexicon-only; C9592 has explicit Bohairic CF24488, noun POS, glosses lamp/torch, and Bohairic witnesses including Matthew 25 and two literary texts. No cross-dialect Form IDs were reused."
+    },
+    {
+      "date": "2026-12-08",
+      "added_entries": [
+        "C2485",
+        "C6401",
+        "C7642",
+        "C7761"
+      ],
+      "total_entries": 100,
+      "method": "Four additional Coptic Dictionary Online entries checked for exact Bohairic dialect forms and Form IDs, grammatical category, source gloss and Bohairic biblical examples. C2485, C6401, C7642 and C7761 are retained with contextual cautions where the automatically extracted witness does not map one-to-one to the dictionary gloss. No form IDs were transferred across dialects."
     }
   ],
-  "next": "Continue from 90 verified entries toward 100. Prioritize explicit Bohairic Form IDs and biblical attestations; retain lexicon-only and literary entries with their status clearly marked."
+  "next": "Continue beyond 100 in small thematic batches. Prioritize frequently attested New Testament and Psalter vocabulary, verify the actual Coptic context before creating teaching examples, and preserve distinctions between dictionary glosses and contextual translations."
 }
