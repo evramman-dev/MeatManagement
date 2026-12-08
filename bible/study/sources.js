@@ -301,6 +301,46 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "research-only; verify critical edition and attribution before teaching citation"
   },
   {
+    id: "augustine-psalm-22",
+    name: "Augustine — Enarrationes in Psalmum XXII",
+    type: "patristic-commentary",
+    language: "la",
+    url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/",
+    scope: "Latin exposition of Septuagint Psalm 22, verses 1-6; edition Patrologia Latina 36 through Corpus Corporum",
+    access: "digitized-patristic-text",
+    reuse: "research-and-original-synthesis; verify translation before Arabic quotation"
+  },
+  {
+    id: "theodoret-psalm-22",
+    name: "Theodoret of Cyrus — Interpretation on Psalms, Psalm 22",
+    type: "patristic-commentary",
+    language: "en-grc",
+    url: "https://catholiclibrary.org/library/view?chunk.id=00000099&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Interpretatio_in_Psalmos.en.html",
+    scope: "Psalm 22, opening exposition of the shepherd and mystical feast; English and Greek text displayed",
+    access: "digitized-patristic-text",
+    reuse: "research-and-original-synthesis; verify critical edition and context"
+  },
+  {
+    id: "coptic-psalm22-liturgical-use",
+    name: "Coptic Orthodox Sunday School Program — Psalm 22 (23)",
+    type: "coptic-liturgical-and-educational-reference",
+    language: "en",
+    url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87",
+    scope: "2019 Sunday School program, Holy Bible Study on Psalm 22 (23); identifies the psalm with the Third Hour",
+    access: "institutional-reference",
+    reuse: "citation-only; copyright notice prohibits reproduction without permission"
+  },
+  {
+    id: "horner-coptic-altar-consecration-1902",
+    name: "G. Horner — The Service for the Consecration of a Church and Altar (1902)",
+    type: "historical-coptic-liturgical-source",
+    language: "en",
+    url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31",
+    scope: "Printed p. 13, altar-consecration rubric, based on Coptic-Arabic manuscript dated 1307; Psalm XXII/XXIII",
+    access: "digitized-historical-edition",
+    reuse: "public-domain bibliographic reference and original synthesis"
+  },
+  {
     id: "unicode-17-coptic",
     name: "Unicode Standard 17.0",
     type: "orthography-standard",
