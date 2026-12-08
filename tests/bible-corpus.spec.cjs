@@ -1431,7 +1431,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const beatitudes = page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' });
   await expect(beatitudes).toHaveCount(1);
   await beatitudes.locator('summary').click();
-  await expect(beatitudes.locator('[data-pilot-layer]')).toHaveCount(4);
+  await expect(beatitudes.locator('[data-pilot-layer]')).toHaveCount(5);
   await expect(beatitudes.locator('[data-pilot-panel]').first()).toBeVisible();
   await beatitudes.locator('[data-pilot-layer]').filter({ hasText: 'المعنى والتفسير' }).click();
   await expect(beatitudes.locator('[data-pilot-panel]').nth(1)).toBeVisible();
