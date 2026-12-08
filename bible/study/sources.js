@@ -84,6 +84,36 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "scripture-comparison"
   },
   {
+    id: "tadros-matthew-4-coptic-treasures",
+    name: "تفسير تادرس يعقوب ملطي — متى 4",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-004-tadros-malaty/",
+    scope: "Matthew 4:1-25; four sections: temptation (1-11), Galilee (12-17), disciples (18-22), preaching and healing (23-25)",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-4-coptic-treasures",
+    name: "تفسير القمص أنطونيوس فكري — متى 4",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-004-antonios-fekry/",
+    scope: "Matthew 4:1-25 verse commentary; temptation and start of ministry",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "biblical-context-matthew-4",
+    name: "النصوص الكتابية الموازية لمتى 4",
+    type: "canonical-scripture-cross-references",
+    language: "ar-en",
+    url: "https://www.biblegateway.com/passage/?search=Deuteronomy%208%3A1-3%3B%206%3A10-16%3B%20Isaiah%208%3A23-9%3A2%3B%20Psalm%2091%3A11-12%3B%20Mark%201%3A12-20%3B%20Luke%204%3A1-15%3B%20Luke%205%3A1-11%3B%20Matthew%209%3A35%3B%20Isaiah%2035%3A5-6&version=NKJV",
+    scope: "Primary biblical context and canonical parallels for Matthew 4; individual unit locators specify relevant passages",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
     id: "william-macdonald",
     name: "تفسير وليم ماكدونالد",
     type: "commentary",
