@@ -212,7 +212,8 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "antonios-fikry-matthew-3", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html", scope: "متى 3:13-17", locator: "شرح متى 3، الآيات 13-17، حوار يوحنا ويسوع وانفتاح السماوات", status: "locator-verified-review-required" },
           { sourceId: "biblical-context-matthew-3", url: "https://www.biblegateway.com/passage/?search=Psalm%202%3A7%3B%20Isaiah%2042%3A1%3B%20Mark%201%3A9-11%3B%20Luke%203%3A21-22%3B%20John%201%3A29-34&version=NKJV", scope: "مزمور 2:7؛ إشعياء 42:1؛ مرقس 1:9-11؛ لوقا 3:21-22؛ يوحنا 1:29-34", locator: "نصوص المقارنة لإعلان الابن والعبد المختار وروايات العماد في الأناجيل", status: "scripture-context-reference-review-required" }
         ],
-        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع تادرس يعقوب ملطي وأنطونيوس فكري. يلزم تحليل عبارة «نكمّل كل بر» في سياق متى، ومقارنة صياغة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، وفصل الوصف السردي عن التفسير الثالوثي والشرح الأسراري اللاحق." },
+        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع تادرس يعقوب ملطي وأنطونيوس فكري. يلزم تحليل عبارة «نكمّل كل بر» في سياق متى، ومقارنة صياغة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، وفصل الوصف السردي عن التفسير الثالوثي والشرح الأسراري اللاحق." }
+      },
       {
         id: "mat-04-01-11-temptation",
         type: "literary-unit",
@@ -396,7 +397,6 @@ export const REHLA_STUDY_PILOTS = {
           status: "source-checked-not-approved",
           notes: "لا تُحوّل أسماء الأمراض القديمة إلى تشخيصات حديثة دون دراسة تاريخ الطب واللغة. لا تُقدّم الشفاء باعتباره وعدًا فرديًا مضمونًا لكل قارئ، ولا تختزل معاناة المرضى إلى استعارة روحية."
         }
-      }
       }
     ]
   },
