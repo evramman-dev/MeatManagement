@@ -693,7 +693,6 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "CC-BY-SA-4.0",
     reuse: "cite the exact TLA lemma and POS; preserve the distinction between the noun entry and related verbal forms"
   },
-,
   {
     "id": "kellia-tla-c734-bohairic-lexicon",
     "name": "KELLIA — Coptic Dictionary Online, TLA C734 ⲉⲥⲟⲟⲩ",
