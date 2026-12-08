@@ -13,7 +13,7 @@
 
 ### الدليل المعجمي
 
-- يسجل Lambdin في مفردات البحيرية ⲛⲁⲓ بمعنى «يشفق/يرحم»، ويذكر استعماله اسمًا مذكرًا بمعنى «رحمة/شفقة/صدقة».
+- يسجل Lambdin في مفردات الدرس 12 من كتابه السعيدي ⲛⲁⲓ بمعنى «يشفق/يرحم»، ويذكر استعماله اسمًا مذكرًا بمعنى «رحمة/شفقة/صدقة». هذا شاهد مقارن من السعيدية، وليس دليلًا مستقلًا على البحيرية.
 - يعرض Coptic Dictionary Online وCoptic Compass الفعل البحيري ⲛⲁⲓ بمعنى «يشفق/يرحم». هذا يثبت الفعل، لكنه لا يلغي الاستعمال الاسمي الذي يذكره Lambdin ومعاجم البحيرية.
 - يذكر A Concise Coptic Dictionary, Bohairic-English مدخل ⲛⲁⲓ: فعل «يشفق/يرحم»، واسم مذكر «شفقة/صدقة»، مع إحالة إلى Crum ص 216b.
 
@@ -63,7 +63,7 @@
 
 ## 6. المراجع
 
-- Thomas O. Lambdin, Introduction to Sahidic Coptic / Bohairic reference material, vocabulary 12 as reproduced in CopticWiki: https://coptic.wiki/lambdin_bohairic/
+- Thomas O. Lambdin, Introduction to Sahidic Coptic, Lesson 12 vocabulary, reproduced in CopticWiki (comparative Sahidic evidence, not a Bohairic witness): https://coptic.wiki/lambdin_bohairic/
 - W. E. Crum, A Coptic Dictionary, entry ⲁⲙⲟⲛⲓ, including cross-references to ⲁⲙⲁϩⲓ: https://remnqymi.com/crum/2671.html
 - Coptic Compass, Bohairic dictionary search results for ⲛⲁⲓ, ⲁⲙⲁϩⲓ and ⲙⲟϩ: https://www.copticcompass.com/en/dictionary
 - A Concise Coptic Dictionary, Bohairic-English, entry ⲛⲁⲓ, p. 216b: https://gnosis.study/library/Коптский%20язык/Словари/ENG/Coptic%20Society%20-%20A%20Concise%20Coptic%20Dictionary%20Bohairic-English.pdf
