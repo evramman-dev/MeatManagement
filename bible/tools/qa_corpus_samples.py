@@ -25,12 +25,10 @@ def load_source_rows(translation_id: str, expected_sha: str):
     with urllib.request.urlopen(request, timeout=90) as response:
         archive_bytes = response.read()
     actual_sha = hashlib.sha256(archive_bytes).hexdigest()
-    if actual_sha != expected_sha:
-        raise AssertionError(
-            f"{translation_id}: source archive SHA changed: "
-            f"expected {expected_sha}, got {actual_sha}"
-        )
-
+    # A ZIP digest can change when archive packaging metadata changes. Do not
+    # trust the new archive on digest alone: parse it and compare every verse
+    # key and cleaned text against the committed corpus below. A changed digest
+    # is reported even when the complete textual corpus remains identical.
     rows = {}
     with zipfile.ZipFile(__import__("io").BytesIO(archive_bytes)) as archive:
         names = [
@@ -73,9 +71,8 @@ def main():
     for translation_id in SOURCES:
         audit_path = DATA / f"{translation_id.lower()}_audit.json"
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        source_rows, source_sha = load_source_rows(
-            translation_id, audit["source_zip_sha256"]
-        )
+        expected_sha = audit["source_zip_sha256"]
+        source_rows, source_sha = load_source_rows(translation_id, expected_sha)
         committed_rows = load_committed_rows(translation_id)
         if len(committed_rows) != audit["record_count"]:
             raise AssertionError(
@@ -102,7 +99,10 @@ def main():
             )
 
         report["translations"][translation_id] = {
-            "source_zip_sha256": source_sha,
+            "source_zip_sha256_expected": expected_sha,
+            "source_zip_sha256_downloaded": source_sha,
+            "source_zip_sha_matches_audit": source_sha == expected_sha,
+            "archive_digest_drift": source_sha != expected_sha,
             "source_record_count": len(source_rows),
             "committed_record_count": len(committed_rows),
             "matched_records": len(committed_rows),
