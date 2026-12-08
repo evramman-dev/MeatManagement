@@ -13,23 +13,30 @@ for (const [key, pilot] of Object.entries(REHLA_STUDY_PILOTS)) {
   assert.equal(structural.valid, true, `${key}: ${structural.errors.join("; ")}`);
   assert.ok(pilot.status && pilot.status.startsWith("draft"), `${key}: pilot must remain draft until editorial review`);
 
+  const checkSources = (owner, refs, reviewStatus) => {
+    assert.ok(Array.isArray(refs) && refs.length > 0, `${owner}: sourceRefs are required`);
+    for (const ref of refs) {
+      assert.ok(typeof ref.sourceId === "string" && ref.sourceId.trim(), `${owner}: sourceId is required`);
+      assert.ok(ref.url || ref.path, `${owner}: source must have a URL or local path`);
+      if (!hasLocator(ref)) {
+        assert.equal(ref.status, "locator-required", `${owner}: unresolved locator must be explicitly marked locator-required`);
+        assert.ok(["editorial-draft", "preliminary", "draft"].includes(reviewStatus), `${owner}: unresolved source cannot be marked reviewed`);
+      }
+    }
+    if (["reviewed", "verified", "approved", "published"].includes(reviewStatus)) {
+      assert.ok(refs.every(hasLocator), `${owner}: reviewed content must have exact source locators`);
+    }
+  };
+
   if (pilot.introduction) {
     for (const field of ["information", "explanation", "reflection", "application", "sourceRefs", "review"]) {
       assert.ok(pilot.introduction[field] !== undefined && pilot.introduction[field] !== null, `${key}: introduction missing ${field}`);
     }
+    checkSources(`${key} introduction`, pilot.introduction.sourceRefs, pilot.introduction.review?.status);
   }
 
   for (const unit of pilot.units) {
-    for (const ref of unit.sourceRefs) {
-      assert.ok(typeof ref.sourceId === "string" && ref.sourceId.trim(), `${unit.id}: sourceId is required`);
-      if (!hasLocator(ref)) {
-        assert.equal(ref.status, "locator-required", `${unit.id}: unresolved locator must be explicitly marked locator-required`);
-        assert.ok(["editorial-draft", "preliminary", "draft"].includes(unit.review?.status), `${unit.id}: unresolved source cannot be marked reviewed`);
-      }
-    }
-    if (["reviewed", "verified", "approved", "published"].includes(unit.review?.status)) {
-      assert.ok(unit.sourceRefs.every(hasLocator), `${unit.id}: reviewed unit must have exact source locators`);
-    }
+    checkSources(unit.id, unit.sourceRefs, unit.review?.status);
   }
 }
 
