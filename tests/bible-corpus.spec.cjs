@@ -1410,16 +1410,17 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
 
-  const chooseBook = async (testament, bookId) => {
+  const chooseBook = async (testament, groupName, bookId) => {
     await page.locator('#studyLocationChange').click();
     await page.locator('#studyPickTestament').selectOption(testament);
+    await page.locator('#studyPickGroup').selectOption({ label: groupName });
     await page.locator('#studyPickBook').selectOption(bookId);
     await page.locator('#studyLocationApply').click();
     await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', bookId);
     await page.locator('[data-book-main="units"]').click();
   };
 
-  await chooseBook('العهد الجديد', 'MAT');
+  await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('المعلومة');
@@ -1433,7 +1434,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 
-  await chooseBook('العهد القديم', 'PSA');
+  await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
   await expect(page.locator('.pilot-study-unit')).toContainText('مزمور 23');
