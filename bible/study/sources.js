@@ -241,6 +241,36 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "research-and-synthesis; preserve source attribution and verify text reuse terms before redistribution"
   },
   {
+    id: "bdb-hebrew-lexicon",
+    name: "Brown–Driver–Briggs Hebrew and English Lexicon",
+    type: "lexicon",
+    language: "en-he",
+    url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf",
+    scope: "Hebrew lexical entries; Psalm 23:4 צַלְמָוֶת (H6757), original pagination 853b",
+    access: "public-domain-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "hesed-bdb-entry",
+    name: "Brown–Driver–Briggs entry for חֶסֶד (H2617)",
+    type: "lexicon",
+    language: "en-he",
+    url: "https://lemma.gebible.app/w/H2617?book=psalms",
+    scope: "BDB lexical senses and Psalm usage, including Psalm 23:6",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "crum-coptic-dictionary",
+    name: "W. E. Crum — A Coptic Dictionary (1939)",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/275.html",
+    scope: "Entry ⲛⲉϩ, oil; Crum p. 240b; Bohairic attestations",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
     id: "unicode-17-coptic",
     name: "Unicode Standard 17.0",
     type: "orthography-standard",
