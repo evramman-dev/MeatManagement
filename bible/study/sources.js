@@ -385,8 +385,8 @@ export const REHLA_SOURCE_REGISTRY = [
     name: "Augustine — Enarrationes in Psalmum XXII",
     type: "patristic-commentary",
     language: "la",
-    url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/",
-    scope: "Latin exposition of Septuagint Psalm 22, verses 1-6; edition Patrologia Latina 36 through Corpus Corporum",
+    url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/25/",
+    scope: "Latin exposition titled In Psalmum XXII Enarratio, Septuagint Psalm 22, verses 1-6; begins Dominus pascit me; edition Patrologia Latina 36 through Corpus Corporum",
     access: "digitized-patristic-text",
     reuse: "research-and-original-synthesis; verify translation before Arabic quotation"
   },
