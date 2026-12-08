@@ -754,8 +754,8 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
    const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
    const bookLabel=readerBookHeading((books.find(b=>b.id===code)?.name||data.title||''),code);
-   const notes=(Array.isArray(verse.interpretiveNotes)?verse.interpretiveNotes:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>'<p>'+esc(x)+'</p>').join('');
-   const translations=(verse.translationNotes||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
+   const notes=(Array.isArray(verse.interpretiveNotes)?verse.interpretiveNotes:[]).filter(x=>typeof x==='string'&&x.trim());
+   const translations=(Array.isArray(verse.translationNotes)?verse.translationNotes:[]).filter(x=>typeof x==='string'&&x.trim());
    const sourceLinks=(data.sourceRecords||[]).map(s=>'<a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||s.sourceId||'المصدر')+'</a>').join(' · ');
    let body='';
    const theology=Array.isArray(verse.theology)?verse.theology.filter(x=>typeof x==='string'&&x.trim()):typeof verse.theology==='string'&&verse.theology.trim()?[verse.theology]:[];
@@ -1353,6 +1353,13 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-detail-section h4{margin:0 0 7px;color:#315744;font-size:12px}
 .study-detail-section p,.study-detail-section li{margin:0;color:#526258;font-size:12px;line-height:1.95}
 .study-detail-section ul{padding-right:18px;margin:0}
+.study-detail-subsection{margin-top:8px;padding-top:7px;border-top:1px solid #edf0ed}
+.study-detail-subsection>strong{display:block;margin-bottom:4px;color:#315744;font-size:11px}
+.study-source-list{display:grid;gap:8px}
+.study-source-card{padding:10px;border:1px solid #e1e8e2;border-radius:11px;background:#f8faf8;overflow-wrap:anywhere}
+.study-source-card p{margin:5px 0;line-height:1.7}
+.study-source-card a{color:#315744;text-decoration:underline}
+.study-stage-text-label{margin:12px 0 7px;color:#315744;font-size:12px;font-weight:800}
 .study-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .study-word-card{min-width:0;padding:12px;border:1px solid #e1e8e2;border-radius:14px;background:#f9fbf8}
 .study-word-original{font-size:20px;color:#244b37;font-weight:700;overflow-wrap:anywhere}
