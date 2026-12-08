@@ -271,6 +271,76 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "citation-and-original-synthesis"
   },
   {
+    id: "antonios-fikry-genealogy-study",
+    name: "القمص أنطونيوس فكري — دراسة في سلسلة أنساب السيد المسيح",
+    type: "commentary-study",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/00-1-Bible-Introductions/Mokademat-El-Engil__01-Chapter-13.html",
+    scope: "Comparison of Matthew 1:1-17 and Luke 3:23-38",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "net-psalm-23-notes",
+    name: "NET Bible — Psalm 23 translation and study notes",
+    type: "translation-and-study-notes",
+    language: "en-he-grc",
+    url: "https://study.bible.org/byverse/Psalms%2B23?side=studies",
+    scope: "Psalm 23:4 lexical note on צַלְמָוֶת; Psalm 23:5-6 notes on banquet imagery and חֶסֶד",
+    access: "web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "hippolytus-psalm-22-23-fragment",
+    name: "Hippolytus — fragment on Psalm XXII/XXIII, preserved in Theodoret",
+    type: "patristic-fragment",
+    language: "en-grc",
+    url: "https://bkv.unifr.ch/en/works/cpg-1882/versions/on-the-psalms/divisions/3",
+    scope: "Patristic fragment headed On Psalm XXII or XXIII, on The Lord is My Shepherd; source page attributes preservation to Theodoret, First Dialogue",
+    access: "digitized-patristic-reference",
+    reuse: "research-only; verify critical edition and attribution before teaching citation"
+  },
+  {
+    id: "augustine-psalm-22",
+    name: "Augustine — Enarrationes in Psalmum XXII",
+    type: "patristic-commentary",
+    language: "la",
+    url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/",
+    scope: "Latin exposition of Septuagint Psalm 22, verses 1-6; edition Patrologia Latina 36 through Corpus Corporum",
+    access: "digitized-patristic-text",
+    reuse: "research-and-original-synthesis; verify translation before Arabic quotation"
+  },
+  {
+    id: "theodoret-psalm-22",
+    name: "Theodoret of Cyrus — Interpretation on Psalms, Psalm 22",
+    type: "patristic-commentary",
+    language: "en-grc",
+    url: "https://catholiclibrary.org/library/view?chunk.id=00000099&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Interpretatio_in_Psalmos.en.html",
+    scope: "Psalm 22, opening exposition of the shepherd and mystical feast; English and Greek text displayed",
+    access: "digitized-patristic-text",
+    reuse: "research-and-original-synthesis; verify critical edition and context"
+  },
+  {
+    id: "coptic-psalm22-liturgical-use",
+    name: "Coptic Orthodox Sunday School Program — Psalm 22 (23)",
+    type: "coptic-liturgical-and-educational-reference",
+    language: "en",
+    url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87",
+    scope: "2019 Sunday School program, Holy Bible Study on Psalm 22 (23); identifies the psalm with the Third Hour",
+    access: "institutional-reference",
+    reuse: "citation-only; copyright notice prohibits reproduction without permission"
+  },
+  {
+    id: "horner-coptic-altar-consecration-1902",
+    name: "G. Horner — The Service for the Consecration of a Church and Altar (1902)",
+    type: "historical-coptic-liturgical-source",
+    language: "en",
+    url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31",
+    scope: "Printed p. 13, altar-consecration rubric, based on Coptic-Arabic manuscript dated 1307; Psalm XXII/XXIII",
+    access: "digitized-historical-edition",
+    reuse: "public-domain bibliographic reference and original synthesis"
+  },
+  {
     id: "unicode-17-coptic",
     name: "Unicode Standard 17.0",
     type: "orthography-standard",

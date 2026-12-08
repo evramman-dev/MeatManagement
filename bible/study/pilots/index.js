@@ -32,12 +32,13 @@ export const REHLA_STUDY_PILOTS = {
       },
       sourceRefs: [
         { sourceId: "tadros-yacoub-malty", scope: "متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "عنوان الصفحة «متى 1 - تفسير إنجيل متى»؛ القسم «1. نسب المسيح» والشرح المتصل بسجل النسب", status: "locator-verified-review-required" },
-        { sourceId: "antonios-fikry", scope: "متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "الإصحاح الأول، الآيات 1-17، ثم الإحالة إلى «ميلاد السيد المسيح: دراسة في سلسلة أنساب السيد المسيح»", status: "locator-verified-review-required" },
+        { sourceId: "antonios-fikry", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تفسير الإصحاح الأول، مع إبقاء دراسة سلسلة الأنساب مرجعًا مستقلًا", status: "locator-verified-review-required" },
+        { sourceId: "antonios-fikry-genealogy-study", scope: "دراسة سلسلة أنساب السيد المسيح", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/00-1-Bible-Introductions/Mokademat-El-Engil__01-Chapter-13.html", locator: "العنوان «دراسة في سلسلة أنساب السيد المسيح»، مناقشة متى 1:1-17 ولوقا 3:23-38", status: "locator-verified-review-required" },
         { sourceId: "st-mark-new-cairo", scope: "متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «(1) نسب المسيح (ع 1-17)» ثم التعليقات «ع1» و«ع2-17»", status: "locator-verified-review-required" }
       ],
       review: {
-        status: "editorial-draft",
-        notes: "صياغة تعليمية أولية. لا تعتمد قبل استرجاع مواضع المراجع ومراجعة تنظيم سجل النسب في ضوء الدراسات المتخصصة."
+        status: "source-checked-not-approved",
+        notes: "تم التحقق من مواضع تادرس يعقوب ملطي (متى 1، الأقسام 1 و2 و3) وأنطونيوس فكري (دراسة سلسلة الأنساب) والموسوعة الكنسية (متى 1:1-17). لا تزال تفسيرات اختلاف نسب يوسف بين متى ولوقا، ودلالة تقسيم 14 جيلًا، وبعض الاستنتاجات الآبائية بحاجة إلى مراجعة مستقلة. لا تعتمد الوحدة ولا تنشر قبل مراجعة تاريخية/تفسيرية تحريرية."
       }
     },
     units: [
@@ -55,10 +56,11 @@ export const REHLA_STUDY_PILOTS = {
         },
         sourceRefs: [
           { sourceId: "tadros-yacoub-malty", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "عنوان القسم «1. نسب المسيح» و«2. شجرة الأنساب» و«3. عدد الأجيال»", status: "locator-verified-review-required" },
-          { sourceId: "antonios-fikry", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "نص الآيات 1-17، والإحالة إلى شرح سلسلة الأنساب", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تفسير الإصحاح الأول، الآيات 1-17", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-genealogy-study", scope: "دراسة سلسلة أنساب السيد المسيح", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/00-1-Bible-Introductions/Mokademat-El-Engil__01-Chapter-13.html", locator: "العنوان «دراسة في سلسلة أنساب السيد المسيح»، مناقشة متى 1:1-17 ولوقا 3:23-38", status: "locator-verified-review-required" },
           { sourceId: "st-mark-new-cairo", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «نسب المسيح (ع 1-17)» والتعليقان «ع1» و«ع2-17»", status: "locator-verified-review-required" }
         ],
-        review: { status: "editorial-draft", notes: "تحتاج مراجعة توثيقية قبل الاعتماد." }
+        review: { status: "source-checked-not-approved", notes: "مواضع المصادر الأساسية فُتحت وتحققت. يلزم الآن تدقيق الادعاءات واحدًا واحدًا، خصوصًا النسب الطبيعي/الشرعي، وعدّ الأجيال، ودلالة النساء المذكورات، وعدم تحويل قراءة تفسيرية إلى حقيقة تاريخية." }
       }
     ]
   },
@@ -89,7 +91,11 @@ export const REHLA_STUDY_PILOTS = {
         },
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:1-3; Brenton 22:1-3; Van Dyck 23:1-3; Bohairic source records 22:1-3", status: "text-extract-verified" },
-          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "sections 2-3", status: "preliminary-analysis" }
+          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "sections 2-3", status: "preliminary-analysis" },
+          { sourceId: "augustine-psalm-22", url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/", scope: "Augustine, Enarrationes in Psalmum XXII, verses 1-3", locator: "Latin text, sections [uers. 1]-[uers. 3]; edition PL 36 via Corpus Corporum", status: "patristic-text-locator-verified-review-required" },
+          { sourceId: "theodoret-psalm-22", url: "https://catholiclibrary.org/library/view?chunk.id=00000099&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Interpretatio_in_Psalmos.en.html", scope: "Theodoret, Interpretation on Psalm 22, opening verse", locator: "section 1, opening exposition of «The Lord is my shepherd»", status: "patristic-text-locator-verified-review-required" },
+          { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "section «Holy Bible Study — The Lord is my Shepherd», page 87; identifies it as a Psalm of the Third Hour", status: "coptic-liturgical-context-verified-review-required" },
+          { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; whole Psalm 22 followed by identification «Psalm xxiii (xxii). The Lord is my shepherd»; edition 1902 from Coptic-Arabic manuscript dated 1307", status: "historical-liturgical-witness-verified" }
         ],
         review: { status: "preliminary", notes: "يلزم استكمال التحليل الصرفي للعبري واليوناني والقبطي قبل اعتماد شرح الكلمات." }
       },
@@ -108,9 +114,13 @@ export const REHLA_STUDY_PILOTS = {
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:4; Brenton 22:4; Van Dyck 23:4; Bohairic source paragraph Psalm 22:4", status: "text-extract-verified" },
           { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, unit 4", status: "preliminary-analysis" },
-          { sourceId: "bdb-hebrew-lexicon", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2070", scope: "צַלְמָוֶת (H6757), Psalm 23:4", locator: "BDB entry צַלְמָוֶת, original pagination 853b; meanings death-shadow/deep shadow and the alternative deep-darkness reading", status: "lexicon-locator-verified-review-required" }
+          { sourceId: "bdb-hebrew-lexicon", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2070", scope: "צַלְמָוֶת (H6757), Psalm 23:4", locator: "BDB entry צַלְמָוֶת, original pagination 853b; meanings death-shadow/deep shadow and the alternative deep-darkness reading", status: "lexicon-locator-verified-review-required" },
+          { sourceId: "net-psalm-23-notes", url: "https://study.bible.org/byverse/Psalms%2B23?side=studies", scope: "Psalm 23:4, lexical note 13", locator: "NET note contrasts traditional compound shadow of death with צַלְמוּת deep darkness and surveys parallel usages", status: "secondary-lexical-analysis-verified" },
+          { sourceId: "augustine-psalm-22", url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/", scope: "Augustine, Enarrationes in Psalmum XXII, verse 4", locator: "Latin text, [uers. 4], interpretation of umbra mortis; edition PL 36 via Corpus Corporum", status: "patristic-text-locator-verified-review-required" },
+          { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "page 87, Psalm of the Third Hour; source offers modern church educational framing", status: "coptic-liturgical-context-verified-review-required" },
+          { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; Psalm xxiii (xxii)", status: "historical-liturgical-witness-verified" }
         ],
-        review: { status: "preliminary", notes: "يلزم فحص معجمي متخصص للفظ צַלְמָוֶת ومراجعة الشواهد الكنسية قبل اعتماد التأمل." }
+        review: { status: "lexical-and-context-sources-checked-not-approved", notes: "تم التحقق من BDB وNET، ومن تفسير أغسطينوس للعدد في Enarrationes in Psalmum XXII، مع وجود شاهد ثيودوريتي افتتاحي للمزمور. يظل خلاف ظل الموت/الظلمة العميقة مفتوحًا. يلزم تحليل صرفي ونحوي للشواهد ومراجعة آبائية تحريرية قبل اعتماد التأمل." }
       },
       {
         id: "psa23-05-06-table-home",
@@ -128,9 +138,14 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:5-6; Brenton 22:5-6; Van Dyck 23:5-6; Bohairic source records 22:5-6", status: "text-extract-verified" },
           { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, units 5-6", status: "preliminary-analysis" },
           { sourceId: "hesed-bdb-entry", url: "https://lemma.gebible.app/w/H2617?book=psalms", scope: "חֶסֶד (H2617), especially Psalm 23:6", locator: "BDB I. goodness/kindness/faithfulness; cross-reference to טוב וחסד in Psalm 23:6", status: "lexicon-locator-verified-review-required" },
-          { sourceId: "crum-coptic-dictionary", url: "https://remnqymi.com/crum/275.html", scope: "Bohairic ⲛⲉϩ in Psalm 22:5 source paragraph", locator: "Crum, A Coptic Dictionary, p. 240b, entry ⲛⲉϩ: oil; Bohairic form and attestations", status: "lexicon-locator-verified-review-required" }
+          { sourceId: "net-psalm-23-notes", url: "https://www.biblegateway.com/passage/?search=psalm+23%3A6&version=NET", scope: "Psalm 23:6, NET lexical footnote", locator: "Footnote on חֶסֶד: action benefiting the recipient within a deep and enduring commitment", status: "secondary-lexical-analysis-verified" },
+          { sourceId: "crum-coptic-dictionary", url: "https://remnqymi.com/crum/275.html", scope: "Bohairic ⲛⲉϩ in Psalm 22:5 source paragraph", locator: "Crum, A Coptic Dictionary, p. 240b, entry ⲛⲉϩ: oil; Bohairic form and attestations", status: "lexicon-locator-verified-review-required" },
+          { sourceId: "augustine-psalm-22", url: "https://ancientlibrary.net/augustine-enarrationes-in-psalmos-psalms-179/22/", scope: "Augustine, Enarrationes in Psalmum XXII, verses 5-6", locator: "Latin text, [uers. 5]-[uers. 6], oil/anointing, cup, mercy and dwelling; edition PL 36 via Corpus Corporum", status: "patristic-text-locator-verified-review-required" },
+          { sourceId: "theodoret-psalm-22", url: "https://catholiclibrary.org/library/view?chunk.id=00000099&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Interpretatio_in_Psalmos.en.html", scope: "Theodoret, Interpretation on Psalm 22, opening verse", locator: "section 1, shepherd and mystical feast in opening exposition", status: "patristic-text-locator-verified-review-required" },
+          { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "page 87, Psalm of the Third Hour", status: "coptic-liturgical-context-verified-review-required" },
+          { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; Psalm xxiii (xxii)", status: "historical-liturgical-witness-verified" }
         ],
-        review: { status: "preliminary", notes: "يلزم استكمال فحص الألفاظ والقراءة الليتورجية والتفسير الآبائي." }
+        review: { status: "lexical-liturgical-sources-checked-not-approved", notes: "تم التحقق من BDB وNET وCrum ص 240b، ومن تفسير أغسطينوس للأعداد 5-6. كما وُثق استخدام المزمور في الساعة الثالثة وشاهد تاريخي من رتبة تكريس المذبح القبطية. لا يثبت معنى ⲛⲉϩ وحده تحليل العبارة. يلزم استكمال النحو اليوناني والقبطي ومراجعة النص الآبائي في سياقه قبل اعتماد التأمل." }
       }
     ]
   }
