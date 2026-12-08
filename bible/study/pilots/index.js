@@ -401,6 +401,81 @@ export const REHLA_STUDY_PILOTS = {
     ]
   },
 
+      {
+        id: "mat-05-01-12-beatitudes",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 1, chapterEnd: 5, verseEnd: 12 },
+        title: "التطويبات: ملامح حياة الملكوت",
+        information: "يبدأ يسوع تعليمه بإعلان التطويبات. يذكر متى المساكين بالروح، والحزانى، والودعاء، والجياع والعطاش إلى البر، والرحماء، وأنقياء القلب، وصانعي السلام، والمضطهدين من أجل البر، ثم يربط التطويب بالاضطهاد من أجله.",
+        explanation: "لا يقدم النص قائمة صفات منفصلة أو شروطًا حسابية لاكتساب البركة. تتتابع التطويبات لتصف اتجاه حياة التلميذ وعلاقته بالله وبالآخرين، وتربط حالات الضعف والاحتياج برجاء ملكوت السماوات. يجب قراءة كل تطويبة في عبارتها، وعدم اختزال «المساكين بالروح» في الفقر المادي أو تحويل الوعد إلى ضمان للراحة الزمنية.",
+        reflection: "يفتتح يسوع الموعظة لا بمدح القوة أو الاكتفاء، بل بإعلان البركة لمن يطلبون الله ويصنعون الرحمة والسلام ويثبتون في البر.",
+        application: {
+          prompt: "أي تطويبة تكشف احتياجًا حاضرًا في حياتك، وأي تطويبة تدعوك إلى فعل تجاه شخص آخر؟",
+          action: "اقرأ متى 5:3-12 ببطء. اكتب عبارة واحدة تحتاج إلى فهم أعمق، ثم اختر ممارسة واحدة مرتبطة بها خلال يومك."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:3-12", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "الأصحاح الخامس، القسم 2 «التطويبات»، الأعداد 3-12", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5-coptic-treasures", scope: "متى 5:3-12", url: "https://coptic-treasures.com/chapter/matthew-005-antonios-fekry/", locator: "الأصحاح الخامس، شرح متى 5:1-12، وبخاصة الأعداد 3-12", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-5", scope: "موازيات التطويبات وسياق البر والرحمة", url: "https://www.biblegateway.com/passage/?search=Luke%206%3A20-23%3B%20Isaiah%2061%3A1-3%3B%20Psalm%2037%3A11&version=NKJV", locator: "لوقا 6:20-23؛ إشعياء 61:1-3؛ مزمور 37:11. تُقارن الصياغات دون افتراض التطابق الكامل بين متى ولوقا", status: "scripture-locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم التحقق من تقسيم تادرس يعقوب ملطي للتطويبات ومن موضع شرح أنطونيوس فكري. يلزم تدقيق كل تطويبة في سياقها ومراجعة أي إحالة آبائية قبل اعتماد الوحدة. لا تُعرض التأملات باعتبارها اقتباسات من المراجع." }
+      },
+      {
+        id: "mat-05-13-16-salt-light",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 13, chapterEnd: 5, verseEnd: 16 },
+        title: "الملح والنور: شهادة التلميذ",
+        information: "يستخدم يسوع صورتَي الملح والنور ليصف أثر التلاميذ. يتحدث عن الملح الذي يفقد ملوحته، وعن السراج الذي يوضع على المنارة، ثم يربط ظهور الأعمال الصالحة بتمجيد الآب الذي في السماوات.",
+        explanation: "تنتقل الموعظة من وصف ملامح التلميذ في التطويبات إلى أثر حياته أمام الناس. لا يحدد النص هنا تركيبًا كيميائيًا للملح ولا يشرح كل تفاصيل الصورة؛ لذلك لا ينبغي بناء تفسير علمي أو تاريخي جازم على العبارة وحدها. كما أن الغاية التي يذكرها النص ليست تمجيد التلميذ، بل تمجيد الآب.",
+        reflection: "الشهادة في هذا المقطع لا تنفصل عن الحياة. ما يراه الآخرون من أعمال التلميذ ينبغي أن يقود النظر إلى الآب لا إلى طلب المجد الشخصي.",
+        application: {
+          prompt: "ما العمل الصالح الذي تستطيع أن تقوم به دون أن تجعل انتباه الناس أو مدحهم هو الهدف؟",
+          action: "اقرأ متى 5:13-16. اختر عملًا واحدًا لخدمة شخص قريب، ونفذه دون انتظار تقدير."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:13-16", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "الأصحاح الخامس، القسم 3 «رسالة المسيحي»، الأعداد 13-16", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5-coptic-treasures", scope: "متى 5:13-16", url: "https://coptic-treasures.com/chapter/matthew-005-antonios-fekry/", locator: "الأصحاح الخامس، شرح متى 5:13-16، صور الملح والنور والأعمال الصالحة", status: "locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "مواضع القسم والآيات متحققة. يلزم فحص خلفية صور الملح والسراج من مصدر تاريخي مستقل قبل اعتماد أي تفصيل ثقافي، مع إبقاء غاية الأعمال الصالحة كما يصرح بها النص." }
+      },
+      {
+        id: "mat-05-17-20-law-fulfillment",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 17, chapterEnd: 5, verseEnd: 20 },
+        title: "إتمام الناموس والأنبياء",
+        information: "يصرح يسوع أنه لم يأت لينقض الناموس أو الأنبياء بل ليكمل، ويتحدث عن ثبات كلمة الله، ثم يدعو إلى بر يفوق بر الكتبة والفريسيين.",
+        explanation: "يضع المقطع تعليم يسوع في علاقة مباشرة بالناموس والأنبياء. لفظ «أكمل» يحتاج إلى قراءة داخل سياق متى كله، ولا يصح تفسيره هنا على أنه إلغاء بسيط للشريعة أو إبقاء حرفي منفصل عن بقية العظة. يشرح السياق التالي كيف ينتقل يسوع من ذكر الوصية إلى كشف عمقها ومقصدها.",
+        reflection: "لا يكتفي يسوع بمظهر الالتزام. يدعو المقطع القارئ إلى فحص العلاقة بين ما يعرفه من الوصية وما يعيشه في القلب والعمل.",
+        application: {
+          prompt: "هل تقيس أمانتك للوصية بما يظهر أمام الناس أم بما يتغير في نيتك وسلوكك؟",
+          action: "اقرأ متى 5:17-20، ثم اقرأ بقية الإصحاح ولاحظ كيف يشرح يسوع الوصايا في مواقف الحياة."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:17-20", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "الأصحاح الخامس، القسم 4 «تكميل الناموس»، الأعداد 17-20", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5-coptic-treasures", scope: "متى 5:17-20", url: "https://coptic-treasures.com/chapter/matthew-005-antonios-fekry/", locator: "الأصحاح الخامس، شرح متى 5:17-20، إتمام الناموس والبر", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-5", scope: "خلفية الناموس والأنبياء", url: "https://www.biblegateway.com/passage/?search=Deuteronomy%206%3A4-9%3B%20Deuteronomy%2010%3A12-16%3B%20Jeremiah%2031%3A31-34&version=NKJV", locator: "تثنية 6:4-9؛ 10:12-16؛ إرميا 31:31-34، للمقارنة السياقية لا لإلغاء خصوصية متى", status: "scripture-locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم تحديد موضع القسم في تفسيري تادرس يعقوب ملطي وأنطونيوس فكري. تبقى صياغة العلاقة بين الناموس والإنجيل بحاجة إلى مراجعة كتابية ولاهوتية أوسع قبل الاعتماد." }
+      },
+      {
+        id: "mat-05-21-26-reconciliation",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 21, chapterEnd: 5, verseEnd: 26 },
+        title: "الغضب والمصالحة: عمق الوصية",
+        information: "يبدأ يسوع بوصية «لا تقتل»، ثم يتناول الغضب والإهانة والخصومة، وينقل التعليم إلى صورة الذهاب إلى المذبح مع تذكر أن للأخ شيئًا على الإنسان، ثم إلى المبادرة بالمصالحة مع الخصم.",
+        explanation: "لا يساوي النص بين كل درجات الغضب وبين القتل من الناحية القانونية، بل يكشف خطورة العداوة والكلام المهين وما قد يقود إليه النزاع. وتظهر المصالحة هنا بوصفها أمرًا عاجلًا لا يؤجل لمجرد إتمام ممارسة دينية شكلية. ينبغي تفسير الألفاظ القضائية في سياقها وعدم تحويلها إلى وصف تفصيلي لنظام محكمة معاصر.",
+        reflection: "يربط يسوع العبادة بعلاقات الإنسان. لا ينفصل الوقوف أمام الله عن مسؤولية النظر إلى الخصومة والسعي إلى المصالحة.",
+        application: {
+          prompt: "هل توجد خصومة تستطيع أن تبدأ تجاهها خطوة مصالحة دون أن تنتظر أن يبدأ الطرف الآخر؟",
+          action: "اقرأ متى 5:21-26. حدد خطوة آمنة وصادقة لإصلاح علاقة متوترة، مثل الاعتذار أو طلب حوار أو رد حق."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:21-26", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "الأصحاح الخامس، القسم 5 «القتل»، الأعداد 21-26", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5-coptic-treasures", scope: "متى 5:21-26", url: "https://coptic-treasures.com/chapter/matthew-005-antonios-fekry/", locator: "الأصحاح الخامس، شرح متى 5:21-26، الغضب والصلح مع الأخ والخصم", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-5", scope: "الوصية وسياق المصالحة", url: "https://www.biblegateway.com/passage/?search=Exodus%2020%3A13%3B%20Leviticus%2019%3A17-18%3B%20Proverbs%2025%3A8-10&version=NKJV", locator: "خروج 20:13؛ لاويين 19:17-18؛ أمثال 25:8-10", status: "scripture-locator-verified-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "موضع القسم الخامس في تفسير تادرس ومواضع الآيات في شرح أنطونيوس محددة. يلزم تدقيق المصطلحات القضائية والتمييز بين التفسير الأخلاقي والسياق القانوني التاريخي." }
+      },
   psalm23: {
     id: "pilot-psalm-23",
     bookCode: "PSA",
