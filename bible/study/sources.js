@@ -34,6 +34,26 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "synthesis-only"
   },
   {
+    id: "tadros-matthew-2-coptic-treasures",
+    name: "تفسير تادرس يعقوب ملطي — متى 2",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-002-tadros-malaty/",
+    scope: "Matthew 2 sections 1-7: Magi, Herod, worship, return, flight to Egypt, Bethlehem children, return to Nazareth",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-2",
+    name: "تفسير القمص أنطونيوس فكري — متى 2",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html",
+    scope: "Matthew 2:1-23 verse commentary",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
     id: "william-macdonald",
     name: "تفسير وليم ماكدونالد",
     type: "commentary",
