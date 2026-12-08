@@ -20,7 +20,7 @@ export const REHLA_STUDY_PILOTS = {
     id: "pilot-book-matthew",
     bookCode: "MAT",
     title: "إنجيل متى",
-    scope: "متى 1:1-25 و2:1-23 — الافتتاح وسجل النسب والميلاد والمجوس والهروب والعودة",
+    scope: "متى 1:1-25 و2:1-23 و3:1-17 — الافتتاح وسجل النسب والميلاد والمجوس والهروب والعودة وخدمة يوحنا ومعمودية يسوع",
     status: "draft-needs-source-review",
     introduction: {
       information: "يفتتح الإنجيل بتقديم يسوع المسيح من خلال نسبه، ثم يروي ميلاده وبداية خدمته. يضع هذا الافتتاح يسوع داخل تاريخ إسرائيل قبل الانتقال إلى أحداث حياته وتعليمه.",
@@ -156,6 +156,63 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "antonios-fikry-matthew-2", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-02.html", scope: "متى 2:19-23", locator: "الآيات 19-23، العودة من مصر والسكن في الناصرة", status: "locator-verified-review-required" }
         ],
         review: { status: "source-checked-not-approved", notes: "مواضع المصادر محددة. عبارة «ناصريًا» تحتاج مقارنة بالنصوص النبوية المقترحة في التفاسير وبالدلالة التاريخية للاسم، دون تقديم فرضية واحدة كأنها محسومة." }
+      },
+      {
+        id: "mat-03-01-06-john-prepares-way",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 3, verseStart: 1, chapterEnd: 3, verseEnd: 6 },
+        title: "يوحنا المعمدان: الدعوة إلى التوبة وإعداد الطريق",
+        information: "يقدم متى يوحنا المعمدان وهو يكرز في برية اليهودية، داعيًا إلى التوبة لأن ملكوت السماوات قد اقترب. يربط الإنجيلي خدمته بصوت إشعياء الداعي إلى إعداد طريق الرب، ويصف لباس يوحنا وطعامه، ثم يذكر خروج أهل أورشليم واليهودية ومنطقة الأردن إليه واعتمادهم معترفين بخطاياهم.",
+        explanation: "يركز المقطع على رسالة يوحنا وموقعه في بداية خدمة يسوع. اقتباس إشعياء 40:3 يُقرأ داخل سياق إشعياء 40:1-11 الذي يبدأ بالتعزية ويتحدث عن إعداد طريق الرب؛ فلا يُختزل إلى شعار منفصل عن سياقه. وتشابه لباس يوحنا مع وصف إيليا في 2 ملوك 1:8 ملاحظة كتابية للمقارنة، لا تصريحًا من متى بأن يوحنا هو إيليا حرفيًا. كما يجب التمييز بين معمودية يوحنا المرتبطة بدعوة التوبة وبين المعمودية المسيحية كما تشرحها التقاليد الكنسية.",
+        reflection: "تبدأ الرسالة بإعداد الطريق والتوبة، لا بمجرد انتظار حدث جديد. ويعرض النص اعتراف الناس بخطاياهم بوصفه جزءًا من استجابتهم لنداء يوحنا.",
+        application: {
+          prompt: "ما الذي يعنيه إعداد الطريق للرب في ضوء دعوة يوحنا إلى التوبة؟",
+          action: "اقرأ متى 3:1-6 ثم إشعياء 40:1-11. اكتب فرقًا واحدًا بين معنى النص في سياقه الأصلي وطريقة توظيف متى له، وحدد خطوة توبة عملية دون تحويلها إلى حكم على الآخرين."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-3-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-003-tadros-malaty/", scope: "متى 3:1-6", locator: "الأصحاح الثالث، القسم 1 «سابق الملك»، الأعداد 1-6", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-3", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html", scope: "متى 3:1-6", locator: "شرح متى 3، الآيات 1-6، يوحنا المعمدان واقتباس إشعياء واعتماد الجموع", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-3", url: "https://www.biblegateway.com/passage/?search=Isaiah%2040%3A1-11%3B%20Malachi%203%3A1%3B%204%3A5-6%3B%202%20Kings%201%3A8&version=NKJV", scope: "إشعياء 40:1-11؛ ملاخي 3:1 و4:5-6؛ 2 ملوك 1:8", locator: "النصوص الكتابية المتوازية: سياق التعزية وإعداد الطريق، رسول الرب، صورة إيليا ولباسه", status: "scripture-context-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم فتح مواضع تادرس يعقوب ملطي وأنطونيوس فكري للإصحاح الثالث. يلزم تدقيق اقتباس إشعياء 40:3 في العبري والسبعينية، ومقارنة ملاخي 3:1 و4:5-6، وعدم تحويل التشابه مع 2 ملوك 1:8 إلى تطابق تاريخي محسوم. يلزم كذلك فصل شرح معمودية يوحنا عن التعليم الكنسي اللاحق عن سر المعمودية." }
+      },
+      {
+        id: "mat-03-07-12-call-to-fruit",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 3, verseStart: 7, chapterEnd: 3, verseEnd: 12 },
+        title: "ثمر التوبة ودينونة الآتي",
+        information: "يخاطب يوحنا كثيرين من الفريسيين والصدوقيين القادمين إلى معموديته، وينذرهم من الاتكال على الانتساب إلى إبراهيم، ويدعوهم إلى إظهار ثمر يليق بالتوبة. ثم يستخدم صور الفأس الموضوعة على أصل الشجر، والآتي الأقوى منه الذي يعمد بالروح القدس ونار، والذي يحمل المذراة لينقي بيدره.",
+        explanation: "ينقل المقطع التركيز من إعلان قرب الملكوت إلى صدق الاستجابة له. يرفض يوحنا الاكتفاء بالانتساب العائلي إلى إبراهيم دون ثمر، ويستخدم صورًا نبوية للدينونة والتمييز. لا ينبغي أن يُفهم وصف الفريسيين والصدوقيين على أنه حكم على كل فرد ينتمي إلى أي منهما، ولا أن تُفسر «النار» بمعنى واحد دون مراجعة السياق ومقارنة صور النار في الكتاب. كما لا يُختزل التحذير إلى تهديد منفصل عن دعوة التوبة وإثمارها.",
+        reflection: "يربط يوحنا التوبة بما يظهر في الحياة، لا بمجرد إعلان الانتماء أو سماع النداء. وتضع الصور الختامية القارئ أمام جدية الاستجابة للآتي.",
+        application: {
+          prompt: "ما الفرق بين أن تقول إنك تائب وأن يظهر ثمر التوبة في تصرفاتك؟",
+          action: "اقرأ متى 3:7-12، واختر علاقة أو عادة واحدة تحتاج إلى مراجعة. اكتب فعلًا محددًا يمكن أن يكون ثمرة توبة، مع تجنب استخدام النص لإدانة جماعة أخرى."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-3-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-003-tadros-malaty/", scope: "متى 3:7-12", locator: "الأصحاح الثالث، القسم 2 «تهيئة الطريق»، الأعداد 7-12", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-3", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html", scope: "متى 3:7-12", locator: "شرح متى 3، الآيات 7-12، الفريسيون والصدوقيون والثمر والفأس والمذراة", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-3", url: "https://www.biblegateway.com/passage/?search=Genesis%2017%3A4-8%3B%20Deuteronomy%2010%3A16%3B%20Isaiah%201%3A16-20%3B%20Malachi%203%3A2-3&version=NKJV", scope: "تكوين 17:4-8؛ تثنية 10:16؛ إشعياء 1:16-20؛ ملاخي 3:2-3", locator: "العهد لإبراهيم، صورة ختان القلب، دعوة التوبة العملية، وصورة التنقية", status: "scripture-context-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "مواضع الشرح محددة. يلزم مراجعة خلفية الفريسيين والصدوقيين دون تعميم، ودراسة استعمال «ثمر التوبة» وصور الفأس والنار والمذراة في سياقها الكتابي. لا تحسم الوحدة دلالة «النار» قبل مقارنة الشواهد والتفاسير." }
+      },
+      {
+        id: "mat-03-13-17-jesus-baptism",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 3, verseStart: 13, chapterEnd: 3, verseEnd: 17 },
+        title: "معمودية يسوع: إتمام البر وإعلان الابن",
+        information: "يأتي يسوع من الجليل إلى الأردن ليعتمد من يوحنا. يعترض يوحنا أولًا، فيجيبه يسوع بأن السماح الآن يليق بهما لإكمال كل بر. وبعد المعمودية تنفتح السماوات، ويرى يسوع روح الله نازلًا مثل حمامة وآتيًا عليه، ويأتي صوت من السماوات يعلن أنه الابن الحبيب الذي به سُر.",
+        explanation: "يركز السرد على مبادرة يسوع إلى المعمودية، وحوار «إكمال كل بر»، ثم العلامات الثلاث في المشهد: يسوع، والروح النازل، والصوت السماوي. يقرأ التقليد المسيحي المشهد إعلانًا للثالوث، لكن ينبغي أولًا وصف عناصر النص كما وردت، ثم عرض القراءة اللاهوتية بوصفها تفسيرًا كنسيًا. ويمكن مقارنة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، مع إبقاء طبيعة الصلة بينهما وبين صياغة متى موضع دراسة لا اقتباسًا حرفيًا مفترضًا.",
+        reflection: "لا يقدم النص بداية خدمة يسوع كإعلان قوة منفصل عن الاتضاع والطاعة. ويضع عبارة «هذا هو ابني الحبيب» في قلب المشهد، قبل انتقال الرواية إلى التجربة والخدمة.",
+        application: {
+          prompt: "كيف يجمع المشهد بين الاتضاع وإعلان هوية يسوع، وما الذي يتغير عندما تقرأ الحدث في ضوء ما يسبقه وما يتبعه؟",
+          action: "اقرأ متى 3:13-17، ثم قارن مزمور 2:7 وإشعياء 42:1. دوّن ما يقوله متى صراحة، وما تعرضه المقارنة الكتابية من صلات تحتاج تفسيرًا."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-3-coptic-treasures", url: "https://coptic-treasures.com/chapter/matthew-003-tadros-malaty/", scope: "متى 3:13-17", locator: "الأصحاح الثالث، القسم 3 «عماد المسيح»، الأعداد 13-17", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-3", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html", scope: "متى 3:13-17", locator: "شرح متى 3، الآيات 13-17، حوار يوحنا ويسوع وانفتاح السماوات", status: "locator-verified-review-required" },
+          { sourceId: "biblical-context-matthew-3", url: "https://www.biblegateway.com/passage/?search=Psalm%202%3A7%3B%20Isaiah%2042%3A1%3B%20Mark%201%3A9-11%3B%20Luke%203%3A21-22%3B%20John%201%3A29-34&version=NKJV", scope: "مزمور 2:7؛ إشعياء 42:1؛ مرقس 1:9-11؛ لوقا 3:21-22؛ يوحنا 1:29-34", locator: "نصوص المقارنة لإعلان الابن والعبد المختار وروايات العماد في الأناجيل", status: "scripture-context-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "تم تحديد مواضع تادرس يعقوب ملطي وأنطونيوس فكري. يلزم تحليل عبارة «نكمّل كل بر» في سياق متى، ومقارنة صياغة الصوت السماوي بمزمور 2:7 وإشعياء 42:1، وفصل الوصف السردي عن التفسير الثالوثي والشرح الأسراري اللاحق." }
       }
     ]
   },
