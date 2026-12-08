@@ -114,6 +114,36 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "scripture-comparison"
   },
   {
+    id: "tadros-matthew-5-coptic-treasures",
+    name: "تفسير تادرس يعقوب ملطي — متى 5",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/",
+    scope: "Matthew 5:1-48; sections include Beatitudes 3-12, salt and light 13-16, fulfillment of the law 17-20, anger 21-26 and the remaining units",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-5-coptic-treasures",
+    name: "تفسير القمص أنطونيوس فكري — متى 5",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-005-antonios-fekry/",
+    scope: "Matthew 5:1-48 verse commentary; Sermon on the Mount",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "biblical-context-matthew-5",
+    name: "النصوص الكتابية الموازية لمتى 5",
+    type: "canonical-scripture-cross-references",
+    language: "ar-en",
+    url: "https://www.biblegateway.com/passage/?search=Luke%206%3A20-23%3B%20Isaiah%2061%3A1-3%3B%20Psalm%2037%3A11%3B%20Deuteronomy%206%3A4-9%3B%20Deuteronomy%2010%3A12-16%3B%20Jeremiah%2031%3A31-34%3B%20Exodus%2020%3A13%3B%20Leviticus%2019%3A17-18&version=NKJV",
+    scope: "Canonical parallels for Matthew 5: Beatitudes, law and reconciliation; each unit records its own relevant passage locator",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
     id: "william-macdonald",
     name: "تفسير وليم ماكدونالد",
     type: "commentary",

@@ -1415,6 +1415,11 @@ test('pilot Bible study units are visible in the study center with review state 
   await expect(page.locator('.pilot-study-unit').first()).toContainText('المعلومة');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('الشرح');
   await expect(page.locator('.pilot-study-note').first()).toContainText('مسودة تعليمية');
+  await page.locator('#pilotStudyFilter').selectOption('matthew');
+  await expect(page.locator('.pilot-study-book')).toHaveCount(1);
+  await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
+  await expect(page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' })).toHaveCount(1);
+  await expect(page.locator('.pilot-study-unit').filter({ hasText: 'الغضب والمصالحة: عمق الوصية' })).toHaveCount(1);
   await page.locator('#pilotStudyFilter').selectOption('psalm23');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
