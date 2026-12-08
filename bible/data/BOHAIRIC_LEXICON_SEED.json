@@ -1778,6 +1778,74 @@
       "attestation": "CDO explicitly lists Bohairic form CF10151 and glosses the lemma as purity. ANNIS frequency is zero in the displayed record; retain as lexicon-only unless an independent Bohairic corpus witness is located.",
       "source_url": "https://coptic-dictionary.org/entry.py?tla=C4103",
       "notes": "The abstract noun is formed with the nominal prefix ⲙⲉⲧ-. Do not infer a biblical citation from related forms of the verb 'be pure'; this record is lexicon-only on the current evidence."
+    },
+    {
+      "id": "C734",
+      "lemma": "ⲉⲥⲟⲟⲩ",
+      "forms": [
+        {
+          "form": "ⲉⲥⲱⲟⲩ",
+          "dialect": "B",
+          "source_note": "Bohairic form listed by CDO from Coptic SCRIPTORIUM; no Bohairic Form ID is supplied."
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "خروف، شاة",
+      "english_gloss": "sheep",
+      "attestation": "CDO lists Bohairic usage in the Bohairic Gospel of Mark 6 and 14, alongside a Bohairic literary witness in the Life of Shenoute. Automatically extracted examples require edition-level verification.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C734",
+      "notes": "The Sahidic headword ⲉⲥⲟⲟⲩ is distinct from the Bohairic form ⲉⲥⲱⲟⲩ. CDO attributes the Bohairic form to Coptic SCRIPTORIUM. Keep the dialect form distinct; do not transfer the Sahidic Form ID."
+    },
+    {
+      "id": "C5010",
+      "lemma": "ⲟⲩⲉⲙϭⲓ",
+      "forms": [
+        {
+          "form": "ⲟⲩⲉⲙϭⲓ",
+          "dialect": "B",
+          "form_id": "CF11985"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يرضع، يمتص من الثدي",
+      "english_gloss": "feed at the breast; suckle",
+      "attestation": "CDO records Bohairic examples in Psalm 21 (Greek/LXX numbering; corresponding to Psalm 22 in Hebrew numbering), Numbers 11, and Job 3.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C5010",
+      "notes": "The Psalm 21 witness is relevant to the Bohairic Psalter, but preserve the source numbering. This is a verb; do not confuse it with the noun for breast or the related noun nurse. Automatically extracted examples require edition-level verification."
+    },
+    {
+      "id": "C1934",
+      "lemma": "ⲙⲟⲟⲛⲉ",
+      "forms": [
+        {
+          "form": "ⲙⲟⲛⲓ",
+          "dialect": "B",
+          "source_note": "Bohairic form listed by CDO from Coptic SCRIPTORIUM; no Bohairic Form ID is supplied."
+        }
+      ],
+      "part_of_speech": "noun",
+      "arabic_gloss": "مُرضعة، حاضنة",
+      "english_gloss": "nurse",
+      "attestation": "CDO records Bohairic witnesses in Genesis 35 and Ezekiel 34, and a Bohairic Genesis 47 passage. Automatically extracted examples require edition-level verification.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C1934",
+      "notes": "The CDO headword ⲙⲟⲟⲛⲉ is the Sahidic form; the Bohairic corpus form is ⲙⲟⲛⲓ and is explicitly attributed to Coptic SCRIPTORIUM. The entry is nominal (nurse); related verbal uses belong to separate lexical analysis."
+    },
+    {
+      "id": "C7151",
+      "lemma": "ϩⲓϫⲟⲗ",
+      "forms": [
+        {
+          "form": "ϩⲓϫⲟⲗ",
+          "dialect": "B",
+          "form_id": "CF16361"
+        }
+      ],
+      "part_of_speech": "verb",
+      "arabic_gloss": "يُحدِث أمواجًا، يضطرب موجًا",
+      "english_gloss": "make waves; throw up waves",
+      "attestation": "CDO records Bohairic biblical examples in Jeremiah 26 and Jeremiah 6.",
+      "source_url": "https://coptic-dictionary.org/entry.py?tla=C7151",
+      "notes": "Keep the verbal lemma ϩⲓϫⲟⲗ distinct from the related noun ϫⲟⲗ 'wave'. Automatically extracted examples are research leads and require edition-level verification."
     }
   ],
   "excluded_candidates": [
@@ -1823,13 +1891,13 @@
     }
   ],
   "next_steps": [
-    "Continue expansion in thematic batches, prioritizing high-frequency biblical vocabulary and words attested in the integrated Bohairic New Testament and Psalter.",
-    "Admit a record only after checking the exact CDO lemma, Bohairic dialect label, Form ID when supplied, grammatical category and source gloss.",
-    "Keep entries with no ANNIS token clearly marked as lexicon-only; never invent a biblical reference.",
-    "Separate homonyms and dialect forms; never transfer a Form ID between related entries.",
-    "Keep the research seed separate from reader dictionary data until the application import format and editorial review are complete."
+    "Prioritize high-frequency Bohairic vocabulary attested in the integrated New Testament and Psalter.",
+    "Check the exact CDO lemma, Bohairic dialect label, Form ID when supplied, grammatical category and source gloss.",
+    "Keep SCRIPTORIUM-attributed Bohairic forms without Form IDs explicitly marked; never invent identifiers.",
+    "Distinguish verbal and nominal entries, homonyms, Sahidic headwords and Bohairic forms.",
+    "Keep the research seed separate from reader dictionary data until import format and editorial review are complete."
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "expansion_log": [
     {
       "date": "2026-12-05",
@@ -2009,7 +2077,18 @@
       ],
       "total_entries": 90,
       "method": "Two individual CDO pages checked. C2251 has explicit Bohairic CF6223 but zero ANNIS tokens and is marked lexicon-only; C9592 has explicit Bohairic CF24488, noun POS, glosses lamp/torch, and Bohairic witnesses including Matthew 25 and two literary texts. No cross-dialect Form IDs were reused."
+    },
+    {
+      "date": "2026-12-08",
+      "added_entries": [
+        "C734",
+        "C5010",
+        "C1934",
+        "C7151"
+      ],
+      "total_entries": 100,
+      "method": "Four individual Coptic Dictionary Online records checked for Bohairic dialect evidence, Form IDs where supplied, grammatical category and source gloss. C734 and C1934 preserve SCRIPTORIUM-attributed Bohairic forms without invented Form IDs; C5010 and C7151 retain explicit Bohairic Form IDs. Biblical and literary attestations are distinguished, and source numbering is preserved."
     }
   ],
-  "next": "Continue from 90 verified entries toward 100. Prioritize explicit Bohairic Form IDs and biblical attestations; retain lexicon-only and literary entries with their status clearly marked."
+  "next": "Continue beyond 100 entries in small verified batches. Prioritize vocabulary attested in the integrated Bohairic New Testament and Psalter, and keep dialect-specific forms and source numbering explicit."
 }
