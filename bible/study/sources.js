@@ -693,6 +693,47 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "CC-BY-SA-4.0",
     reuse: "cite the exact TLA lemma and POS; preserve the distinction between the noun entry and related verbal forms"
   },
+,
+  {
+    "id": "kellia-tla-c734-bohairic-lexicon",
+    "name": "KELLIA — Coptic Dictionary Online, TLA C734 ⲉⲥⲟⲟⲩ",
+    "type": "digital-lexicon",
+    "language": "en-cop-boh",
+    "url": "https://coptic-dictionary.org/entry.py?tla=C734",
+    "scope": "Bohairic lexical evidence for ⲉⲥⲱⲟⲩ. CDO lists Bohairic usage in the Bohairic Gospel of Mark 6 and 14, alongside a Bohairic literary witness in the Life of Shenoute. Automatically extracted examples require edition-level verification.",
+    "access": "CC-BY-SA-4.0",
+    "reuse": "Cite the exact TLA lemma, dialect and Form ID when supplied; preserve attribution and distinguish automatically extracted examples from verified textual readings."
+  },
+  {
+    "id": "kellia-tla-c5010-bohairic-lexicon",
+    "name": "KELLIA — Coptic Dictionary Online, TLA C5010 ⲟⲩⲉⲙϭⲓ",
+    "type": "digital-lexicon",
+    "language": "en-cop-boh",
+    "url": "https://coptic-dictionary.org/entry.py?tla=C5010",
+    "scope": "Bohairic lexical evidence for ⲟⲩⲉⲙϭⲓ. CDO records Bohairic examples in Psalm 21 (Greek/LXX numbering; corresponding to Psalm 22 in Hebrew numbering), Numbers 11, and Job 3.",
+    "access": "CC-BY-SA-4.0",
+    "reuse": "Cite the exact TLA lemma, dialect and Form ID when supplied; preserve attribution and distinguish automatically extracted examples from verified textual readings."
+  },
+  {
+    "id": "kellia-tla-c1934-bohairic-lexicon",
+    "name": "KELLIA — Coptic Dictionary Online, TLA C1934 ⲙⲟⲟⲛⲉ",
+    "type": "digital-lexicon",
+    "language": "en-cop-boh",
+    "url": "https://coptic-dictionary.org/entry.py?tla=C1934",
+    "scope": "Bohairic lexical evidence for ⲙⲟⲛⲓ. CDO records Bohairic witnesses in Genesis 35 and Ezekiel 34, and a Bohairic Genesis 47 passage. Automatically extracted examples require edition-level verification.",
+    "access": "CC-BY-SA-4.0",
+    "reuse": "Cite the exact TLA lemma, dialect and Form ID when supplied; preserve attribution and distinguish automatically extracted examples from verified textual readings."
+  },
+  {
+    "id": "kellia-tla-c7151-bohairic-lexicon",
+    "name": "KELLIA — Coptic Dictionary Online, TLA C7151 ϩⲓϫⲟⲗ",
+    "type": "digital-lexicon",
+    "language": "en-cop-boh",
+    "url": "https://coptic-dictionary.org/entry.py?tla=C7151",
+    "scope": "Bohairic lexical evidence for ϩⲓϫⲟⲗ. CDO records Bohairic biblical examples in Jeremiah 26 and Jeremiah 6.",
+    "access": "CC-BY-SA-4.0",
+    "reuse": "Cite the exact TLA lemma, dialect and Form ID when supplied; preserve attribution and distinguish automatically extracted examples from verified textual readings."
+  }
 
 ];
 
