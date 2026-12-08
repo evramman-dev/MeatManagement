@@ -1481,3 +1481,29 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(page.locator('.pilot-study-unit').first()).toContainText('مزمور 23:1-3');
   await expect(page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' })).toHaveCount(0);
 });
+
+
+test('verse study shows evidence-backed stages and hides unavailable layers', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="books"]').click();
+  await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
+  await page.locator('[data-study-jump="verses"]').click();
+  await expect(page.locator('[data-verse-tab="comparison"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="language"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="background"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="meaning"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="cross"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="application"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="sources"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="patristic"]')).toHaveCount(0);
+  await expect(page.locator('[data-verse-tab="lexicon"]')).toHaveCount(0);
+  await expect(page.locator('.study-stage-text-label')).toContainText('النص الكتابي والترجمات');
+  await page.locator('[data-verse-tab="comparison"]').click();
+  await expect(page.locator('.study-verse-tab-content')).toContainText('ملاحظات الترجمات');
+  await page.locator('[data-verse-tab="sources"]').click();
+  await expect(page.locator('.study-verse-tab-content')).toContainText('حالة المراجعة');
+  await expect(page.locator('.study-verse-tab-content')).toContainText('draft');
+});
