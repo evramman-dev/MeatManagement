@@ -1438,7 +1438,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(beatitudes.locator('[data-pilot-ref]')).toHaveAttribute('data-pilot-ref', 'مت 5:1');
   await expect(page.locator('.pilot-study-unit').filter({ hasText: 'الغضب والمصالحة: عمق الوصية' })).toHaveCount(1);
   const newMatthewFiveUnits = [
-    ['نقاوة القلب وضبط ما يقود إلى الخطية', 'مت 5:27'],
+    ['نقاوة القلب وضبط ما يقود إلى الخطية', 'متى 5:27'],
     ['الطلاق ومسؤولية العهد الزوجي', 'مت 5:31'],
     ['الصدق في الكلام والوفاء بالوعد', 'مت 5:33'],
     ['رفض الانتقام ومبادرة الخير', 'مت 5:38'],
