@@ -596,11 +596,11 @@ export const REHLA_SOURCE_REGISTRY = [
     id: "coptic-scriptorium-psalm22-analytic",
     name: "Coptic SCRIPTORIUM — 19_Psalmi_22 analytic visualization",
     type: "annotated-coptic-text-witness",
-    language: "cop-boh",
+    language: "cop (corpus path and URN identify bohairic_ed; TEI langUsage header says Sahidic Coptic, an unresolved metadata conflict)",
     url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/analytic/",
-    scope: "Bohairic Psalm 22, token segmentation and linked lexical entries; URN urn:cts:copticLit:ot.pss.bohairic_ed:22, version 6.0.0 dated 2024-10-31",
-    access: "CC-BY-SA-4.0",
-    reuse: "cite URN and version; preserve attribution and share-alike terms; do not merge with Labib 1897 witness"
+    scope: "Psalm 22 token segmentation and linked lexical entries; URN urn:cts:copticLit:ot.pss.bohairic_ed:22, version 6.0.0 dated 2024-10-31. TEI langUsage explicitly says Sahidic Coptic despite the Bohairic corpus path and URN; retain this discrepancy.",
+    access: "CC-BY-4.0 (as stated in the TEI publicationStmt)",
+    reuse: "cite URN, version and attribution; follow CC-BY 4.0 attribution requirements; do not merge with Labib 1897 witness"
   },
   {
     id: "kellia-tla-c110-amahi",
