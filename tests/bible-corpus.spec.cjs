@@ -1426,7 +1426,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('المعنى والتفسير');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('للتأمل');
-  await expect(page.locator('.pilot-study-note').first()).toContainText('قيد المراجعة');
+  await expect(page.locator('.pilot-study-note').first()).toContainText('يلزم الآن تدقيق الادعاءات');
   await expect(page.locator('.pilot-study-sources a').first()).toHaveAttribute('href', /.+/);
   const beatitudes = page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' });
   await expect(beatitudes).toHaveCount(1);
