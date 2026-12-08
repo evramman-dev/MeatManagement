@@ -480,10 +480,9 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Coptic characters and combining marks",
     access: "open-standard",
     reuse: "reference"
-  }
-
+  },
   {
-    id: "lambdin-bohairic-nai",
+    id: "lambdin-sahidic-nai",
     name: "Thomas O. Lambdin — Introduction to Sahidic Coptic, Lesson 12 vocabulary",
     type: "grammar-and-lexicon",
     language: "en-cop",
