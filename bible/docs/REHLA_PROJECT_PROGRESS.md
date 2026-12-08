@@ -4592,3 +4592,9 @@ https://stgeorgesaman.com/coptic/coptic-bible/
   - Andrés Piquer Otero, “Coptic, Arabic, and Ethiopic Versions”, The Oxford Handbook of the Septuagint (2021): https://academic.oup.com/edited-volume/34470/chapter-abstract/292469774
   - Göttingen Academy, Coptic Old Testament project: https://adw-goe.de/en/research/research-projects-within-the-academies-programme/coptic-old-testament/
 - تُعامل هذه النتيجة كإطار تاريخي عام، لا كحكم نهائي على أصل كل مخطوطة أو كل سفر بحيري؛ ويلزم الرجوع إلى جهاز نقدي خاص بالشاهد قبل بناء درس أو إدخال نص جديد.
+
+## 2026-12-08 — ربط دروس العبرية بمراجعها المسماة
+
+أُضيفت معرفات مصادر صريحة إلى بطاقات العبرية الثماني بدل الاعتماد على روابط غير مصنفة داخل البطاقة. رُبط درس الأبجدية والحركات بمصدر OSHB ومرجع Garr–Fassberg عن تقاليد قراءة العبرية، وربطت دروس الجذر والصرف والمعجم بمصادر OSHB وSTEPBible بحسب موضوع كل درس. أضيف مرجع السبعينية إلى درس المقارنة، ومصدر مخطوطات البحر الميت إلى درس الشواهد.
+
+أزيل من روابط درس الأبجدية ملف SBL ذي الرقم 9781628375084 لأنه كتاب عن تطور حروف الجر العبرية، وليس مرجعًا مناسبًا لجدول الأبجدية. استُبدل ببيانات A Handbook of Biblical Hebrew (2016). لم تتغير أمثلة النصوص أو إجابات التمارين أو corpus الكتاب المقدس. هذه مرحلة توثيق وربط مصادر، وليست اعتمادًا نهائيًا لكل قيمة صوتية أو تحليل لغوي.
