@@ -1437,6 +1437,6 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
-  await expect(page.locator('.pilot-study-unit')).toContainText('مزمور 23');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('مزمور 23:1-3');
   await expect(page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' })).toHaveCount(0);
 });
