@@ -1401,3 +1401,23 @@ test('foundational original-language lessons include guided exercises and prereq
     }
   }
 });
+
+
+test('pilot Bible study units are visible in the study center with review state and source links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#homeStudyButton').click();
+  await page.locator('[data-study-home="library"]').click();
+  await expect(page.locator('[data-library-tab="pilots"]')).toBeVisible();
+  await page.locator('[data-library-tab="pilots"]').click();
+  await expect(page.locator('.pilot-study-book')).toHaveCount(2);
+  await expect(page.locator('#pilotStudyResults')).toContainText('الدروس والوحدات الكتابية');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('المعلومة');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('الشرح');
+  await expect(page.locator('.pilot-study-note').first()).toContainText('مسودة تعليمية');
+  await page.locator('#pilotStudyFilter').selectOption('psalm23');
+  await expect(page.locator('.pilot-study-book')).toHaveCount(1);
+  await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+});
