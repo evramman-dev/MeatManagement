@@ -8,8 +8,9 @@ export const REHLA_SOURCE_REGISTRY = [
     name: "تفسير تادرس يعقوب ملطي",
     type: "commentary",
     language: "ar",
-    scope: "Bible books and verse commentary",
-    access: "research",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
+    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: sections 1-3",
+    access: "web-reference",
     reuse: "synthesis-only"
   },
   {
@@ -17,8 +18,9 @@ export const REHLA_SOURCE_REGISTRY = [
     name: "تفسير القمص أنطونيوس فكري",
     type: "commentary",
     language: "ar",
-    scope: "Bible books and verse commentary",
-    access: "research",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
+    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: chapter 1 genealogy section",
+    access: "web-reference",
     reuse: "synthesis-only"
   },
   {
@@ -26,8 +28,9 @@ export const REHLA_SOURCE_REGISTRY = [
     name: "تفسير كنيسة مارمرقس مصر الجديدة",
     type: "commentary",
     language: "ar",
-    scope: "Bible books and verse commentary",
-    access: "research",
+    url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html",
+    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: genealogy section and verse notes",
+    access: "web-reference",
     reuse: "synthesis-only"
   },
   {
@@ -236,6 +239,36 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Bohairic New Testament and Psalms 1–151; source verse records and original Unicode spelling",
     access: "web-reference",
     reuse: "research-and-synthesis; preserve source attribution and verify text reuse terms before redistribution"
+  },
+  {
+    id: "bdb-hebrew-lexicon",
+    name: "Brown–Driver–Briggs Hebrew and English Lexicon",
+    type: "lexicon",
+    language: "en-he",
+    url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf",
+    scope: "Hebrew lexical entries; Psalm 23:4 צַלְמָוֶת (H6757), original pagination 853b",
+    access: "public-domain-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "hesed-bdb-entry",
+    name: "Brown–Driver–Briggs entry for חֶסֶד (H2617)",
+    type: "lexicon",
+    language: "en-he",
+    url: "https://lemma.gebible.app/w/H2617?book=psalms",
+    scope: "BDB lexical senses and Psalm usage, including Psalm 23:6",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "crum-coptic-dictionary",
+    name: "W. E. Crum — A Coptic Dictionary (1939)",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/275.html",
+    scope: "Entry ⲛⲉϩ, oil; Crum p. 240b; Bohairic attestations",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
   },
   {
     id: "unicode-17-coptic",

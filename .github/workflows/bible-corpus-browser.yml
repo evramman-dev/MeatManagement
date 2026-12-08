@@ -2,8 +2,14 @@ name: Rehla Bible corpus browser QA
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "bible/**"
+      - "tests/bible-corpus.spec.cjs"
+      - ".github/workflows/bible-corpus-browser.yml"
   push:
-    branches: [main, feat/coptic-second-version, feature/rehla-koine-nt-rp-2018, feature/rehla-rp2018-accented-nt-main, feat/import-swete-ecclesiastes-main-20261128, fix/rehla-page-init-stale-events-20261128, feat/rehla-full-text-bible-search-20261128, feat/rehla-separate-search-screen-20261128, feature/rehla-add-msb-english-20261129, feature/rehla-gna-2025-local-usx-20261129]
+    branches: [main, rehla/pilot-validation-gate-20261208, feat/coptic-second-version, feature/rehla-koine-nt-rp-2018, feature/rehla-rp2018-accented-nt-main, feat/import-swete-ecclesiastes-main-20261128, fix/rehla-page-init-stale-events-20261128, feat/rehla-full-text-bible-search-20261128, feat/rehla-separate-search-screen-20261128, feature/rehla-add-msb-english-20261129, feature/rehla-gna-2025-local-usx-20261129]
     paths:
       - "bible/**"
       - "tests/bible-corpus.spec.cjs"
@@ -29,6 +35,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+
+      - name: Validate Rehla pilot study data and publication gates
+        run: node bible/study/pilots/validate.mjs
 
       - name: Install Playwright and Chromium
         run: |
