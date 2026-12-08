@@ -581,7 +581,17 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "web-reference",
     reuse: "lexical-synthesis"
   },
-];
+  {
+    id: "fontes-bohairic-psalms-analysis",
+    name: "Fontes — Psalms (Bohairic), Coptic SCRIPTORIUM corpus",
+    type: "digital-text-and-morphology-reference",
+    language: "cop-boh-en",
+    url: "https://fontes.page/texts/bohairic-psalms/",
+    scope: "Bohairic Psalms corpus v6.0.0 (2024-10-31), URN urn:cts:copticLit:ot.pss.bohairic_ed:01 ff.; Fontes states the Bohairic version was made from Greek; its corpus word segmentation, lemmas and tags are mostly automatic and not checked word by word. Use as a research aid, not as a critical edition or final morphology authority.",
+    access: "CC-BY-SA-4.0",
+    reuse: "cite corpus attribution and licence; independently verify every Psalm 22 word against the witness and grammar"
+  },
+]; 
 
 export function getRehlaSource(id) {
   return REHLA_SOURCE_REGISTRY.find(source => source.id === id) || null;
