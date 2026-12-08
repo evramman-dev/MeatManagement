@@ -1423,8 +1423,8 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
-  await expect(page.locator('.pilot-study-unit').first()).toContainText('المعلومة');
-  await expect(page.locator('.pilot-study-unit').first()).toContainText('الشرح');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
+  await expect(page.locator('.pilot-study-unit').first()).toContainText('المعنى والتفسير');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('للتأمل');
   await expect(page.locator('.pilot-study-note').first()).toContainText('قيد المراجعة');
   await expect(page.locator('.pilot-study-sources a').first()).toHaveAttribute('href', /.+/);
