@@ -1507,3 +1507,36 @@ test('verse study shows evidence-backed stages and hides unavailable layers', as
   await expect(page.locator('.study-verse-tab-content')).toContainText('حالة المراجعة');
   await expect(page.locator('.study-verse-tab-content')).toContainText('draft');
 });
+
+
+test('Rehla canonical study-record schema preserves legacy Genesis verse evidence', async () => {
+  const { normalizeLegacyVerseStudy, validateStudyRecord } = await import('../bible/study/record-schema.js');
+  const legacy = {
+    id: 'GEN-1-1', bookCode: 'GEN', chapter: 1, verse: 1,
+    summary: 'ملخص محفوظ', meaning: 'معنى محفوظ',
+    keyWords: [{ hebrew: 'בְּרֵאשִׁית', meaning: 'في البدء', source: 'قاموس محلي يحتاج مراجعة' }],
+    crossReferences: ['يوحنا 1:1-3'],
+    sourceRecords: [{ sourceId: 'sample-source', scope: 'تكوين 1:1', url: 'https://example.org/source' }],
+    review: { status: 'draft', notes: 'لا تعتمد بعد' }
+  };
+  const normalized = normalizeLegacyVerseStudy(legacy, { bookCode: 'GEN', chapter: 1 });
+  const result = validateStudyRecord(normalized);
+  expect(result.valid).toBe(true);
+  expect(normalized.id).toBe('GEN-1-1');
+  expect(normalized.stages.language.analyses[0].hebrew).toBe('בְּרֵאשִׁית');
+  expect(normalized.stages.exegesis.meaning).toBe('معنى محفوظ');
+  expect(normalized.stages.sources[0].sourceId).toBe('sample-source');
+  expect(normalized.stages.review.status).toBe('draft');
+  expect(normalized.legacy.keyWords[0].source).toContain('يحتاج مراجعة');
+});
+
+test('Rehla canonical study-record schema warns about missing source locators', async () => {
+  const { normalizeLegacyVerseStudy, validateStudyRecord } = await import('../bible/study/record-schema.js');
+  const normalized = normalizeLegacyVerseStudy({
+    id: 'GEN-1-2', bookCode: 'GEN', chapter: 1, verse: 2,
+    sourceRecords: [{ sourceId: 'unlocated-source' }]
+  });
+  const result = validateStudyRecord(normalized);
+  expect(result.valid).toBe(true);
+  expect(result.warnings.some(warning => warning.includes('no precise locator'))).toBe(true);
+});
