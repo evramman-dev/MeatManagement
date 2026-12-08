@@ -581,6 +581,38 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "web-reference",
     reuse: "lexical-synthesis"
   },
+
+  {
+    id: "bohairic-morphology-lance-eccles",
+    name: "Lance Eccles — Outline of Bohairic Coptic Morphology",
+    type: "grammar",
+    language: "en-cop",
+    url: "https://www.coptic.org/language/bohairic.pdf",
+    scope: "Bohairic pronoun prefixes and suffixes; perfect conjugation; durative and non-durative conjugation patterns",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis; distinguish grammatical segmentation from lexical interpretation"
+  },
+  {
+    id: "coptic-scriptorium-psalm22-analytic",
+    name: "Coptic SCRIPTORIUM — 19_Psalmi_22 analytic visualization",
+    type: "annotated-coptic-text-witness",
+    language: "cop-boh",
+    url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/analytic/",
+    scope: "Bohairic Psalm 22, token segmentation and linked lexical entries; URN urn:cts:copticLit:ot.pss.bohairic_ed:22, version 6.0.0 dated 2024-10-31",
+    access: "CC-BY-SA-4.0",
+    reuse: "cite URN and version; preserve attribution and share-alike terms; do not merge with Labib 1897 witness"
+  },
+  {
+    id: "kellia-tla-c110-amahi",
+    name: "KELLIA — Coptic Dictionary Online, TLA lemma C110",
+    type: "digital-lexicon",
+    language: "en-cop",
+    url: "https://coptic-dictionary.org/entry.py?tla=C110",
+    scope: "ⲁⲙⲁϩⲧⲉ and Bohairic form ⲁⲙⲁϩⲓ; verbal lemma, with senses including grasp, hold, possess, prevail; contextual syntax in Psalm 22:5 remains unresolved",
+    access: "CC-BY-SA",
+    reuse: "cite TLA lemma C110; do not infer a contextual translation from the lemma alone"
+  },
+
 ];
 
 export function getRehlaSource(id) {
