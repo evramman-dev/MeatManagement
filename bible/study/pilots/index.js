@@ -31,9 +31,9 @@ export const REHLA_STUDY_PILOTS = {
         action: "اقرأ متى 1:1-17، وحدد ثلاثة أسماء تعرف قصتها من العهد القديم، ثم لاحظ كيف يضعها متى في بداية إنجيله."
       },
       sourceRefs: [
-        { sourceId: "tadros-yacoub-malty", scope: "مقدمة متى وتفسير متى 1:1-17", locator: null, status: "locator-required" },
-        { sourceId: "antonios-fikry", scope: "مقدمة متى وتفسير متى 1:1-17", locator: null, status: "locator-required" },
-        { sourceId: "study-bible", scope: "ملاحظات متى 1:1-17", locator: null, status: "locator-required" }
+        { sourceId: "tadros-yacoub-malty", scope: "متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "عنوان الصفحة «متى 1 - تفسير إنجيل متى»؛ القسم «1. نسب المسيح» والشرح المتصل بسجل النسب", status: "locator-verified-review-required" },
+        { sourceId: "antonios-fikry", scope: "متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "الإصحاح الأول، الآيات 1-17، ثم الإحالة إلى «ميلاد السيد المسيح: دراسة في سلسلة أنساب السيد المسيح»", status: "locator-verified-review-required" },
+        { sourceId: "st-mark-new-cairo", scope: "متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «(1) نسب المسيح (ع 1-17)» ثم التعليقات «ع1» و«ع2-17»", status: "locator-verified-review-required" }
       ],
       review: {
         status: "editorial-draft",
@@ -54,8 +54,9 @@ export const REHLA_STUDY_PILOTS = {
           action: "اختر اسمًا واحدًا، واقرأ موضعه الأصلي، ثم اكتب ما يضيفه سياقه إلى قراءتك لمتى."
         },
         sourceRefs: [
-          { sourceId: "tadros-yacoub-malty", scope: "تفسير متى 1:1-17", locator: null, status: "locator-required" },
-          { sourceId: "study-bible", scope: "ملاحظات سجل النسب", locator: null, status: "locator-required" }
+          { sourceId: "tadros-yacoub-malty", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "عنوان القسم «1. نسب المسيح» و«2. شجرة الأنساب» و«3. عدد الأجيال»", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "نص الآيات 1-17، والإحالة إلى شرح سلسلة الأنساب", status: "locator-verified-review-required" },
+          { sourceId: "st-mark-new-cairo", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «نسب المسيح (ع 1-17)» والتعليقان «ع1» و«ع2-17»", status: "locator-verified-review-required" }
         ],
         review: { status: "editorial-draft", notes: "تحتاج مراجعة توثيقية قبل الاعتماد." }
       }
