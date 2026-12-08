@@ -484,11 +484,11 @@ export const REHLA_SOURCE_REGISTRY = [
 
   {
     id: "lambdin-bohairic-nai",
-    name: "Thomas O. Lambdin — Bohairic Coptic Grammar, vocabulary 12",
+    name: "Thomas O. Lambdin — Introduction to Sahidic Coptic, Lesson 12 vocabulary",
     type: "grammar-and-lexicon",
     language: "en-cop",
     url: "https://coptic.wiki/lambdin_bohairic/",
-    scope: "Bohairic ⲛⲁⲓ as verb have pity/mercy and masculine noun pity, mercy, charity",
+    scope: "Sahidic ⲛⲁⲓ as verb have pity/mercy and masculine noun pity, mercy, charity; comparative lexical support only, not a Bohairic witness",
     access: "open-reference",
     reuse: "citation-and-original-synthesis"
   },
