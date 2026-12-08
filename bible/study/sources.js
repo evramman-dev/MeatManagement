@@ -271,6 +271,26 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "citation-and-original-synthesis"
   },
   {
+    id: "net-psalm-23-notes",
+    name: "NET Bible — Psalm 23 translation and study notes",
+    type: "translation-and-study-notes",
+    language: "en-he-grc",
+    url: "https://study.bible.org/byverse/Psalms%2B23?side=studies",
+    scope: "Psalm 23:4 lexical note on צַלְמָוֶת; Psalm 23:5-6 notes on banquet imagery and חֶסֶד",
+    access: "web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "hippolytus-psalm-22-23-fragment",
+    name: "Hippolytus — fragment on Psalm XXII/XXIII, preserved in Theodoret",
+    type: "patristic-fragment",
+    language: "en-grc",
+    url: "https://bkv.unifr.ch/en/works/cpg-1882/versions/on-the-psalms/divisions/3",
+    scope: "Patristic fragment headed On Psalm XXII or XXIII, on The Lord is My Shepherd; source page attributes preservation to Theodoret, First Dialogue",
+    access: "digitized-patristic-reference",
+    reuse: "research-only; verify critical edition and attribution before teaching citation"
+  },
+  {
     id: "unicode-17-coptic",
     name: "Unicode Standard 17.0",
     type: "orthography-standard",

@@ -36,8 +36,8 @@ export const REHLA_STUDY_PILOTS = {
         { sourceId: "st-mark-new-cairo", scope: "متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «(1) نسب المسيح (ع 1-17)» ثم التعليقات «ع1» و«ع2-17»", status: "locator-verified-review-required" }
       ],
       review: {
-        status: "editorial-draft",
-        notes: "صياغة تعليمية أولية. لا تعتمد قبل استرجاع مواضع المراجع ومراجعة تنظيم سجل النسب في ضوء الدراسات المتخصصة."
+        status: "source-checked-not-approved",
+        notes: "تم التحقق من مواضع تادرس يعقوب ملطي (متى 1، الأقسام 1 و2 و3) وأنطونيوس فكري (دراسة سلسلة الأنساب) والموسوعة الكنسية (متى 1:1-17). لا تزال تفسيرات اختلاف نسب يوسف بين متى ولوقا، ودلالة تقسيم 14 جيلًا، وبعض الاستنتاجات الآبائية بحاجة إلى مراجعة مستقلة. لا تعتمد الوحدة ولا تنشر قبل مراجعة تاريخية/تفسيرية تحريرية."
       }
     },
     units: [
@@ -58,7 +58,7 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "antonios-fikry", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "نص الآيات 1-17، والإحالة إلى شرح سلسلة الأنساب", status: "locator-verified-review-required" },
           { sourceId: "st-mark-new-cairo", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «نسب المسيح (ع 1-17)» والتعليقان «ع1» و«ع2-17»", status: "locator-verified-review-required" }
         ],
-        review: { status: "editorial-draft", notes: "تحتاج مراجعة توثيقية قبل الاعتماد." }
+        review: { status: "source-checked-not-approved", notes: "مواضع المصادر الأساسية فُتحت وتحققت. يلزم الآن تدقيق الادعاءات واحدًا واحدًا، خصوصًا النسب الطبيعي/الشرعي، وعدّ الأجيال، ودلالة النساء المذكورات، وعدم تحويل قراءة تفسيرية إلى حقيقة تاريخية." }
       }
     ]
   },
@@ -108,9 +108,10 @@ export const REHLA_STUDY_PILOTS = {
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:4; Brenton 22:4; Van Dyck 23:4; Bohairic source paragraph Psalm 22:4", status: "text-extract-verified" },
           { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, unit 4", status: "preliminary-analysis" },
-          { sourceId: "bdb-hebrew-lexicon", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2070", scope: "צַלְמָוֶת (H6757), Psalm 23:4", locator: "BDB entry צַלְמָוֶת, original pagination 853b; meanings death-shadow/deep shadow and the alternative deep-darkness reading", status: "lexicon-locator-verified-review-required" }
+          { sourceId: "bdb-hebrew-lexicon", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2070", scope: "צַלְמָוֶת (H6757), Psalm 23:4", locator: "BDB entry צַלְמָוֶת, original pagination 853b; meanings death-shadow/deep shadow and the alternative deep-darkness reading", status: "lexicon-locator-verified-review-required" },
+          { sourceId: "net-psalm-23-notes", url: "https://study.bible.org/byverse/Psalms%2B23?side=studies", scope: "Psalm 23:4, lexical note 13", locator: "NET note contrasts traditional compound shadow of death with צַלְמוּת deep darkness and surveys parallel usages", status: "secondary-lexical-analysis-verified" }
         ],
-        review: { status: "preliminary", notes: "يلزم فحص معجمي متخصص للفظ צַלְמָוֶת ومراجعة الشواهد الكنسية قبل اعتماد التأمل." }
+        review: { status: "lexical-source-checked-not-approved", notes: "تم التحقق من BDB ص 853b ومن ملاحظة NET في مزمور 23:4: القراءة التقليدية ظل الموت، وقراءة الظلمة العميقة. يبقى الخلاف مفتوحًا. يلزم تحليل صرفي ونحوي للشواهد ومراجعة آبائية وليتورجية قبل اعتماد التأمل." }
       },
       {
         id: "psa23-05-06-table-home",
@@ -128,9 +129,10 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:5-6; Brenton 22:5-6; Van Dyck 23:5-6; Bohairic source records 22:5-6", status: "text-extract-verified" },
           { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, units 5-6", status: "preliminary-analysis" },
           { sourceId: "hesed-bdb-entry", url: "https://lemma.gebible.app/w/H2617?book=psalms", scope: "חֶסֶד (H2617), especially Psalm 23:6", locator: "BDB I. goodness/kindness/faithfulness; cross-reference to טוב וחסד in Psalm 23:6", status: "lexicon-locator-verified-review-required" },
+          { sourceId: "net-psalm-23-notes", url: "https://www.biblegateway.com/passage/?search=psalm+23%3A6&version=NET", scope: "Psalm 23:6, NET lexical footnote", locator: "Footnote on חֶסֶד: action benefiting the recipient within a deep and enduring commitment", status: "secondary-lexical-analysis-verified" },
           { sourceId: "crum-coptic-dictionary", url: "https://remnqymi.com/crum/275.html", scope: "Bohairic ⲛⲉϩ in Psalm 22:5 source paragraph", locator: "Crum, A Coptic Dictionary, p. 240b, entry ⲛⲉϩ: oil; Bohairic form and attestations", status: "lexicon-locator-verified-review-required" }
         ],
-        review: { status: "preliminary", notes: "يلزم استكمال فحص الألفاظ والقراءة الليتورجية والتفسير الآبائي." }
+        review: { status: "lexical-source-checked-not-approved", notes: "تم التحقق من BDB للفظ חֶסֶד ومن NET في مزمور 23:6، ومن Crum ص 240b للفظ البحيري ⲛⲉϩ بمعنى الزيت. لا يثبت معنى المفردة وحده تحليل تركيب العبارة القبطية. يلزم استكمال النحو اليوناني والقبطي ومراجعة الشواهد الليتورجية والآبائية." }
       }
     ]
   }
