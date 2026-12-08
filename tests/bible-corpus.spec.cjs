@@ -371,6 +371,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     { id: 'antinoou', button: '#readerFontCopticAntinoou', className: 'reader-font-coptic-antinoou', family: 'Antinoou', legacy: false },
     { id: 'freeserif', button: '#readerFontCopticFreeSerif', className: 'reader-font-coptic-freeserif', family: 'Rehla FreeSerif', legacy: false },
     { id: 'new-athena', button: '#readerFontCopticNewAthena', className: 'reader-font-coptic-new-athena', family: 'New Athena Unicode', legacy: false },
+    { id: 'ava-veni', button: '#readerFontCopticAvaVeni', className: 'reader-font-coptic-ava-veni', family: 'CS Ava Veni', legacy: false },
     { id: 'copt', button: '#readerFontCopticCopt', className: 'reader-font-coptic-copt', family: 'Copt Legacy', legacy: true, fontId: 'coptic-copt', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ ⲯ' },
     { id: 'new-athanasius', button: '#readerFontCopticNewAthanasius', className: 'reader-font-coptic-new-athanasius', family: 'New Athanasius Legacy', legacy: true, fontId: 'coptic-new-athanasius', sample: 'Ϧⲉⲛ ⲫ̀ⲣⲁⲛ' },
     { id: 'athanasius-plain', button: '#readerFontCopticAthanasiusPlain', className: 'reader-font-coptic-athanasius-plain', family: 'Athanasius Plain Legacy', legacy: true, fontId: 'coptic-athanasius-plain', sample: 'Ⲁⲃⲅ ⲇⲉⲍ' }
