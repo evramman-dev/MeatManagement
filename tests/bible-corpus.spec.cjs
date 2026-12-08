@@ -1478,8 +1478,20 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
-  await expect(page.locator('.pilot-study-unit').first()).toContainText('مزمور 23:1-3');
-  await expect(page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' })).toHaveCount(0);
+  const research = page.locator('.pilot-research-report');
+  await expect(research).toHaveCount(1);
+  await expect(research).toContainText('دراسة بحثية متكاملة في مزمور الراعي');
+  await expect(research.locator('.pilot-research-section')).toHaveCount(14);
+  await expect(research).toContainText('المقارنة النصية واللفظية بين الشواهد');
+  await expect(research).toContainText('التحليل اللغوي والصرفي');
+  await expect(research).toContainText('التفسير التفصيلي آية بآية');
+  await expect(research).toContainText('التفسير الآبائي والقراءة الكنسية');
+  await expect(research).toContainText('التأمل والتطبيق والصلاة');
+  const comparison = research.locator('.pilot-research-section').filter({ hasText: 'المقارنة النصية واللفظية بين الشواهد' });
+  await comparison.locator('summary').click();
+  await expect(comparison.locator('.pilot-research-table tbody tr')).toHaveCount(6);
+  const researchNoHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(researchNoHorizontalOverflow).toBe(true);
 });
 
 

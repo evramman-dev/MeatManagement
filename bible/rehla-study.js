@@ -1605,13 +1605,34 @@ function renderPilotBookStudy(bookId,host){
  const code=canonicalStudyAliases[bookId]||bookId;
  host.innerHTML='<div class="study-empty">جاري تحميل وحدات الدراسة المرتبطة بهذا السفر...</div>';
  if(!pilotStudyModulePromise)pilotStudyModulePromise=import('./study/pilots/index.js');
- pilotStudyModulePromise.then(mod=>{
+ pilotStudyModulePromise.then(async mod=>{
+  const researchModule=code==='PSA'?await import('./study/pilots/psalm23-research.js'):null;
+  const researchReport=researchModule?.PSALM_23_RESEARCH_REPORT;
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==bookId)return;
   const entries=Object.values(mod.REHLA_STUDY_PILOTS||{}).filter(pilot=>(canonicalStudyAliases[pilot.bookCode]||pilot.bookCode)===code);
   if(!entries.length){host.innerHTML='<div class="study-empty">لم تُضف وحدات تعليمية لهذا السفر بعد. ستظهر هنا عند إعدادها ومراجعتها.</div>';return;}
   const statusLabel=status=>({'source-checked-not-approved':'قيد المراجعة التحريرية','lexical-and-context-sources-checked-not-approved':'مراجعة المصادر مكتملة · المحتوى غير معتمد','lexical-liturgical-sources-checked-not-approved':'مراجعة المصادر مكتملة · المحتوى غير معتمد','draft-needs-source-review':'مسودة تحتاج مراجعة مصادر','draft-needs-lexical-and-patristic-review':'تحتاج مراجعة لغوية وآبائية'}[status]||'مسودة تعليمية قيد المراجعة');
   const refLabel=unit=>{const r=unit.reference||{};if(r.masoretic||r.septuagint||r.bohairic)return [r.masoretic,r.septuagint,r.bohairic].filter(Boolean).join(' · ');if(r.chapterStart)return 'متى '+r.chapterStart+':'+(r.verseStart||1)+(r.chapterEnd===r.chapterStart&&r.verseEnd?'-'+r.verseEnd:'');return 'موضع الدراسة مسجل في بيانات الوحدة';};
   const sourceLink=source=>{const href=source.url||(source.path?'./'+String(source.path).replace(/^bible\//,''):'');const label=source.title||source.sourceId||source.name||'مرجع';if(!href)return '<span>'+esc(label)+'</span>';const external=/^https?:\/\//i.test(href);return '<a href="'+esc(href)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+'</a>';};
+
+  const renderResearchReport=report=>{
+   if(!document.getElementById('rehla-psalm-research-style')){
+    const style=document.createElement('style');style.id='rehla-psalm-research-style';
+    style.textContent='.pilot-research-report{display:grid;gap:12px;margin:14px 0}.pilot-research-head{padding:15px;border:1px solid #d8e4da;border-radius:17px;background:linear-gradient(145deg,#f7faf6,#fff)}.pilot-research-head h3{margin:5px 0 8px;color:#234936}.pilot-research-head p{margin:4px 0;color:#68776e;font-size:12px;line-height:1.8}.pilot-research-section{border:1px solid #dce5dd;border-radius:15px;background:#fff;overflow:hidden}.pilot-research-section>summary{padding:13px 14px;cursor:pointer;color:#254a37;font-weight:800;list-style:none}.pilot-research-section>summary::-webkit-details-marker{display:none}.pilot-research-section>summary:after{content:"＋";float:left;color:#688071}.pilot-research-section[open]>summary:after{content:"−"}.pilot-research-body{padding:0 13px 14px;min-width:0}.pilot-research-body p{font-size:13px;line-height:2;margin:9px 0;color:#35443a}.pilot-research-table-wrap{width:100%;overflow-x:auto;border:1px solid #e3e9e3;border-radius:11px;margin:11px 0;overscroll-behavior-inline:contain}.pilot-research-table{width:100%;min-width:620px;border-collapse:collapse;font-size:12px;line-height:1.8}.pilot-research-table th,.pilot-research-table td{padding:9px 10px;text-align:right;vertical-align:top;border-bottom:1px solid #e7ece7}.pilot-research-table th{background:#eff4ef;color:#294b39;white-space:nowrap}.pilot-research-table tr:last-child td{border-bottom:0}.pilot-research-subsection{margin:12px 0;padding:12px;border:1px solid #e5ebe5;border-radius:12px;background:#fbfcfa}.pilot-research-subsection h4{margin:0 0 7px;color:#315744;font-size:13px}.pilot-research-list{padding-right:20px;margin:8px 0;line-height:2;font-size:13px}.pilot-research-note{padding:10px 12px;border-right:3px solid #77927e;background:#f4f7f3;border-radius:8px;color:#536357;font-size:12px;line-height:1.9;margin-top:10px}.pilot-research-sources{display:grid;gap:9px}.pilot-research-sources article{padding:10px;border:1px solid #e5ebe5;border-radius:10px}.pilot-research-sources strong{font-size:12px;color:#2d503d}.pilot-research-sources p{margin:4px 0;font-size:11px}.pilot-research-sources a{color:#315f49;text-decoration:underline;overflow-wrap:anywhere}.pilot-research-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#eef3ee;color:#49634f;font-size:11px;margin-top:6px}@media(max-width:520px){.pilot-research-table{font-size:11px}.pilot-research-table th,.pilot-research-table td{padding:8px}.pilot-research-body p{font-size:12px}}';
+    document.head.appendChild(style);
+   }
+   const table=t=>!t?'':'<div class="pilot-research-table-wrap"><table class="pilot-research-table"><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+   const paragraphs=items=>(items||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+   const bullets=items=>(items||[]).length?'<ul class="pilot-research-list">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+   const sections=report.sections.map((section,index)=>{
+    let body=paragraphs(section.paragraphs)+table(section.table);
+    if(section.subsections)body+=section.subsections.map(sub=>'<article class="pilot-research-subsection"><h4>'+esc(sub.title)+'</h4>'+paragraphs(sub.paragraphs)+bullets(sub.bullets)+'</article>').join('');
+    if(section.sources)body+='<div class="pilot-research-sources">'+section.sources.map(source=>{const href=source.url||(source.path?'./'+String(source.path).replace(/^bible\//,''):'');return '<article><strong>'+esc(source.label)+'</strong>'+(source.locator?'<p>'+esc(source.locator)+'</p>':'')+(href?'<p><a href="'+esc(href)+'" '+(/^https?:\/\//i.test(href)?'target="_blank" rel="noopener noreferrer"':'')+'>فتح المصدر</a></p>':'')+'</article>';}).join('')+'</div>';
+    if(section.note)body+='<div class="pilot-research-note">'+esc(section.note)+'</div>';
+    return '<details class="pilot-research-section" '+(index===0?'open':'')+'><summary>'+esc(section.title)+'</summary><div class="pilot-research-body">'+body+'</div></details>';
+   }).join('');
+   return '<section class="pilot-research-report"><header class="pilot-research-head"><span class="study-section-kicker">منهج الدراسة البحثية · 14 قسمًا</span><h3>'+esc(report.title)+'</h3><p>'+esc(report.subtitle)+'</p><span class="pilot-research-status">'+esc(report.status)+'</span></header>'+sections+'</section>';
+  };
   const renderLayers=(owner,unitId)=>{
    const application=typeof owner.application==='string'?{action:owner.application}:owner.application||{};
    const candidates=[
@@ -1644,7 +1665,7 @@ function renderPilotBookStudy(bookId,host){
   host.innerHTML=entries.map(pilot=>'<section class="pilot-study-book"><header><div><span class="study-section-kicker">دراسة رِحلة · '+esc(pilot.bookCode||'')+'</span><h3>'+esc(pilot.title||'دراسة السفر')+'</h3><p>'+esc(pilot.scope||'')+'</p></div><span class="study-chip">'+esc(statusLabel(pilot.status))+'</span></header>'+
    (pilot.parallelNumbering?'<p class="study-note">الترقيم الموازي: '+esc(pilot.parallelNumbering.masoretic||'')+' · '+esc(pilot.parallelNumbering.septuagint||'')+' · '+esc(pilot.parallelNumbering.bohairicSource||'')+'</p>':'')+
    (pilot.introduction?'<details class="study-card pilot-study-intro"><summary><h3>مدخل الدراسة</h3><small>مدخل السفر ومنهج قراءة وحداته</small></summary>'+renderLayers(pilot.introduction,pilot.id+'-intro')+'</details>':'')+
-   '<div class="pilot-study-units">'+(pilot.units||[]).map(unit=>unitCard(pilot,unit)).join('')+'</div></section>').join('');
+   (researchReport?renderResearchReport(researchReport):'<div class="pilot-study-units">'+(pilot.units||[]).map(unit=>unitCard(pilot,unit)).join('')+'</div>')+'</section>').join('');
   host.querySelectorAll('[data-pilot-layer]').forEach(button=>button.addEventListener('click',()=>{
    const key=button.dataset.pilotLayer,index=button.dataset.layerIndex;
    host.querySelectorAll('[data-pilot-layer="'+key+'"]').forEach(tab=>{const active=tab.dataset.layerIndex===index;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false')});
