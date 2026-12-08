@@ -474,12 +474,12 @@ export const REHLA_SOURCE_REGISTRY = [
   {
     id: "coptic-scriptorium-bohairic-psalm22",
     name: "Coptic SCRIPTORIUM — 19_Psalmi_22",
-    type: "independent-bohairic-text-witness",
-    language: "cop-boh",
+    type: "independent-coptic-psalm22-text-and-annotation-witness",
+    language: "cop (corpus path and URN identify bohairic_ed; TEI langUsage header says Sahidic Coptic, an unresolved metadata conflict)",
     url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/",
-    scope: "Bohairic Psalm 22, URN urn:cts:copticLit:ot.pss.bohairic_ed:22; source Marcion and Hany Takla, version 6.0.0 (2024-10-31); not the local Labib 1897 witness",
-    access: "CC-BY-SA-4.0",
-    reuse: "cite URN and version; preserve attribution and share-alike terms"
+    scope: "Psalm 22 witness, URN urn:cts:copticLit:ot.pss.bohairic_ed:22; source attribution Marcion and Hany Takla; version 6.0.0 (2024-10-31). TEI and CoNLL-U files are preserved in CopticScriptorium/corpora under bohairic.ot; CoNLL-U includes tokenization, lemmas, POS and dependency annotations. Not the local Claudius Labib 1897 witness. The TEI langUsage element explicitly labels the language 'Sahidic Coptic', which conflicts with the corpus directory and URN; do not silently normalize this inconsistency.",
+    access: "CC-BY-4.0 (as stated in the TEI publicationStmt)",
+    reuse: "cite URN, version and source attribution; retain CC-BY 4.0 attribution requirements; verify any later release-level license notice before redistribution"
   },
   {
     id: "coptic-psalm22-liturgical-use",
