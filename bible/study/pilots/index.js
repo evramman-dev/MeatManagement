@@ -3,10 +3,21 @@
  * Every claim carries source pointers and an explicit review state.
  */
 
-export const REHLA_PILOT_VERSION = "0.1.0";
+export const REHLA_PILOT_VERSION = "0.2.0";
 
 export const REHLA_PILOT_METHOD = {
-  sequence: ["information", "explanation", "reflection", "application", "sources"],
+  sequence: ["information", "explanation", "theologicalMeaning", "languageAnalysis", "background", "crossReferences", "reflection", "application", "sourceRefs"],
+  layers: {
+    information: "ملاحظة ما يقوله النص دون إدخال تفسير غير مميز",
+    explanation: "شرح المعنى في السياق الأدبي والكتابي",
+    theologicalMeaning: "الدلالة اللاهوتية عند وجود معالجة موثقة",
+    languageAnalysis: "تحليل الكلمات الأصلية عند توافر بيانات لغوية ومراجع",
+    background: "الخلفية التاريخية والثقافية والجغرافية عند ثبوتها",
+    crossReferences: "الشواهد والروابط الكتابية مع بيان العلاقة",
+    reflection: "تأمل نابع من حركة الوحدة الأدبية",
+    application: "خطوة عملية مرتبطة بالنص",
+    sourceRefs: "المصادر ومواضعها وحالة مراجعتها"
+  },
   principles: [
     "Keep textual observations separate from interpretation.",
     "Preserve each witness numbering and source-unit boundaries.",
