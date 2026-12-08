@@ -1598,7 +1598,7 @@ function renderPilotBookStudy(bookId,host){
     ['witnesses','الشواهد والروابط الكتابية',owner.crossReferences],
     ['reflection','للتأمل',owner.reflection],
     ['application','التطبيق العملي',[application.prompt,application.action].filter(Boolean).join(' ')],
-    ['sources','المراجع والمصادر',(owner.sourceRefs||[]).length?'<div class="pilot-study-source-list">'+owner.sourceRefs.map(source=>'<article><strong>'+esc(source.sourceId||source.title||'مرجع')+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'')+'<p>'+sourceLink(source)+'</p></article>').join('')+'</div>':'']
+    ['sources','المراجع والمصادر',(owner.sourceRefs||[]).length?'<div class="pilot-study-source-list pilot-study-sources">'+owner.sourceRefs.map(source=>'<article><strong>'+esc(source.sourceId||source.title||'مرجع')+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'')+'<p>'+sourceLink(source)+'</p></article>').join('')+'</div>':'']
    ].filter(item=>Array.isArray(item[2])?item[2].length:item[2]&&String(item[2]).trim());
    if(!candidates.length)return '';
    const key='pilot-layer-'+String(unitId).replace(/[^a-zA-Z0-9_-]/g,'-');
