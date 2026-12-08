@@ -1490,8 +1490,8 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const comparison = research.locator('.pilot-research-section').filter({ hasText: 'المقارنة النصية واللفظية بين الشواهد' });
   await comparison.locator('summary').click();
   await expect(comparison.locator('.pilot-research-table tbody tr')).toHaveCount(6);
-  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-  expect(noHorizontalOverflow).toBe(true);
+  const researchNoHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(researchNoHorizontalOverflow).toBe(true);
 });
 
 
