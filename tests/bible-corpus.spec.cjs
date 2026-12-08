@@ -1097,7 +1097,7 @@ test('inline Synaxarium preamble keeps the shared reading-preamble typography', 
 });
 
 
-test('Bohairic research lexicon keeps 96 unique source-traceable entries and study cards after cache refresh — final corpus check (CI baseline)', async ({ page }) => {
+test('Bohairic research lexicon keeps 100 unique source-traceable entries and study cards after cache refresh — final corpus check', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
     const [lexiconResponse, cardsResponse] = await Promise.all([
@@ -1127,10 +1127,10 @@ test('Bohairic research lexicon keeps 96 unique source-traceable entries and stu
   });
   expect(result.lexiconStatus).toBe(200);
   expect(result.cardsStatus).toBe(200);
-  expect(result.count).toBe(96);
+  expect(result.count).toBe(100);
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
-  expect(result.newEntryIds).toHaveLength(70);
+  expect(result.newEntryIds).toHaveLength(74);
   expect(result.bohairicCardCount).toBe(29);
   expect(result.hasTranslationHistoryCard).toBe(true);
   expect(result.hasAlphabetCard).toBe(true);
