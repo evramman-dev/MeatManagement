@@ -653,6 +653,47 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "record search date and dialect; confirm senses against printed lexica and contextual attestations"
   },
 
+  {
+    id: "crum-bohairic-shanush-psalm22",
+    name: "W. E. Crum — A Coptic Dictionary, ϣⲁⲛϣ and related Bohairic forms",
+    type: "lexicon",
+    language: "en-cop-boh",
+    url: "https://remnqymi.com/crum/?query=%E2%B2%A5%E2%B2%81%E2%B2%9B%E2%B2%9F%E2%B2%A9%CF%A3-",
+    scope: "Crum entry lists Bohairic ϣⲁⲛϣ, ϣⲁⲛⲟⲩϣ-, ϣⲁⲛⲟⲩϣ⸗ and related forms; verb senses include nourish, rear and tend. Supports the lexical reading in Psalm 22:2; distinguish the verbal entry from the related noun nursling.",
+    access: "open digital dictionary transcription",
+    reuse: "cite Crum page 348a; original lexical synthesis; verify the exact printed entry when possible"
+  },
+  {
+    id: "lambdin-bohairic-shanush-verb-forms",
+    name: "T. O. Lambdin — Bohairic grammar, Vocabulary 28 and Lessons 7.1 / 29.1",
+    type: "grammar-and-lexicon",
+    language: "en-cop-boh",
+    url: "https://coptic.wiki/lambdin_bohairic/",
+    scope: "Vocabulary 28 gives ϣⲁⲛϣ, ϣⲁⲛⲟⲩϣ- and ϣⲁⲛⲟⲩϣ⸗ as the verb nourish/rear/tend; Lesson 7.1 describes the First Perfect; Lesson 29.1 separately describes the conditional. Use the lexical paradigm to distinguish the Psalm 22:2 verb from the conditional in Psalm 22:4.",
+    access: "open digital transcription of a work in progress",
+    reuse: "cite exact lesson and vocabulary locator; verify against the printed grammar"
+  },
+  {
+    id: "remnqymi-psalm22-four-language-comparison",
+    name: "Remnqymi — Psalm 22, Bohairic/Sahidic/English/Greek comparison",
+    type: "parallel-text-comparison",
+    language: "cop-boh-sah-grc-en",
+    url: "https://remnqymi.com/bible/psalms_22.html",
+    scope: "Displays Bohairic ⲁϥϣⲁⲛⲟⲩϣⲧ, Sahidic ⲁϥⲥⲁⲛⲟⲩϣⲧ, English 'he has nourished me', and Greek ἐξέθρεψέν με at Psalm 22:2; also displays the distinct conditional clause at Psalm 22:4. Comparative digital presentation, not a new independent manuscript witness.",
+    access: "web-reference",
+    reuse: "citation and original comparison; do not treat the web table as a critical edition"
+  },
+  {
+    id: "kellia-tla-c3631-shanush-nursling",
+    name: "KELLIA — Coptic Dictionary Online, TLA C3631 ϣⲁⲛϣ",
+    type: "digital-lexicon",
+    language: "en-cop-boh",
+    url: "https://coptic-dictionary.org/entry.py?tla=C3631",
+    scope: "C3631 itself is tagged as a Bohairic masculine noun meaning nursling; the page links to related verbal senses under ⲥⲁⲁⲛϣ (make live, nourish, rear, tend). Do not cite C3631 as if its headword were the verb used in Psalm 22:2.",
+    access: "CC-BY-SA-4.0",
+    reuse: "cite the exact TLA lemma and POS; preserve the distinction between the noun entry and related verbal forms"
+  },
+
 ];
 
 export function getRehlaSource(id) {
