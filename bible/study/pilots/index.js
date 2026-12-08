@@ -20,7 +20,7 @@ export const REHLA_STUDY_PILOTS = {
     id: "pilot-book-matthew",
     bookCode: "MAT",
     title: "إنجيل متى",
-    scope: "متى 1:1-17 — افتتاح الإنجيل وسجل النسب",
+    scope: "متى 1:1-25 — افتتاح الإنجيل وسجل النسب وميلاد المسيح",
     status: "draft-needs-source-review",
     introduction: {
       information: "يفتتح الإنجيل بتقديم يسوع المسيح من خلال نسبه، ثم يروي ميلاده وبداية خدمته. يضع هذا الافتتاح يسوع داخل تاريخ إسرائيل قبل الانتقال إلى أحداث حياته وتعليمه.",
@@ -61,6 +61,28 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "st-mark-new-cairo", scope: "تفسير متى 1:1-17", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "القسم «نسب المسيح (ع 1-17)» والتعليقان «ع1» و«ع2-17»", status: "locator-verified-review-required" }
         ],
         review: { status: "source-checked-not-approved", notes: "مواضع المصادر الأساسية فُتحت وتحققت. يلزم الآن تدقيق الادعاءات واحدًا واحدًا، خصوصًا النسب الطبيعي/الشرعي، وعدّ الأجيال، ودلالة النساء المذكورات، وعدم تحويل قراءة تفسيرية إلى حقيقة تاريخية." }
+      },
+      {
+        id: "mat-01-18-25-birth",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 1, verseStart: 18, chapterEnd: 1, verseEnd: 25 },
+        title: "ميلاد المسيح: يوسف والطاعة لإعلان الله",
+        information: "يروي متى أن مريم كانت مخطوبة ليوسف قبل اجتماعهما، وأن حملها كان من الروح القدس. ثم يذكر تفكير يوسف في إنهاء الخطبة سرًا، وظهور ملاك الرب له في حلم، وتكليفه بأن يأخذ مريم ويسمي المولود يسوع، ويصل ذلك بإعلان عمانوئيل، ثم يذكر تنفيذ يوسف لما أُمر به.",
+        explanation: "يتحرك السرد من وضع مريم ويوسف إلى إعلان الملاك، ثم إلى تفسير اسم يسوع وعلاقة الميلاد بنص إشعياء 7:14، وأخيرًا إلى استجابة يوسف. ينبغي التمييز بين ما يرويه متى، وبين طريقة تفسيره للنص النبوي، وبين الشروح الكنسية اللاحقة. لا تحسم هذه الوحدة وحدها كل الأسئلة التاريخية أو اللغوية المتعلقة بلفظ «العذراء» أو سياق إشعياء الأصلي.",
+        reflection: "يجمع المقطع بين إعلان الله واستجابة يوسف العملية. فالإيمان هنا لا يبقى فكرة، بل يظهر في قبول المسؤولية وتنفيذ ما فهمه يوسف من الرسالة.",
+        application: {
+          prompt: "ما الخطوة التي اتخذها يوسف بعد أن فهم الرسالة، وكيف تفرق بين سماع كلمة الله والاستجابة لها؟",
+          action: "اقرأ متى 1:18-25، وحدد فعلًا واحدًا قام به يوسف، ثم اكتب استجابة عملية واحدة تناسب ما فهمته من النص دون مساواة ظروفك بظروفه."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-yacoub-malty", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تقسيم الصفحة: «مريم المخطوبة» ع18، «حلم يوسف» ع19-24، «ميلاد المسيح المبكّر» ع25؛ مواضع الأقسام 4-6", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تفسير الإصحاح الأول، الآيات 18-25؛ من آية 18 إلى تنفيذ يوسف في ع25", status: "locator-verified-review-required" },
+          { sourceId: "st-mark-new-cairo", scope: "متى 1:18-25", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "تعليقات الإصحاح الأول على الميلاد وموقف يوسف وإعلان الملاك، الآيات 18-25", status: "locator-verified-review-required" }
+        ],
+        review: {
+          status: "source-checked-not-approved",
+          notes: "تم التحقق من تقسيم تادرس يعقوب ملطي للآيات 18 و19-24 و25، ومن وجود شرح أنطونيوس فكري للآيات 18-25. تحتاج الوحدة إلى مراجعة مستقلة لسياق إشعياء 7:14 في موضعه التاريخي، وللعلاقة بين النص العبري والسبعينية واقتباس متى، قبل اعتماد أي استنتاج لغوي أو تفسيري."
+        }
       }
     ]
   },
