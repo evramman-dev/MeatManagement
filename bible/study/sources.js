@@ -54,6 +54,36 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "synthesis-only"
   },
   {
+    id: "tadros-matthew-3-coptic-treasures",
+    name: "تفسير تادرس يعقوب ملطي — متى 3",
+    type: "commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/matthew-003-tadros-malaty/",
+    scope: "Matthew 3 sections 1-3: John the forerunner (1-6), preparing the way (7-12), baptism of Christ (13-17)",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-3",
+    name: "تفسير القمص أنطونيوس فكري — متى 3",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html",
+    scope: "Matthew 3:1-17 verse commentary",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "biblical-context-matthew-3",
+    name: "النصوص الكتابية المتوازية لمتى 3",
+    type: "canonical-scripture-cross-references",
+    language: "ar-en",
+    url: "https://www.biblegateway.com/passage/?search=Isaiah%2040%3A1-11%3B%20Malachi%203%3A1%3B%204%3A5-6%3B%202%20Kings%201%3A8%3B%20Genesis%2017%3A4-8%3B%20Deuteronomy%2010%3A16%3B%20Isaiah%201%3A16-20%3B%20Malachi%203%3A2-3%3B%20Psalm%202%3A7%3B%20Isaiah%2042%3A1&version=NKJV",
+    scope: "Primary biblical context and canonical parallels for Matthew 3; individual unit locators specify the relevant passages",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
     id: "william-macdonald",
     name: "تفسير وليم ماكدونالد",
     type: "commentary",
