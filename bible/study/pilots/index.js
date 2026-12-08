@@ -107,7 +107,8 @@ export const REHLA_STUDY_PILOTS = {
         },
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:4; Brenton 22:4; Van Dyck 23:4; Bohairic source paragraph Psalm 22:4", status: "text-extract-verified" },
-          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, unit 4", status: "preliminary-analysis" }
+          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, unit 4", status: "preliminary-analysis" },
+          { sourceId: "bdb-hebrew-lexicon", url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2070", scope: "צַלְמָוֶת (H6757), Psalm 23:4", locator: "BDB entry צַלְמָוֶת, original pagination 853b; meanings death-shadow/deep shadow and the alternative deep-darkness reading", status: "lexicon-locator-verified-review-required" }
         ],
         review: { status: "preliminary", notes: "يلزم فحص معجمي متخصص للفظ צַלְמָוֶת ومراجعة الشواهد الكنسية قبل اعتماد التأمل." }
       },
@@ -125,7 +126,9 @@ export const REHLA_STUDY_PILOTS = {
         },
         sourceRefs: [
           { sourceId: "psalm23-four-witness-extract", path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json", locator: "WLC 23:5-6; Brenton 22:5-6; Van Dyck 23:5-6; Bohairic source records 22:5-6", status: "text-extract-verified" },
-          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, units 5-6", status: "preliminary-analysis" }
+          { sourceId: "psalm23-lexical-comparison", path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md", locator: "section 3, units 5-6", status: "preliminary-analysis" },
+          { sourceId: "hesed-bdb-entry", url: "https://lemma.gebible.app/w/H2617?book=psalms", scope: "חֶסֶד (H2617), especially Psalm 23:6", locator: "BDB I. goodness/kindness/faithfulness; cross-reference to טוב וחסד in Psalm 23:6", status: "lexicon-locator-verified-review-required" },
+          { sourceId: "crum-coptic-dictionary", url: "https://remnqymi.com/crum/275.html", scope: "Bohairic ⲛⲉϩ in Psalm 22:5 source paragraph", locator: "Crum, A Coptic Dictionary, p. 240b, entry ⲛⲉϩ: oil; Bohairic form and attestations", status: "lexicon-locator-verified-review-required" }
         ],
         review: { status: "preliminary", notes: "يلزم استكمال فحص الألفاظ والقراءة الليتورجية والتفسير الآبائي." }
       }
