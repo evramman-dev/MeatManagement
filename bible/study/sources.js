@@ -551,6 +551,36 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "digitized-reference",
     reuse: "citation-and-original-synthesis"
   },
+  {
+    id: "hebrew-psalm23-2-morphology",
+    name: "تحليل صرفي لعبري مزمور 23:2",
+    type: "hebrew-morphology",
+    language: "he",
+    url: "https://biblehub.com/text/psalms/23-2.htm",
+    scope: "יַרְבִּיצֵנִי Hiphil yiqtol; יְנַהֲלֵנִי Piel yiqtol, both with first-person singular object suffix",
+    access: "web-reference",
+    reuse: "morphological-reference"
+  },
+  {
+    id: "hebrew-psalm23-3-morphology",
+    name: "تحليل صرفي لعبري مزمور 23:3",
+    type: "hebrew-morphology",
+    language: "he",
+    url: "https://biblehub.com/text/psalms/23-3.htm",
+    scope: "יְשׁוֹבֵב yiqtol; classification as Polel or Piel varies by morphology reference",
+    access: "web-reference",
+    reuse: "morphological-reference"
+  },
+  {
+    id: "bdb-shub-psalm23-3",
+    name: "Brown–Driver–Briggs — שׁוּב",
+    type: "hebrew-lexicon",
+    language: "en-he",
+    url: "https://hebrewcollege.edu/wp-content/uploads/2018/10/BDB.pdf#page=2426",
+    scope: "Root שׁוּב, section 2a: restore/refresh; Psalm 23:3",
+    access: "web-reference",
+    reuse: "lexical-synthesis"
+  },
 ];
 
 export function getRehlaSource(id) {
