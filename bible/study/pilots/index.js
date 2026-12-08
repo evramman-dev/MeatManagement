@@ -3,7 +3,7 @@
  * Every claim carries source pointers and an explicit review state.
  */
 
-export const REHLA_PILOT_VERSION = "0.2.0";
+export const REHLA_PILOT_VERSION = "0.3.0";
 
 export const REHLA_PILOT_METHOD = {
   sequence: ["information", "explanation", "theologicalMeaning", "languageAnalysis", "background", "crossReferences", "reflection", "application", "sourceRefs"],
@@ -31,7 +31,7 @@ export const REHLA_STUDY_PILOTS = {
     id: "pilot-book-matthew",
     bookCode: "MAT",
     title: "إنجيل متى",
-    scope: "متى 1:1-25 و2:1-23 و3:1-17 و4:1-25 — الافتتاح والميلاد والتجربة وبداية الخدمة ودعوة التلاميذ والكرازة",
+    scope: "متى 1:1-25 و2:1-23 و3:1-17 و4:1-25 و5:1-48 — الافتتاح والميلاد والتجربة وبداية الخدمة والموعظة على الجبل حتى ختام الإصحاح الخامس",
     status: "draft-needs-source-review",
     introduction: {
       information: "يفتتح الإنجيل بتقديم يسوع المسيح من خلال نسبه، ثم يروي ميلاده وبداية خدمته. يضع هذا الافتتاح يسوع داخل تاريخ إسرائيل قبل الانتقال إلى أحداث حياته وتعليمه.",
@@ -483,6 +483,112 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "biblical-context-matthew-5", scope: "الوصية وسياق المصالحة", url: "https://www.biblegateway.com/passage/?search=Exodus%2020%3A13%3B%20Leviticus%2019%3A17-18%3B%20Proverbs%2025%3A8-10&version=NKJV", locator: "خروج 20:13؛ لاويين 19:17-18؛ أمثال 25:8-10", status: "scripture-locator-verified-review-required" }
         ],
         review: { status: "source-checked-not-approved", notes: "موضع القسم الخامس في تفسير تادرس ومواضع الآيات في شرح أنطونيوس محددة. يلزم تدقيق المصطلحات القضائية والتمييز بين التفسير الأخلاقي والسياق القانوني التاريخي." }
+      },
+
+      {
+        id: "mat-05-27-30-heart-purity",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 27, chapterEnd: 5, verseEnd: 30 },
+        title: "نقاوة القلب وضبط ما يقود إلى الخطية",
+        information: "ينتقل يسوع من الوصية التي تمنع الزنى إلى مسؤولية الإنسان عن نظره ورغبته. ثم يستخدم صورة العين واليد التي تعثر الإنسان ليؤكد ضرورة التعامل الحاسم مع ما يقوده إلى السقوط.",
+        explanation: "يركز المقطع على اتجاه القلب، لا على الفعل الظاهر وحده. وصورتا اقتلاع العين وقطع اليد تأتيان في سياق المبالغة التحذيرية التي تشدد على خطورة الخطية، ولا تقدمان أمرًا بإيذاء الجسد. ينبغي قراءة التحذير بوصفه دعوة إلى قطع أسباب التعثر، لا إلى إيذاء النفس أو الآخرين.",
+        theologicalMeaning: "يربط يسوع الطهارة بداخل الإنسان وباختياراته. لا يكتفي التلميذ بتجنب الفعل الخارجي، بل يفحص ما يغذي الرغبة وما يوجه الإرادة.",
+        crossReferences: "خروج 20:14 يضع الوصية في أصلها. متى 18:8-9 يعيد صورة العين واليد في سياق التعثر. مرقس 9:43-48 يقدم صياغة موازية للتحذير، ويُقرأ كل موضع في سياقه.",
+        reflection: "ما الذي تسمح له أن يستقر في نظرك وفكرك حتى يؤثر في قراراتك؟",
+        application: {
+          prompt: "ما مصدر التعثر الذي تحتاج إلى وضع حد واضح له؟",
+          action: "اقرأ متى 5:27-30، وحدد خطوة عملية تحمي بها نقاوة الفكر والسلوك دون إيذاء جسدك أو إدانة الآخرين."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:27-30", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "القسم 6 «الزنا»، شرح الأعداد 27-30", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5", scope: "متى 5:27-30", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html", locator: "آيات 27-30، الزنا والنظر وصورتا العين واليد", status: "locator-verified-review-required" },
+          { sourceId: "matthew-5-parallel-text", scope: "متى 5:27-30؛ متى 18:8-9؛ مرقس 9:43-48", url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=50&chapter=5", locator: "متى 5:27-30، مع المقارنة بمواضع التحذير الموازية", status: "scripture-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "يجب إبقاء لغة المبالغة واضحة، وعدم تفسير العين واليد تفسيرًا حرفيًا أو ربط الوحدة بإيذاء الجسد. يلزم تدقيق المقارنة بين صيغ متى ومرقس قبل الاعتماد." }
+      },
+      {
+        id: "mat-05-31-32-marriage-covenant",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 31, chapterEnd: 5, verseEnd: 32 },
+        title: "الطلاق ومسؤولية العهد الزوجي",
+        information: "يعرض يسوع صيغة كتاب الطلاق، ثم يتناول مسؤولية الزوج تجاه زوجته وما يترتب على الطلاق والزواج من مطلقة.",
+        explanation: "يربط المقطع قرار الطلاق بمسؤولية أخلاقية وعهدية، ويرفض التعامل مع العلاقة الزوجية باعتبارها أمرًا ينهيه الإنسان باستخفاف. لا يجوز اقتطاع العددين من سياقهما أو تحويلهما إلى حكم آلي على كل حالة معاصرة؛ فالمقطع يحتاج إلى قراءته مع متى 19:3-9 ومعالجة ظروف الأشخاص ومسؤوليات الرعاية والعدل.",
+        theologicalMeaning: "يضع يسوع الأمانة والمسؤولية تجاه الطرف الآخر في قلب الحديث عن الزواج. ويكشف أن القرار الشخصي قد يمس حياة إنسان آخر وكرامته وحقوقه.",
+        crossReferences: "تثنية 24:1-4 هو النص التشريعي الذي يستحضره المقطع. متى 19:3-9 يعيد مناقشة السؤال في سياق أوسع. مرقس 10:2-12 يقدم رواية موازية ينبغي مقارنتها دون دمج الاختلافات.",
+        reflection: "كيف تتعامل مع العهد والمسؤولية عندما تصبح العلاقة صعبة؟",
+        application: {
+          prompt: "ما الفرق بين قرار يحفظ كرامة الطرف الآخر وقرار يتعامل معه كوسيلة؟",
+          action: "اقرأ متى 5:31-32 ثم متى 19:3-9. دوّن الأسئلة التي تحتاج إلى فهم رعوي وكتابي قبل إصدار حكم على حالة واقعية."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:31-32", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "القسم 7 «التطليق»، الأعداد 31-32", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5", scope: "متى 5:31-32", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html", locator: "شرح متى 5:31-32 ضمن موضوع الطلاق", status: "locator-verified-review-required" },
+          { sourceId: "matthew-19-marriage-context", scope: "متى 19:3-9؛ مرقس 10:2-12؛ تثنية 24:1-4", url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=50&chapter=19", locator: "مناقشة سؤال الطلاق في متى 19، للمقارنة مع متى 5", status: "scripture-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "يلزم تدقيق الخلفية القانونية والتاريخية من مصدر مستقل. لا تستخدم هذه الوحدة لإصدار أحكام مختزلة على حالات الطلاق أو العنف أو الهجر، ولا تتجاوز النصوص الموازية." }
+      },
+      {
+        id: "mat-05-33-37-truthful-speech",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 33, chapterEnd: 5, verseEnd: 37 },
+        title: "الصدق في الكلام والوفاء بالوعد",
+        information: "ينتقل يسوع إلى الأقسام والحنث، ويمنع اتخاذ السماء أو الأرض أو أورشليم أو الرأس ضمانًا للكلام. ويضع بدلًا من ذلك وضوح الإجابة: نعم أو لا.",
+        explanation: "لا يعالج النص وسيلة القسم فقط، بل يكشف حاجة الإنسان إلى أن يكون كلامه صادقًا دون أن يستند إلى صيغ تؤكد صدقه كل مرة. يربط يسوع الكلام بأمانة الشخص، ويمنع التلاعب بالألفاظ والوعود.",
+        theologicalMeaning: "الصدق هنا جزء من حياة التلميذ أمام الله والناس. لا تنفصل العبادة عن أمانة اللسان والوفاء بما يقوله الإنسان.",
+        crossReferences: "لاويين 19:12 يحذر من الحلف الكاذب باسم الله. يعقوب 5:12 يقدم تعليمًا موازيًا عن نعم ولا. مزمور 15:4 يصف أمانة الإنسان في وعده.",
+        reflection: "هل يحتاج الناس إلى تأكيدات كثيرة حتى يصدقوا كلامك، أم يعرفون أنك تفي بما تقول؟",
+        application: {
+          prompt: "أي وعد أو التزام يحتاج منك إلى وضوح أو تصحيح؟",
+          action: "اقرأ متى 5:33-37، وراجع وعدًا قائمًا: إما أن تفي به، أو تصارح صاحبه مبكرًا بما تستطيع فعله."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:33-37", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "القسم 8 «القسم»، الأعداد 33-37", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5", scope: "متى 5:33-37", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html", locator: "شرح متى 5:33-37، «ليكن كلامكم نعم نعم لا لا»", status: "locator-verified-review-required" },
+          { sourceId: "james-5-12-parallel", scope: "يعقوب 5:12؛ لاويين 19:12؛ مزمور 15:4", url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=66&chapter=5", locator: "يعقوب 5:12، مع الشواهد الكتابية الموازية", status: "scripture-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "لا يُحوّل المقطع إلى حكم على كل صورة قانونية من الشهادة أو القسم قبل دراسة السياق الكتابي والكنسي. التركيز هنا على صدق الكلام والوفاء." }
+      },
+      {
+        id: "mat-05-38-42-nonretaliation",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 38, chapterEnd: 5, verseEnd: 42 },
+        title: "رفض الانتقام ومبادرة الخير",
+        information: "يذكر يسوع مبدأ العين بالعين والسن بالسن، ثم يدعو إلى عدم مقابلة الشر بالشر، ويقدم أمثلة الخد الآخر والثوب والميل الثاني والعطاء.",
+        explanation: "ينقل يسوع التلميذ من منطق رد الإساءة إلى مبادرة لا تجعل الانتقام هو الذي يحدد الفعل. الأمثلة تصف كسر دائرة الرد بالمثل، ولا تعني أن الإنسان يوافق على الظلم أو يتنازل عن حماية الضعيف أو يمنع طلب العدالة.",
+        theologicalMeaning: "يدعو المقطع إلى حرية داخلية لا تتحكم فيها إساءة الآخر. ويظهر الخير كمبادرة مسؤولة، لا كاستسلام يترك المعتدي بلا مساءلة.",
+        crossReferences: "خروج 21:23-25 ولاويين 24:19-20 يقدمان صيغة القصاص في سياقها التشريعي. رومية 12:17-21 يشرح رفض الانتقام وصنع الخير. لوقا 6:27-36 يقدم تعليمًا موازيًا.",
+        reflection: "كيف يمكنك أن ترفض الانتقام دون أن تتنازل عن الحق أو سلامة إنسان؟",
+        application: {
+          prompt: "ما رد الفعل الذي تستطيع استبداله بخطوة لا تزيد دائرة الشر؟",
+          action: "اقرأ متى 5:38-42. اختر ردًا يوقف التصعيد ويحفظ السلامة والكرامة، واطلب العون عند وجود خطر أو اعتداء."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:38-42", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "القسم 9 وما يتصل به من شرح عدم مقاومة الشر بالشر، الأعداد 38-42", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5", scope: "متى 5:38-42", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html", locator: "شرح متى 5:38-42، الانتقام والميل الثاني والعطاء", status: "locator-verified-review-required" },
+          { sourceId: "romans-12-nonretaliation", scope: "رومية 12:17-21؛ لوقا 6:27-36", url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=52&chapter=12", locator: "رومية 12:17-21، عدم مجازاة أحد عن شر بشر", status: "scripture-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "يجب التمييز بين رفض الانتقام وبين قبول الاعتداء أو تعطيل العدالة. لا تُستخدم الأمثلة لتبرير العنف الأسري أو الإيذاء أو إسكات المتضرر." }
+      },
+      {
+        id: "mat-05-43-48-love-enemies",
+        type: "literary-unit",
+        reference: { bookCode: "MAT", chapterStart: 5, verseStart: 43, chapterEnd: 5, verseEnd: 48 },
+        title: "محبة الأعداء والكمال في المحبة",
+        information: "يبدأ المقطع بما سمعه التلاميذ عن محبة القريب وبغض العدو، ثم يأمرهم يسوع بمحبة الأعداء والصلاة لأجل المضطهدين. ويستشهد بعطاء الآب للشمس والمطر للصالحين والأشرار، ثم يختم بالدعوة إلى الكمال.",
+        explanation: "لا يختزل يسوع المحبة في مبادلة من يحبوننا، بل يمدها إلى من يعادوننا. ويقدم عمل الآب في الشمس والمطر أساسًا لهذا الاتساع. أما الكمال فيقرأ داخل هذا السياق بوصفه دعوة إلى محبة لا تقف عند حدود المعاملة بالمثل، لا مطالبة بادعاء العصمة أو إنكار الألم.",
+        theologicalMeaning: "تتجه الوحدة إلى صورة الآب السماوي: عطاء لا يحصر الخير في دائرة الأصدقاء. ومحبة العدو لا تعني تبرير الشر، بل رفض أن يتحول القلب إلى نسخة من العداوة التي يواجهها.",
+        crossReferences: "لاويين 19:18 يذكر محبة القريب. لوقا 6:27-36 يوازي الدعوة إلى محبة الأعداء والإحسان. رومية 12:14 و20 يربط البركة والصلاة وصنع الخير تجاه المقاوم.",
+        reflection: "من الشخص الذي يصعب عليك أن تصلي لأجله دون أن تبرر ما فعله؟",
+        application: {
+          prompt: "ما الخطوة التي تجمع بين محبة العدو وحفظ الحق والحدود؟",
+          action: "اقرأ متى 5:43-48. صلِّ من أجل شخص تختلف معه، واختر عمل خير لا يعرّضك أو يعرّض غيرك للخطر."
+        },
+        sourceRefs: [
+          { sourceId: "tadros-matthew-5-coptic-treasures", scope: "متى 5:43-48", url: "https://coptic-treasures.com/chapter/matthew-005-tadros-malaty/", locator: "القسم 10 «محبة الأعداء»، الأعداد 43-48", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-5", scope: "متى 5:43-48", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html", locator: "شرح متى 5:43-48، محبة الأعداء والكمال", status: "locator-verified-review-required" },
+          { sourceId: "matthew-5-enemy-love-parallels", scope: "لاويين 19:18؛ لوقا 6:27-36؛ رومية 12:14،20", url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=52&chapter=12", locator: "رومية 12:14،20، مع المقارنة بلوقا 6:27-36", status: "scripture-reference-review-required" }
+        ],
+        review: { status: "source-checked-not-approved", notes: "يجب عدم مساواة المحبة بالموافقة على الإساءة أو إسقاط الحدود والعدالة. يلزم تدقيق معنى «كاملين» في سياق متى كله قبل اعتماد صياغة لاهوتية نهائية." }
       },
     ]
   },
