@@ -1598,7 +1598,7 @@ function showPilotStudies(){
    return 'موضع الدراسة مسجل في بيانات الوحدة';
   };
   const sourceLink=source=>{
-   const href=source.url|| (source.path?'../'+String(source.path).replace(/^bible\//,''):'');
+   const href=source.url|| (source.path?'./'+String(source.path).replace(/^bible\//,''):'');
    if(!href)return '<span>'+esc(source.sourceId||'مرجع مسجل')+'</span>';
    const external=/^https?:\/\//i.test(href);
    return '<a href="'+esc(href)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(source.sourceId||source.name||'فتح المرجع')+'</a>';
