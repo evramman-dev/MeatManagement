@@ -481,6 +481,47 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "open-standard",
     reuse: "reference"
   }
+
+  {
+    id: "lambdin-bohairic-nai",
+    name: "Thomas O. Lambdin — Bohairic Coptic Grammar, vocabulary 12",
+    type: "grammar-and-lexicon",
+    language: "en-cop",
+    url: "https://coptic.wiki/lambdin_bohairic/",
+    scope: "Bohairic ⲛⲁⲓ as verb have pity/mercy and masculine noun pity, mercy, charity",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "crum-coptic-amoni-amahi",
+    name: "W. E. Crum — Coptic Dictionary, ⲁⲙⲟⲛⲓ and related forms",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://remnqymi.com/crum/2671.html",
+    scope: "Bohairic ⲁⲙⲟⲛⲓ and cross-referenced forms including ⲁⲙⲁϩⲓ; possession, holding, prevailing and related senses",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "coptic-compass-psalm23-lexemes",
+    name: "Coptic Compass — Bohairic dictionary",
+    type: "digital-lexicon",
+    language: "en-cop",
+    url: "https://www.copticcompass.com/en/dictionary",
+    scope: "Search entries ⲛⲁⲓ, ⲁⲙⲁϩⲓ and ⲙⲟϩ; distinguishes mercy/pity, possession/holding, and be full/fill",
+    access: "open-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "concise-coptic-dictionary-nai",
+    name: "A Concise Coptic Dictionary — Bohairic-English, ⲛⲁⲓ",
+    type: "lexicon",
+    language: "en-cop",
+    url: "https://gnosis.study/library/%D0%9A%D0%BE%D0%BF%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D0%B8/ENG/Coptic%20Society%20-%20A%20Concise%20Coptic%20Dictionary%20Bohairic-English.pdf",
+    scope: "Entry ⲛⲁⲓ, p. 216b: verb have pity/mercy and masculine noun pity/charity",
+    access: "digitized-reference",
+    reuse: "citation-and-original-synthesis"
+  },
 ];
 
 export function getRehlaSource(id) {
