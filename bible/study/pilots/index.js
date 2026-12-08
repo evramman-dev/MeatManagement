@@ -397,10 +397,7 @@ export const REHLA_STUDY_PILOTS = {
           status: "source-checked-not-approved",
           notes: "لا تُحوّل أسماء الأمراض القديمة إلى تشخيصات حديثة دون دراسة تاريخ الطب واللغة. لا تُقدّم الشفاء باعتباره وعدًا فرديًا مضمونًا لكل قارئ، ولا تختزل معاناة المرضى إلى استعارة روحية."
         }
-      }
-    ]
-  },
-
+      },
       {
         id: "mat-05-01-12-beatitudes",
         type: "literary-unit",
@@ -476,6 +473,8 @@ export const REHLA_STUDY_PILOTS = {
         ],
         review: { status: "source-checked-not-approved", notes: "موضع القسم الخامس في تفسير تادرس ومواضع الآيات في شرح أنطونيوس محددة. يلزم تدقيق المصطلحات القضائية والتمييز بين التفسير الأخلاقي والسياق القانوني التاريخي." }
       },
+    ]
+  },
   psalm23: {
     id: "pilot-psalm-23",
     bookCode: "PSA",
