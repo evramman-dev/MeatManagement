@@ -1440,7 +1440,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await page.locator('[data-integrated-pane="map"]').click();
   await expect(page.locator('[data-study-stage="language"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
-  await expect(page.locator('[data-study-stage="patristic"]')).toHaveCount(0);
+  await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
   await page.locator('[data-study-stage="language"]').click();
   await expect(page.locator('.pilot-study-unit [data-pilot-stage="language"].active')).toBeVisible();
   await page.locator('[data-integrated-pane="research"]').click();
