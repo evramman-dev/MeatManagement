@@ -729,16 +729,19 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   const renderStudyAvailability=()=>{
    const chapter=requestedChapter||1;
    const availableLinks=chapters.length?'<div class="study-available-chapters"><strong>إصحاحات لها دراسة تفصيلية</strong><div>'+chapters.map(ch=>'<button type="button" data-open-study-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+'</button>').join('')+'</div></div>':'<p class="study-availability-note">لم تُضف بعد دراسة آيات موثقة لهذا السفر. لن نعرض تحليلًا أو تفسيرًا غير موجود في المصادر.</p>';
-   host.innerHTML='<section class="study-text-availability"><div class="study-text-availability-head"><span class="study-section-kicker">مساحة النص واللغة</span><h3>الإصحاح '+new Intl.NumberFormat('ar-EG').format(chapter)+'</h3><p>يمكنك قراءة النص من القارئ المحلي. أما المقارنة والتحليل اللغوي التفصيلي فيظهران هنا عندما تتوفر لهما سجلات بحثية موثقة.</p></div><div class="study-text-preview"><strong>عينة النص المحلي · الآية الأولى</strong><div data-study-text-preview>جاري تحميل النص من المخزون المحلي…</div></div>'+availableLinks+'<button type="button" class="study-open-reader" data-open-selected-chapter>افتح الإصحاح في قارئ الكتاب</button></section>';
+   host.innerHTML='<section class="study-text-availability"><div class="study-text-availability-head"><span class="study-section-kicker">مساحة النص واللغة</span><h3>الإصحاح '+new Intl.NumberFormat('ar-EG').format(chapter)+'</h3><p>يمكنك قراءة النص من القارئ المحلي. أما المقارنة والتحليل اللغوي التفصيلي فيظهران هنا عندما تتوفر لهما سجلات بحثية موثقة.</p></div><div class="study-text-preview"><strong>نص الإصحاح كاملًا · مقارنة الترجمات</strong><div data-study-text-preview>جاري تحميل آيات الإصحاح من المخزون المحلي…</div></div>'+availableLinks+'<button type="button" class="study-open-reader" data-open-selected-chapter>افتح الإصحاح في قارئ الكتاب</button></section>';
    host.querySelector('[data-open-selected-chapter]')?.addEventListener('click',()=>openBook(id,chapter));
    host.querySelectorAll('[data-open-study-chapter]').forEach(button=>button.addEventListener('click',()=>renderCanonicalVerseStudy(id,host,Number(button.dataset.openStudyChapter))));
    const preview=host.querySelector('[data-study-text-preview]');
    if(preview&&typeof window.rehlaGetStudyVerseTexts==='function'){
-    window.rehlaGetStudyVerseTexts(code,chapter,1).then(texts=>{
+    window.rehlaGetStudyChapterTexts(code,chapter).then(verses=>{
      if(!preview.isConnected)return;
-     const rows=[['العربية',texts.arabic,'rtl'],['العبرية',texts.hebrew,'rtl'],['اليونانية',texts.greek,'ltr'],['القبطية',texts.coptic,'ltr']].filter(row=>row[1]);
-     preview.innerHTML=rows.length?rows.map(([label,value,dir])=>'<div class="study-text-preview-row"><b>'+label+'</b><p dir="'+dir+'">'+esc(value)+'</p></div>').join(''):'<p>لا تتوفر عينة نصية لهذا الموضع في المخزون المحلي.</p>';
-    }).catch(()=>{if(preview.isConnected)preview.textContent='تعذر تحميل العينة النصية من المخزون المحلي.'});
+     const languages=[['arabic','العربية','rtl'],['hebrew','العبرية','rtl'],['greek','اليونانية','ltr'],['coptic','القبطية البحيرية','ltr']];
+     preview.innerHTML=verses.length?'<div class="study-text-preview-chapter" style="max-height:620px;overflow:auto;padding-inline:2px">'+verses.map(verse=>{
+      const rows=languages.filter(([key])=>verse[key]).map(([key,label,dir])=>'<div class="study-text-preview-row" style="padding:9px 0;border-top:1px solid var(--border,#ddd)"><b style="display:block;font-size:11px;color:var(--muted,#667)">'+label+'</b><p dir="'+dir+'" style="margin:5px 0 0;line-height:1.9;overflow-wrap:anywhere">'+esc(verse[key])+'</p></div>').join('');
+      return '<article data-study-text-verse="'+esc(verse.verse)+'" style="padding:10px 8px;border:1px solid var(--border,#ddd);border-radius:10px;margin:8px 0"><strong style="display:block">الآية '+new Intl.NumberFormat('ar-EG').format(Number.parseInt(verse.verse,10)||0)+'</strong>'+rows+'</article>';
+     }).join('')+'</div>':'<p>لا تتوفر آيات لهذا الإصحاح في المخزون المحلي.</p>';
+    }).catch(()=>{if(preview.isConnected)preview.textContent='تعذر تحميل نص الإصحاح من المخزون المحلي.'});
    }
   };
   if(requestedChapter>0&&(!chapters.length||!chapters.includes(requestedChapter))){renderStudyAvailability();return}
