@@ -1860,7 +1860,7 @@ function bookDetail(id,chapterNumber=1){
  };
  filter?.addEventListener('input',runResearchFilter);
  p.querySelector('#studyResearchClear').addEventListener('click',()=>{filter.value='';runResearchFilter()});
- p.querySelectorAll('[data-book-main]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.bookMain==='integrated')setPane('map')}));
+ p.querySelectorAll('[data-book-main]').forEach(button=>button.addEventListener('click',()=>{activateMain(button.dataset.bookMain);if(button.dataset.bookMain==='integrated')setPane('map')}));
  syncStageAvailability();
  renderCanonicalBookStudy(id,document.getElementById('canonicalStudyContent'));
  renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'),chapterNumber);
