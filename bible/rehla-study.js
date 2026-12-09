@@ -1824,7 +1824,7 @@ function bookDetail(id,chapterNumber=1){
    '<header class="study-integrated-hero"><div class="study-integrated-hero-top"><span class="study-section-kicker">مساحة بحث مترابطة · رِحلة</span><span class="study-integrated-status">منهج موحد · محتوى بحسب السفر</span></div><h3>مركز الدراسة المتكاملة</h3><p>ابدأ من الآية أو من سؤال بحثي. انتقل بين النصوص واللغة والتفسير والقراءة الكنسية، واحفظ ملاحظاتك في دفتر خاص على هذا الجهاز.</p>'+progressMarkup()+'</header>'+
    '<nav class="study-integrated-nav" aria-label="مساحات الدراسة"><button type="button" class="active" data-integrated-pane="map"><b>خريطة الدراسة</b><small>المراحل والتنقل</small></button><button type="button" data-integrated-pane="text"><b>دراسة النص والآيات</b><small>النص والمقارنة واللغة</small></button><button type="button" data-integrated-pane="research"><b>التفسير والبحث</b><small>الوحدات والآباء والمراجع</small></button></nav>'+
    '<section class="study-integrated-pane" data-integrated-content="map">'+mapMarkup()+'</section>'+
-   '<section class="study-integrated-pane" data-integrated-content="text" hidden><header class="study-integrated-pane-head"><span class="study-section-kicker">المختبر النصي</span><h3>دراسة النص والآيات</h3><p>هنا تدرس نص الإصحاح والآية، وتقارن الشواهد، ثم تفحص الكلمات وصيغها ومعانيها. لا تظهر طبقة تحليل إلا عندما تتوفر لها بيانات ومراجع.</p></header><div id="canonicalVerseStudy" class="canonical-verse-study"></div></section>'+
+   '<section class="study-integrated-pane" data-integrated-content="text" hidden><header class="study-integrated-pane-head"><span class="study-section-kicker">المختبر النصي</span><h3>دراسة النص والآيات</h3><p>هنا تدرس نص الإصحاح والآية، وتقارن الشواهد، ثم تفحص الكلمات وصيغها ومعانيها. لا تظهر طبقة تحليل إلا عندما تتوفر لها بيانات ومراجع.</p></header><div id="canonicalVerseStudy" class="canonical-verse-study"><div id="canonicalVerseAvailability"></div><div id="canonicalVerseResearch"></div></div></section>'+
    '<section class="study-integrated-pane" data-integrated-content="research" hidden><header class="study-integrated-pane-head"><span class="study-section-kicker">ملف التفسير والبحث</span><h3>التفسير والبحث المتكامل</h3><p>تجتمع هنا الوحدات التفسيرية واللاهوتية والآبائية والتطبيقية، مع ربط كل نتيجة بآياتها ومراجعها. لا نكرر التحليل اللغوي، بل نستدعي نتيجته عند الحاجة.</p></header><div class="study-research-tools"><input id="studyResearchFilter" type="search" placeholder="ابحث داخل عناوين ونتائج الدراسة"><button type="button" id="studyResearchClear">مسح البحث</button></div><div id="canonicalPilotStudy" class="canonical-pilot-study"></div><div class="study-notebook" style="margin-top:14px"><h3>دفتر الدراسة الشخصي</h3><p>احفظ سؤالًا أو ملاحظة أو نتيجة مرتبطة بدراستك لهذا السفر.</p><textarea id="studyNotebookText" placeholder="اكتب سؤالك أو ملاحظتك هنا"></textarea><div class="study-notebook-actions"><small id="studyNotebookStatus">تحفظ الملاحظات محليًا على هذا الجهاز.</small><button type="button" id="studyNotebookSave">حفظ الملاحظة</button></div></div></section>'+
   '</div></section>'+
  '</div>';
@@ -1893,8 +1893,8 @@ function bookDetail(id,chapterNumber=1){
  p.querySelectorAll('[data-book-main]').forEach(button=>button.addEventListener('click',()=>{activateMain(button.dataset.bookMain);if(button.dataset.bookMain==='integrated')setPane('map')}));
  syncStageAvailability();
  renderCanonicalBookStudy(id,document.getElementById('canonicalStudyContent'));
- renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'),chapterNumber);
- renderPilotBookStudy(id,document.getElementById('canonicalPilotStudy'),document.getElementById('canonicalVerseStudy'));
+ renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseAvailability'),chapterNumber);
+ renderPilotBookStudy(id,document.getElementById('canonicalPilotStudy'),document.getElementById('canonicalVerseResearch'));
  activateMain('overview');
 }
 
