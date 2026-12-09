@@ -1648,7 +1648,7 @@ function renderPilotBookStudy(bookId,host,textHost){
    const heading=mode==='text'?'مختبر النص واللغة':'الدراسة البحثية المتكاملة';
    const kicker=mode==='text'?'النصوص والمقارنة والتحليل · '+selectedSections.length+' أقسام':'التفسير والسياق والقراءة الكنسية · '+selectedSections.length+' أقسام';
    const description=mode==='text'?'تضم هذه المساحة منهج المقابلة وحدود الشواهد والمقارنة النصية والتحليل اللغوي والمعجمي.':'تضم هذه المساحة بنية النص وسياقه وتفسيره وربطه الكتابي وقراءته الآبائية والتطبيق والنتائج والمراجع.';
-   return '<section class="pilot-research-report"><header class="pilot-research-head"><span class="study-section-kicker">'+kicker+'</span><h3>'+heading+'</h3><p>'+description+'</p><span class="pilot-research-status">'+esc(report.status)+'</span></header>'+sections+'</section>';
+   return '<section class="pilot-research-report"><header class="pilot-research-head"><span class="study-section-kicker">'+kicker+'</span><h3>'+(mode==='text'?'مختبر النص واللغة':esc(report.title))+'</h3><p>'+description+(mode==='research'?' · '+esc(report.subtitle):'')+'</p><span class="pilot-research-status">'+esc(report.status)+'</span></header>'+sections+'</section>';
   };
   const renderLayers=(owner,unitId)=>{
    const application=typeof owner.application==='string'?{action:owner.application}:owner.application||{};
