@@ -727,7 +727,6 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   const chapters=mod.listVerseChapterStudies(code);
   const requestedChapter=Number(preferredChapter)||0;
   const renderStudyAvailability=()=>{
-   window.rehlaSyncIntegratedStudyAvailability?.('tabs',[]);
    const chapter=requestedChapter||1;
    const availableLinks=chapters.length?'<div class="study-available-chapters"><strong>إصحاحات لها دراسة تفصيلية</strong><div>'+chapters.map(ch=>'<button type="button" data-open-study-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+'</button>').join('')+'</div></div>':'<p class="study-availability-note">لم تُضف بعد دراسة آيات موثقة لهذا السفر. لن نعرض تحليلًا أو تفسيرًا غير موجود في المصادر.</p>';
    host.innerHTML='<section class="study-text-availability"><div class="study-text-availability-head"><span class="study-section-kicker">مساحة النص واللغة</span><h3>الإصحاح '+new Intl.NumberFormat('ar-EG').format(chapter)+'</h3><p>يمكنك قراءة النص من القارئ المحلي. أما المقارنة والتحليل اللغوي التفصيلي فيظهران هنا عندما تتوفر لهما سجلات بحثية موثقة.</p></div><div class="study-text-preview"><strong>عينة النص المحلي · الآية الأولى</strong><div data-study-text-preview>جاري تحميل النص من المخزون المحلي…</div></div>'+availableLinks+'<button type="button" class="study-open-reader" data-open-selected-chapter>افتح الإصحاح في قارئ الكتاب</button></section>';
