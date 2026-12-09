@@ -1830,6 +1830,9 @@ function bookDetail(id,chapterNumber=1){
   const openTarget=()=>{
    const report=p.querySelector('[data-research-section="'+target+'"]');
    if(report){report.open=true;report.scrollIntoView({behavior:'smooth',block:'start'});return}
+   const pilotKey=target==='exegesis'?'meaning':target==='context'?'background':target==='reflection'?'reflection':target;
+   const pilotTab=p.querySelector('[data-pilot-stage="'+pilotKey+'"]');
+   if(pilotTab){const unit=pilotTab.closest('.pilot-study-unit,.pilot-study-intro');if(unit?.tagName==='DETAILS')unit.open=true;pilotTab.click();unit?.scrollIntoView({behavior:'smooth',block:'start'});return}
    const tabKey=target==='exegesis'||target==='theology'?'meaning':target==='comparison'?'comparison':target==='language'?'language':target==='lexicon'?'lexicon':target==='context'?'background':target==='patristic'?'patristic':target==='reflection'?'application':'sources';
    const verseTab=p.querySelector('[data-verse-tab="'+tabKey+'"]');
    if(verseTab){setPane('text');verseTab.click()}
