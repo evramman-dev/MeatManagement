@@ -731,7 +731,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    host.querySelector('[data-open-selected-chapter]')?.addEventListener('click',()=>openBook(id,requestedChapter));
    return;
   }
-  if(!chapters.length){host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
+  if(!chapters.length){window.rehlaSyncIntegratedStudyAvailability?.('tabs',[]);host.innerHTML='<div class="study-empty">دراسة الآيات لهذا السفر ستضاف على مراحل.</div>';return;}
   let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0];
   const savedReaderVerse=(typeof readerSelection!=='undefined'&&readerSelection.book===code&&Number(readerSelection.chapter)===activeChapter)?Number(readerSelection.verse)||1:1;
   let activeVerse=savedReaderVerse,activeTab='meaning';
@@ -749,6 +749,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const verse=(data.verses||[]).find(v=>Number(v.verse)===activeVerse)||data.verses?.[0];
    if(!verse){results.innerHTML='<div class="study-empty">لا توجد آيات مسجلة لهذا الإصحاح بعد.</div>';return;}
    const tabLabels=methodology.getAvailableVerseStudyStages(verse,data).filter(stage=>stage.id!=="text").map(stage=>[stage.id,stage.label]);
+   window.rehlaSyncIntegratedStudyAvailability?.('tabs',tabLabels.map(item=>item[0]));
    if(!tabLabels.some(([key])=>key===activeTab))activeTab=tabLabels[0]?.[0]||"meaning";
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
@@ -1610,7 +1611,7 @@ function renderPilotBookStudy(bookId,host){
   const researchReport=researchModule?.PSALM_23_RESEARCH_REPORT;
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==bookId)return;
   const entries=Object.values(mod.REHLA_STUDY_PILOTS||{}).filter(pilot=>(canonicalStudyAliases[pilot.bookCode]||pilot.bookCode)===code);
-  if(!entries.length){host.innerHTML='<div class="study-empty">لم تُضف وحدات تعليمية لهذا السفر بعد. ستظهر هنا عند إعدادها ومراجعتها.</div>';return;}
+  if(!entries.length){window.rehlaSyncIntegratedStudyAvailability?.('sections',[]);host.innerHTML='<div class="study-empty">لم تُضف وحدات تعليمية لهذا السفر بعد. ستظهر هنا عند إعدادها ومراجعتها.</div>';return;}
   const statusLabel=status=>({'source-checked-not-approved':'قيد المراجعة التحريرية','lexical-and-context-sources-checked-not-approved':'مراجعة المصادر مكتملة · المحتوى غير معتمد','lexical-liturgical-sources-checked-not-approved':'مراجعة المصادر مكتملة · المحتوى غير معتمد','draft-needs-source-review':'مسودة تحتاج مراجعة مصادر','draft-needs-lexical-and-patristic-review':'تحتاج مراجعة لغوية وآبائية'}[status]||'مسودة تعليمية قيد المراجعة');
   const refLabel=unit=>{const r=unit.reference||{};if(r.masoretic||r.septuagint||r.bohairic)return [r.masoretic,r.septuagint,r.bohairic].filter(Boolean).join(' · ');if(r.chapterStart)return 'متى '+r.chapterStart+':'+(r.verseStart||1)+(r.chapterEnd===r.chapterStart&&r.verseEnd?'-'+r.verseEnd:'');return 'موضع الدراسة مسجل في بيانات الوحدة';};
   const sourceLink=source=>{const href=source.url||(source.path?'./'+String(source.path).replace(/^bible\//,''):'');const label=source.title||source.sourceId||source.name||'مرجع';if(!href)return '<span>'+esc(label)+'</span>';const external=/^https?:\/\//i.test(href);return '<a href="'+esc(href)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+'</a>';};
@@ -1666,6 +1667,7 @@ function renderPilotBookStudy(bookId,host){
    (pilot.parallelNumbering?'<p class="study-note">الترقيم الموازي: '+esc(pilot.parallelNumbering.masoretic||'')+' · '+esc(pilot.parallelNumbering.septuagint||'')+' · '+esc(pilot.parallelNumbering.bohairicSource||'')+'</p>':'')+
    (pilot.introduction?'<details class="study-card pilot-study-intro"><summary><h3>مدخل الدراسة</h3><small>مدخل السفر ومنهج قراءة وحداته</small></summary>'+renderLayers(pilot.introduction,pilot.id+'-intro')+'</details>':'')+
    (researchReport?renderResearchReport(researchReport):'<div class="pilot-study-units">'+(pilot.units||[]).map(unit=>unitCard(pilot,unit)).join('')+'</div>')+'</section>').join('');
+  window.rehlaSyncIntegratedStudyAvailability?.('sections',[...host.querySelectorAll('[data-research-section]')].map(section=>section.dataset.researchSection));
   host.querySelectorAll('[data-pilot-layer]').forEach(button=>button.addEventListener('click',()=>{
    const key=button.dataset.pilotLayer,index=button.dataset.layerIndex;
    host.querySelectorAll('[data-pilot-layer="'+key+'"]').forEach(tab=>{const active=tab.dataset.layerIndex===index;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false')});
@@ -1788,9 +1790,12 @@ function bookDetail(id,chapterNumber=1){
  const noteKey='rehla.study.notebook.v1:'+id+':'+Math.max(1,Number(chapterNumber)||1);
  const progressKey='rehla.study.integrated-progress.v1:'+id+':'+Math.max(1,Number(chapterNumber)||1);
  const readProgress=()=>{try{const value=JSON.parse(localStorage.getItem(progressKey)||'[]');return Array.isArray(value)?value:[]}catch{return []}};
- let visited=new Set(readProgress());
- const progressMarkup=()=>'<div class="study-integrated-progress"><i style="width:'+Math.round(visited.size/stages.length*100)+'%"></i></div><div class="study-integrated-progress-label"><span>تقدم هذه الجلسة</span><strong>'+visited.size+' من '+stages.length+'</strong></div>';
- const mapMarkup=()=>'<div class="study-stage-map"><div class="study-stage-map-head"><div><span class="study-section-kicker">خريطة المعنى</span><h3>من النص إلى الفهم</h3><p>كل محطة تفتح الطبقة المرتبطة بها داخل مركز الدراسة.</p></div><span class="study-chip">10 محطات</span></div><div class="study-stage-grid">'+stages.map(stage=>'<button type="button" class="study-stage-node" data-study-stage="'+stage.target+'"><span>'+stage.number+'</span><span><b>'+stage.title+'</b><small>'+stage.hint+'</small></span></button>').join('')+'</div></div>';
+ let visited=new Set(readProgress()),availableTabs=new Set(),availableSections=new Set(),availableStageIds=new Set();
+ const stageAliases={text:['text'],comparison:['comparison'],language:['language'],lexicon:['lexicon'],context:['context','background'],exegesis:['exegesis','meaning'],theology:['theology','meaning'],patristic:['patristic'],reflection:['reflection','application'],sources:['sources']};
+ const syncStageAvailability=()=>{availableStageIds.clear();stages.forEach(stage=>{const keys=stageAliases[stage.id]||[stage.id];const available=stage.id==='text'?availableTabs.size>0:keys.some(key=>availableTabs.has(key)||availableSections.has(key));if(available)availableStageIds.add(stage.id)});p.querySelectorAll('[data-study-stage]').forEach(button=>{button.hidden=!availableStageIds.has(button.dataset.studyStage)});const count=p.querySelector('.study-stage-map-head .study-chip');if(count)count.textContent=availableStageIds.size+' محطات متاحة';const bar=p.querySelector('.study-integrated-progress i'),label=p.querySelector('.study-integrated-progress-label strong');if(bar)bar.style.width=Math.round(visited.size/Math.max(1,availableStageIds.size)*100)+'%';if(label)label.textContent=visited.size+' من '+availableStageIds.size;};
+ window.rehlaSyncIntegratedStudyAvailability=(kind,values)=>{if(p.dataset.bookId!==id)return;const target=kind==='tabs'?availableTabs:availableSections;target.clear();(values||[]).forEach(value=>target.add(String(value)));syncStageAvailability()};
+ const progressMarkup=()=>'<div class="study-integrated-progress"><i style="width:'+Math.round(visited.size/Math.max(1,availableStageIds.size||stages.length)*100)+'%"></i></div><div class="study-integrated-progress-label"><span>تقدم هذه الجلسة</span><strong>'+visited.size+' من '+(availableStageIds.size||stages.length)+'</strong></div>;
+ const mapMarkup=()=>'<div class="study-stage-map"><div class="study-stage-map-head"><div><span class="study-section-kicker">خريطة المعنى</span><h3>من النص إلى الفهم</h3><p>كل محطة تفتح الطبقة المرتبطة بها داخل مركز الدراسة.</p></div><span class="study-chip">تحميل محطات الدراسة…</span></div><div class="study-stage-grid">'+stages.map(stage=>'<button type="button" class="study-stage-node" data-study-stage="'+stage.target+'"><span>'+stage.number+'</span><span><b>'+stage.title+'</b><small>'+stage.hint+'</small></span></button>').join('')+'</div></div>';
  p.innerHTML=
  '<div class="study-book-workspace">'+
   '<header class="study-book-cover"><div class="study-book-cover-top"><span class="study-chip">'+esc(b.group)+'</span><span class="study-book-kind">'+esc(b.testament)+'</span></div><div class="study-book-title-row"><div><span class="study-section-kicker">بطاقة السفر</span><h2>'+esc(b.name)+'</h2><p>'+esc(m.theme)+'</p></div><div class="study-book-number">'+(m.chapters||chapters[id]||'')+'<small>إصحاح</small></div></div>'+
@@ -1810,7 +1815,7 @@ function bookDetail(id,chapterNumber=1){
  const activateMain=key=>{p.querySelectorAll('[data-book-main]').forEach(button=>button.classList.toggle('active',button.dataset.bookMain===key));p.querySelectorAll('[data-book-main-screen]').forEach(screen=>screen.hidden=screen.dataset.bookMainScreen!==key);};
  const setPane=key=>{p.querySelectorAll('[data-integrated-pane]').forEach(button=>button.classList.toggle('active',button.dataset.integratedPane===key));p.querySelectorAll('[data-integrated-content]').forEach(section=>section.hidden=section.dataset.integratedContent!==key);};
  const saveVisited=key=>{
-  if(!stages.some(stage=>stage.target===key))return;
+  if(!availableStageIds.has(key))return;
   visited.add(key);
   try{localStorage.setItem(progressKey,JSON.stringify([...visited]))}catch{}
   const bar=p.querySelector('.study-integrated-progress i'),label=p.querySelector('.study-integrated-progress-label strong');
@@ -1854,6 +1859,7 @@ function bookDetail(id,chapterNumber=1){
  filter?.addEventListener('input',runResearchFilter);
  p.querySelector('#studyResearchClear').addEventListener('click',()=>{filter.value='';runResearchFilter()});
  p.querySelectorAll('[data-book-main]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.bookMain==='integrated')setPane('map')}));
+ syncStageAvailability();
  renderCanonicalBookStudy(id,document.getElementById('canonicalStudyContent'));
  renderCanonicalVerseStudy(id,document.getElementById('canonicalVerseStudy'),chapterNumber);
  renderPilotBookStudy(id,document.getElementById('canonicalPilotStudy'));
