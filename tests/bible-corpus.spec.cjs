@@ -874,7 +874,8 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
-  await page.locator('[data-study-jump="verses"]').click();
+  await page.locator('[data-study-jump="integrated"]').click();
+  await page.locator('[data-integrated-pane="text"]').click();
   const chapter = page.locator('[data-verse-study-chapter]');
   await expect(chapter).toBeVisible();
   await chapter.selectOption('8');
