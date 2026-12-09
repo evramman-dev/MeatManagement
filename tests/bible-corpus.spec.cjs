@@ -1481,7 +1481,10 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
-  const textReport = page.locator('#canonicalVerseStudy .pilot-research-report');
+  const textAvailability = page.locator('#canonicalVerseAvailability .study-text-availability');
+  const textReport = page.locator('#canonicalVerseResearch .pilot-research-report');
+  await expect(textAvailability).toHaveCount(1);
+  await expect(textAvailability).toContainText('لم تُضف بعد دراسة آيات موثقة لهذا السفر');
   const research = page.locator('#canonicalPilotStudy .pilot-research-report');
   await expect(textReport).toHaveCount(1);
   await expect(research).toHaveCount(1);
