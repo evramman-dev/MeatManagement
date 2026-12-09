@@ -1649,7 +1649,7 @@ function renderPilotBookStudy(bookId,host){
    ].filter(item=>Array.isArray(item[2])?item[2].length:item[2]&&String(item[2]).trim());
    if(!candidates.length)return '';
    const key='pilot-layer-'+String(unitId).replace(/[^a-zA-Z0-9_-]/g,'-');
-   return '<div class="pilot-study-layer-tabs" role="tablist" aria-label="طبقات الدراسة">'+candidates.map((item,index)=>'<button type="button" role="tab" aria-selected="'+(index===0?'true':'false')+'" class="'+(index===0?'active':'')+'" data-pilot-layer="'+key+'" data-layer-index="'+index+'">'+item[1]+'</button>').join('')+'</div>'+
+   return '<div class="pilot-study-layer-tabs" role="tablist" aria-label="طبقات الدراسة">'+candidates.map((item,index)=>'<button type="button" role="tab" aria-selected="'+(index===0?'true':'false')+'" class="'+(index===0?'active':'')+'" data-pilot-layer="'+key+'" data-pilot-stage="'+item[0]+'" data-layer-index="'+index+'">'+item[1]+'</button>').join('')+'</div>'+
     '<div class="pilot-study-layer-panels">'+candidates.map((item,index)=>'<section role="tabpanel" data-pilot-panel="'+key+'" data-layer-index="'+index+'" '+(index===0?'':'hidden')+'><h4>'+item[1]+'</h4>'+(item[0]==='sources'?item[2]:'<p>'+esc(item[2])+'</p>')+'</section>').join('')+'</div>';
   };
   const unitCard=(pilot,unit)=>{
@@ -1667,7 +1667,7 @@ function renderPilotBookStudy(bookId,host){
    (pilot.parallelNumbering?'<p class="study-note">الترقيم الموازي: '+esc(pilot.parallelNumbering.masoretic||'')+' · '+esc(pilot.parallelNumbering.septuagint||'')+' · '+esc(pilot.parallelNumbering.bohairicSource||'')+'</p>':'')+
    (pilot.introduction?'<details class="study-card pilot-study-intro"><summary><h3>مدخل الدراسة</h3><small>مدخل السفر ومنهج قراءة وحداته</small></summary>'+renderLayers(pilot.introduction,pilot.id+'-intro')+'</details>':'')+
    (researchReport?renderResearchReport(researchReport):'<div class="pilot-study-units">'+(pilot.units||[]).map(unit=>unitCard(pilot,unit)).join('')+'</div>')+'</section>').join('');
-  window.rehlaSyncIntegratedStudyAvailability?.('sections',[...host.querySelectorAll('[data-research-section]')].map(section=>section.dataset.researchSection));
+  window.rehlaSyncIntegratedStudyAvailability?.('sections',[...host.querySelectorAll('[data-research-section]')].map(section=>section.dataset.researchSection).concat([...host.querySelectorAll('[data-pilot-stage]')].map(tab=>tab.dataset.pilotStage)));
   host.querySelectorAll('[data-pilot-layer]').forEach(button=>button.addEventListener('click',()=>{
    const key=button.dataset.pilotLayer,index=button.dataset.layerIndex;
    host.querySelectorAll('[data-pilot-layer="'+key+'"]').forEach(tab=>{const active=tab.dataset.layerIndex===index;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false')});
@@ -1852,9 +1852,11 @@ function bookDetail(id,chapterNumber=1){
   const query=searchKey(filter?.value||''),report=p.querySelector('#canonicalPilotStudy');
   if(!report)return;
   let shown=0;
-  report.querySelectorAll('[data-research-section]').forEach(section=>{const match=!query||searchKey(section.textContent).includes(query);section.hidden=!match;if(match)shown++});
+  const sections=report.querySelectorAll('[data-research-section]');
+  const searchable=sections.length?sections:report.querySelectorAll('.pilot-study-unit,.pilot-study-intro');
+  searchable.forEach(section=>{const match=!query||searchKey(section.textContent).includes(query);section.hidden=!match;if(match)shown++});
   const empty=report.querySelector('[data-research-empty]');if(empty)empty.remove();
-  if(query&&!shown){const message=document.createElement('div');message.className='study-research-empty';message.dataset.researchEmpty='true';message.textContent='لا توجد نتيجة داخل عناوين وأقسام البحث الحالية.';report.appendChild(message)}
+  if(query&&!shown){const message=document.createElement('div');message.className='study-research-empty';message.dataset.researchEmpty='true';message.textContent='لا توجد نتيجة داخل عناوين ووحدات الدراسة الحالية.';report.appendChild(message)}
  };
  filter?.addEventListener('input',runResearchFilter);
  p.querySelector('#studyResearchClear').addEventListener('click',()=>{filter.value='';runResearchFilter()});
