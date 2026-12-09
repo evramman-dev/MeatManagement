@@ -1437,6 +1437,11 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
+  await page.locator('[data-integrated-pane="map"]').click();
+  await expect(page.locator('[data-study-stage="language"]')).toBeVisible();
+  await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
+  await expect(page.locator('[data-study-stage="patristic"]')).toHaveCount(0);
+  await page.locator('[data-integrated-pane="research"]').click();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
