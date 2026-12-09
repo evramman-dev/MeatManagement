@@ -1484,6 +1484,9 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const textAvailability = page.locator('#canonicalVerseAvailability .study-text-availability');
   const textReport = page.locator('#canonicalVerseResearch .pilot-research-report');
   await expect(textAvailability).toHaveCount(1);
+  await expect(textAvailability).toContainText('نص الإصحاح كاملًا');
+  await expect(textAvailability.locator('[data-study-text-verse]')).toHaveCount(6);
+  await expect(textAvailability.locator('[data-study-text-verse="2"]')).toContainText('العربية');
   await expect(textAvailability).toContainText('لم تُضف بعد دراسة آيات موثقة لهذا السفر');
   const research = page.locator('#canonicalPilotStudy .pilot-research-report');
   await expect(textReport).toHaveCount(1);
