@@ -1313,6 +1313,26 @@ async function loadTranslationCorpus(id){
 function normalizeCopticSourceText(value){return String(value??"").replace(/<\/?m>/gu,"").replace(/\s+/gu," ").trim().normalize("NFC")}
 async function loadLocalBookCorpus(id,bookId){const key=id+"|"+bookId;if(corpusCache[key])return corpusCache[key];const paths=LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId];if(!paths)throw new Error("Local translation book is not available");const list=Array.isArray(paths)?paths:[paths];const chunks=[];for(const path of list){const response=await fetch(path);if(!response.ok)throw new Error("Local translation file failed: "+path);chunks.push(await response.text())}let rows;if(id==="COP-BOHAIRIC-UNIFIED"&&bookId==="PSA"){const data=JSON.parse(chunks.join("\n"));corpusSourceGaps[key]=Array.isArray(data.missing_verses)?data.missing_verses:[];rows=(data.verses||[]).filter(v=>v&&v.status==="present"&&v.text).map(v=>({book_id:"PSA",chapter:Number(v.chapter),verse:String(v.verse),text:String(v.text),source_ref:String(v.reference||v.source_url||""),source_kind:"verse"}))}else if(id==="COP-BOHAIRIC-UNIFIED"&&COPCNT_NT_BOOK_CODES.includes(bookId)){const data=JSON.parse(chunks.join("\n"));corpusSourceGaps[key]=Array.isArray(data.missing_verses)?data.missing_verses:[];rows=(data.verses||[]).filter(v=>v&&v.status==="present"&&v.text).map(v=>({book_id:bookId,chapter:Number(v.chapter),verse:String(v.verse),text:String(v.text),source_ref:String(v.reference||v.source_url||"")}))}else{rows=chunks.join("\n").trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line))}corpusCache[key]=rows;return rows}
 async function loadTranslationChapter(id,bookId,chapter){const key=id+"|"+bookId+"|"+chapter;if(chapterCache[key])return chapterCache[key];let verses=[];const sourceBookId=bookId,targetChapter=Number(chapter);if(!Number.isFinite(targetChapter))return [];if(id==="AR-GNA-2025"){const rows=await loadGna2025Book(sourceBookId);verses=rows.filter(row=>Number(row.chapter)===targetChapter)}else if(LOCAL_BOOK_CORPUS_PATHS[id]?.[sourceBookId]){const rows=await loadLocalBookCorpus(id,sourceBookId);verses=rows.filter(row=>Number(row.chapter)===targetChapter)}else{const rows=await loadTranslationCorpus(id);verses=rows.filter(row=>String(row.book_id||"").toLowerCase()===String(sourceBookId||"").toLowerCase()&&Number(row.chapter)===targetChapter)}chapterCache[key]=verses;return verses}
+window.rehlaGetStudyChapterTexts=async function(bookCode,chapter){
+ const book=String(bookCode||"").toUpperCase(),ch=Number(chapter);
+ const hebrewBook=HEBREW_SOURCE_CODE_TO_ID[book]||"";
+ const greekId=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(book)?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
+ const greekBook=greekId==="GRC-KOINE-RP-2018"?book.toLowerCase():(LXX_BOOK_ID_MAP[book]||book.toLowerCase());
+ const copticBook=LOCAL_BOOK_CORPUS_PATHS["COP-BOHAIRIC-UNIFIED"]?.[book]?book:(COP_BOHAIRIC_BOOK_ID_MAP[book]||"");
+ const getRows=async(id,sourceBook)=>{if(!sourceBook)return [];try{return await loadTranslationChapter(id,sourceBook,ch)}catch(error){console.warn("Study chapter unavailable",id,book,ch,error);return []}};
+ const [arabic,hebrew,greek,coptic]=await Promise.all([
+  getRows("AR-SVD-1865",book),getRows("HE-WLC-2017",hebrewBook),getRows(greekId,greekBook),getRows("COP-BOHAIRIC-UNIFIED",copticBook)
+ ]);
+ const byVerse=new Map();
+ for(const [key,rows] of [["arabic",arabic],["hebrew",hebrew],["greek",greek],["coptic",coptic]]){
+  rows.forEach(row=>{const verse=String(row.verse??"").trim();if(!verse)return;const item=byVerse.get(verse)||{verse};item[key]=String(row.text||"").trim();byVerse.set(verse,item)});
+ }
+ return [...byVerse.values()].sort((a,b)=>{
+  const an=Number.parseFloat(a.verse),bn=Number.parseFloat(b.verse);
+  if(Number.isFinite(an)&&Number.isFinite(bn)&&an!==bn)return an-bn;
+  return a.verse.localeCompare(b.verse,"en",{numeric:true});
+ });
+};
 window.rehlaGetStudyVerseTexts=async function(bookCode,chapter,verseNumber){
  const book=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=String(verseNumber);
  const getText=async(id,sourceBook)=>{if(!sourceBook)return "";try{const rows=await loadTranslationChapter(id,sourceBook,ch);const row=rows.find(v=>String(v.verse)===vn);return row?String(row.text||"").trim():""}catch(error){console.warn("Study text unavailable",id,book,ch,vn,error);return ""}};
@@ -2384,8 +2404,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=383").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=384").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=586"></script><script src="./rehla-liturgical.js?v=33"></script>
+<script src="./rehla-study.js?v=587"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
 </html>
