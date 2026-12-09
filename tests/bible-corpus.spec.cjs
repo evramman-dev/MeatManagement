@@ -874,7 +874,8 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
-  await page.locator('[data-study-jump="verses"]').click();
+  await page.locator('[data-study-jump="integrated"]').click();
+  await page.locator('[data-integrated-pane="text"]').click();
   const chapter = page.locator('[data-verse-study-chapter]');
   await expect(chapter).toBeVisible();
   await chapter.selectOption('8');
@@ -1417,29 +1418,31 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
     await page.locator('#studyPickBook').selectOption(bookId);
     await page.locator('#studyLocationApply').click();
     await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', bookId);
-    await page.locator('[data-book-main="units"]').click();
-  await expect(page.locator('[data-book-main-screen="units"]')).toBeVisible();
-  await expect(page.locator('[data-book-main-screen="verses"]')).toBeHidden();
+    await page.locator('[data-book-main="integrated"]').click();
+  await expect(page.locator('[data-book-main-screen="integrated"]')).toBeVisible();
   const studyNavBounds = await page.locator('.study-book-main-nav button').evaluateAll(buttons =>
     buttons.map(button => {
       const rect = button.getBoundingClientRect();
       return { left: rect.left, right: rect.right, width: rect.width };
     })
   );
-  expect(studyNavBounds).toHaveLength(3);
+  expect(studyNavBounds).toHaveLength(2);
   for (const bounds of studyNavBounds) {
     expect(bounds.left).toBeGreaterThanOrEqual(0);
     expect(bounds.right).toBeLessThanOrEqual(391);
     expect(bounds.width).toBeGreaterThan(0);
   }
-  await page.locator('[data-book-main="verses"]').click();
-  await expect(page.locator('[data-book-main-screen="verses"]')).toBeVisible();
-  await expect(page.locator('[data-book-main-screen="units"]')).toBeHidden();
-  await page.locator('[data-book-main="units"]').click();
-  await expect(page.locator('[data-book-main-screen="units"]')).toBeVisible();
+  await page.locator('[data-integrated-pane="research"]').click();
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
+  await page.locator('[data-integrated-pane="map"]').click();
+  await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
+  await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
+  await page.locator('[data-study-stage="reflection"]').click();
+  await expect(page.locator('.pilot-study-book [data-pilot-stage="reflection"].active')).toBeVisible();
+  await page.locator('[data-integrated-pane="research"]').click();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
@@ -1487,9 +1490,22 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(research).toContainText('التفسير التفصيلي آية بآية');
   await expect(research).toContainText('التفسير الآبائي والقراءة الكنسية');
   await expect(research).toContainText('التأمل والتطبيق والصلاة');
-  const comparison = research.locator('.pilot-research-section').filter({ hasText: 'المقارنة النصية واللفظية بين الشواهد' });
-  await comparison.locator('summary').click();
+  await page.locator('[data-integrated-pane="map"]').click();
+  await expect(page.locator('[data-study-stage="comparison"]')).toBeVisible();
+  await page.locator('[data-study-stage="comparison"]').click();
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
+  const comparison = research.locator('[data-research-section="comparison"]');
+  await expect(comparison).toHaveAttribute('open', '');
   await expect(comparison.locator('.pilot-research-table tbody tr')).toHaveCount(6);
+  await page.locator('#studyResearchFilter').fill('التفسير الآبائي');
+  await expect(research.locator('[data-research-section="patristic"]')).toBeVisible();
+  await expect(research.locator('[data-research-section="comparison"]')).toBeHidden();
+  await page.locator('#studyResearchClear').click();
+  await expect(research.locator('[data-research-section="comparison"]')).toBeVisible();
+  await page.locator('[data-integrated-pane="map"]').click();
+  await page.locator('#studyNotebookText').fill('ملاحظة اختبار مركز الدراسة المتكاملة');
+  await page.locator('#studyNotebookSave').click();
+  await expect(page.locator('#studyNotebookStatus')).toContainText('تم حفظ الملاحظة');
   const researchNoHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(researchNoHorizontalOverflow).toBe(true);
 });
@@ -1502,7 +1518,9 @@ test('verse study shows evidence-backed stages and hides unavailable layers', as
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
-  await page.locator('[data-study-jump="verses"]').click();
+  await page.locator('[data-study-jump="integrated"]').click();
+  await expect(page.locator('[data-book-main-screen="integrated"]')).toBeVisible();
+  await page.locator('[data-integrated-pane="text"]').click();
   await expect(page.locator('[data-verse-tab="comparison"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="language"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="background"]')).toBeVisible();
