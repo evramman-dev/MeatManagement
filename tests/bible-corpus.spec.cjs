@@ -1582,3 +1582,22 @@ test('Rehla canonical study-record schema warns about missing source locators', 
   expect(result.valid).toBe(true);
   expect(result.warnings.some(warning => warning.includes('no precise locator'))).toBe(true);
 });
+
+
+test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-verse comparison aligned', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await expect.poll(() => page.evaluate(() => typeof window.rehlaGetStudyChapterTexts)).toBe('function');
+
+  const chapter = await page.evaluate(() => window.rehlaGetStudyChapterTexts('PSA', 23));
+  expect(chapter.map(row => row.verse)).toEqual(['1', '2', '3', '4', '5', '6']);
+  for (const row of chapter) {
+    expect(row.arabic).toBeTruthy();
+    expect(row.hebrew).toBeTruthy();
+    expect(row.greek).toBeTruthy();
+  }
+  expect(chapter.some(row => ['7', '8', '9', '10'].includes(row.verse))).toBe(false);
+
+  const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
+  expect(verseOne.greek).toBe(chapter[0].greek);
+});

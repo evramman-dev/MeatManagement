@@ -1051,6 +1051,7 @@ const HEBREW_SOURCE_CODE_TO_ID={
 const WLC_BOOK_IDS=new Set(Object.values(HEBREW_SOURCE_CODE_TO_ID));
 const LXX_SOURCE_BOOK_IDS=new Set(["GEN","EXO","LEV","NUM","DEU","JOS","JDG","RUT","1SA","2SA","1KI","2KI","1CH","2CH","EZR","JOB","PSA","PRO","ECC","SNG","ISA","JER","LAM","EZK","DAN","HOS","JOL","AMO","OBA","JON","MIC","NAM","HAB","ZEP","HAG","ZEC","MAL","EST","DAN","TOB","JDT","ESG","WIS","SIR","BAR","LJE","SUS","BEL","1MA","2MA","3MA","4MA","1ES","MAN","DAG"]);
 const LXX_BOOK_ID_MAP={"ESG":"est","DAG":"dan","EST":"est","DAN":"dan","TOB":"tob","JDT":"jdt","WIS":"wis","SIR":"sir","BAR":"bar","1MA":"1ma","2MA":"2ma"};
+function lxxPsalmChapterForHebrew(chapter){const ch=Number(chapter);return Number.isInteger(ch)&&ch>=10&&ch<=113?ch-1:ch;}
 const GRC_KOINE_NT_BOOK_IDS=new Set(["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"]);
 function translationHasBook(id,bookId){const b=String(bookId||"").toUpperCase();if(id==="AR-GNA-2025")return EBIBLE_BOOK_CODES.includes(b);if(id==="AR-DEUTERO-1877")return AR_DEUTERO_BOOK_IDS.includes(b);if(id==="HE-WLC-2017")return WLC_BOOK_IDS.has(HEBREW_SOURCE_CODE_TO_ID[b]||b);if(id==="HE-DELITZSCH-1885"||id==="EN-WEB")return !!LOCAL_BOOK_CORPUS_PATHS[id]?.[b];if(id.startsWith("EN-"))return englishAvailableBookIds(id).has(b);if(id==="COP-BOHAIRIC-UNIFIED")return !!LOCAL_BOOK_CORPUS_PATHS[id]?.[b];if(id==="GRC-LXX-BRENTON-1851")return LXX_SOURCE_BOOK_IDS.has(b);if(id==="GRC-KOINE-RP-2018"||id==="COP-BOHAIRIC-UNIFIED"||id==="COP-BOHAIRIC-UNIFIED")return GRC_KOINE_NT_BOOK_IDS.has(b);return !Object.values(DEUTEROCANON_BOOKS).includes(bookId)}
 function parallelTranslationLanguage(id){if(id.startsWith("EN-"))return "en";if(id==="HE-WLC-2017"||id==="HE-DELITZSCH-1885")return "he";if(id==="GRC-LXX-BRENTON-1851"||id==="GRC-KOINE-RP-2018")return "grc";if(id==="COP-BOHAIRIC-UNIFIED"||id==="COP-BOHAIRIC-OT")return "cop";return "ar"}
@@ -1314,14 +1315,14 @@ function normalizeCopticSourceText(value){return String(value??"").replace(/<\/?
 async function loadLocalBookCorpus(id,bookId){const key=id+"|"+bookId;if(corpusCache[key])return corpusCache[key];const paths=LOCAL_BOOK_CORPUS_PATHS[id]?.[bookId];if(!paths)throw new Error("Local translation book is not available");const list=Array.isArray(paths)?paths:[paths];const chunks=[];for(const path of list){const response=await fetch(path);if(!response.ok)throw new Error("Local translation file failed: "+path);chunks.push(await response.text())}let rows;if(id==="COP-BOHAIRIC-UNIFIED"&&bookId==="PSA"){const data=JSON.parse(chunks.join("\n"));corpusSourceGaps[key]=Array.isArray(data.missing_verses)?data.missing_verses:[];rows=(data.verses||[]).filter(v=>v&&v.status==="present"&&v.text).map(v=>({book_id:"PSA",chapter:Number(v.chapter),verse:String(v.verse),text:String(v.text),source_ref:String(v.reference||v.source_url||""),source_kind:"verse"}))}else if(id==="COP-BOHAIRIC-UNIFIED"&&COPCNT_NT_BOOK_CODES.includes(bookId)){const data=JSON.parse(chunks.join("\n"));corpusSourceGaps[key]=Array.isArray(data.missing_verses)?data.missing_verses:[];rows=(data.verses||[]).filter(v=>v&&v.status==="present"&&v.text).map(v=>({book_id:bookId,chapter:Number(v.chapter),verse:String(v.verse),text:String(v.text),source_ref:String(v.reference||v.source_url||"")}))}else{rows=chunks.join("\n").trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line))}corpusCache[key]=rows;return rows}
 async function loadTranslationChapter(id,bookId,chapter){const key=id+"|"+bookId+"|"+chapter;if(chapterCache[key])return chapterCache[key];let verses=[];const sourceBookId=bookId,targetChapter=Number(chapter);if(!Number.isFinite(targetChapter))return [];if(id==="AR-GNA-2025"){const rows=await loadGna2025Book(sourceBookId);verses=rows.filter(row=>Number(row.chapter)===targetChapter)}else if(LOCAL_BOOK_CORPUS_PATHS[id]?.[sourceBookId]){const rows=await loadLocalBookCorpus(id,sourceBookId);verses=rows.filter(row=>Number(row.chapter)===targetChapter)}else{const rows=await loadTranslationCorpus(id);verses=rows.filter(row=>String(row.book_id||"").toLowerCase()===String(sourceBookId||"").toLowerCase()&&Number(row.chapter)===targetChapter)}chapterCache[key]=verses;return verses}
 window.rehlaGetStudyChapterTexts=async function(bookCode,chapter){
- const book=String(bookCode||"").toUpperCase(),ch=Number(chapter);
+ const book=String(bookCode||"").toUpperCase(),ch=Number(chapter),greekChapter=book==="PSA"?lxxPsalmChapterForHebrew(ch):ch;
  const hebrewBook=HEBREW_SOURCE_CODE_TO_ID[book]||"";
  const greekId=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(book)?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
  const greekBook=greekId==="GRC-KOINE-RP-2018"?book.toLowerCase():(LXX_BOOK_ID_MAP[book]||book.toLowerCase());
  const copticBook=LOCAL_BOOK_CORPUS_PATHS["COP-BOHAIRIC-UNIFIED"]?.[book]?book:(COP_BOHAIRIC_BOOK_ID_MAP[book]||"");
- const getRows=async(id,sourceBook)=>{if(!sourceBook)return [];try{return await loadTranslationChapter(id,sourceBook,ch)}catch(error){console.warn("Study chapter unavailable",id,book,ch,error);return []}};
+ const getRows=async(id,sourceBook,sourceChapter=ch)=>{if(!sourceBook)return [];try{return await loadTranslationChapter(id,sourceBook,sourceChapter)}catch(error){console.warn("Study chapter unavailable",id,book,sourceChapter,error);return []}};
  const [arabic,hebrew,greek,coptic]=await Promise.all([
-  getRows("AR-SVD-1865",book),getRows("HE-WLC-2017",hebrewBook),getRows(greekId,greekBook),getRows("COP-BOHAIRIC-UNIFIED",copticBook)
+  getRows("AR-SVD-1865",book),getRows("HE-WLC-2017",hebrewBook),getRows(greekId,greekBook,greekChapter),getRows("COP-BOHAIRIC-UNIFIED",copticBook)
  ]);
  const byVerse=new Map();
  for(const [key,rows] of [["arabic",arabic],["hebrew",hebrew],["greek",greek],["coptic",coptic]]){
@@ -1334,14 +1335,14 @@ window.rehlaGetStudyChapterTexts=async function(bookCode,chapter){
  });
 };
 window.rehlaGetStudyVerseTexts=async function(bookCode,chapter,verseNumber){
- const book=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=String(verseNumber);
- const getText=async(id,sourceBook)=>{if(!sourceBook)return "";try{const rows=await loadTranslationChapter(id,sourceBook,ch);const row=rows.find(v=>String(v.verse)===vn);return row?String(row.text||"").trim():""}catch(error){console.warn("Study text unavailable",id,book,ch,vn,error);return ""}};
+ const book=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=String(verseNumber),greekChapter=book==="PSA"?lxxPsalmChapterForHebrew(ch):ch;
+ const getText=async(id,sourceBook,sourceChapter=ch)=>{if(!sourceBook)return "";try{const rows=await loadTranslationChapter(id,sourceBook,sourceChapter);const row=rows.find(v=>String(v.verse)===vn);return row?String(row.text||"").trim():""}catch(error){console.warn("Study text unavailable",id,book,sourceChapter,vn,error);return ""}};
  const hebrewBook=HEBREW_SOURCE_CODE_TO_ID[book]||"";
  const greekId=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(book)?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
  const greekBook=greekId==="GRC-KOINE-RP-2018"?book.toLowerCase():(LXX_BOOK_ID_MAP[book]||book.toLowerCase());
  const copticBook=LOCAL_BOOK_CORPUS_PATHS["COP-BOHAIRIC-UNIFIED"]?.[book]?book:(COP_BOHAIRIC_BOOK_ID_MAP[book]||"");
  const [arabic,hebrew,greek,coptic]=await Promise.all([
-  getText("AR-SVD-1865",book),getText("HE-WLC-2017",hebrewBook),getText(greekId,greekBook),getText("COP-BOHAIRIC-UNIFIED",copticBook)
+  getText("AR-SVD-1865",book),getText("HE-WLC-2017",hebrewBook),getText(greekId,greekBook,greekChapter),getText("COP-BOHAIRIC-UNIFIED",copticBook)
  ]);
  return {arabic,hebrew,greek,coptic};
 };
@@ -2404,8 +2405,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=384").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=385").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=587"></script><script src="./rehla-liturgical.js?v=33"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=33"></script>
 </body>
 </html>
