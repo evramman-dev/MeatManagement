@@ -932,8 +932,7 @@ window.openRehlaStudyCenter=function(btn){
  if(!target)return false;
  const navButton=btn||document.querySelector('.nav [data-view="study"]');
  if(typeof showView==='function')showView('study',navButton);
- const firstTab=target.querySelector('[data-tab="books"]');
- if(firstTab){target.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));firstTab.classList.add('active');try{panel('books')}catch(error){console.error('Rehla study panel failed',error)}}
+ try{if(typeof showStudyHome==='function')showStudyHome();else if(typeof panel==='function')panel('books')}catch(error){console.error('Rehla study home failed',error)}
  return true;
 };
 window.openStudyAtReaderPosition=function(book,chapter,verse){
