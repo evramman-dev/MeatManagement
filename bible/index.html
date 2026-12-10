@@ -873,6 +873,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
  document.querySelectorAll("[data-reading-back]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingBack)?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
+async function rehlaFetchWithTimeout(url,options={},timeoutMs=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);try{return await fetch(url,Object.assign({},options,{signal:controller.signal}))}finally{clearTimeout(timer)}}
 async function loadCopticReadings(){
  const now=new Date(),isNextLiturgicalDay=now.getHours()>=17,targetDate=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(isNextLiturgicalDay?1:0),12,0,0),dateKey=localDateKey(targetDate),readingCacheKey=COPTIC_CACHE_PREFIX+dateKey,calendarCacheKey=COPTIC_CACHE_PREFIX+"calendar."+dateKey,dateText=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long"}).format(targetDate);
  const dayTitle=isNextLiturgicalDay?"قراءات الغد":"قراءات اليوم";
@@ -899,10 +900,10 @@ async function loadCopticReadings(){
  };
  if(readings){paint();document.getElementById("copticReadingsStatus").textContent="المراجع محفوظة على هذا الجهاز."}
  try{
-  const rr=await fetch(COPTIC_READINGS_API+"/"+dateKey,{headers:{Accept:"application/json"}});
+  const rr=await rehlaFetchWithTimeout(COPTIC_READINGS_API+"/"+dateKey,{headers:{Accept:"application/json"}});
   if(!rr.ok)throw new Error("readings_"+rr.status);
   readings=await rr.json();
-  try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
+  try{const cr=await rehlaFetchWithTimeout(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
   localStorage.setItem(readingCacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarCacheKey,JSON.stringify(calendar));
   paint();document.getElementById("copticReadingsStatus").textContent="تم تحديث مراجع "+(isNextLiturgicalDay?"الغد":"اليوم")+".";
   document.getElementById("homeReadingsStatus").textContent="";document.getElementById("homeReadingsStatus").classList.add("hidden");
