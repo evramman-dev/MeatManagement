@@ -268,8 +268,8 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <div class="app">
 <header>
   <div class="brand">رِحلة</div><div class="version">الإصدار v146 · ضبط حروف الجر في الدراسة اليونانية</div>
-  <h1 id="title" class="home-title">أنت داخل التطبيق النهارده ليه؟</h1>
-  <p id="subtitle" class="home-title">ابدأ من حالتك، ثم اترك للكلمة مساحة.</p>
+  <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
+  <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
 
 <section id="home" class="view active">
@@ -281,11 +281,6 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
       <button id="homeContinueButton" class="primary" type="button">متابعة القراءة</button>
       <button id="homeLastActivityButton" class="secondary" type="button">آخر نشاط</button>
     </div>
-  </div>
-  <div class="home-quick-actions" aria-label="دخول سريع">
-    <button type="button" data-home-action="read"><strong>الكتاب</strong><span>افتح النص الكتابي</span></button>
-    <button type="button" data-home-action="study"><strong>الدراسة</strong><span>تابع البحث والتفسير</span></button>
-    <button type="button" data-home-action="me"><strong>مذكراتي</strong><span id="homeNotesCount">ملاحظاتك المحفوظة</span></button>
   </div>
   <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div><div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><button id="openHomeSynaxariumButton" class="secondary" type="button" style="width:100%;margin-top:8px">فتح السنكسار</button><p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
     <h2>اختر ما يشغلك الآن</h2>
@@ -2405,7 +2400,7 @@ document.getElementById("readerPickerClose").addEventListener("click",closeReade
 document.getElementById("readingTextClose").addEventListener("click",()=>{const m=document.getElementById("readingTextModal");m.classList.add("hidden");m.setAttribute("aria-hidden","true")});
 bindVerseActionModal();
 document.getElementById("readerPickerModal").addEventListener("click",e=>{if(e.target.id==="readerPickerModal")closeReaderPicker()});
-document.getElementById("readerOptionsModal").addEventListener("click",e=>{if(e.target.id==="readerOptionsModal"){e.target.classList.add("hidden");e.target.setAttribute("aria-hidden","true")}});
+document.getElementById("readerOptionsModal").addEventListener("click",e=>{if(e.target.id==="readerOptionsModal"){if(readerOptionsContext.mode==="coptic"){Object.assign(readerSelection,readerOptionsContext.selection);readerDisplay=Object.assign({},readerOptionsContext.display);readerOptionsContext={mode:"reader"};saveReaderSelection();saveReaderDisplay()}e.target.classList.add("hidden");e.target.setAttribute("aria-hidden","true")}});
 document.getElementById("readingTextModal").addEventListener("click",e=>{if(e.target.id==="readingTextModal"){e.target.classList.add("hidden");e.target.setAttribute("aria-hidden","true")}});
 document.getElementById("startJourneyButton").addEventListener("click",startJourney);
 renderBookmarks();
