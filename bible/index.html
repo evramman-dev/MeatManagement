@@ -911,6 +911,8 @@ async function loadCopticReadings(){
   const failureMessage="تعذر تحميل مراجع قراءات اليوم. تحقق من الاتصال ثم أعد المحاولة.";
   document.getElementById("copticReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز. تعذر تحديثها الآن.":failureMessage;
   document.getElementById("homeReadingsStatus").textContent=readings?"نعرض آخر مراجع محفوظة على هذا الجهاز. تعذر تحديثها الآن.":failureMessage;
+  document.getElementById("homeReadingsStatus").classList.remove("hidden");
+  document.getElementById("homeReadingsStatus").setAttribute("aria-hidden","false");
   document.getElementById("homeReadingsCard").classList.remove("hidden");
   if(!readings){
    document.getElementById("copticReadingRows").innerHTML="<div class='note' role='status'>"+failureMessage+"</div><button class='secondary' type='button' onclick='loadCopticReadings()'>إعادة المحاولة</button>";
