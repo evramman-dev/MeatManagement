@@ -70,7 +70,7 @@ test('today dashboard quick actions open their matching local sections', async (
   await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
   await expect(page.locator('#homeNotesCount')).toBeVisible();
 
-  for (const view of ['read', 'agpeya', 'me']) {
+  for (const view of ['read', 'study', 'agpeya', 'me']) {
     await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
     await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
     await page.locator('.nav button[data-view="home"]').click();
