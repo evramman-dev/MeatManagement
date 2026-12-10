@@ -725,7 +725,9 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
  Promise.all([canonicalStudyModulePromise,studyMethodologyModulePromise]).then(([mod,methodology])=>{
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==id)return;
   const chapters=mod.listVerseChapterStudies(code);
-  const requestedChapter=Number(preferredChapter)||0;
+  let savedStudyLocation={};try{savedStudyLocation=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}')}catch{}
+  const savedForBook=savedStudyLocation.book===id;
+  const requestedChapter=Number(preferredChapter)||(savedForBook?Number(savedStudyLocation.chapter)||0:0);
   const renderStudyAvailability=()=>{
    const chapter=requestedChapter||1;
    const availableLinks=chapters.length?'<div class="study-available-chapters"><strong>إصحاحات لها دراسة تفصيلية</strong><div>'+chapters.map(ch=>'<button type="button" data-open-study-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+'</button>').join('')+'</div></div>':'<p class="study-availability-note">لم تُضف بعد دراسة آيات موثقة لهذا السفر. لن نعرض تحليلًا أو تفسيرًا غير موجود في المصادر.</p>';
@@ -748,7 +750,9 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   if(!chapters.length){renderStudyAvailability();return}
   let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0];
   const savedReaderVerse=(typeof readerSelection!=='undefined'&&readerSelection.book===code&&Number(readerSelection.chapter)===activeChapter)?Number(readerSelection.verse)||1:1;
-  let activeVerse=savedReaderVerse,activeTab='meaning';
+  let activeVerse=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter?Number(savedStudyLocation.verse)||savedReaderVerse:savedReaderVerse;
+  let activeTab=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter&&typeof savedStudyLocation.tab==='string'?savedStudyLocation.tab:'meaning';
+  const saveStudyLocation=()=>{try{const current=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}');localStorage.setItem('rehla.study.location.v1',JSON.stringify({...current,book:id,chapter:activeChapter,verse:activeVerse,tab:activeTab,updatedAt:Date.now()}))}catch{}};
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
   const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
@@ -804,12 +808,12 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     '<nav class="study-verse-tabs" aria-label="أقسام دراسة الآية">'+tabLabels.map(([key,label])=>'<button type="button" data-verse-tab="'+key+'" class="'+(activeTab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>'+
     '<div class="study-verse-tab-content">'+body+'</div>'+
     '<div class="study-verse-pager"><button type="button" data-prev-verse '+(verseNo<=1?'disabled':'')+'>الآية السابقة</button><button type="button" data-next-verse '+(verseNo>=total?'disabled':'')+'>الآية التالية</button></div></article>';
-   results.querySelectorAll('[data-pick-verse]').forEach(b=>b.addEventListener('click',()=>{activeVerse=Number(b.dataset.pickVerse);draw()}));
-   results.querySelectorAll('[data-verse-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.verseTab;draw()}));
+   results.querySelectorAll('[data-pick-verse]').forEach(b=>b.addEventListener('click',()=>{activeVerse=Number(b.dataset.pickVerse);saveStudyLocation();draw()}));
+   results.querySelectorAll('[data-verse-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.verseTab;saveStudyLocation();draw()}));
    results.querySelectorAll('[data-verse-ref]').forEach(b=>b.addEventListener('click',()=>openRef(b.dataset.verseRef)));
    results.querySelector('[data-open-reader]')?.addEventListener('click',()=>openBook(id,activeChapter,String(verseNo)));
-   results.querySelector('[data-prev-verse]')?.addEventListener('click',()=>{if(activeVerse>1){activeVerse--;draw()}});
-   results.querySelector('[data-next-verse]')?.addEventListener('click',()=>{if(activeVerse<total){activeVerse++;draw()}});
+   results.querySelector('[data-prev-verse]')?.addEventListener('click',()=>{if(activeVerse>1){activeVerse--;saveStudyLocation();draw()}});
+   results.querySelector('[data-next-verse]')?.addEventListener('click',()=>{if(activeVerse<total){activeVerse++;saveStudyLocation();draw()}});
    hydrateStudyVerseTexts(results,code,activeChapter,verseNo,verse);
   };
   const hydrateStudyVerseTexts=async(results,book,chapter,verseNo,verse)=>{
@@ -885,7 +889,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
 
   host.innerHTML='<section class="study-verse-workspace"><div class="study-workspace-heading"><div><span class="study-section-kicker">دراسة تفصيلية</span><h3>من الآية إلى المعنى</h3><p>اختر الإصحاح، ثم الآية، وانتقل بين طبقات الدراسة.</p></div><label>الإصحاح<select class="study-select" data-verse-study-chapter>'+chapters.map(ch=>'<option value="'+ch+'">الإصحاح '+ch+'</option>').join('')+'</select></label></div><div data-verse-study-results></div></section>';
   const select=host.querySelector('[data-verse-study-chapter]');
-  select.addEventListener('change',()=>{activeChapter=Number(select.value);activeVerse=1;activeTab='meaning';try{const saved=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}');localStorage.setItem('rehla.study.location.v1',JSON.stringify({...saved,book:id,chapter:activeChapter}))}catch{}draw()});
+  select.addEventListener('change',()=>{activeChapter=Number(select.value);activeVerse=1;activeTab='meaning';saveStudyLocation();draw()});
   draw();
  }).catch(error=>{console.error('Rehla verse study load failed',error);if(host.isConnected)host.innerHTML='<div class="study-empty">تعذر تحميل دراسة الآيات الآن.</div>';});
 }
