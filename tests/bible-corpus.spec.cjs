@@ -65,6 +65,9 @@ test('all bottom navigation buttons switch to their matching screen', async ({ p
 test('today dashboard quick actions open their matching local sections', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
+  const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
   await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
