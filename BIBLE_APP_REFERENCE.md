@@ -4616,3 +4616,14 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - الحالة: التنفيذ على فرع `feat/rehla-today-redesign-regression-20261210` بانتظار فحوص المتصفح قبل الدمج.
 
 - استُكملت مراجعة الربط بعد إعادة التصميم: أُعيد عنصر الترحيب الديناميكي الذي يعتمد عليه `renderHomeDashboard`، ونُظّف تكرار وسم فتح ورقة تنسيق الأجبية الذي كان يترك وسمًا متداخلًا داخل CSS. أُضيف تحقق متصفح لظهور الترحيب الديناميكي.
+
+## 2026-12-10 · نتيجة مراجعة صفحة اليوم والنشر
+
+- دُمج PR #1040 في `main` عبر squash.
+- Merge commit: `3cad33e9e4b71abc4bee7f13b7cec12c5271a1c3`.
+- نجحت فحوص `inline-js-syntax` و`bible-browser` و`browser-tests` على نسخة الدمج.
+- نجح نشر GitHub Pages في workflow رقم `48538678194`.
+- التقط اختبار المتصفح صورة شاشة الهاتف `today-dashboard-mobile.png`، واجتاز اختبار عدم وجود تمرير أفقي عند عرض 360px.
+- اختبارات لوحة اليوم تغطي الوصول السريع للكتاب ومركز الدراسة والأجبية والمذكرات، فتح القراءات والسنكسار، اختيار الحالة وبدء الرحلة، استعادة الرحلة وآخر نشاط، وحفظ المذكرات.
+- رابط PR: https://github.com/evramman-dev/MeatManagement/pull/1040
+- رابط التطبيق: https://evramman-dev.github.io/MeatManagement/bible/
