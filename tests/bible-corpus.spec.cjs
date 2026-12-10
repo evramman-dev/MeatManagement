@@ -67,6 +67,7 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
+  await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
   await expect(page.locator('#homeNotesCount')).toBeVisible();
 
   for (const view of ['read', 'agpeya', 'me']) {
