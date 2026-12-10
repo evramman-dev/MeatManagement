@@ -2352,8 +2352,7 @@ document.getElementById("readerOptionsButton").addEventListener("click",()=>{doc
 document.getElementById("readerStudyModeButton")?.addEventListener("click",()=>{
  const book=readerSelection.book,chapter=Number(readerSelection.chapter)||1,verse=readerSelection.verse==="all"?1:Number.parseInt(readerSelection.verse,10)||1;
  try{const current=JSON.parse(localStorage.getItem("rehla.study.location.v1")||"{}");localStorage.setItem("rehla.study.location.v1",JSON.stringify({...current,book,chapter,verse,tab:"meaning",updatedAt:Date.now()}))}catch(e){}
- if(typeof window.openRehlaStudyCenter==="function")window.openRehlaStudyCenter();
- if(typeof bookDetail==="function")bookDetail(book,chapter);
+ if(typeof window.openStudyAtReaderPosition==="function")window.openStudyAtReaderPosition(book,chapter,verse);
 });
 function setReaderViewMode(active){
  const screen=document.querySelector("#read .reader-screen"),exit=document.getElementById("readerExitViewButton");
