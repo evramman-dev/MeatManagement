@@ -339,6 +339,10 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await expect(page.locator('#readerOptionsModal')).toBeVisible();
   await expect(page.locator('#readerFontCopticGroup')).toBeVisible();
   await expect(page.locator('#readerFontCopticNoto')).toBeVisible();
+  await expect(page.locator('#readerFontCopticAntinoou')).toBeVisible();
+  const advancedCopticFonts = page.locator('#readerFontCopticGroup details.advanced-fonts');
+  await expect(advancedCopticFonts).toBeVisible();
+  await advancedCopticFonts.locator('summary').click();
   await expect(page.locator('#readerFontCopticNewAthena')).toBeVisible();
   await expect(page.locator('#readerFontCopticCopt')).toBeVisible();
   await expect(page.locator('#readerFontCopticNewAthanasius')).toBeVisible();
@@ -352,7 +356,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     family: getComputedStyle(el).fontFamily,
     features: getComputedStyle(el).fontFeatureSettings
   }));
-  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('Tasbeha.org');
+  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('Noto Sans Coptic');
+  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('الافتراضي');
   expect(unicodeRender.text).toBe(unicodeSample);
   expect(unicodeRender.family).toContain('Noto Sans Coptic');
   expect(unicodeRender.features).toContain('mark');
@@ -1338,7 +1343,7 @@ test('Bohairic psalm TEI boundary audit does not mistake superscriptions for ver
 test('foundational original-language lessons include guided exercises and prerequisite sequencing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
-  await page.locator('#homeStudyButton').click();
+  await page.locator('.nav [data-view="study"]').click();
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="languages"]').click();
   await expect(page.locator('.language-study-track')).toHaveCount(3);
@@ -1407,7 +1412,7 @@ test('foundational original-language lessons include guided exercises and prereq
 test('pilot Bible study units appear inside their matching book workspace', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
-  await page.locator('#homeStudyButton').click();
+  await page.locator('.nav [data-view="study"]').click();
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
 

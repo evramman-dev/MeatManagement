@@ -29,10 +29,13 @@ async function loadAgpeyaData(){
 let rehlaLocalSynaxarium=null;
 async function ensureRehlaLocalSynaxarium(){
  if(rehlaLocalSynaxarium)return rehlaLocalSynaxarium;
- const response=await fetch("./data/liturgical/synaxarium.ar.json",{headers:{Accept:"application/json"}});
- if(!response.ok)throw new Error("local_synaxarium_"+response.status);
- rehlaLocalSynaxarium=await response.json();
- return rehlaLocalSynaxarium;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch("./data/liturgical/synaxarium.ar.json",{headers:{Accept:"application/json"},signal:controller.signal});
+  if(!response.ok)throw new Error("local_synaxarium_"+response.status);
+  rehlaLocalSynaxarium=await response.json();
+  return rehlaLocalSynaxarium;
+ }finally{clearTimeout(timeout)}
 }
 const rehlaSynaxMonthKeys=["Tout","Baba","Hator","Kiahk","Toba","Amshir","Baramhat","Baramouda","Bashans","Paona","Epep","Mesra","Nasie"];
 function rehlaSynaxCopticMonthNumber(coptic){
@@ -75,10 +78,11 @@ async function renderLocalSynaxariumHome(dateKey,coptic){
   const readingHost=document.getElementById("readingSynaxNames");
   if(readingHost)readingHost.innerHTML=html;
  }catch(e){
-  const html="<span>تعذر تحميل التذكارات المحلية.</span>";
+  const html="<span>تعذر تحميل تذكارات اليوم. يمكنك إعادة المحاولة.</span><button type='button' class='secondary' id='retryHomeSynaxarium'>إعادة المحاولة</button>";
   host.innerHTML="<div class='reading-heading'>التذكارات</div>"+html;
+  document.getElementById("retryHomeSynaxarium")?.addEventListener("click",()=>renderLocalSynaxariumHome(dateKey,coptic));
   const readingHost=document.getElementById("readingSynaxNames");
-  if(readingHost)readingHost.innerHTML=html;
+  if(readingHost)readingHost.innerHTML="<span>تعذر تحميل تذكارات اليوم.</span>";
  }
 }
 async function renderLocalSynaxariumInline(dateKey){
@@ -115,7 +119,7 @@ function renderStandaloneSynaxarium(){
    document.getElementById("standaloneSynaxDateSub").textContent=copticDisplay(syn.coptic);
    const entries=syn.entries||[];
    host.innerHTML="<div class='liturgical-reading'><div class='liturgical-reading-head'><h3>السنكسار القبطي</h3></div><div class='reading-ref-line'>"+copticDisplay(syn.coptic)+"</div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map(e=>"<article class='synaxarium-entry'><h3>"+esc(e.name||"تذكار")+"</h3><p>"+synaxTextHtml(e.text||"").replace(/\\n/g,"<br>")+"</p></article>").join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</div>";
-  }catch(e){host.innerHTML="<div class='study-empty'>تعذر تحميل سجل السنكسار المحلي.</div>"}
+  }catch(e){host.innerHTML="<div class='study-empty' role='status'>تعذر تحميل سجل السنكسار المحلي. تحقق من الاتصال ثم أعد المحاولة.</div><button type='button' class='secondary' id='retryStandaloneSynaxarium'>إعادة المحاولة</button>";document.getElementById("retryStandaloneSynaxarium")?.addEventListener("click",renderStandaloneSynaxarium)}
  })();
 }
 window.renderStandaloneSynaxarium=renderStandaloneSynaxarium;
