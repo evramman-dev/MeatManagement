@@ -62,6 +62,65 @@ test('all bottom navigation buttons switch to their matching screen', async ({ p
   }
 });
 
+test('today dashboard quick actions open their matching local sections', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
+  const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('#homeJourneyStatus')).toBeVisible();
+  await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
+  await expect(page.locator('#homeNotesCount')).toBeVisible();
+
+  for (const view of ['read', 'study', 'agpeya', 'me']) {
+    await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
+    await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
+    await page.locator('.nav button[data-view="home"]').click();
+  }
+});
+
+test('today liturgical shortcuts open readings and synaxarium', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#openReadingsButton').click();
+  await expect(page.locator('#copticReadings.view')).toHaveClass(/active/);
+  await page.locator('.nav button[data-view="home"]').click();
+  await page.locator('#openHomeSynaxariumButton').click();
+  await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
+});
+
+test('today mood selection starts and resumes the personal journey', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.home-mood-card .choice').first().click();
+  await expect(page.locator('#startSelectedJourney')).toBeVisible();
+  await page.locator('#startSelectedJourney').click();
+  await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
+  await expect(page.locator('#journeyTheme')).toContainText('بداية الرحلة');
+  await page.locator('.nav button[data-view="home"]').click();
+  await expect(page.locator('#homeJourneyStatus')).toContainText('رحلتك بدأت');
+  await page.locator('#homeStartJourney').click();
+  await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
+  await expect(page.locator('#journeyDay')).toContainText('محطتك الحالية');
+});
+
+test('today journal saves locally and updates the home summary', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#journal').fill('فكرة أريد الاحتفاظ بها من اليوم');
+  await page.locator('#saveJournalButton').click();
+  await expect(page.locator('#saveStatus')).toContainText('تم الحفظ');
+  await expect(page.locator('#homeNotesCount')).toContainText('1 مذكرات محفوظة');
+  await page.locator('.home-quick-action[data-home-action="me"]').click();
+  await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
+});
+
+test('last activity resumes the personal journey instead of opening an unrelated screen', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rh_last_activity.v1', 'myJourney'));
+  await page.goto(new URL('bible/', baseURL).toString());
+  await expect(page.locator('#homeLastActivityButton')).toContainText('افتح رحلتي');
+  await page.locator('#homeLastActivityButton').click();
+  await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
+});
+
 test('long translation labels stay inside the two mobile reader picker columns', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());

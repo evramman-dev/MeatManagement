@@ -243,7 +243,6 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 #agpeyaReaderHost .agpeya-reader-toolbar-row-primary select{padding:10px 12px;border:1px solid #d8d0c2;border-radius:12px;background:#fffdf8;color:var(--ink);font:inherit}
 </style>
 <style id="agpeya-v65-layout-scroll">
-<style id="agpeya-v65-layout-scroll">
 #agpeyaReaderHost .agpeya-reader-shell.reader-fullscreen{
  position:fixed;inset:0;z-index:1200;width:100vw;height:100dvh;min-height:100dvh;margin:0;padding:0;
  background:#fffdf8;box-sizing:border-box;overflow:hidden;touch-action:pan-y
@@ -269,7 +268,94 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
  border:1px solid #c9bda8;background:#fffdf7;color:#5d513e;box-shadow:0 5px 18px #263b3530
 }
 #agpeyaReaderHost .agpeya-reader-shell.reader-fullscreen .agpeya-reader-pageflip::-webkit-scrollbar{width:0;height:0}
-.home-resume-card{background:linear-gradient(145deg,#173c2c,#285642);color:#fff;border:0;padding:22px}.home-resume-card .eyebrow,.home-resume-card p{color:#dce9e0}.home-resume-card h2{margin:8px 0;font-size:25px}.home-resume-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.home-resume-actions button{flex:1;min-width:130px}.home-resume-card .secondary{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.25)}.home-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 18px}.home-quick-actions button{min-width:0;text-align:right;padding:13px 11px;border:1px solid var(--line,#dce4dd);border-radius:14px;background:var(--card,#fff);color:var(--ink,#24352c)}.home-quick-actions strong,.home-quick-actions span{display:block}.home-quick-actions strong{font-size:14px}.home-quick-actions span{font-size:11px;color:var(--muted,#68766e);margin-top:5px;line-height:1.5}@media(max-width:380px){.home-quick-actions{gap:6px}.home-quick-actions button{padding:11px 8px}.home-quick-actions strong{font-size:13px}}.advanced-fonts{margin-top:10px;border:1px solid var(--line,#dce4dd);border-radius:12px;padding:10px 12px}.advanced-fonts summary{cursor:pointer;font-weight:700;color:var(--accent);padding:3px 0}.advanced-fonts[open] summary{margin-bottom:10px}.advanced-fonts .reader-actions{margin-top:8px}</style></head>
+.home-resume-card{background:linear-gradient(145deg,#173c2c,#285642);color:#fff;border:0;padding:22px}.home-resume-card .eyebrow,.home-resume-card p{color:#dce9e0}.home-resume-card h2{margin:8px 0;font-size:25px}.home-resume-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.home-resume-actions button{flex:1;min-width:130px}.home-resume-card .secondary{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.25)}.home-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 18px}.home-quick-actions button{min-width:0;text-align:right;padding:13px 11px;border:1px solid var(--line,#dce4dd);border-radius:14px;background:var(--card,#fff);color:var(--ink,#24352c)}.home-quick-actions strong,.home-quick-actions span{display:block}.home-quick-actions strong{font-size:14px}.home-quick-actions span{font-size:11px;color:var(--muted,#68766e);margin-top:5px;line-height:1.5}@media(max-width:380px){.home-quick-actions{gap:6px}.home-quick-actions button{padding:11px 8px}.home-quick-actions strong{font-size:13px}}.advanced-fonts{margin-top:10px;border:1px solid var(--line,#dce4dd);border-radius:12px;padding:10px 12px}.advanced-fonts summary{cursor:pointer;font-weight:700;color:var(--accent);padding:3px 0}.advanced-fonts[open] summary{margin-bottom:10px}.advanced-fonts .reader-actions{margin-top:8px}
+/* Rehla Today: editorial home experience */
+body:has(#home.active){background:#f1f0e9}
+body:has(#home.active) header{padding:15px 20px 5px}
+body:has(#home.active) header .brand{display:inline-flex;align-items:center;gap:7px;color:#b18a4b;font-weight:800;letter-spacing:.08em}
+body:has(#home.active) header .brand:before{content:"";width:7px;height:7px;border-radius:50%;background:#b18a4b;box-shadow:0 0 0 4px #b18a4b20}
+body:has(#home.active) header p.home-title{display:none}
+body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#53665b;font-size:13px;font-weight:700;line-height:1.4}
+#home.view{padding:4px 15px 28px}
+.home-stage{position:relative;display:grid;gap:13px}
+.home-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 5px 4px;overflow:hidden}
+.home-welcome-copy{min-width:0}
+.home-kicker,.home-section-kicker{display:block;color:#9a7845;font-size:10px;font-weight:800;letter-spacing:.08em}
+.home-welcome h2{margin:7px 0 3px;color:#1c3d30;font-size:25px;line-height:1.35}
+.home-welcome p{margin:0;color:#718078;font-size:12px;line-height:1.7}
+.home-seal{width:68px;height:68px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #cdbb99;border-radius:50%;color:#8f7040;transform:rotate(-9deg);background:radial-gradient(circle,#fffdf7 0 48%,#e9e0ce 49% 51%,transparent 52%)}
+.home-seal span{font-family:serif;font-size:25px;font-weight:700;line-height:1}
+.home-seal small{font-size:9px;letter-spacing:.2em}
+.home-resume-card{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:21px 19px 15px;border:0;border-radius:25px;background:linear-gradient(132deg,#142f25 0%,#214a38 58%,#315b46 100%);box-shadow:0 15px 34px #173c2c24;color:#fff}
+.home-resume-card:before,.home-resume-card:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.home-resume-card:before{width:220px;height:220px;left:-95px;top:-135px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}
+.home-resume-card:after{width:115px;height:115px;left:-30px;bottom:-82px}
+.home-resume-top{display:flex;align-items:center;justify-content:space-between}
+.home-resume-label{font-size:10px;color:#d4e0d8;letter-spacing:.06em}
+.home-resume-dot{width:8px;height:8px;border-radius:50%;background:#d7b777;box-shadow:0 0 0 5px #d7b77720}
+.home-resume-card h2{position:relative;margin:12px 0 5px;color:#fff;font-size:23px;line-height:1.4}
+.home-resume-card p{position:relative;margin:0;color:#d7e2db;font-size:12px;line-height:1.8}
+.home-resume-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:15px}
+.home-resume-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:44px;margin:0;padding:10px;border-radius:13px;font-size:12px;font-weight:800}
+.home-resume-card .primary{background:#e3c58e;color:#24392d}
+.home-resume-card .secondary{border-color:#ffffff40;background:#ffffff12;color:#fff}
+.home-resume-foot{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;padding-top:11px;border-top:1px solid #ffffff20;color:#d5e1d9;font-size:10px}
+.home-foot-separator{width:3px;height:3px;border-radius:50%;background:#d2b477}
+.home-quick-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 2px -4px;color:#274638;font-size:14px;font-weight:800}
+.home-quick-heading small{color:#89948d;font-size:10px;font-weight:500}
+.home-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.home-quick-action{display:flex;min-width:0;min-height:104px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:11px 9px;border:1px solid #e1e2d9;border-radius:17px;background:#fffefa;color:#294638;text-align:right;box-shadow:0 5px 14px #263b3508}
+.home-action-symbol{display:grid;width:30px;height:30px;place-items:center;border-radius:11px;background:#e9eee7;color:#315c45;font-family:serif;font-size:17px;font-weight:800}
+.home-quick-actions .home-quick-action{padding:11px 9px;border-radius:17px;background:#fffefa;color:#294638;box-shadow:0 5px 14px #263b3508}
+.home-quick-actions .home-action-symbol{display:grid;margin:0;color:#315c45;font-size:17px;line-height:1.1}
+.home-quick-action strong{font-size:11px;line-height:1.5}
+.home-quick-action small{color:#8b958e;font-size:9px;line-height:1.5}
+.home-quick-action:active{transform:scale(.97);background:#f2f3eb}
+.home-section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:10px 2px -5px}
+.home-section-heading h2{margin:3px 0 0;color:#263f33;font-size:19px}
+.home-section-index{color:#b7a17b;font-family:Georgia,serif;font-size:21px}
+.home-readings-card{margin:0;padding:17px;border-color:#e4e0d4;border-radius:22px;background:#fffdf8;box-shadow:0 8px 20px #263b3509}
+.home-reading-topline{display:flex;align-items:center;justify-content:space-between;color:#8b806e;font-size:10px}
+.home-reading-cross{display:grid;width:29px;height:29px;place-items:center;border-radius:10px;background:#f0eadc;color:#a1814c;font-size:17px}
+.home-readings-card h2{margin:10px 0 4px;color:#284b39;font-size:20px}
+.home-readings-card .reading-date-compact{margin:0;color:#4e5e54;font-size:12px}
+.home-readings-card .reading-date-sub{margin-top:4px;color:#9b8b70;font-size:11px}
+.home-reading-divider{height:1px;margin:13px 0;background:#eee9df}
+.home-readings-card .reading-summary{color:#65736a}
+.home-readings-card .reading-heading{margin:0 0 5px;color:#9a7845;font-size:11px}
+.home-reading-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:14px}
+.home-reading-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;margin:0;padding:9px 7px;border-radius:12px;font-size:11px}
+.home-reading-actions .primary{background:#294e3a}
+.home-reading-actions .secondary{border-color:#d8dfd6;background:#f7f8f3}
+.home-mood-card{margin:0;padding:16px;border-color:#e4e2d8;border-radius:22px;background:#fffefa}
+.home-mood-card>p{margin:0 0 12px;color:#758178;font-size:12px}
+.home-mood-card .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-mood-card .choice{display:flex;align-items:center;gap:9px;min-width:0;min-height:65px;padding:10px;border:1px solid #e3e5dc;border-radius:15px;background:#f8f8f2;text-align:right}
+.home-mood-card .choice:last-child{grid-column:1/-1}
+.home-mood-card .mood-mark{display:grid;width:31px;height:31px;flex:none;place-items:center;border-radius:11px;background:#e7eee7;color:#315b43;font-family:serif;font-size:17px}
+.home-mood-card .mood-copy{display:block;min-width:0}
+.home-mood-card .mood-copy strong{display:block;color:#2b4437;font-size:11px;line-height:1.5}
+.home-mood-card .mood-copy small{display:block;margin-top:3px;color:#879189;font-size:9px;line-height:1.5}
+.home-selected-journey{margin:0}
+.home-journey-resume{position:relative;overflow:hidden;margin:0;padding:18px 17px;border:1px solid #e2dfd3;border-radius:21px;background:#e9eee6;box-shadow:none}
+.home-journey-resume .eyebrow{color:#8a754e}
+.home-journey-resume h2{max-width:75%;margin:4px 0;color:#294737;font-size:18px}
+.home-journey-resume p{max-width:78%;margin:5px 0 12px;color:#65756b;font-size:11px;line-height:1.8}
+.home-journey-resume button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 13px;border-color:#b8c9bc;background:#f8faf5;font-size:11px}
+.home-journey-orbit{position:absolute;left:15px;top:10px;display:grid;width:76px;height:76px;place-items:center;border:1px solid #a6b9a8;border-radius:50%;color:#9eaa96;font-family:Georgia,serif;font-size:24px}
+.home-journey-orbit:before,.home-journey-orbit:after{content:"";position:absolute;inset:8px;border:1px solid #b9c7b7;border-radius:50%}
+.home-journey-orbit:after{inset:-7px;border-style:dashed;opacity:.65}
+.home-journal-card{margin:0;padding:17px;border:1px solid #e5e0d6;border-radius:22px;background:#fffdf8}
+.home-journal-heading{display:flex;align-items:center;justify-content:space-between}
+.home-journal-heading h2{margin:3px 0;color:#294737;font-size:18px}
+.home-journal-heading>span{display:grid;width:34px;height:34px;place-items:center;border-radius:12px;background:#f0eadc;color:#9a7845}
+.home-journal-card>p{margin:5px 0 10px;color:#7d887f;font-size:11px}
+.home-journal-card textarea{min-height:88px;border-color:#e3e1d8;background:#fbfaf5;font-size:13px}
+.home-journal-card .primary{margin-top:9px;background:#294e3a;font-size:12px}
+.home-stage button:focus-visible{outline:3px solid #c7a66b;outline-offset:3px}
+@media(max-width:390px){.home-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-quick-action{min-height:83px}.home-action-symbol{width:28px;height:28px}.home-resume-card{padding:18px 15px}.home-welcome h2{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.home-quick-action,.home-resume-card,.home-readings-card{transition:transform .18s ease,box-shadow .18s ease}.home-quick-action:active{transform:scale(.98)}}
+</style></head>
 <body>
 <div class="app">
 <header>
@@ -279,28 +365,72 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 </header>
 
 <section id="home" class="view active">
-  <div class="card home-resume-card">
-    <div class="eyebrow" id="homePersonalGreeting">مساحتك مع كلمة الله</div>
-    <h2 id="homeResumeTitle">ابدأ من حيث تريد</h2>
-    <p id="homeResumeDescription">يمكنك متابعة قراءتك أو فتح آخر مساحة استخدمتها.</p>
-    <div class="home-resume-actions">
-      <button id="homeContinueButton" class="primary" type="button">متابعة القراءة</button>
-      <button id="homeLastActivityButton" class="secondary" type="button">آخر نشاط</button>
+  <div class="home-stage">
+    <div class="home-welcome">
+      <div class="home-welcome-copy">
+        <span class="home-kicker">مساحة يومية للقاء الكلمة</span>
+        <h2>ابدأ يومك من هنا</h2>
+        <p>اقرأ، صلِّ، واكتب ما تريد أن يبقى معك.</p>
+      </div>
+      <div class="home-seal" aria-hidden="true"><span>رِ</span><small>حلة</small></div>
     </div>
-  </div>
-  <div class="card" id="homeReadingsCard"><div class="eyebrow">الكنيسة القبطية الأرثوذكسية</div><h2 id="homeReadingsTitle">قراءات اليوم</h2><div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div><div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div><div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div><button id="openReadingsButton" class="primary" type="button">فتح القراءات</button><button id="openHomeSynaxariumButton" class="secondary" type="button" style="width:100%;margin-top:8px">فتح السنكسار</button><p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p></div><div class="card hero"><div class="eyebrow">أنا اليوم</div>
-    <h2>اختر ما يشغلك الآن</h2>
-    <p>هذه النسخة تبني تجربة قصيرة حول اختيارك. النصوص الكاملة ستضاف بعد حسم حقوق الترجمة المستخدمة.</p>
-    <div id="moodChoices" class="choices"></div>
-  </div>
-  <div id="journeyCard" class="card hidden"></div>
-  <div class="card">
-    <div class="eyebrow">مساحتي</div>
-    <h2>ما الذي تريد أن تحفظه من اليوم؟</h2>
-    <p>اكتب جملة واحدة. ستبقى على جهازك في هذه النسخة التجريبية.</p>
-    <textarea id="journal" placeholder="اكتب ما تريد الاحتفاظ به..."></textarea>
-    <button id="saveJournalButton" class="primary" type="button">حفظ في مذكراتي</button>
-    <p id="saveStatus" class="note"></p>
+
+    <div class="card home-resume-card">
+      <div class="home-resume-top"><span class="home-resume-label" id="homePersonalGreeting">متابعة رحلتك</span><span class="home-resume-dot" aria-hidden="true"></span></div>
+      <h2 id="homeResumeTitle">ابدأ من حيث تريد</h2>
+      <p id="homeResumeDescription">يمكنك متابعة قراءتك أو فتح آخر مساحة استخدمتها.</p>
+      <div class="home-resume-actions">
+        <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
+        <button id="homeLastActivityButton" class="secondary" type="button">آخر نشاط</button>
+      </div>
+      <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
+    </div>
+
+    <div class="home-quick-heading"><span>مساحاتك</span><small>وصول سريع</small></div>
+    <div class="home-quick-actions" aria-label="مساحات رِحلة">
+      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol">ك</span><strong>الكتاب</strong><small>اقرأ النص</small></button>
+      <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
+      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol">ص</span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
+      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol">✎</span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
+    </div>
+
+    <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>اليوم في الكنيسة</h2></div><span class="home-section-index">01</span></div>
+    <div class="card home-readings-card" id="homeReadingsCard">
+      <div class="home-reading-topline"><span>الكنيسة القبطية الأرثوذكسية</span><span class="home-reading-cross" aria-hidden="true">✣</span></div>
+      <h2 id="homeReadingsTitle">قراءات اليوم</h2>
+      <div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div>
+      <div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div>
+      <div class="home-reading-divider"></div>
+      <div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div>
+      <div class="home-reading-actions">
+        <button id="openReadingsButton" class="primary" type="button">افتح قراءات اليوم <span aria-hidden="true">←</span></button>
+        <button id="openHomeSynaxariumButton" class="secondary" type="button">السنكسار</button>
+      </div>
+      <p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p>
+    </div>
+
+    <div class="home-section-heading"><div><span class="home-section-kicker">رحلتك الشخصية</span><h2>كيف حال قلبك اليوم؟</h2></div><span class="home-section-index">02</span></div>
+    <div class="card home-mood-card">
+      <p>اختر ما يشغلك الآن. سنقترح عليك بداية من القراءة والتأمل والصلاة.</p>
+      <div id="moodChoices" class="choices"></div>
+    </div>
+    <div id="journeyCard" class="card home-selected-journey hidden"></div>
+
+    <div class="card home-journey-resume">
+      <div class="home-journey-orbit" aria-hidden="true">30</div>
+      <div class="eyebrow">مسار مستمر</div>
+      <h2>رحلتك يومًا بعد يوم</h2>
+      <p>ارجع إلى المحطة التي وصلت إليها، واحتفظ بتأملاتك دون سباق أو مقارنة.</p>
+      <button id="homeStartJourney" class="secondary" type="button">افتح رحلتي <span aria-hidden="true">←</span></button>
+    </div>
+
+    <div class="card home-journal-card">
+      <div class="home-journal-heading"><div><span class="home-section-kicker">مساحة خاصة</span><h2>كلمة تحتفظ بها</h2></div><span aria-hidden="true">✎</span></div>
+      <p>اكتب فكرة أو صلاة أو شيئًا تريد الرجوع إليه.</p>
+      <textarea id="journal" placeholder="ما الذي تريد أن تتذكره من اليوم؟"></textarea>
+      <button id="saveJournalButton" class="primary" type="button">احفظ في مذكراتي</button>
+      <p id="saveStatus" class="note"></p>
+    </div>
   </div>
 </section>
 
@@ -540,7 +670,7 @@ const references={
  start:["مرقس 1","يوحنا 1","لوقا 5"]
 };
 const choiceBox=document.getElementById("moodChoices");
-moods.forEach(m=>{const b=document.createElement("button");b.className="choice";b.innerHTML="<strong>"+m.title+"</strong><small>"+m.sub+"</small>";b.onclick=()=>chooseMood(m);choiceBox.appendChild(b)});
+const moodMarks={anxious:"≈",sad:"⌁",decision:"◇",encouragement:"✦",guilt:"↺",gratitude:"＋",start:"○"};moods.forEach(m=>{const b=document.createElement("button");b.className="choice mood-choice mood-"+m.id;b.type="button";b.innerHTML="<span class=\"mood-mark\" aria-hidden=\"true\">"+(moodMarks[m.id]||"·")+"</span><span class=\"mood-copy\"><strong>"+m.title+"</strong><small>"+m.sub+"</small></span>";b.onclick=()=>chooseMood(m);choiceBox.appendChild(b)});
 function showView(id,btn){if(id!=="home"){try{localStorage.setItem("rh_last_activity.v1",id)}catch(e){}}document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=document.getElementById(id);if(!target)return;target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");const headings={study:["مركز الدراسة","الأسفار والبحث والقاموس والموضوعات والخرائط."],home:["مساحتك مع كلمة الله","تابع قراءتك ودراستك من حيث توقفت."],copticReadings:["القراءات","القطمارس اليومي وترتيب قراءات الكنيسة."],synaxarium:["السنكسار","تذكارات اليوم في السنكسار القبطي."],agpeya:["الأجبية","صلوات السواعي القبطية الأرثوذكسية."],read:["الكتاب المقدس","اقرأ نص الكتاب المقدس واختر السفر والإصحاح."],search:["البحث","ابحث في نصوص الترجمات المتاحة وافتح نتيجة البحث في موضعها."],translations:["الترجمات","اختر ترجمة أو اعرض أكثر من ترجمة في القراءة المتوازية."],journeys:["الرحلات","اختر مسارًا يساعدك على القراءة والتأمل يومًا بيوم."],myJourney:["رحلتي","تابع يومك الحالي وتأملاتك وتقدمك في برنامج الثلاثين يومًا."],verses:["آياتي المحفوظة","احفظ آياتك وراجعها في مواعيد تساعدك على تذكرها."],bookmarks:["علاماتي","علاماتك المرجعية وتحديداتك المحفوظة."],me:["مذكراتي","احتفظ بأفكارك وصلواتك وما تريد الرجوع إليه."]};const heading=headings[id]||headings.home;document.getElementById("title").textContent=heading[0];document.getElementById("subtitle").textContent=heading[1];document.querySelectorAll(".home-title").forEach(el=>el.classList.toggle("hidden",id!=="home"));if(id==="me")renderNotes();if(id==="verses")renderVerses();if(id==="bookmarks")renderBookmarks();if(id==="journeys"||id==="myJourney")renderJourney();if(id==="translations"){renderTranslationChoices();renderParallel()}if(id==="synaxarium"&&typeof renderStandaloneSynaxarium==="function")renderStandaloneSynaxarium();if(id==="agpeya"&&typeof renderAgpeyaHome==="function")renderAgpeyaHome();if(id==="home")renderHomeDashboard();scrollTo({top:0,behavior:"smooth"})}
 function chooseMood(m){const refs=references[m.id]||[];const card=document.getElementById("journeyCard");card.classList.remove("hidden");card.innerHTML="<div class='eyebrow'>رحلتك المقترحة</div><h2>"+m.title+"</h2><p>سنبدأ بثلاث محطات قصيرة. كل محطة لها قراءة وتأمل وسؤال وصلاة.</p><div>"+refs.map(r=>"<span class='pill'>"+r+"</span>").join("")+"</div><button id='startSelectedJourney' class='primary' type='button'>احفظ اختياري وابدأ</button>";document.getElementById("startSelectedJourney").addEventListener("click",()=>saveMood(m.id));localStorage.setItem("rh_last_mood",m.id)}
 const journeyDays=[
@@ -575,11 +705,11 @@ const journeyDays=[
 {title:"استمر في الرحلة",refs:["مزمور 121","يوحنا 15"],question:"ما الذي تريد أن تحتفظ به بعد هذه الرحلة؟",prayer:"اشكر الله على ما مررت به واطلب معونة للاستمرار.",step:"اختر موعدًا يوميًا قصيرًا للقراءة والصلاة."}
 ];
 function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(value))return [];if(key!=="rh_journey_completed")return value;const clean=[...new Set(value.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30))];if(JSON.stringify(clean)!==JSON.stringify(value))localStorage.setItem(key,JSON.stringify(clean));return clean}catch(e){return []}}
-function setJourneyState(id,reset=false){const old=localStorage.getItem("rh_journey_id");if(reset||old!==id){localStorage.setItem("rh_journey_id",id);localStorage.setItem("rh_journey_started",new Date().toISOString());localStorage.setItem("rh_journey_day","1");localStorage.setItem("rh_journey_completed","[]");localStorage.setItem("rh_journey_reflections","{}");}else if(!localStorage.getItem("rh_journey_day"))localStorage.setItem("rh_journey_day","1");}
+function setJourneyState(id,reset=false){const old=localStorage.getItem("rh_journey_id");if(reset||old!==id){localStorage.setItem("rh_journey_id",id);localStorage.setItem("rh_journey_started",new Date().toISOString());localStorage.setItem("rh_journey_day","1");localStorage.setItem("rh_journey_completed","[]");localStorage.setItem("rh_journey_reflections","{}");}else if(!localStorage.getItem("rh_journey_day"))localStorage.setItem("rh_journey_day","1");if(typeof renderHomeSummary==="function")renderHomeSummary();}
 function saveMood(id){localStorage.setItem("rh_last_mood",id);setJourneyState(id,true);openJourneyView();}
 function openJourneyView(){const btn=document.querySelector('[data-view="journeys"]');showView("myJourney",btn);renderJourney();}
 function startJourney(){const id=localStorage.getItem("rh_journey_id")||localStorage.getItem("rh_last_mood")||"start";setJourneyState(id,false);openJourneyView();}
-function completeJourneyDay(){const n=Math.max(1,Math.min(30,Number(localStorage.getItem("rh_journey_day")||1)));const completed=readStoredArray("rh_journey_completed");if(!completed.includes(n)){completed.push(n);localStorage.setItem("rh_journey_completed",JSON.stringify(completed));}if(n<30)localStorage.setItem("rh_journey_day",String(n+1));renderJourney();}
+function completeJourneyDay(){const n=Math.max(1,Math.min(30,Number(localStorage.getItem("rh_journey_day")||1)));const completed=readStoredArray("rh_journey_completed");if(!completed.includes(n)){completed.push(n);localStorage.setItem("rh_journey_completed",JSON.stringify(completed));}if(n<30)localStorage.setItem("rh_journey_day",String(n+1));renderJourney();if(typeof renderHomeSummary==="function")renderHomeSummary();}
 function saveJourneyReflection(){const field=document.getElementById("journeyReflection");const value=field.value.trim();const status=document.getElementById("journeyReflectionStatus");if(!value){status.textContent="اكتب تأملك أولًا.";return}let saved={};try{saved=JSON.parse(localStorage.getItem("rh_journey_reflections")||"{}")}catch(e){}const n=Math.max(1,Math.min(30,Number(localStorage.getItem("rh_journey_day")||1))),previous=saved[n]||"";saved[n]=value;localStorage.setItem("rh_journey_reflections",JSON.stringify(saved));if(previous!==value){const ref=journeyDays[n-1]?.refs?.[0]||"";saveNote("تأمل اليوم "+n+": "+value,{ref})}status.textContent="تم حفظ التأمل في رحلتك"+(journeyDays[n-1]?.refs?.[0]?" وربطه بمرجع "+journeyDays[n-1].refs[0]:"")+" ومذكراتك على هذا الجهاز.";}
 function renderJourney(){const id=localStorage.getItem("rh_journey_id");const progress=document.getElementById("journeyProgress");const day=document.getElementById("journeyDay");if(!id){progress.textContent="لم تبدأ رحلة بعد. اختر حالتك من صفحة اليوم أو ابدأ رحلة عامة.";day.innerHTML="";return}const n=Math.max(1,Math.min(30,Number(localStorage.getItem("rh_journey_day")||1)));const item=journeyDays[n-1];const completed=readStoredArray("rh_journey_completed");const mood=moods.find(x=>x.id===id);progress.textContent="رحلتك محفوظة على هذا الجهاز · اليوم "+n+" من 30";document.getElementById("journeyTheme").textContent=mood?"بداية الرحلة: "+mood.title:"رحلة قراءة وتأمل";document.getElementById("journeyDayCount").textContent="اليوم "+n+" من 30";document.getElementById("journeyCompletedCount").textContent=completed.length+" من 30";document.getElementById("journeyProgressBar").style.width=(completed.length/30*100)+"%";let reflections={};try{reflections=JSON.parse(localStorage.getItem("rh_journey_reflections")||"{}")}catch(e){}const isDone=completed.includes(n);day.innerHTML="<div class='day-block'><div class='eyebrow'>محطتك الحالية · اليوم "+n+"</div><h3>"+item.title+"</h3><p>اقرأ المراجع التالية في الكتاب المقدس:</p><div>"+item.refs.map(r=>"<button class='secondary journey-ref' type='button' data-journey-ref='"+escapeHtml(r)+"'>"+escapeHtml(r)+"</button>").join("")+"</div><p class='note'>المراجع توجهك إلى القراءة. النص الكامل غير مضاف بعد لحين حسم حقوق الترجمة.</p></div><div class='day-block'><h3>تأمل</h3><p>"+item.question+"</p><textarea id='journeyReflection' placeholder='اكتب ما فهمته أو ما تريد تذكره...'>"+escapeHtml(reflections[n]||"")+"</textarea><button id='saveJourneyReflection' class='secondary' type='button'>حفظ التأمل</button><p id='journeyReflectionStatus' class='note'></p></div><div class='day-block'><h3>صلاة</h3><p>"+item.prayer+"</p></div><div class='day-block'><h3>خطوة عملية</h3><p>"+item.step+"</p></div><button id='completeJourneyDay' class='primary' type='button'>"+(n===30?(isDone?"اكتملت الرحلة":"إنهاء اليوم الأخير"):(isDone?"اليوم مكتمل · انتقل لليوم التالي":"أكملت اليوم · انتقل لليوم التالي"))+"</button><p class='note'>يمكنك التقدم بالسرعة التي تناسبك. لا يوجد انتقال تلقائي بين الأيام.</p>"+(n===30&&isDone?"<p class='note'>أكملت الأيام الثلاثين. يمكنك مراجعة مذكراتك أو بدء رحلة جديدة من صفحة اليوم.</p>":"");document.getElementById("saveJourneyReflection").addEventListener("click",saveJourneyReflection);document.querySelectorAll("[data-journey-ref]").forEach(button=>button.addEventListener("click",()=>{if(typeof openRef==="function")openRef(button.dataset.journeyRef)}));document.getElementById("completeJourneyDay").addEventListener("click",()=>{if(isDone&&n===30)return;completeJourneyDay();});}
 function getNotes(){try{const x=JSON.parse(localStorage.getItem('rh_notes')||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
@@ -588,7 +718,7 @@ function saveReadingJournal(){const field=document.getElementById('notesJournal'
 function saveJournal(){const v=document.getElementById("journal").value.trim();if(!v){document.getElementById("saveStatus").textContent="اكتب جملة أولًا.";return}saveNote(v);document.getElementById("journal").value="";document.getElementById("saveStatus").textContent="تم الحفظ على جهازك."}
 function renderNotes(){const el=document.getElementById("notesList"),notes=getNotes();el.innerHTML=notes.length?notes.map(n=>"<div class='result'><p>"+escapeHtml(n.text)+"</p>"+(n.ref?"<p class='note'>مرتبطة بـ "+escapeHtml(n.ref)+"</p>":"")+"<span class='note'>"+escapeHtml(n.date||'')+"</span></div>").join(""):"<p class='note'>لا توجد مذكرات بعد.</p>";renderHomeSummary()}
 document.getElementById('notesSaveButton')?.addEventListener('click',saveReadingJournal);function renderHomeSummary(){const notes=getNotes();const n=document.getElementById('homeNotesCount');if(n)n.textContent=notes.length?notes.length+' مذكرات محفوظة':'لا توجد مذكرات محفوظة';const s=document.getElementById('homeJourneyStatus');if(s)s.textContent=localStorage.getItem('rh_journey_id')?'رحلتك بدأت · اليوم '+(localStorage.getItem('rh_journey_day')||'1')+' من 30':'لم تبدأ بعد';renderHomeDashboard()}
-function renderHomeDashboard(){const title=document.getElementById("homeResumeTitle"),description=document.getElementById("homeResumeDescription"),continueButton=document.getElementById("homeContinueButton"),activityButton=document.getElementById("homeLastActivityButton"),greeting=document.getElementById("homePersonalGreeting");if(!title||!description||!continueButton||!activityButton)return;let saved=null;try{saved=JSON.parse(localStorage.getItem("rh_last_reading.v1")||"null")}catch(e){}const hasReading=saved&&saved.book&&saved.chapter;const bookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};if(hasReading){title.textContent="أكمل قراءتك";description.textContent=(bookNames[saved.book]||saved.book)+" · الإصحاح "+readerVerseNumberText(saved.chapter)+(saved.verse&&saved.verse!=="all"?" · الآية "+readerVerseNumberText(saved.verse):"");continueButton.textContent="متابعة من آخر موضع";continueButton.onclick=()=>{showView("read",document.querySelector('.nav button[data-view="read"]'));openSelectedReader()}}else{title.textContent="ابدأ قراءة الكتاب المقدس";description.textContent="اختر سفرًا وإصحاحًا، وسيحفظ رِحلة موضعك لتعود إليه في أي وقت.";continueButton.textContent="ابدأ القراءة";continueButton.onclick=()=>showView("read",document.querySelector('.nav button[data-view="read"]'))}let last="";try{last=localStorage.getItem("rh_last_activity.v1")||""}catch(e){}const labels={copticReadings:"قراءات اليوم",synaxarium:"السنكسار",agpeya:"الأجبية",study:"مركز الدراسة",search:"البحث",journeys:"الرحلات",me:"مذكراتي",read:"الكتاب المقدس"};let savedStudy=null;try{savedStudy=JSON.parse(localStorage.getItem("rehla.study.location.v1")||"null")}catch(e){}const studyBookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};activityButton.textContent=last==="study"&&savedStudy?.book?"تابع دراسة "+(studyBookNames[savedStudy.book]||savedStudy.book)+" · الإصحاح "+readerVerseNumberText(savedStudy.chapter||1):(labels[last]?"افتح "+labels[last]:"استكشف رِحلة");activityButton.onclick=()=>{if(last==="study")openRehlaStudyCenter();else if(labels[last])showView(last,document.querySelector('.nav button[data-view="'+last+'"]'));else showView("copticReadings",document.querySelector('.nav button[data-view="copticReadings"]'))};if(greeting)greeting.textContent=localStorage.getItem("rh_journey_id")?"رحلتك مستمرة · خطوة اليوم":"مساحتك مع كلمة الله";document.querySelectorAll("[data-home-action]").forEach(button=>{button.onclick=()=>{const target=button.dataset.homeAction;if(target==="study")openRehlaStudyCenter();else showView(target,document.querySelector('.nav button[data-view="'+target+'"]'))}})}
+function renderHomeDashboard(){const title=document.getElementById("homeResumeTitle"),description=document.getElementById("homeResumeDescription"),continueButton=document.getElementById("homeContinueButton"),activityButton=document.getElementById("homeLastActivityButton"),greeting=document.getElementById("homePersonalGreeting");if(!title||!description||!continueButton||!activityButton)return;let saved=null;try{saved=JSON.parse(localStorage.getItem("rh_last_reading.v1")||"null")}catch(e){}const hasReading=saved&&saved.book&&saved.chapter;const bookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};if(hasReading){title.textContent="أكمل قراءتك";description.textContent=(bookNames[saved.book]||saved.book)+" · الإصحاح "+readerVerseNumberText(saved.chapter)+(saved.verse&&saved.verse!=="all"?" · الآية "+readerVerseNumberText(saved.verse):"");continueButton.textContent="متابعة من آخر موضع";continueButton.onclick=()=>{showView("read",document.querySelector('.nav button[data-view="read"]'));openSelectedReader()}}else{title.textContent="ابدأ قراءة الكتاب المقدس";description.textContent="اختر سفرًا وإصحاحًا، وسيحفظ رِحلة موضعك لتعود إليه في أي وقت.";continueButton.textContent="ابدأ القراءة";continueButton.onclick=()=>showView("read",document.querySelector('.nav button[data-view="read"]'))}let last="";try{last=localStorage.getItem("rh_last_activity.v1")||""}catch(e){}const labels={copticReadings:"قراءات اليوم",synaxarium:"السنكسار",agpeya:"الأجبية",study:"مركز الدراسة",search:"البحث",journeys:"الرحلات",myJourney:"رحلتي",me:"مذكراتي",read:"الكتاب المقدس"};let savedStudy=null;try{savedStudy=JSON.parse(localStorage.getItem("rehla.study.location.v1")||"null")}catch(e){}const studyBookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};activityButton.textContent=last==="study"&&savedStudy?.book?"تابع دراسة "+(studyBookNames[savedStudy.book]||savedStudy.book)+" · الإصحاح "+readerVerseNumberText(savedStudy.chapter||1):(labels[last]?"افتح "+labels[last]:"استكشف رِحلة");activityButton.onclick=()=>{if(last==="study")openRehlaStudyCenter();else if(last==="myJourney")openJourneyView();else if(labels[last])showView(last,document.querySelector('.nav button[data-view="'+last+'"]'));else showView("copticReadings",document.querySelector('.nav button[data-view="copticReadings"]'))};if(greeting)greeting.textContent=localStorage.getItem("rh_journey_id")?"رحلتك مستمرة · خطوة اليوم":"مساحتك مع كلمة الله";document.querySelectorAll("[data-home-action]").forEach(button=>{button.onclick=()=>{const target=button.dataset.homeAction;if(target==="study")openRehlaStudyCenter();else showView(target,document.querySelector('.nav button[data-view="'+target+'"]'))}})}
 let verseFilter="due";
 function getSavedVerses(){try{const value=JSON.parse(localStorage.getItem("rh_saved_verses")||"[]");return Array.isArray(value)?value:[]}catch(e){return []}}
 function localDateKey(date){const d=date||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
