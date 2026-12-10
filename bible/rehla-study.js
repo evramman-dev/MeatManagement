@@ -2038,11 +2038,25 @@ async function showLibraryStatus(){
    not_imported:'لم يُستورد بعد',
    blocked_pending_redistribution_license:'متوقف لحين حسم الترخيص'
   };
+  const coverageLabels={
+   '39_masoretic_old_testament_books_only_not_coptic_full_canon':'39 سفرًا ماسوريًا · لا يمثل كامل القانون القبطي',
+   'candidate_lxx_book_set_requires_coptic_canon_mapping':'مجموعة مرشحة · تحتاج مطابقة مع فهرس القانون القبطي',
+   '52_source_books_and_texts_imported_full_source_match_passed':'52 سفرًا بحسب المصدر · النص مطابق',
+   'new_testament_available_bohairic_edition_ongoing':'العهد الجديد البحيري · نسخة قيد الاستكمال',
+   'candidate_27_book_nt_requires_verse_audit':'27 سفرًا مرشحًا · يحتاج تدقيق ترقيم الآيات',
+   'candidate_full_nt_requires_verse_audit':'العهد الجديد مرشح · يحتاج تدقيق ترقيم الآيات',
+   '27_book_nt_full_source_match_passed':'27 سفرًا · مطابق للمصدر',
+   'candidate_broad_ecumenical_set_coptic_orthodox_book_mapping_required':'تغطية مرشحة · تحتاج مطابقة القانون القبطي',
+   '66_book_canon_only_not_full_coptic_orthodox_canon':'66 سفرًا فقط · لا يغطي الأسفار القانونية الثانية',
+   'surviving_bohairic_witnesses_partial_not_full_coptic_old_testament':'الشواهد البحيرية جزئية · لا تمثل العهد القديم كاملًا',
+   'full_bible_edition_copyrighted':'النص محمي بحقوق النشر',
+   '27_book_new_testament_7956_records_260_chapters':'27 سفرًا · 260 إصحاحًا · 7,956 سجلًا'
+  };
   const imported=editions.filter(x=>['imported_and_full_source_match_passed','accented_rp2018_unicode_imported_and_qa_passed','research_corpus_staged_and_app_reader_integrated'].includes(x.corpus_status)).length;
   const pending=editions.filter(x=>x.corpus_status==='not_imported').length;
   const blocked=editions.filter(x=>x.corpus_status==='blocked_pending_redistribution_license').length;
   const arabic=sources.arabicLocalLexicon||{},greek=sources.greekLocalLexicon||{};
-  const editionRows=editions.map(item=>'<article class="study-card"><div class="study-stat"><strong>'+esc(item.display_name_ar||item.name||item.edition_id)+'</strong><span class="study-chip">'+esc(labels[item.corpus_status]||'حالة مسجلة')+'</span></div><p class="note">'+(Number.isFinite(Number(item.record_count))?Number(item.record_count).toLocaleString('ar-EG')+' سجل نصي · ':'')+esc(item.coverage_status||'نطاق التغطية غير محدد')+'</p></article>').join('');
+  const editionRows=editions.map(item=>'<article class="study-card"><div class="study-stat"><strong>'+esc(item.display_name_ar||item.name||item.edition_id)+'</strong><span class="study-chip">'+esc(labels[item.corpus_status]||'حالة مسجلة')+'</span></div><p class="note">'+(Number.isFinite(Number(item.record_count))?Number(item.record_count).toLocaleString('ar-EG')+' سجل نصي · ':'')+esc(coverageLabels[item.coverage_status]||'نطاق التغطية مسجل في ملف المصدر')+'</p></article>').join('');
   const copticPolicy=String(coptic.user_facing_policy||'');
   host.innerHTML=
    '<section class="study-card"><span class="study-section-kicker">مكتبة رِحلة · الحالة المحلية</span><h2>حالة النصوص والمراجع</h2><p class="note">سجل الإصدارات الحالي مسودة توصيفية. يوضح حالة كل شاهد ولا يعني أن كل إصدار مرئي في قارئ الكتاب.</p><div class="study-grid"><div class="study-card"><strong>'+editions.length.toLocaleString('ar-EG')+'</strong><p>إصدار مسجل</p></div><div class="study-card"><strong>'+imported.toLocaleString('ar-EG')+'</strong><p>مستورد أو مدمج وفق السجل</p></div><div class="study-card"><strong>'+pending.toLocaleString('ar-EG')+'</strong><p>لم يُستورد بعد</p></div><div class="study-card"><strong>'+blocked.toLocaleString('ar-EG')+'</strong><p>متوقف بسبب الترخيص</p></div></div></section>'+
