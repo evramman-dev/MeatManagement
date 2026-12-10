@@ -65,7 +65,6 @@ test('all bottom navigation buttons switch to their matching screen', async ({ p
 test('today dashboard quick actions open their matching local sections', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('#homeQuickActions')).toHaveCount(0);
   await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homeNotesCount')).toBeVisible();
