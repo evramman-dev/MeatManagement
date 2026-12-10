@@ -896,9 +896,14 @@ async function loadCopticReadings(){
   paint();document.getElementById("copticReadingsStatus").textContent="تم تحديث مراجع "+(isNextLiturgicalDay?"الغد":"اليوم")+".";
   document.getElementById("homeReadingsStatus").textContent="";document.getElementById("homeReadingsStatus").classList.add("hidden");
  }catch(e){
-  document.getElementById("copticReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن. حاول مرة أخرى عند توفر الاتصال.";
-  document.getElementById("homeReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز.":"تعذر تحميل القراءات الآن.";
+  const failureMessage="تعذر تحميل مراجع قراءات اليوم. تحقق من الاتصال ثم أعد المحاولة.";
+  document.getElementById("copticReadingsStatus").textContent=readings?"المراجع محفوظة على هذا الجهاز. تعذر تحديثها الآن.":failureMessage;
+  document.getElementById("homeReadingsStatus").textContent=readings?"نعرض آخر مراجع محفوظة على هذا الجهاز. تعذر تحديثها الآن.":failureMessage;
   document.getElementById("homeReadingsCard").classList.remove("hidden");
+  if(!readings){
+   document.getElementById("copticReadingRows").innerHTML="<div class='note' role='status'>"+failureMessage+"</div><button class='secondary' type='button' onclick='loadCopticReadings()'>إعادة المحاولة</button>";
+   document.getElementById("copticReadingTextSections").innerHTML="<p class='note'>لن تظهر نصوص القراءات حتى تتوفر مراجع اليوم. أعد المحاولة بعد استعادة الاتصال.</p>";
+  }
  }
 }
 const readerStateKey="rehla.readerSelection.v13";
