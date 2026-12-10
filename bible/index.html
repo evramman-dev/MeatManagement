@@ -2410,7 +2410,7 @@ document.getElementById("parallelLoadButton").addEventListener("click",renderPar
 document.getElementById("backToJourneys").addEventListener("click",()=>showView("journeys",document.querySelector('[data-view="journeys"]')));
 document.getElementById("saveJournalButton").addEventListener("click",saveJournal);
 
-document.getElementById('homeStartJourney').addEventListener('click',startJourney);
+document.getElementById('homeStartJourney')?.addEventListener('click',startJourney);
 
 document.getElementById("saveVerseButton").addEventListener("click",saveNewVerse);
 document.getElementById("filterDueVerses").addEventListener("click",()=>{verseFilter="due";renderVerses()});
