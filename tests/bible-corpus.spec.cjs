@@ -356,7 +356,8 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     family: getComputedStyle(el).fontFamily,
     features: getComputedStyle(el).fontFeatureSettings
   }));
-  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('Tasbeha.org');
+  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('Noto Sans Coptic');
+  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('الافتراضي');
   expect(unicodeRender.text).toBe(unicodeSample);
   expect(unicodeRender.family).toContain('Noto Sans Coptic');
   expect(unicodeRender.features).toContain('mark');
