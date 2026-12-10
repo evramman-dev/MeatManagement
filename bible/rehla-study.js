@@ -936,6 +936,12 @@ window.openRehlaStudyCenter=function(btn){
  if(firstTab){target.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));firstTab.classList.add('active');try{panel('books')}catch(error){console.error('Rehla study panel failed',error)}}
  return true;
 };
+window.openStudyAtReaderPosition=function(book,chapter,verse){
+ if(!window.openRehlaStudyCenter())return false;
+ try{localStorage.setItem('rehla.study.location.v1',JSON.stringify({book,chapter:Number(chapter)||1,verse:Number(verse)||1,tab:'meaning',updatedAt:Date.now()}))}catch(error){}
+ bookDetail(book,Number(chapter)||1);
+ return true;
+};
 const searchKey=s=>String(s??'').normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();
 const esc=s=>String(s??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}};
