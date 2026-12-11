@@ -60,7 +60,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v388"');
+  expect(worker).toContain('const CACHE="rehla-v389"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261212-agpeya-synaxarium"');
 });
 
