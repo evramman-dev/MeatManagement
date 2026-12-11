@@ -454,7 +454,18 @@ body:has(#home.active){background:#f4f2eb}
 .synax-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .synax-card-actions button{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--accent);font-size:11px}
 </style>
-</head>
+<style id="rehla-liturgical-fullscreen-styles">
+.liturgical-fullscreen-toolbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px}
+.liturgical-fullscreen-toolbar button{border:1px solid #cfc5b4;border-radius:12px;background:#fffdf8;color:#294b3d;padding:10px 14px;font:inherit;font-size:13px;font-weight:700}
+.liturgical-fullscreen-exit{display:none}
+.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;overflow:auto!important;overscroll-behavior:contain;background:#fffdf8!important;color:#302b24!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:calc(16px + env(safe-area-inset-top)) 18px calc(78px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;-webkit-overflow-scrolling:touch}
+.liturgical-fullscreen-host.liturgical-fullscreen .liturgical-fullscreen-toolbar{position:sticky;top:0;z-index:5;justify-content:flex-start;background:#fffdf8;padding:4px 0 12px}
+.liturgical-fullscreen-host.liturgical-fullscreen .liturgical-fullscreen-exit,.liturgical-fullscreen-host:fullscreen .liturgical-fullscreen-exit{display:block;position:fixed;left:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:10001;width:42px;height:42px;border:1px solid #cfc5b4;border-radius:50%;background:#fffdf8;color:#294b3d;font-size:25px;line-height:1}
+.liturgical-fullscreen-host.liturgical-fullscreen .liturgical-reading,.liturgical-fullscreen-host:fullscreen .liturgical-reading{max-width:760px;margin:0 auto 22px;border-radius:0;box-shadow:none}
+.liturgical-fullscreen-host.liturgical-fullscreen .synaxarium-entry,.liturgical-fullscreen-host:fullscreen .synaxarium-entry{max-width:760px;margin:0 auto 18px}
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-day-banner,.liturgical-fullscreen-host:fullscreen .synax-day-banner,.liturgical-fullscreen-host.liturgical-fullscreen .synaxarium-preamble,.liturgical-fullscreen-host:fullscreen .synaxarium-preamble{max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:520px){.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{padding-left:14px!important;padding-right:14px!important}}
+</style></head>
 <body>
 <div class="app">
 <header>
@@ -730,7 +741,7 @@ body:has(#home.active){background:#f4f2eb}
 <nav class="nav"><div class="nav-inner">
 <button data-view="home" class="active" onclick="showView('home',this)">اليوم</button>
 <button data-view="copticReadings" onclick="showView('copticReadings',this);loadCopticReadings()">القراءات</button><button data-view="synaxarium" onclick="showView('synaxarium',this);renderStandaloneSynaxarium()">السنكسار</button><button data-view="agpeya" onclick="showView('agpeya',this);renderAgpeyaHome()">الأجبية</button>
-<button data-view="read" onclick="showView('read',this)">الكتاب</button>
+<button data-view="read" onclick="showView('read',this);restoreReaderOnEntry()">الكتاب</button>
   <button data-view="study" onclick="openRehlaStudyCenter(this)">الدراسة</button>
   <button data-view="search" onclick="showView('search',this)">بحث</button>
 <button data-view="translations" onclick="showView('translations',this)">الترجمات</button>
@@ -766,6 +777,18 @@ const references={
 const choiceBox=document.getElementById("moodChoices");
 const moodMarks={anxious:"≈",sad:"⌁",decision:"◇",encouragement:"✦",guilt:"↺",gratitude:"＋",start:"○"};moods.forEach(m=>{const b=document.createElement("button");b.className="choice mood-choice mood-"+m.id;b.type="button";b.innerHTML="<span class=\"mood-mark\" aria-hidden=\"true\">"+(moodMarks[m.id]||"·")+"</span><span class=\"mood-copy\"><strong>"+m.title+"</strong><small>"+m.sub+"</small></span>";b.onclick=()=>chooseMood(m);choiceBox.appendChild(b)});
 function showView(id,btn){if(id!=="home"){try{localStorage.setItem("rh_last_activity.v1",id)}catch(e){}}document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=document.getElementById(id);if(!target)return;target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");const headings={study:["مركز الدراسة","الأسفار والبحث والقاموس والموضوعات والخرائط."],home:["مساحتك مع كلمة الله","تابع قراءتك ودراستك من حيث توقفت."],copticReadings:["القراءات","القطمارس اليومي وترتيب قراءات الكنيسة."],synaxarium:["السنكسار","تذكارات اليوم في السنكسار القبطي."],agpeya:["الأجبية","صلوات السواعي القبطية الأرثوذكسية."],read:["الكتاب المقدس","اقرأ نص الكتاب المقدس واختر السفر والإصحاح."],search:["البحث","ابحث في نصوص الترجمات المتاحة وافتح نتيجة البحث في موضعها."],translations:["الترجمات","اختر ترجمة أو اعرض أكثر من ترجمة في القراءة المتوازية."],journeys:["الرحلات","اختر مسارًا يساعدك على القراءة والتأمل يومًا بيوم."],myJourney:["رحلتي","تابع يومك الحالي وتأملاتك وتقدمك في برنامج الثلاثين يومًا."],verses:["آياتي المحفوظة","احفظ آياتك وراجعها في مواعيد تساعدك على تذكرها."],bookmarks:["علاماتي","علاماتك المرجعية وتحديداتك المحفوظة."],me:["مذكراتي","احتفظ بأفكارك وصلواتك وما تريد الرجوع إليه."]};const heading=headings[id]||headings.home;document.getElementById("title").textContent=heading[0];document.getElementById("subtitle").textContent=heading[1];document.querySelectorAll(".home-title").forEach(el=>el.classList.toggle("hidden",id!=="home"));if(id==="me")renderNotes();if(id==="verses")renderVerses();if(id==="bookmarks")renderBookmarks();if(id==="journeys"||id==="myJourney")renderJourney();if(id==="translations"){renderTranslationChoices();renderParallel()}if(id==="synaxarium"&&typeof renderStandaloneSynaxarium==="function")renderStandaloneSynaxarium();if(id==="agpeya"&&typeof renderAgpeyaHome==="function")renderAgpeyaHome();if(id==="home")renderHomeDashboard();scrollTo({top:0,behavior:"smooth"})}
+function restoreReaderOnEntry(){
+ if(window.__rehlaReaderRestoreStarted)return;
+ const content=document.getElementById("chapterContent");
+ if(content?.querySelector(".reader-book-pages"))return;
+ let saved=null,last=null;
+ try{saved=JSON.parse(localStorage.getItem(readerStateKey)||"null");last=JSON.parse(localStorage.getItem("rh_last_reading.v1")||"null")}catch(e){}
+ if(!saved&&!last)return;
+ if(!saved&&last){Object.assign(readerSelection,last);normalizeReaderState()}
+ window.__rehlaReaderRestoreStarted=true;
+ document.getElementById("readerStatus").textContent="جاري استكمال آخر قراءة...";
+ openSelectedReader();
+}
 function chooseMood(m){const refs=references[m.id]||[];const card=document.getElementById("journeyCard");card.classList.remove("hidden");card.innerHTML="<div class='eyebrow'>رحلتك المقترحة</div><h2>"+m.title+"</h2><p>سنبدأ بثلاث محطات قصيرة. كل محطة لها قراءة وتأمل وسؤال وصلاة.</p><div>"+refs.map(r=>"<span class='pill'>"+r+"</span>").join("")+"</div><button id='startSelectedJourney' class='primary' type='button'>احفظ اختياري وابدأ</button>";document.getElementById("startSelectedJourney").addEventListener("click",()=>saveMood(m.id));localStorage.setItem("rh_last_mood",m.id)}
 const journeyDays=[
 {title:"ابدأ من مكانك",refs:["مزمور 139","مرقس 1"],question:"ما الأمر الذي يشغل قلبك اليوم؟",prayer:"قل لله ببساطة ما بداخلك دون ترتيب أو تجميل.",step:"خصص خمس دقائق هادئة للقراءة."},
