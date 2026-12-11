@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v148');
+  await expect(page.locator('.version')).toContainText('v149');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=386")');
+  expect(html).toContain('register("./sw.js?v=387")');
   expect(html).toContain('./rehla-liturgical.js?v=35');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v386"');
+  expect(worker).toContain('const CACHE="rehla-v387"');
   expect(worker).toContain('"./rehla-liturgical.js?v=35"');
 });
 
@@ -83,7 +83,7 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
   await expect(page.locator('#homeNotesCount')).toBeVisible();
@@ -1723,11 +1723,13 @@ test('Rehla journey, journal and search symbols stay consistent from home to eac
   await expect(journeyHeading).toBeVisible();
   expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
 
+  await page.locator('.nav button[data-view="home"]').click();
   await page.locator('[data-home-action="search"]').click();
   const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
   await expect(searchHeading).toBeVisible();
   expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
 
+  await page.locator('.nav button[data-view="home"]').click();
   await page.locator('[data-home-action="me"]').click();
   const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
   await expect(journalHeading).toBeVisible();
