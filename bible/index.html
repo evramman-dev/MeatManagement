@@ -418,7 +418,26 @@ body:has(#home.active){background:#f4f2eb}
  .home-mood-card .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
  .home-mood-card .choice:last-child{grid-column:auto}
 }
-</style></head>
+</style><style id="rehla-agpeya-synaxarium-enhancements">
+.synaxarium-page{padding:16px!important}.synax-hero{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#31584b,#203d33);color:#fff}
+.synax-hero-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #ffffff55;border-radius:16px;color:#e7d4a8;font-size:25px}
+.synax-hero h2{margin:2px 0;font-size:25px}.synax-hero p{margin:3px 0 0;color:#e3eae4;font-size:12px}
+.synax-date-panel,.synax-tools,.synax-coptic-picker{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fffdf8}
+.synax-date-panel .liturgical-day-picker{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;margin-top:10px}.synax-date-panel .liturgical-day-picker button{border-radius:11px;font-size:20px}
+.synax-date-panel input,.synax-tools input,.synax-coptic-fields input,.synax-coptic-fields select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}
+.synax-tools label,.synax-picker-title{display:block;margin-bottom:8px;color:var(--accent);font-weight:800;font-size:13px}.synax-search-results,.synax-favorites-list{display:grid;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
+.synax-search-result,.synax-favorite-row{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:right;color:var(--ink)}
+.synax-search-result strong,.synax-favorite-row strong{font-size:12px}.synax-search-result span,.synax-favorite-row span,.synax-search-hint{font-size:11px;color:var(--muted);line-height:1.7}
+.synax-coptic-fields{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:7px}.synax-coptic-fields button{grid-column:1/-1;width:100%}
+.synax-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 9px;color:var(--accent);font-weight:800}.synax-section-heading small{font-size:10px;color:var(--muted);font-weight:400}
+.synax-day-banner{padding:12px 14px;border-radius:14px;background:#eaf0e9;color:var(--accent)}.synax-day-banner span,.synax-day-banner strong{display:block}.synax-day-banner span{font-size:10px}.synax-day-banner strong{font-size:13px;margin-top:3px}
+.synax-saint-card{padding:14px!important;border:1px solid var(--line);border-radius:16px;background:#fffdf8;margin:10px 0!important}.synax-saint-card-head{display:flex;align-items:center;gap:9px}
+.synax-saint-card-head h3{flex:1;margin:0!important;font-size:16px!important;color:var(--accent)}.synax-saint-mark{color:#a47b3b;font-size:20px}
+.synax-favorite-button{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#a47b3b;font-size:22px}.synax-favorite-button.is-saved{background:#f6ecd9;border-color:#d9bf8e}
+.synaxarium-body p{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:17px;line-height:2.05;text-align:justify;margin:12px 0 0}
+.synax-favorites-panel{margin-top:20px;padding-top:4px;border-top:1px solid var(--line)}@media(max-width:380px){.synax-hero{padding:14px}.synax-hero h2{font-size:21px}.synax-coptic-fields{grid-template-columns:minmax(0,1fr) 72px}}
+</style>
+</head>
 <body>
 <div class="app">
 <header>
@@ -552,21 +571,13 @@ body:has(#home.active){background:#f4f2eb}
  </div>
 </section>
 
-<section id="synaxarium" class="view">
-  <div class="card coptic-reading-page">
-    <div class="reading-top" style="margin-top:14px"><div class="reading-date-icon">✦</div><div>
-      <h2 style="font-size:30px;margin:2px 0">السنكسار القبطي</h2>
-      <div id="standaloneSynaxDate" class="reading-date-main">جاري تحميل التاريخ...</div>
-      <div id="standaloneSynaxDateSub" class="reading-date-sub"></div>
-    </div></div>
-    <div class="liturgical-day-picker">
-      <button id="synaxPrevDay" class="secondary" type="button">اليوم السابق</button>
-      <input id="synaxDateInput" type="date" aria-label="اختيار يوم السنكسار">
-      <button id="synaxNextDay" class="secondary" type="button">اليوم التالي</button>
-    </div>
-    <div id="standaloneSynaxContent"><div class="coptic-reading-loading">جاري تحميل السنكسار المحلي...</div></div>
-  </div>
-</section>
+<section id="synaxarium" class="view"><div class="card coptic-reading-page synaxarium-page">
+<div class="synax-hero"><div class="synax-hero-mark" aria-hidden="true">✦</div><div><div class="eyebrow">ذاكرة الكنيسة</div><h2>السنكسار القبطي</h2><p>تذكارات القديسين وأعياد الكنيسة في كل يوم</p></div></div>
+<div class="synax-date-panel"><div id="standaloneSynaxDate" class="reading-date-main">جاري تحميل التاريخ...</div><div id="standaloneSynaxDateSub" class="reading-date-sub"></div><div class="liturgical-day-picker"><button id="synaxPrevDay" class="secondary" type="button" aria-label="اليوم السابق">‹</button><input id="synaxDateInput" type="date" aria-label="اختيار يوم السنكسار"><button id="synaxNextDay" class="secondary" type="button" aria-label="اليوم التالي">›</button></div></div>
+<div class="synax-tools"><label for="synaxSearchInput">ابحث في السنكسار</label><input id="synaxSearchInput" type="search" placeholder="اسم قديس أو مناسبة مثل مارمينا..." autocomplete="off"><div id="synaxSearchResults" class="synax-search-results"><div class="synax-search-hint">اكتب اسمًا للبحث في التذكارات المسجلة.</div></div></div>
+<div class="synax-coptic-picker"><div class="synax-picker-title">الوصول بالتاريخ القبطي</div><div class="synax-coptic-fields"><select id="synaxCopticMonth" aria-label="الشهر القبطي"><option value="">اختر الشهر القبطي</option><option>توت</option><option>بابه</option><option>هاتور</option><option>كيهك</option><option>طوبة</option><option>أمشير</option><option>برمهات</option><option>برمودة</option><option>بشنس</option><option>بؤونة</option><option>أبيب</option><option>مسرى</option><option>النسيء</option></select><input id="synaxCopticDay" type="number" min="1" max="30" placeholder="اليوم" aria-label="اليوم القبطي"><button id="synaxCopticGo" class="primary" type="button">اعرض اليوم</button></div></div>
+<div class="synax-section-heading"><span>تذكارات اليوم</span><small>من الطبعة المحلية للسنكسار</small></div><div id="standaloneSynaxContent"><div class="coptic-reading-loading">جاري تحميل السنكسار المحلي...</div></div>
+<div class="synax-favorites-panel"><div class="synax-section-heading"><span>تذكاراتك المحفوظة</span><small id="synaxFavoritesCount">0</small></div><div id="synaxFavoritesList" class="synax-favorites-list"></div></div></div></section>
 
 <section id="agpeya" class="view">
   <div class="agpeya-page-shell">
