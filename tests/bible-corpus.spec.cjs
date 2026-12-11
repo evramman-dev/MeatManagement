@@ -1688,3 +1688,20 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
   const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
   expect(verseOne.greek).toBe(chapter[0].greek);
 });
+
+
+test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  const seal = page.locator('.home-seal svg');
+  await expect(seal).toBeVisible();
+  await expect(seal.locator('text')).toHaveText('رِحلة');
+  const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
+  await expect(bookCard).toBeVisible();
+  await expect(page.locator('[data-home-action="read"] .home-action-symbol')).not.toContainText('ك');
+  await page.locator('.nav button[data-view="read"]').click();
+  await expect(page.locator('#readerViewButton')).toBeVisible();
+  await expect(page.locator('.reader-mode-switch')).toHaveCount(0);
+  await expect(page.locator('#readerStudyModeButton')).toHaveCount(0);
+  await expect(page.locator('.nav button[data-view="study"]')).toBeVisible();
+});
