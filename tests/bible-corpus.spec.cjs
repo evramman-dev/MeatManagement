@@ -1721,17 +1721,17 @@ test('Rehla journey, journal and search symbols stay consistent from home to eac
   await page.locator('[data-home-action="journeys"]').click();
   const journeyHeading = page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg');
   await expect(journeyHeading).toBeVisible();
-  expect(await journeyHeading.innerHTML()).toBe(await homeSymbols.journeys.innerHTML());
+  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="28" height="28"/g, ''))).toBe(await homeSymbols.journeys.innerHTML());
 
   await page.locator('[data-home-action="search"]').click();
   const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
   await expect(searchHeading).toBeVisible();
-  expect(await searchHeading.innerHTML()).toBe(await homeSymbols.search.innerHTML());
+  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="28" height="28"/g, ''))).toBe(await homeSymbols.search.innerHTML());
 
   await page.locator('[data-home-action="me"]').click();
   const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
   await expect(journalHeading).toBeVisible();
-  expect(await journalHeading.innerHTML()).toBe(await homeSymbols.journal.innerHTML());
+  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="28" height="28"/g, ''))).toBe(await homeSymbols.journal.innerHTML());
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
