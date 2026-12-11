@@ -1769,3 +1769,45 @@ test('Rehla journey, journal and search symbols stay consistent from home to eac
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 });
+
+
+test('Rehla Agpeya offers local progress, suggested hour, continuous reading and quiet mode', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="agpeya"]').click();
+  await expect(page.locator('#agpeyaHours .agpeya-hour-card')).toHaveCount(8);
+  await expect(page.locator('#agpeyaHours .agpeya-hour-card.is-current-hour .agpeya-current-badge')).toHaveText('الساعة المناسبة الآن');
+  await page.locator('#agpeyaHours [data-agpeya-hour="prime"]').click();
+  await expect(page.locator('#agpeyaPageFlip .reader-book-page').first()).toBeVisible();
+  await expect(page.locator('.agpeya-language-switch button').first()).toHaveText('عربي');
+  await expect(page.locator('.agpeya-language-switch button').nth(1)).toBeDisabled();
+  await page.locator('[data-agpeya-mode="continuous"]').click();
+  await expect(page.locator('[data-agpeya-mode="continuous"]')).toHaveClass(/is-active/);
+  await expect(page.locator('#agpeyaPageFlip .reader-book-page').nth(1)).toBeVisible();
+  await page.locator('#agpeyaQuietBtn').click();
+  await expect(page.locator('.agpeya-reader-shell')).toHaveClass(/agpeya-quiet/);
+  await page.locator('#agpeyaQuietExit').click();
+  await expect(page.locator('.agpeya-reader-shell')).not.toHaveClass(/agpeya-quiet/);
+  await page.locator('#agpeyaCloseBtn').click();
+  await expect(page.locator('#agpeyaHours')).toBeVisible();
+  await expect(page.locator('#agpeyaResumeLast')).toBeVisible();
+});
+
+test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves favorites', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue(/\\d{4}-\\d{2}-\\d{2}/);
+  await page.locator('#synaxSearchInput').fill('النيروز');
+  await expect(page.locator('.synax-search-result').first()).toContainText('النيروز');
+  await page.locator('.synax-search-result').first().click();
+  await expect(page.locator('.synax-saint-card').first()).toContainText('النيروز');
+  await page.locator('.synax-favorite-button').first().click();
+  await expect(page.locator('#synaxFavoritesList .synax-favorite-row')).toHaveCount(1);
+  await page.locator('#synaxCopticMonth').selectOption({ label: 'توت' });
+  await page.locator('#synaxCopticDay').fill('1');
+  await page.locator('#synaxCopticGo').click();
+  await expect(page.locator('.synax-day-banner')).toContainText('توت');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+});
