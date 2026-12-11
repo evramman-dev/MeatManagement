@@ -360,11 +360,69 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 .space-heading h2{margin:3px 0 0}
 .hero .space-heading-mark{color:#f0d39c;background:#ffffff16;border-color:#ffffff35}
 @media(max-width:380px){.home-action-symbol{width:34px;height:34px}.space-heading{gap:9px}.space-heading-mark{width:42px;height:42px}}
+
+/* Rehla Today v150 — clear daily hierarchy and calm editorial rhythm */
+body:has(#home.active){background:#f4f2eb}
+#home.view{padding:5px 14px 32px}
+.home-stage{gap:15px}
+.home-welcome{align-items:flex-start;padding:13px 5px 5px}
+.home-welcome-copy{display:flex;flex-direction:column;align-items:flex-start}
+.home-kicker{font-size:9px;letter-spacing:.04em;color:#9a7845}
+.home-date-line{display:flex;align-items:center;gap:8px;margin-top:10px;color:#7c887e;font-size:10px;font-weight:700}
+.home-date-separator{width:4px;height:4px;border-radius:50%;background:#c5a66d}
+.home-welcome h2{margin:7px 0 4px;font-size:24px;letter-spacing:-.35px}
+.home-welcome p{max-width:260px;font-size:12px}
+.home-seal{width:72px;height:72px;margin-top:5px;transform:none;filter:drop-shadow(0 5px 8px #263b3510)}
+.home-resume-card{padding:22px 20px 16px;border-radius:23px;box-shadow:0 16px 32px #173c2c20}
+.home-resume-label{font-size:11px}
+.home-resume-card h2{margin:13px 0 6px;font-size:24px}
+.home-resume-card p{max-width:340px;font-size:12px;line-height:1.85}
+.home-resume-actions{margin-top:17px}
+.home-resume-actions button{min-height:46px;border-radius:14px}
+.home-resume-foot{margin-top:15px;padding-top:12px;font-size:10px}
+.home-section-heading{margin:5px 2px -4px}
+.home-section-heading h2{font-size:18px}
+.home-section-index{font-size:18px}
+.home-readings-card{padding:18px;border-radius:21px;box-shadow:0 9px 24px #263b3508}
+.home-reading-topline{font-size:10px}
+.home-readings-card h2{font-size:19px}
+.home-mood-card{padding:17px;border-radius:21px;box-shadow:0 7px 20px #263b3507}
+.home-mood-card>p{font-size:12px;line-height:1.8}
+.home-mood-card .choice{min-height:68px;border-radius:14px;background:#faf9f4}
+.home-quick-heading{margin:5px 2px -5px}
+.home-quick-heading>span{font-size:14px}
+.home-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.home-quick-actions .home-quick-action{min-height:98px;padding:12px 10px;border-radius:16px}
+.home-quick-actions .home-action-symbol{width:34px;height:34px;margin-bottom:3px}
+.home-quick-action strong{font-size:11px}
+.home-quick-action small{font-size:9px}
+.home-journey-resume{border-radius:20px}
+.home-journal-card{border-radius:20px}
+@media(max-width:390px){
+ #home.view{padding-right:12px;padding-left:12px}
+ .home-welcome{gap:8px}
+ .home-welcome h2{font-size:21px}
+ .home-seal{width:62px;height:62px}
+ .home-resume-card{padding:18px 15px 14px}
+ .home-resume-card h2{font-size:21px}
+ .home-resume-actions{grid-template-columns:1.2fr 1fr}
+ .home-quick-actions{gap:7px}
+ .home-quick-actions .home-quick-action{min-height:91px;padding:10px 8px}
+ .home-mood-card .choices{gap:7px}
+}
+@media(min-width:700px){
+ #home.view{max-width:760px;margin:0 auto;padding-right:24px;padding-left:24px}
+ .home-stage{gap:18px}
+ .home-welcome h2{font-size:28px}
+ .home-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-mood-card .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-mood-card .choice:last-child{grid-column:auto}
+}
 </style></head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v149 · رموز المساحات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v150 · رموز المساحات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -373,9 +431,10 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
   <div class="home-stage">
     <div class="home-welcome">
       <div class="home-welcome-copy">
-        <span class="home-kicker">مساحة يومية للقاء الكلمة</span>
-        <h2>ابدأ يومك من هنا</h2>
-        <p>اقرأ، صلِّ، واكتب ما تريد أن يبقى معك.</p>
+        <span class="home-kicker">رِحلة · مساحة يومية للقاء الكلمة</span>
+        <div class="home-date-line"><span id="homeTodayDate">اليوم</span><span class="home-date-separator" aria-hidden="true"></span><span>خطوة اليوم</span></div>
+        <h2>ابدأ يومك مع كلمة الله</h2>
+        <p>اختر ما تحتاجه الآن. قراءة أو صلاة أو لحظة تأمل.</p>
       </div>
       <div class="home-seal" aria-label="شعار رِحلة"><svg viewBox="0 0 100 100" role="img" aria-label="رِحلة"><circle cx="50" cy="50" r="43" fill="#fffdf7" stroke="#cdbb99" stroke-width="1.2"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e9e0ce" stroke-width="1"/><path d="M23 67c10 8 22 11 34 8 8-2 14-7 20-15" fill="none" stroke="#b18a4b" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="67" r="2.6" fill="#b18a4b"/><text x="50" y="56" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#315747" font-family="Amiri,serif" font-size="24" font-weight="700">رِحلة</text><path d="M36 63h28" stroke="#b18a4b" stroke-width="1.2" stroke-linecap="round"/></svg></div>
     </div>
@@ -389,16 +448,6 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
         <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
       </div>
       <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
-    </div>
-
-    <div class="home-quick-heading"><span>مساحاتك</span><small>وصول سريع</small></div>
-    <div class="home-quick-actions" aria-label="مساحات رِحلة">
-      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7.5c4.3-1.4 8.1-.5 11.5 2.5 3.4-3 7.2-3.9 11.5-2.5v17c-4.3-1.4-8.1-.5-11.5 2.5-3.4-3-7.2-3.9-11.5-2.5v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M8 12c2.2-.3 4.1.2 5.8 1.3M24 12c-2.2-.3-4.1.2-5.8 1.3M8 17c2.2-.3 4.1.2 5.8 1.3M24 17c-2.2-.3-4.1.2-5.8 1.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
-      <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
-      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
-      <button class="home-quick-action" type="button" data-home-action="journeys"><span class="home-action-symbol" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>الرحلات</strong><small>مسارك خطوة بخطوة</small></button>
-      <button class="home-quick-action" type="button" data-home-action="search"><span class="home-action-symbol" data-space-symbol="search" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>البحث</strong><small>اعثر على كلمة أو آية</small></button>
-      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol" data-space-symbol="journal" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5h15a3 3 0 0 1 3 3v17H10a3 3 0 0 1-3-3v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.5v20M13 11h8M13 15h8M13 19h5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="m21.5 22.5 5-5 2 2-5 5-3 1 1-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
     </div>
 
     <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>اليوم في الكنيسة</h2></div><span class="home-section-index">01</span></div>
@@ -416,11 +465,25 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
       <p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p>
     </div>
 
+    <div class="home-quick-heading"><span>مساحاتك</span><small>وصول سريع</small></div>
+    <div class="home-quick-actions" aria-label="مساحات رِحلة">
+      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7.5c4.3-1.4 8.1-.5 11.5 2.5 3.4-3 7.2-3.9 11.5-2.5v17c-4.3-1.4-8.1-.5-11.5 2.5-3.4-3-7.2-3.9-11.5-2.5v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M8 12c2.2-.3 4.1.2 5.8 1.3M24 12c-2.2-.3-4.1.2-5.8 1.3M8 17c2.2-.3 4.1.2 5.8 1.3M24 17c-2.2-.3-4.1.2-5.8 1.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
+      <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
+      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
+      <button class="home-quick-action" type="button" data-home-action="journeys"><span class="home-action-symbol" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>الرحلات</strong><small>مسارك خطوة بخطوة</small></button>
+      <button class="home-quick-action" type="button" data-home-action="search"><span class="home-action-symbol" data-space-symbol="search" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>البحث</strong><small>اعثر على كلمة أو آية</small></button>
+      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol" data-space-symbol="journal" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5h15a3 3 0 0 1 3 3v17H10a3 3 0 0 1-3-3v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.5v20M13 11h8M13 15h8M13 19h5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="m21.5 22.5 5-5 2 2-5 5-3 1 1-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
+    </div>
+
     <div class="home-section-heading"><div><span class="home-section-kicker">رحلتك الشخصية</span><h2>كيف حال قلبك اليوم؟</h2></div><span class="home-section-index">02</span></div>
     <div class="card home-mood-card">
       <p>اختر ما يشغلك الآن. سنقترح عليك بداية من القراءة والتأمل والصلاة.</p>
       <div id="moodChoices" class="choices"></div>
     </div>
+
+
+
+
     <div id="journeyCard" class="card home-selected-journey hidden"></div>
 
     <div class="card home-journey-resume">
@@ -721,7 +784,7 @@ function saveReadingJournal(){const field=document.getElementById('notesJournal'
 function saveJournal(){const v=document.getElementById("journal").value.trim();if(!v){document.getElementById("saveStatus").textContent="اكتب جملة أولًا.";return}saveNote(v);document.getElementById("journal").value="";document.getElementById("saveStatus").textContent="تم الحفظ على جهازك."}
 function renderNotes(){const el=document.getElementById("notesList"),notes=getNotes();el.innerHTML=notes.length?notes.map(n=>"<div class='result'><p>"+escapeHtml(n.text)+"</p>"+(n.ref?"<p class='note'>مرتبطة بـ "+escapeHtml(n.ref)+"</p>":"")+"<span class='note'>"+escapeHtml(n.date||'')+"</span></div>").join(""):"<p class='note'>لا توجد مذكرات بعد.</p>";renderHomeSummary()}
 document.getElementById('notesSaveButton')?.addEventListener('click',saveReadingJournal);function renderHomeSummary(){const notes=getNotes();const n=document.getElementById('homeNotesCount');if(n)n.textContent=notes.length?notes.length+' مذكرات محفوظة':'لا توجد مذكرات محفوظة';const s=document.getElementById('homeJourneyStatus');if(s)s.textContent=localStorage.getItem('rh_journey_id')?'رحلتك بدأت · اليوم '+(localStorage.getItem('rh_journey_day')||'1')+' من 30':'لم تبدأ بعد';renderHomeDashboard()}
-function renderHomeDashboard(){const title=document.getElementById("homeResumeTitle"),description=document.getElementById("homeResumeDescription"),continueButton=document.getElementById("homeContinueButton"),activityButton=document.getElementById("homeLastActivityButton"),activityLabel=document.getElementById("homeLastActivityLabel"),greeting=document.getElementById("homePersonalGreeting");if(!title||!description||!continueButton||!activityButton)return;let saved=null;try{saved=JSON.parse(localStorage.getItem("rh_last_reading.v1")||"null")}catch(e){}const hasReading=saved&&saved.book&&saved.chapter;const bookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};if(hasReading){title.textContent="أكمل قراءتك";description.textContent=(bookNames[saved.book]||saved.book)+" · الإصحاح "+readerVerseNumberText(saved.chapter)+(saved.verse&&saved.verse!=="all"?" · الآية "+readerVerseNumberText(saved.verse):"");continueButton.textContent="متابعة من آخر موضع";continueButton.onclick=()=>{showView("read",document.querySelector('.nav button[data-view="read"]'));openSelectedReader()}}else{title.textContent="ابدأ قراءة الكتاب المقدس";description.textContent="اختر سفرًا وإصحاحًا، وسيحفظ رِحلة موضعك لتعود إليه في أي وقت.";continueButton.textContent="ابدأ القراءة";continueButton.onclick=()=>showView("read",document.querySelector('.nav button[data-view="read"]'))}let last="";try{last=localStorage.getItem("rh_last_activity.v1")||""}catch(e){}const labels={copticReadings:"قراءات اليوم",synaxarium:"السنكسار",agpeya:"الأجبية",study:"مركز الدراسة",search:"البحث",journeys:"الرحلات",myJourney:"رحلتي",me:"مذكراتي",read:"الكتاب المقدس"};let savedStudy=null;try{savedStudy=JSON.parse(localStorage.getItem("rehla.study.location.v1")||"null")}catch(e){}const studyBookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};const activityActionText=activityButton.querySelector("span");if(activityActionText)activityActionText.textContent="متابعة آخر نشاط";activityButton.setAttribute("aria-label",last==="study"&&savedStudy?.book?"متابعة آخر نشاط في مركز الدراسة، "+(studyBookNames[savedStudy.book]||savedStudy.book)+"، الإصحاح "+readerVerseNumberText(savedStudy.chapter||1):"متابعة آخر نشاط");if(activityLabel)activityLabel.textContent=last==="study"&&savedStudy?.book?"مركز الدراسة · "+(studyBookNames[savedStudy.book]||savedStudy.book)+" · إصحاح "+readerVerseNumberText(savedStudy.chapter||1):"آخر مساحة: "+(labels[last]||"قراءات اليوم");activityButton.onclick=()=>{if(last==="study")openRehlaStudyCenter();else if(last==="myJourney")openJourneyView();else if(labels[last])showView(last,document.querySelector('.nav button[data-view="'+last+'"]'));else showView("copticReadings",document.querySelector('.nav button[data-view="copticReadings"]'))};if(greeting)greeting.textContent=localStorage.getItem("rh_journey_id")?"رحلتك مستمرة · خطوة اليوم":"مساحتك مع كلمة الله";document.querySelectorAll("[data-home-action]").forEach(button=>{button.onclick=()=>{const target=button.dataset.homeAction;if(target==="study")openRehlaStudyCenter();else showView(target,document.querySelector('.nav button[data-view="'+target+'"]'))}})}
+function renderHomeDashboard(){const todayDate=document.getElementById("homeTodayDate");if(todayDate){const now=new Date();todayDate.textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long"}).format(now)}const title=const title=document.getElementById("homeResumeTitle"),description=document.getElementById("homeResumeDescription"),continueButton=document.getElementById("homeContinueButton"),activityButton=document.getElementById("homeLastActivityButton"),activityLabel=document.getElementById("homeLastActivityLabel"),greeting=document.getElementById("homePersonalGreeting");if(!title||!description||!continueButton||!activityButton)return;let saved=null;try{saved=JSON.parse(localStorage.getItem("rh_last_reading.v1")||"null")}catch(e){}const hasReading=saved&&saved.book&&saved.chapter;const bookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};if(hasReading){title.textContent="أكمل قراءتك";description.textContent=(bookNames[saved.book]||saved.book)+" · الإصحاح "+readerVerseNumberText(saved.chapter)+(saved.verse&&saved.verse!=="all"?" · الآية "+readerVerseNumberText(saved.verse):"");continueButton.textContent="متابعة من آخر موضع";continueButton.onclick=()=>{showView("read",document.querySelector('.nav button[data-view="read"]'));openSelectedReader()}}else{title.textContent="ابدأ قراءة الكتاب المقدس";description.textContent="اختر سفرًا وإصحاحًا، وسيحفظ رِحلة موضعك لتعود إليه في أي وقت.";continueButton.textContent="ابدأ القراءة";continueButton.onclick=()=>showView("read",document.querySelector('.nav button[data-view="read"]'))}let last="";try{last=localStorage.getItem("rh_last_activity.v1")||""}catch(e){}const labels={copticReadings:"قراءات اليوم",synaxarium:"السنكسار",agpeya:"الأجبية",study:"مركز الدراسة",search:"البحث",journeys:"الرحلات",myJourney:"رحلتي",me:"مذكراتي",read:"الكتاب المقدس"};let savedStudy=null;try{savedStudy=JSON.parse(localStorage.getItem("rehla.study.location.v1")||"null")}catch(e){}const studyBookNames={GEN:"التكوين",EXO:"الخروج",LEV:"اللاويين",PSA:"المزامير",MAT:"متى",MRK:"مرقس",LUK:"لوقا",JHN:"يوحنا",ROM:"رومية"};const activityActionText=activityButton.querySelector("span");if(activityActionText)activityActionText.textContent="متابعة آخر نشاط";activityButton.setAttribute("aria-label",last==="study"&&savedStudy?.book?"متابعة آخر نشاط في مركز الدراسة، "+(studyBookNames[savedStudy.book]||savedStudy.book)+"، الإصحاح "+readerVerseNumberText(savedStudy.chapter||1):"متابعة آخر نشاط");if(activityLabel)activityLabel.textContent=last==="study"&&savedStudy?.book?"مركز الدراسة · "+(studyBookNames[savedStudy.book]||savedStudy.book)+" · إصحاح "+readerVerseNumberText(savedStudy.chapter||1):"آخر مساحة: "+(labels[last]||"قراءات اليوم");activityButton.onclick=()=>{if(last==="study")openRehlaStudyCenter();else if(last==="myJourney")openJourneyView();else if(labels[last])showView(last,document.querySelector('.nav button[data-view="'+last+'"]'));else showView("copticReadings",document.querySelector('.nav button[data-view="copticReadings"]'))};if(greeting)greeting.textContent=localStorage.getItem("rh_journey_id")?"رحلتك مستمرة · خطوة اليوم":"مساحتك مع كلمة الله";document.querySelectorAll("[data-home-action]").forEach(button=>{button.onclick=()=>{const target=button.dataset.homeAction;if(target==="study")openRehlaStudyCenter();else showView(target,document.querySelector('.nav button[data-view="'+target+'"]'))}})}
 let verseFilter="due";
 function getSavedVerses(){try{const value=JSON.parse(localStorage.getItem("rh_saved_verses")||"[]");return Array.isArray(value)?value:[]}catch(e){return []}}
 function localDateKey(date){const d=date||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -2565,7 +2628,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=387").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=388").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=35"></script>
 </body>
