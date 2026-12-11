@@ -1071,6 +1071,7 @@ function applyCopticReadingDisplay(){const host=document.getElementById("copticR
 function updateCopticReadingDisplayOptions(){const map={copticReadingFontNaskh:["font","naskh"],copticReadingFontAmiri:["font","amiri"],copticReadingFontScheherazade:["font","scheherazade"],copticReadingFontMarkazi:["font","markazi"],copticReadingFontLateef:["font","lateef"],copticReadingFontRuqaa:["font","ruqaa"],copticReadingFontAmoshrefNaskh:["font","amoshref-naskh"],copticReadingLineNormal:["lineSpacing","normal"],copticReadingLineWide:["lineSpacing","wide"],copticReadingLineExtra:["lineSpacing","extra"],copticReadingWordNormal:["wordSpacing","normal"],copticReadingWordWide:["wordSpacing","wide"],copticReadingWordExtra:["wordSpacing","extra"],copticReadingSizeNormal:["fontSize","normal"],copticReadingSizeLarge:["fontSize","large"],copticReadingSizeXL:["fontSize","xl"],copticReadingPaperCream:["paper","cream"],copticReadingPaperWhite:["paper","white"],copticReadingPaperOld:["paper","old"],copticReadingPaperIvory:["paper","ivory"]};Object.entries(map).forEach(([id,pair])=>{const el=document.getElementById(id);if(el)el.classList.toggle("filter-active",copticReadingDisplay[pair[0]]===pair[1])})}
 async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
  const host=document.getElementById("copticReadingTextSections");
+ host?.classList.add("liturgical-fullscreen-host");
  const refs=getReadingReferences(readings);
  const ordered=[];
  readingGroups.forEach(group=>group.keys.forEach(([key,label])=>{
@@ -1119,7 +1120,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
  }
- host.innerHTML=sections.join("");
+ host.innerHTML="<div class='liturgical-fullscreen-toolbar'><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>عرض القراءة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
