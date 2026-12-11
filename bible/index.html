@@ -349,11 +349,22 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 .home-stage button:focus-visible{outline:3px solid #c7a66b;outline-offset:3px}
 @media(max-width:390px){.home-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-quick-action{min-height:83px}.home-action-symbol{width:28px;height:28px}.home-resume-card{padding:18px 15px}.home-welcome h2{font-size:22px}}
 @media(prefers-reduced-motion:no-preference){.home-quick-action,.home-resume-card,.home-readings-card{transition:transform .18s ease,box-shadow .18s ease}.home-quick-action:active{transform:scale(.98)}}
+
+/* Rehla space symbols: shared visual language for home shortcuts and page headings */
+.home-action-symbol,.space-heading-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#9a7845}
+.home-action-symbol{width:38px;height:38px;margin-bottom:9px;border-radius:12px;background:#f2efe5;border:1px solid #e7dfcc}
+.home-action-symbol svg,.space-heading-mark svg{display:block;width:22px;height:22px}
+.space-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.space-heading-mark{width:46px;height:46px;border-radius:14px;background:#f3efe4;border:1px solid #e6dcc7}
+.space-heading-mark svg{width:28px;height:28px}
+.space-heading h2{margin:3px 0 0}
+.hero .space-heading-mark{color:#f0d39c;background:#ffffff16;border-color:#ffffff35}
+@media(max-width:380px){.home-action-symbol{width:34px;height:34px}.space-heading{gap:9px}.space-heading-mark{width:42px;height:42px}}
 </style></head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v148 · هوية رِحلة</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v149 · رموز المساحات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -385,7 +396,9 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
       <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7.5c4.3-1.4 8.1-.5 11.5 2.5 3.4-3 7.2-3.9 11.5-2.5v17c-4.3-1.4-8.1-.5-11.5 2.5-3.4-3-7.2-3.9-11.5-2.5v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M8 12c2.2-.3 4.1.2 5.8 1.3M24 12c-2.2-.3-4.1.2-5.8 1.3M8 17c2.2-.3 4.1.2 5.8 1.3M24 17c-2.2-.3-4.1.2-5.8 1.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
       <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
       <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
-      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol">✎</span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
+      <button class="home-quick-action" type="button" data-home-action="journeys"><span class="home-action-symbol" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>الرحلات</strong><small>مسارك خطوة بخطوة</small></button>
+      <button class="home-quick-action" type="button" data-home-action="search"><span class="home-action-symbol" data-space-symbol="search" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>البحث</strong><small>اعثر على كلمة أو آية</small></button>
+      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol" data-space-symbol="journal" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5h15a3 3 0 0 1 3 3v17H10a3 3 0 0 1-3-3v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.5v20M13 11h8M13 15h8M13 19h5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="m21.5 22.5 5-5 2 2-5 5-3 1 1-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
     </div>
 
     <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>اليوم في الكنيسة</h2></div><span class="home-section-index">01</span></div>
@@ -508,8 +521,8 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 
 <section id="search" class="view">
   <div class="card" id="bibleSearchCard">
-    <div class="eyebrow">بحث في النص الكتابي</div>
-    <h2>ابحث في الكتاب المقدس</h2>
+    <div class="space-heading"><span class="space-heading-mark" data-space-symbol="search" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><div><div class="eyebrow">بحث في النص الكتابي</div>
+    <h2>ابحث في الكتاب المقدس</h2></div></div>
     <label for="bibleSearchTranslation">الترجمة</label>
     <select id="bibleSearchTranslation" class="search-translation">
       <option value="AR-SVD-1865">فان دايك 1865</option>
@@ -549,8 +562,8 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 </section>
 <section id="journeys" class="view">
   <div class="card hero">
-    <div class="eyebrow">رحلة شخصية</div>
-    <h2>30 يومًا مع الكلمة</h2>
+    <div class="space-heading"><span class="space-heading-mark" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="eyebrow">رحلة شخصية</div>
+    <h2>30 يومًا مع الكلمة</h2></div></div>
     <p>مسار يومي للقراءة والتأمل والصلاة وخطوة عملية. تقدمك محفوظ على هذا الجهاز.</p>
     <button id="startJourneyButton" class="primary" style="background:#fff;color:var(--accent)" type="button">ابدأ الرحلة أو تابعها</button>
     <div id="journeyProgress" class="note" style="margin-top:10px"></div>
@@ -560,8 +573,8 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 <section id="myJourney" class="view">
   <div class="card">
     <button id="backToJourneys" class="secondary" type="button">العودة إلى الرحلات</button>
-    <div class="eyebrow" style="margin-top:16px">مسارك الشخصي</div>
-    <h2>رحلتي · 30 يومًا مع الكلمة</h2>
+    <div class="space-heading" style="margin-top:16px"><span class="space-heading-mark" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="eyebrow">مسارك الشخصي</div>
+    <h2>رحلتي · 30 يومًا مع الكلمة</h2></div></div>
     <p id="journeyTheme" class="note"></p>
     <div class="journey-meta"><div><strong id="journeyDayCount">اليوم 1 من 30</strong><small>المحطة الحالية</small></div><div><strong id="journeyCompletedCount">0 من 30</strong><small>أيام أكملتها</small></div></div>
     <div class="journey-progress"><span id="journeyProgressBar"></span></div>
@@ -602,8 +615,8 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 
 <section id="me" class="view">
   <div class="card">
-    <div class="eyebrow">مذكراتي</div>
-    <h2>اكتب ما تريد الاحتفاظ به</h2>
+    <div class="space-heading"><span class="space-heading-mark" data-space-symbol="journal" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5h15a3 3 0 0 1 3 3v17H10a3 3 0 0 1-3-3v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.5v20M13 11h8M13 15h8M13 19h5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="m21.5 22.5 5-5 2 2-5 5-3 1 1-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><div class="eyebrow">مذكراتي</div>
+    <h2>اكتب ما تريد الاحتفاظ به</h2></div></div>
     <textarea id="notesJournal" placeholder="اكتب فكرة، صلاة، سؤالًا، أو ما خرجت به من قراءتك..."></textarea>
     <button id="notesSaveButton" class="primary" type="button">حفظ في مذكراتي</button>
     <p id="notesSaveStatus" class="note"></p>
