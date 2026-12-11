@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v147');
+  await expect(page.locator('.version')).toContainText('v149');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=386")');
+  expect(html).toContain('register("./sw.js?v=387")');
   expect(html).toContain('./rehla-liturgical.js?v=35');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v386"');
+  expect(worker).toContain('const CACHE="rehla-v387"');
   expect(worker).toContain('"./rehla-liturgical.js?v=35"');
 });
 
@@ -83,7 +83,7 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
   await expect(page.locator('#homeNotesCount')).toBeVisible();
@@ -1687,4 +1687,54 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 
   const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
   expect(verseOne.greek).toBe(chapter[0].greek);
+});
+
+
+test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  const seal = page.locator('.home-seal svg');
+  await expect(seal).toBeVisible();
+  await expect(seal.locator('text')).toHaveText('رِحلة');
+  const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
+  await expect(bookCard).toBeVisible();
+  await expect(page.locator('[data-home-action="read"] .home-action-symbol')).not.toContainText('ك');
+  await page.locator('.nav button[data-view="read"]').click();
+  await expect(page.locator('#readerViewButton')).toBeVisible();
+  await expect(page.locator('.reader-mode-switch')).toHaveCount(0);
+  await expect(page.locator('#readerStudyModeButton')).toHaveCount(0);
+  await expect(page.locator('.nav button[data-view="study"]')).toBeVisible();
+});
+
+
+test('Rehla journey, journal and search symbols stay consistent from home to each space', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+
+  const homeSymbols = {
+    journeys: page.locator('[data-home-action="journeys"] .home-action-symbol svg'),
+    journal: page.locator('[data-home-action="me"] .home-action-symbol svg'),
+    search: page.locator('[data-home-action="search"] .home-action-symbol svg')
+  };
+  for (const symbol of Object.values(homeSymbols)) await expect(symbol).toBeVisible();
+
+  await page.locator('[data-home-action="journeys"]').click();
+  const journeyHeading = page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg');
+  await expect(journeyHeading).toBeVisible();
+  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+
+  await page.locator('.nav button[data-view="home"]').click();
+  await page.locator('[data-home-action="search"]').click();
+  const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
+  await expect(searchHeading).toBeVisible();
+  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+
+  await page.locator('.nav button[data-view="home"]').click();
+  await page.locator('[data-home-action="me"]').click();
+  const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
+  await expect(journalHeading).toBeVisible();
+  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journal.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
 });
