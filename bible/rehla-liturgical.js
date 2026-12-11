@@ -9,6 +9,7 @@ let agpeyaReadingMode="cards",agpeyaActiveHour="prime",agpeyaActiveWatch=null;
 const AGPEYA_PROGRESS_KEY="rh_agpeya_progress.v1";
 function agpeyaReadProgress(){try{return JSON.parse(localStorage.getItem(AGPEYA_PROGRESS_KEY)||"{}")}catch(e){return {}}}
 function agpeyaWriteProgress(hour,watch,index){try{localStorage.setItem(AGPEYA_PROGRESS_KEY,JSON.stringify({hour,watch:watch||null,index:Number(index)||0,updatedAt:new Date().toISOString()}))}catch(e){}}
+function updateAgpeyaResumeCard(){const grid=document.getElementById("agpeyaHours"),progress=agpeyaReadProgress();if(!grid||!progress.hour)return;let card=document.getElementById("agpeyaResumeLast");if(!card){card=document.createElement("button");card.type="button";card.id="agpeyaResumeLast";card.className="agpeya-resume-card";grid.prepend(card)}card.innerHTML="<strong>استكمال آخر صلاة</strong><span>"+esc(HOURS.find(h=>h.id===progress.hour)?.name||"")+"</span>";card.onclick=()=>openAgpeyaHour(progress.hour,progress.watch||null)}
 function agpeyaSuggestedHour(){const h=new Date().getHours();if(h>=5&&h<9)return "prime";if(h>=9&&h<12)return "terce";if(h>=12&&h<15)return "sext";if(h>=15&&h<18)return "none";if(h>=18&&h<21)return "vespers";if(h>=21)return "compline";return "midnight"}
 const HOURS=[
  {id:"prime",name:"باكر",time:"6:00 صباحًا",memory:"تذكار قيامة السيد المسيح"},
@@ -406,6 +407,7 @@ function closeAgpeyaReader(){
  document.body.classList.remove("agpeya-reader-active");
  const host=document.getElementById("agpeyaReaderHost");if(host)host.classList.add("hidden");
  document.getElementById("agpeyaHours")?.classList.remove("hidden");
+ updateAgpeyaResumeCard();
 }
 async function toggleAgpeyaFullscreen(){
  const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");
