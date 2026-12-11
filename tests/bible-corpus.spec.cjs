@@ -128,12 +128,20 @@ test('today journal saves locally and updates the home summary', async ({ page }
   await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
 });
 
-test('last activity resumes the personal journey instead of opening an unrelated screen', async ({ page }) => {
+test('last activity keeps a stable action label and shows the destination separately', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_last_activity.v1', 'myJourney'));
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('#homeLastActivityButton')).toContainText('افتح رحلتي');
+  await expect(page.locator('#homeLastActivityButton')).toContainText('متابعة آخر نشاط');
+  await expect(page.locator('#homeLastActivityLabel')).toContainText('آخر مساحة: رحلتي');
   await page.locator('#homeLastActivityButton').click();
   await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
+});
+
+test('Agpeya shortcut uses a custom prayer-book symbol instead of a letter', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const symbol = page.locator('.home-quick-action[data-home-action="agpeya"] .home-action-symbol');
+  await expect(symbol.locator('svg')).toBeVisible();
+  await expect(symbol).not.toContainText('ص');
 });
 
 test('long translation labels stay inside the two mobile reader picker columns', async ({ page }) => {
