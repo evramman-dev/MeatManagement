@@ -1721,17 +1721,17 @@ test('Rehla journey, journal and search symbols stay consistent from home to eac
   await page.locator('[data-home-action="journeys"]').click();
   const journeyHeading = page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg');
   await expect(journeyHeading).toBeVisible();
-  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, '')));
+  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
 
   await page.locator('[data-home-action="search"]').click();
   const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
   await expect(searchHeading).toBeVisible();
-  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, '')));
+  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
 
   await page.locator('[data-home-action="me"]').click();
   const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
   await expect(journalHeading).toBeVisible();
-  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, ''))).toBe(await homeSymbols.journal.evaluate(el => el.innerHTML.replace(/width="\\d+" height="\\d+"/g, '')));
+  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journal.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
