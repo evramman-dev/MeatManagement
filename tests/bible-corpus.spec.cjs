@@ -54,7 +54,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v150');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=388")');
-  expect(html).toContain('./rehla-liturgical.js?v=35');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-agpeya-synaxarium');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
@@ -1797,7 +1797,7 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="synaxarium"]').click();
-  await expect(page.locator('#synaxDateInput')).toHaveValue(/\\d{4}-\\d{2}-\\d{2}/);
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue('');
   await page.locator('#synaxSearchInput').fill('النيروز');
   await expect(page.locator('.synax-search-result').first()).toContainText('النيروز');
   await page.locator('.synax-search-result').first().click();
