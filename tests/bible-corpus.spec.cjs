@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v149');
+  await expect(page.locator('.version')).toContainText('v150');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=387")');
+  expect(html).toContain('register("./sw.js?v=388")');
   expect(html).toContain('./rehla-liturgical.js?v=35');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v387"');
+  expect(worker).toContain('const CACHE="rehla-v388"');
   expect(worker).toContain('"./rehla-liturgical.js?v=35"');
 });
 
@@ -92,6 +92,37 @@ test('today dashboard quick actions open their matching local sections', async (
     await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
     await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
     await page.locator('.nav button[data-view="home"]').click();
+  }
+});
+
+test('Today dashboard presents a dated daily path before secondary shortcuts', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await expect(page.locator('#homeTodayDate')).toHaveText(/.+/);
+  await expect(page.locator('.home-welcome h2')).toContainText('كلمة الله');
+  const order = await page.locator('#home .home-stage').evaluate(stage => {
+    const children = Array.from(stage.children);
+    const index = selector => children.findIndex(node => node.matches(selector));
+    return {
+      welcome: index('.home-welcome'),
+      resume: index('.home-resume-card'),
+      readings: index('.home-readings-card'),
+      shortcuts: index('.home-quick-actions'),
+      mood: index('.home-mood-card')
+    };
+  });
+  expect(order.welcome).toBeLessThan(order.resume);
+  expect(order.resume).toBeLessThan(order.readings);
+  expect(order.readings).toBeLessThan(order.shortcuts);
+  expect(order.shortcuts).toBeLessThan(order.mood);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth
+    }));
+    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
   }
 });
 
