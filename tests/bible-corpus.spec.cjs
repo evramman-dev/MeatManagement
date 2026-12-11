@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v147');
+  await expect(page.locator('.version')).toContainText('v148');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=386")');
   expect(html).toContain('./rehla-liturgical.js?v=35');
