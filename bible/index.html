@@ -296,7 +296,7 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
 .home-resume-card h2{position:relative;margin:12px 0 5px;color:#fff;font-size:23px;line-height:1.4}
 .home-resume-card p{position:relative;margin:0;color:#d7e2db;font-size:12px;line-height:1.8}
 .home-resume-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:15px}
-.home-resume-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:44px;margin:0;padding:10px;border-radius:13px;font-size:12px;font-weight:800}
+.home-resume-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:44px;margin:0;padding:10px;border-radius:13px;font-size:12px;font-weight:800}.home-resume-actions #homeLastActivityButton{flex-direction:column;gap:3px}.home-resume-actions #homeLastActivityButton small{font-size:10px;font-weight:600;opacity:.82;line-height:1.35}
 .home-resume-card .primary{background:#e3c58e;color:#24392d}
 .home-resume-card .secondary{border-color:#ffffff40;background:#ffffff12;color:#fff}
 .home-resume-foot{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;padding-top:11px;border-top:1px solid #ffffff20;color:#d5e1d9;font-size:10px}
@@ -381,16 +381,16 @@ body:has(#home.active) header h1.home-title{display:block;margin:5px 0 0;color:#
       <p id="homeResumeDescription">يمكنك متابعة قراءتك أو فتح آخر مساحة استخدمتها.</p>
       <div class="home-resume-actions">
         <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
-        <button id="homeLastActivityButton" class="secondary" type="button">آخر نشاط</button>
+        <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
       </div>
       <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
     </div>
 
     <div class="home-quick-heading"><span>مساحاتك</span><small>وصول سريع</small></div>
     <div class="home-quick-actions" aria-label="مساحات رِحلة">
-      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol">ك</span><strong>الكتاب</strong><small>اقرأ النص</small></button>
+      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol">ك</span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
       <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
-      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol">ص</span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
+      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
       <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol">✎</span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
     </div>
 
