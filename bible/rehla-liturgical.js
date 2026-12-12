@@ -710,6 +710,10 @@ function setupCopticMonthlyCalendar(){
 function setupCopticReadingDateSearch(){
  const input=document.getElementById("copticReadingsDateInput"),month=document.getElementById("copticReadingsCopticMonth"),day=document.getElementById("copticReadingsCopticDay");
  if(!input)return;
+ const modeButtons=[...document.querySelectorAll("[data-reading-date-mode]")];
+ const setMode=mode=>{modeButtons.forEach(button=>{const active=button.dataset.readingDateMode===mode;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});document.querySelectorAll("[data-reading-date-panel]").forEach(panel=>{panel.hidden=panel.dataset.readingDatePanel!==mode})};
+ modeButtons.forEach(button=>button.addEventListener("click",()=>setMode(button.dataset.readingDateMode)));
+ setMode("gregorian");
  const shift=n=>{const d=new Date((input.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+n);renderCopticReadingsForDate(d)};
  const savedDate=(()=>{try{return localStorage.getItem(COPTIC_READING_LAST_DATE_KEY)||""}catch(e){return ""}})();
  input.value=/^\d{4}-\d{2}-\d{2}$/.test(savedDate)?savedDate:iso(todayLiturgicalDate());
