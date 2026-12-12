@@ -5061,3 +5061,13 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - UCLA dissertation *Approaching the Psalms: The Psalm Headings in the Early Versions* (2015) catalogs Patriarchal Library Bible 7 as witness F, dated 1742–1743, with Arabic parallel and without Psalm headings. It is therefore relevant to the Psalm body, not to textual analysis of superscriptions.
 - Labib 1897 is independently listed in the dissertation bibliography as a Bohairic primary source. Direct comparison with its printed pages remains outstanding.
 - No app text, corpus, verse numbering, or Supabase data changed. Research phase one remains open.
+
+
+## 2026-12-12 — متابعة الوصول إلى صور COP 2 1 وطبعة لبيب
+
+- أُضيف تقرير `bible/docs/REHLA_COP2_1_SCAN_ACCESS_AUDIT_20261212.md` لتوثيق محاولة الوصول إلى صور المخطوط والحدود التقنية التي ظهرت.
+- أمكن فتح سجل Internet Archive وصفحة قائمة ملفات COP 2 1. وتؤكد القائمة وجود PDF وOCR وHOCR وفهرس صفحات وبيانات ترقيم وscandata وملف صور JP2. لكن روابط الملفات المباشرة لم تُفتح في هذه الجولة، ولم نقرأ محتوى الفهارس أو صور الصفحات.
+- يذكر سجل العنصر 339 ورقة، وتاريخ 1742/3، وملكية مكتبة بطريركية الأقباط الأرثوذكس بالأزبكية، مع قيد Attribution-Noncommercial-No Derivative Works 3.0. كما يذكر أن OCR عربي وأن ثقة ترقيم الصفحات صفر؛ لذلك لا يمكن استخدامه لتحديد موضع مزمور 22 دون فحص إضافي.
+- لم نحدد ورقة المزمور 22 ولم نجر مقابلة حرفية. لم نستخدم أرقام صفحات تخمينية، ولم ننسخ أو نعدل صور المخطوط.
+- لم نعثر في هذه الجولة على نسخة مصورة موثوقة لطبعة لبيب 1897. تأكيد وجود الطبعة في الببليوغرافيا لا يساوي الوصول إلى صفحاتها. وطبعة Budge الرقمية التي ظهرت في البحث ساهيدية وليست بديلًا عن طبعة لبيب البحيرية.
+- لا تغيير في النصوص أو corpus أو ترقيم الآيات أو Supabase. المرحلة الأولى مفتوحة. الخطوة التالية هي الوصول إلى ملفات scandata وفهرس الصفحات وHOCR لتحديد موضع المزمور، ومواصلة البحث عن نسخة مصورة لطبعة لبيب، ثم المقابلة المباشرة فقط بعد توفر الصور.
