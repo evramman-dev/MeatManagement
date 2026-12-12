@@ -2031,6 +2031,11 @@ test('Synaxarium date gateway switches between Gregorian and Coptic selection wi
   await expect(page.locator('#synaxDateGateway')).toBeVisible();
   await expect(page.locator('#standaloneSynaxDate')).not.toBeEmpty();
   await expect(page.locator('#synaxDateInput')).toBeVisible();
+  const initialGregorianDate = await page.locator('#synaxDateInput').inputValue();
+  await page.locator('#synaxPrevDay').click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue(initialGregorianDate);
+  await page.locator('#synaxNextDay').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue(initialGregorianDate);
   await page.locator('[data-synax-date-mode="coptic"]').click();
   await expect(page.locator('[data-synax-date-panel="coptic"]')).toBeVisible();
   await expect(page.locator('#synaxCopticMonth')).toBeVisible();
@@ -2040,4 +2045,16 @@ test('Synaxarium date gateway switches between Gregorian and Coptic selection wi
   await expect(page.locator('#synaxSearchInput')).toBeVisible();
   await expect(page.locator('#synaxSearchInput')).toHaveAttribute('placeholder', /مارمينا/);
   await expect(page.locator('#synaxToday')).toBeVisible();
+  await page.locator('[data-synax-date-mode="coptic"]').click();
+  await page.locator('#synaxCopticMonth').selectOption('4');
+  await page.locator('#synaxCopticDay').fill('10');
+  await page.locator('#synaxCopticGo').click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue('');
+  await page.locator('#synaxCopticCalendarToggle').click();
+  await expect(page.locator('#synaxCopticCalendarPanel')).toBeVisible();
+  await expect(page.locator('#synaxCopticCalendarGrid [data-synax-coptic-date]')).toHaveCount(30);
+  await page.locator('#synaxCopticCalendarNext').click();
+  await expect(page.locator('#synaxCopticCalendarTitle')).toContainText('طوبة');
+  await page.locator('#synaxCopticCalendarGrid [data-synax-coptic-date]').first().click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue('');
 });
