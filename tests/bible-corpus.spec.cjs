@@ -1927,3 +1927,21 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 });
+
+
+test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  await expect(page.locator('#copticReadingsCopticMonth')).toBeVisible();
+  await expect(page.locator('#copticReadingsCopticDay')).toBeVisible();
+  await expect(page.locator('#copticReadingsToday')).toBeVisible();
+  await page.locator('#copticReadingsCopticMonth').selectOption({ label: 'توت' });
+  await page.locator('#copticReadingsCopticDay').fill('1');
+  await page.locator('#copticReadingsCopticGo').click();
+  await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+});
