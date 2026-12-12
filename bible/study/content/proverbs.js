@@ -19,8 +19,8 @@ export const PROVERBS_STUDY = {
   keyPlaces:[{name:"إسرائيل",role:"البيئة التي نشأ فيها تقليد الحكمة."}],
   keyVerses:["أمثال 1:7","أمثال 3:5-6","أمثال 4:23","أمثال 9:10","أمثال 16:9","أمثال 18:21","أمثال 22:6","أمثال 31:10-31"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction",informationType:"wisdom and practical theology synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"
