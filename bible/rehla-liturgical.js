@@ -638,7 +638,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 document.addEventListener("fullscreenchange",()=>{
  const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");
  if(!screen)return;
- const active=!!document.fullscreenElement;
+ const active=document.fullscreenElement===screen;
+ if(!active&&!screen.classList.contains("reader-fullscreen"))return;
  screen.classList.toggle("reader-fullscreen",active);
  document.getElementById("agpeyaPrev")?.toggleAttribute("hidden",active);
  document.getElementById("agpeyaNext")?.toggleAttribute("hidden",active);
