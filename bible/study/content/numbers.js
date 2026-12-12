@@ -26,9 +26,9 @@ export const NUMBERS_STUDY = {
   keyPlaces:["جبل سيناء","قادش برنيع","البرية","موآب","نهر الأردن"],
   keyVerses:["عدد 6:24-26","عدد 14:18","عدد 21:8-9","عدد 23:19","عدد 24:17"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
