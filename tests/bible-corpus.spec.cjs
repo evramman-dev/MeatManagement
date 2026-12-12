@@ -53,15 +53,15 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v150');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=389")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-agpeya-synaxarium');
+  expect(html).toContain('register("./sw.js?v=390")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-readings-synaxarium');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v389"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-agpeya-synaxarium"');
+  expect(worker).toContain('const CACHE="rehla-v390"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-readings-synaxarium"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -133,6 +133,37 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('#openHomeSynaxariumButton').click();
   await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
+});
+
+test('local Synaxarium inline rendering handles entries and exposes fullscreen mode', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const html = await page.evaluate(async () => window.renderLocalSynaxariumInline('2026-12-12'));
+  expect(html).toContain('السنكسار القبطي');
+  expect(html).not.toContain('تعذر قراءة سجل السنكسار المحلي');
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#standaloneSynaxContent [data-liturgical-fullscreen="standaloneSynaxContent"]')).toBeVisible();
+  await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen="standaloneSynaxContent"]').click();
+  await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/liturgical-fullscreen/);
+  await page.locator('#standaloneSynaxContent [data-liturgical-exit="standaloneSynaxContent"]').click();
+  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/(?:^|\s)liturgical-fullscreen(?:\s|$)/);
+});
+
+test('Bible reader restores the saved book and chapter after reload', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.addInitScript(() => {
+    localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
+      translation: 'AR-SVD-1865', covenant: 'NT', section: 'الأناجيل',
+      book: 'JHN', chapter: 1, verse: 'all', mode: 'verses',
+      font: 'naskh', fontByScript: { ar: 'naskh', cop: 'coptic-noto', grc: 'greek-sbl', he: 'hebrew-sbl', en: 'english-system' }
+    }));
+    localStorage.setItem('rh_last_reading.v1', JSON.stringify({
+      book: 'JHN', chapter: 1, verse: 'all', translation: 'AR-SVD-1865'
+    }));
+  });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+  await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
+  await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
 });
 
 test('today mood selection starts and resumes the personal journey', async ({ page }) => {
