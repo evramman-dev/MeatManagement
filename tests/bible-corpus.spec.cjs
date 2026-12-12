@@ -1966,9 +1966,9 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
     await page.locator('#copticCalendarNextMonth').click();
   }
   await expect(page.locator('#copticCalendarMonthTitle')).toContainText('النسيء');
-  await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(5);
-  await page.locator('#copticCalendarNextYear').click();
   await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(6);
+  await page.locator('#copticCalendarNextYear').click();
+  await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(5);
   await page.locator('#copticCalendarToday').click();
   await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
   const selected = await page.locator('#copticReadingsDateInput').inputValue();
