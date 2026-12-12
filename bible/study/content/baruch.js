@@ -50,8 +50,8 @@ export const BARUCH_STUDY = {
   ],
   sourceRecords: [
     { sourceId: "antonios-fahmy", scope: "Book introduction", informationType: "historical and thematic synthesis", reuse: "synthesis-only" },
-    { sourceId: "antonios-fikry", scope: "Book introduction", informationType: "historical and theological synthesis", reuse: "synthesis-only" },
-    { sourceId: "tadros-yacoub-malty", scope: "Book introduction and commentary index", informationType: "patristic and theological synthesis", reuse: "synthesis-only" },
+    
+    
     { sourceId: "bible-encyclopedia-circle", scope: "Book background", informationType: "reference synthesis", reuse: "synthesis-only" }
   ],
   status: "synthesis-draft"
