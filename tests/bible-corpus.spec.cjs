@@ -54,14 +54,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v154');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=393")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-date-search');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v395"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
+  expect(worker).toContain('const CACHE="rehla-v396"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-date-search"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -1924,6 +1924,28 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await page.locator('#synaxCopticDay').fill('1');
   await page.locator('#synaxCopticGo').click();
   await expect(page.locator('.synax-day-banner')).toContainText('توت');
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+});
+
+
+test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  await expect(page.locator('#copticReadingsCopticMonth')).toBeVisible();
+  await expect(page.locator('#copticReadingsCopticDay')).toBeVisible();
+  await expect(page.locator('#copticReadingsToday')).toBeVisible();
+  await page.locator('#copticReadingsCopticMonth').selectOption({ label: 'توت' });
+  await page.locator('#copticReadingsCopticDay').fill('1');
+  await page.locator('#copticReadingsCopticGo').click();
+  await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ');
+  const selectedDate = await page.locator('#copticReadingsDateInput').inputValue();
+  await page.locator('.nav button[data-view="home"]').click();
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).toHaveValue(selectedDate);
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 });
