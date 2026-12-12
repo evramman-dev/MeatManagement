@@ -20,8 +20,8 @@ export const ISAIAH_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"مركز الرسالة وأحداث كثيرة في السفر."},{name:"يهوذا",role:"المملكة التي يخاطبها النبي."},{name:"بابل",role:"قوة مرتبطة بالسبي والدينونة في السفر."}],
   keyVerses:["إشعياء 6:1-8","إشعياء 7:14","إشعياء 9:6-7","إشعياء 40:28-31","إشعياء 52:13-53:12","إشعياء 55:8-9","إشعياء 65:17"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and overview",informationType:"historical, prophetic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and Christological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ], status:"synthesis-draft"
 };
