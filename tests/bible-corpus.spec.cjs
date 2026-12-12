@@ -223,6 +223,19 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(synaxSettings.size).toBe('23px');
   expect(Math.abs(parseFloat(synaxSettings.line)-60.95)).toBeLessThan(1);
   expect(synaxSettings.word).toBe('3px');
+  await page.evaluate(() => {
+    const host = document.getElementById('standaloneSynaxContent');
+    host.querySelector('.synax-saint-card').innerHTML = "<div class='synaxarium-body'><p>نص السيرة للاختبار</p></div>";
+    window.applyCopticReadingDisplay();
+  });
+  const synaxBodySettings = await page.locator('#standaloneSynaxContent .synaxarium-body p').first().evaluate(el => {
+    const style = getComputedStyle(el);
+    return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
+  });
+  expect(synaxBodySettings.font).toContain('Amiri');
+  expect(synaxBodySettings.size).toBe('23px');
+  expect(Math.abs(parseFloat(synaxBodySettings.line)-60.95)).toBeLessThan(1);
+  expect(synaxBodySettings.word).toBe('3px');
 });
 
 // Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
@@ -1981,4 +1994,18 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
   await expect(page.locator('#copticReadingsDateInput')).toHaveValue(selected);
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
+});
+
+
+test('selected Coptic reading date shows a retry action when the reading API fails', async ({ page }) => {
+  await page.route('https://api.coptic.io/api/readings/2026-12-12', route => route.abort());
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    localStorage.removeItem('rehla.copticReadings.2026-12-12');
+    localStorage.removeItem('rehla.copticReadings.calendar.2026-12-12');
+    return window.renderCopticReadingsForDate(new Date('2026-12-12T12:00:00'));
+  });
+  await expect(page.locator('#copticReadingsStatus')).toContainText('تعذر تحميل قراءات هذا التاريخ');
+  await expect(page.locator('#retryCopticReadingsDate')).toBeVisible();
+  await expect(page.locator('#retryCopticReadingsDateText')).toBeVisible();
 });
