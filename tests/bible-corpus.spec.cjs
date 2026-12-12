@@ -193,6 +193,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
+    document.body.appendChild(host);
     host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><article class='synaxarium-entry synax-saint-card'>سيرة</article><article class='synaxarium-entry synax-saint-card'>سيرة أخرى</article>";
     window.setupLiturgicalReadingView('standaloneSynaxContent');
     window.applyCopticReadingDisplay();
