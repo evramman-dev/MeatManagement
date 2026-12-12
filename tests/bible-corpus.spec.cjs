@@ -53,14 +53,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v155');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=398")');
+  expect(html).toContain('register("./sw.js?v=399")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-reading-date-gateway');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v398"');
+  expect(worker).toContain('const CACHE="rehla-v399"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reading-date-gateway"');
 });
 
