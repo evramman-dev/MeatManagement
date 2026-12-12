@@ -490,7 +490,40 @@ body:has(#home.active){background:#f4f2eb}
 .liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-body{font-family:"Amoshref Naskh","Noto Naskh Arabic",serif}
 .liturgical-fullscreen-host.reader-fullscreen .synaxarium-preamble{font-size:var(--reading-size,20px)!important;line-height:var(--reading-line,2.2)!important;word-spacing:var(--reading-word,0px)!important}
 </style>
-<style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}</style>
+<style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}.liturgical-fullscreen-host.reader-fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host:fullscreen .synax-saint-card{
+ min-height:0!important;
+ height:auto!important;
+ margin:0 auto 12px!important;
+ padding:12px 2px 16px!important;
+ box-sizing:border-box!important;
+}
+.liturgical-fullscreen-host.liturgical-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{
+ display:block!important;
+ visibility:visible!important;
+ max-width:760px;
+ margin:14px auto 8px!important;
+ padding:8px 12px!important;
+ border:1px solid #e6dece;
+ border-right:3px solid #a88750;
+ border-radius:10px;
+ background:#f6f2e9;
+ color:#315441;
+ font-size:15px!important;
+ font-weight:800;
+ line-height:1.6;
+ text-align:right;
+}
+</style>
 <style id="rehla-today-v154">
 /* Rehla Today: a calmer daily reading flow */
 #home.view{padding:5px 15px 34px;background:#f2f1e9}
