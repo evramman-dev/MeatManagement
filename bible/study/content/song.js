@@ -18,8 +18,8 @@ export const SONG_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"جزء من الخلفية الشعرية للمدينة والعروس."},{name:"الحدائق",role:"صور شعرية للحياة والجمال واللقاء."}],
   keyVerses:["نشيد الأنشاد 1:2","نشيد الأنشاد 2:10-13","نشيد الأنشاد 3:1-4","نشيد الأنشاد 5:6-8","نشيد الأنشاد 8:6-7"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and study",informationType:"literary and spiritual synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and ecclesial synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"
