@@ -490,41 +490,164 @@ body:has(#home.active){background:#f4f2eb}
 .liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-body{font-family:"Amoshref Naskh","Noto Naskh Arabic",serif}
 .liturgical-fullscreen-host.reader-fullscreen .synaxarium-preamble{font-size:var(--reading-size,20px)!important;line-height:var(--reading-line,2.2)!important;word-spacing:var(--reading-word,0px)!important}
 </style>
-<style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}</style>
+<style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}.liturgical-fullscreen-host.reader-fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-intro-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host.liturgical-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host:fullscreen .synax-saint-card{
+ min-height:0!important;
+ height:auto!important;
+ margin:0 auto 12px!important;
+ padding:12px 2px 16px!important;
+ box-sizing:border-box!important;
+}
+.liturgical-fullscreen-host.liturgical-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{
+ display:block!important;
+ visibility:visible!important;
+ max-width:760px;
+ margin:14px auto 8px!important;
+ padding:8px 12px!important;
+ border:1px solid #e6dece;
+ border-right:3px solid #a88750;
+ border-radius:10px;
+ background:#f6f2e9;
+ color:#315441;
+ font-size:15px!important;
+ font-weight:800;
+ line-height:1.6;
+ text-align:right;
+}
+</style>
+<style id="rehla-today-v154">
+/* Rehla Today: a calmer daily reading flow */
+#home.view{padding:5px 15px 34px;background:#f2f1e9}
+#home .today-stage{max-width:820px;margin:0 auto;gap:15px}
+#home .today-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 5px 8px}
+#home .today-hero-copy{min-width:0}
+#home .home-date-line{display:flex;align-items:center;gap:9px;margin-top:9px;color:#6d7c72;font-size:11px}
+#home .home-date-separator{width:20px;height:1px;background:#c8b58f}
+#home .today-hero h2{margin:7px 0 4px;color:#1b3b2e;font-size:clamp(25px,6vw,34px);line-height:1.35;letter-spacing:-.04em}
+#home .today-hero p{margin:0;color:#718078;font-size:12px;line-height:1.8}
+#home .today-hero-seal{width:76px;height:76px;flex:none;display:grid;place-items:center;transform:rotate(-7deg)}
+#home .today-hero-seal svg{width:100%;height:100%}
+#home .today-section-label,#home .today-tools-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 3px -7px;color:#294b39;font-size:13px;font-weight:800}
+#home .today-section-label small,#home .today-tools-heading small{color:#8a958d;font-size:10px;font-weight:500}
+#home .today-readings-card{margin:0;padding:18px;border:1px solid #e5dfd1;border-radius:23px;background:linear-gradient(155deg,#fffefa,#fdfbf4);box-shadow:0 10px 26px #273d300b}
+#home .today-readings-card h2{font-size:22px}
+#home .today-readings-card .home-church-prayer{margin-top:12px;padding:11px 12px;border:1px solid #e9e3d6;border-radius:14px;background:#f4f1e8}
+#home .today-readings-card .home-reading-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:9px;margin-top:14px}
+#home .today-readings-card .home-reading-actions button{min-width:0;margin:0;border-radius:13px}
+#home .today-resume-card{margin:0;border-radius:22px}
+#home .today-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:7px 3px -6px}
+#home .today-section-heading h2{margin:4px 0;color:#263f33;font-size:20px}
+#home .today-section-heading p{margin:0;color:#78847c;font-size:11px;line-height:1.7}
+#home .today-section-heading .home-section-index{font-size:22px}
+#home .today-mood-card{margin:0;padding:15px;border:1px solid #e4e4d9;border-radius:20px;background:#fffefa}
+#home .today-mood-card .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#home .today-tools-heading{margin:3px 3px -6px}
+#home .today-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0}
+#home .today-quick-actions .home-quick-action{min-height:105px;align-items:flex-start;justify-content:center;padding:13px 11px;border:1px solid #e4e5dc;border-radius:17px;background:#fffefa;box-shadow:0 5px 15px #263b3508}
+#home .today-quick-actions .home-action-symbol{width:34px;height:34px;margin:0;border-radius:12px;background:#edf0e8;color:#315b45}
+#home .today-quick-actions .home-action-symbol svg{width:22px;height:22px}
+#home .today-quick-actions .home-quick-action strong{margin-top:3px;color:#294638;font-size:12px}
+#home .today-quick-actions .home-quick-action small{color:#879188;font-size:10px;line-height:1.5}
+#home .today-journey-card{position:relative;overflow:hidden;margin:0;padding:19px;border:1px solid #e4dfd2;border-radius:21px;background:#f8f5ec}
+#home .today-journey-card .home-journey-orbit{opacity:.18}
+#home .today-journey-card h2{margin:6px 0;font-size:19px;color:#294638}
+#home .today-journey-card p{max-width:80%;font-size:11px;line-height:1.8;color:#748077}
+#home .today-journey-card button{margin-top:7px}
+#home .today-journal-card{margin:0;padding:18px;border:1px solid #e4e5dc;border-radius:21px;background:#fffefa}
+#home .today-journal-card .home-journal-heading h2{margin:4px 0;font-size:19px;color:#294638}
+#home .today-journal-card textarea{min-height:82px;border-radius:13px;background:#fbfaf6}
+@media(max-width:520px){
+ #home.view{padding-right:12px;padding-left:12px}
+ #home .today-hero{padding:11px 3px 5px}
+ #home .today-hero-seal{width:65px;height:65px}
+ #home .today-mood-card .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .today-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #home .today-quick-actions .home-quick-action{min-height:94px}
+ #home .today-readings-card .home-reading-actions{grid-template-columns:1fr 1fr}
+}
+@media(min-width:700px){
+ #home .today-stage{padding-top:4px}
+ #home .today-readings-card{padding:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .today-readings-card,#home .today-resume-card,#home .today-quick-action{transition:transform .18s ease,box-shadow .18s ease}
+ #home .today-quick-action:active{transform:translateY(1px) scale(.985)}
+}
+</style>
+
+<style id="rehla-liturgical-flow-v154">
+/* Keep each liturgical reading and Synaxarium entry sized to its content. */
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,
+.liturgical-fullscreen-host:fullscreen .liturgical-reading,
+.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host:fullscreen .synax-saint-card,
+.liturgical-fullscreen-host.reader-fullscreen .synaxarium-in-liturgy,
+.liturgical-fullscreen-host:fullscreen .synaxarium-in-liturgy,
+.liturgical-fullscreen-host.reader-fullscreen .synaxarium-entry,
+.liturgical-fullscreen-host:fullscreen .synaxarium-entry{
+ min-height:0!important;
+ height:auto!important;
+ margin:0 auto 14px!important;
+ padding:12px 2px 18px!important;
+ box-sizing:border-box!important;
+}
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{
+ display:block!important;
+ max-width:760px;
+ margin:14px auto 8px!important;
+ padding:8px 12px!important;
+ border:1px solid #e6dece;
+ border-right:3px solid #a88750;
+ border-radius:10px;
+ background:#f6f2e9;
+ color:#315441;
+ font-size:15px!important;
+ font-weight:800;
+ line-height:1.6;
+ text-align:right;
+}
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading-head,
+.liturgical-fullscreen-host:fullscreen .liturgical-reading-head{margin-bottom:8px}
+.liturgical-fullscreen-host.reader-fullscreen .reading-verse-flow,
+.liturgical-fullscreen-host:fullscreen .reading-verse-flow{margin:8px 0}
+</style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v152 · تجربة القراءة الكنسية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v154 · تجربة القراءة الكنسية</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
 
 <section id="home" class="view active">
-  <div class="home-stage">
-    <div class="home-welcome">
-      <div class="home-welcome-copy">
+  <div class="home-stage today-stage">
+    <div class="today-hero">
+      <div class="today-hero-copy">
         <span class="home-kicker">رِحلة · مساحة يومية للقاء الكلمة</span>
-        <div class="home-date-line"><span id="homeTodayDate">اليوم</span><span class="home-date-separator" aria-hidden="true"></span><span>خطوة اليوم</span></div>
-        <h2>ابدأ يومك مع كلمة الله</h2>
-        <p>اختر ما تحتاجه الآن. قراءة أو صلاة أو لحظة تأمل.</p>
+        <div class="home-date-line"><span id="homeTodayDate">اليوم</span><span class="home-date-separator" aria-hidden="true"></span><span>مساحتك لهذا اليوم</span></div>
+        <h2>ابدأ من هنا</h2>
+        <p>اقرأ، صلِّ، أو خذ وقتًا مع ما يشغل قلبك اليوم.</p>
       </div>
-      <div class="home-seal" aria-label="شعار رِحلة"><svg viewBox="0 0 100 100" role="img" aria-label="رِحلة"><circle cx="50" cy="50" r="43" fill="#fffdf7" stroke="#cdbb99" stroke-width="1.2"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e9e0ce" stroke-width="1"/><path d="M23 67c10 8 22 11 34 8 8-2 14-7 20-15" fill="none" stroke="#b18a4b" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="67" r="2.6" fill="#b18a4b"/><text x="50" y="56" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#315747" font-family="Amiri,serif" font-size="24" font-weight="700">رِحلة</text><path d="M36 63h28" stroke="#b18a4b" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="today-hero-seal" aria-label="شعار رِحلة">
+        <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fffdf7" stroke="#cdbb99" stroke-width="1.2"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e9e0ce" stroke-width="1"/><path d="M23 67c10 8 22 11 34 8 8-2 14-7 20-15" fill="none" stroke="#b18a4b" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="67" r="2.6" fill="#b18a4b"/><text x="50" y="56" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#315747" font-family="Amiri,serif" font-size="24" font-weight="700">رِحلة</text><path d="M36 63h28" stroke="#b18a4b" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
     </div>
 
-    <div class="card home-resume-card">
-      <div class="home-resume-top"><span class="home-resume-label" id="homePersonalGreeting">متابعة رحلتك</span><span class="home-resume-dot" aria-hidden="true"></span></div>
-      <h2 id="homeResumeTitle">ابدأ من حيث تريد</h2>
-      <p id="homeResumeDescription">يمكنك متابعة قراءتك أو فتح آخر مساحة استخدمتها.</p>
-      <div class="home-resume-actions">
-        <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
-        <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
-      </div>
-      <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
-    </div>
-
-    <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>حياة الكنيسة اليوم</h2></div><span class="home-section-index">01</span></div>
-    <div class="card home-readings-card" id="homeReadingsCard">
+    <div class="today-section-label"><span>اليوم في الكنيسة</span><small>التاريخ والقراءات والتذكار</small></div>
+    <div class="card home-readings-card today-readings-card" id="homeReadingsCard">
       <div class="home-reading-topline"><span>الكنيسة القبطية الأرثوذكسية</span><span class="home-reading-cross" aria-hidden="true">✣</span></div>
       <h2 id="homeReadingsTitle">قراءات اليوم</h2>
       <div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div>
@@ -539,28 +662,32 @@ body:has(#home.active){background:#f4f2eb}
       <p id="homeReadingsStatus" class="note hidden" aria-hidden="true"></p>
     </div>
 
-    <div class="home-quick-heading"><span>مساحاتك</span><small>وصول سريع</small></div>
-    <div class="home-quick-actions" aria-label="مساحات رِحلة">
-      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7.5c4.3-1.4 8.1-.5 11.5 2.5 3.4-3 7.2-3.9 11.5-2.5v17c-4.3-1.4-8.1-.5-11.5 2.5-3.4-3-7.2-3.9-11.5-2.5v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M8 12c2.2-.3 4.1.2 5.8 1.3M24 12c-2.2-.3-4.1.2-5.8 1.3M8 17c2.2-.3 4.1.2 5.8 1.3M24 17c-2.2-.3-4.1.2-5.8 1.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
-      <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol">⌕</span><strong>الدراسة</strong><small>افهم بعمق</small></button>
-      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>وقت الصلاة</small></button>
-      <button class="home-quick-action" type="button" data-home-action="journeys"><span class="home-action-symbol" data-space-symbol="journeys" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25c4-1 5-7 10-7s6-7 10-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.5" fill="currentColor"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="9" r="2.5" fill="currentColor"/><path d="M21 9h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>الرحلات</strong><small>مسارك خطوة بخطوة</small></button>
-      <button class="home-quick-action" type="button" data-home-action="search"><span class="home-action-symbol" data-space-symbol="search" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>البحث</strong><small>اعثر على كلمة أو آية</small></button>
-      <button class="home-quick-action" type="button" data-home-action="me"><span class="home-action-symbol" data-space-symbol="journal" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5h15a3 3 0 0 1 3 3v17H10a3 3 0 0 1-3-3v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.5v20M13 11h8M13 15h8M13 19h5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="m21.5 22.5 5-5 2 2-5 5-3 1 1-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><strong>مذكراتي</strong><small>ما تريد تذكره</small></button>
+    <div class="card home-resume-card today-resume-card">
+      <div class="home-resume-top"><span class="home-resume-label" id="homePersonalGreeting">متابعة رحلتك</span><span class="home-resume-dot" aria-hidden="true"></span></div>
+      <h2 id="homeResumeTitle">ابدأ من حيث تريد</h2>
+      <p id="homeResumeDescription">يمكنك متابعة قراءتك أو فتح آخر مساحة استخدمتها.</p>
+      <div class="home-resume-actions">
+        <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
+        <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
+      </div>
+      <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
     </div>
 
-    <div class="home-section-heading"><div><span class="home-section-kicker">رحلتك الشخصية</span><h2>كيف حال قلبك اليوم؟</h2></div><span class="home-section-index">02</span></div>
-    <div class="card home-mood-card">
-      <p>اختر ما يشغلك الآن. سنقترح عليك بداية من القراءة والتأمل والصلاة.</p>
+    <div class="today-section-heading"><div><span class="home-section-kicker">مساحتك الشخصية</span><h2>ما الذي يشغلك اليوم؟</h2><p>اختر نقطة البداية، وسنرافقك في القراءة والتأمل والصلاة.</p></div><span class="home-section-index">01</span></div>
+    <div class="card home-mood-card today-mood-card">
       <div id="moodChoices" class="choices"></div>
     </div>
 
-
-
+    <div class="today-tools-heading"><span>افتح مساحة</span><small>اختر ما تريد فعله الآن</small></div>
+    <div class="home-quick-actions today-quick-actions" aria-label="مساحات رِحلة">
+      <button class="home-quick-action" type="button" data-home-action="read"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7.5c4.3-1.4 8.1-.5 11.5 2.5 3.4-3 7.2-3.9 11.5-2.5v17c-4.3-1.4-8.1-.5-11.5 2.5-3.4-3-7.2-3.9-11.5-2.5v-17Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M8 12c2.2-.3 4.1.2 5.8 1.3M24 12c-2.2-.3-4.1.2-5.8 1.3M8 17c2.2-.3 4.1.2 5.8 1.3M24 17c-2.2-.3-4.1.2-5.8 1.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span><strong>الكتاب</strong><small>اختر سفرًا وإصحاحًا</small></button>
+      <button class="home-quick-action" type="button" data-home-action="study"><span class="home-action-symbol" aria-hidden="true">⌕</span><strong>مركز الدراسة</strong><small>افهم النص بعمق</small></button>
+      <button class="home-quick-action" type="button" data-home-action="agpeya"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 5v7M12.5 8.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12.5c3.8-.9 7.4.1 11 3.1 3.6-3 7.2-4 11-3.1v13c-3.8-.9-7.4.1-11 3.1-3.6-3-7.2-4-11-3.1v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 15.6v12.8M8.5 16.5c2.1-.1 4 .5 5.7 1.7M23.5 16.5c-2.1-.1-4 .5-5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>الأجبية</strong><small>صلوات السواعي</small></button>
+      <button class="home-quick-action" type="button" data-home-action="search"><span class="home-action-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 10.5v7M10.5 14h7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>البحث</strong><small>اعثر على كلمة أو آية</small></button>
+    </div>
 
     <div id="journeyCard" class="card home-selected-journey hidden"></div>
-
-    <div class="card home-journey-resume">
+    <div class="card home-journey-resume today-journey-card">
       <div class="home-journey-orbit" aria-hidden="true">30</div>
       <div class="eyebrow">مسار مستمر</div>
       <h2>رحلتك يومًا بعد يوم</h2>
@@ -568,8 +695,8 @@ body:has(#home.active){background:#f4f2eb}
       <button id="homeStartJourney" class="secondary" type="button">افتح رحلتي <span aria-hidden="true">←</span></button>
     </div>
 
-    <div class="card home-journal-card">
-      <div class="home-journal-heading"><div><span class="home-section-kicker">مساحة خاصة</span><h2>كلمة تحتفظ بها</h2></div><span aria-hidden="true">✎</span></div>
+    <div class="card home-journal-card today-journal-card">
+      <div class="home-journal-heading"><div><span class="home-section-kicker">مساحة خاصة</span><h2>احتفظ بما لمسته اليوم</h2></div><span aria-hidden="true">✎</span></div>
       <p>اكتب فكرة أو صلاة أو شيئًا تريد الرجوع إليه.</p>
       <textarea id="journal" placeholder="ما الذي تريد أن تتذكره من اليوم؟"></textarea>
       <button id="saveJournalButton" class="primary" type="button">احفظ في مذكراتي</button>
@@ -578,7 +705,6 @@ body:has(#home.active){background:#f4f2eb}
   </div>
 </section>
 
-<!-- Greek LXX edition: independent Brenton GRCBRE corpus; source-only books are retained. -->
 <section id="translations" class="view">
   <div class="card translation-settings-card">
     <div class="eyebrow">الترجمات واللغات</div>
@@ -2705,7 +2831,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=392").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=393").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-continuous-reader-settings"></script>
 </body>

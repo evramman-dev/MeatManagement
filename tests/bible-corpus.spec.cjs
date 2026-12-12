@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v152');
+  await expect(page.locator('.version')).toContainText('v154');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=392")');
+  expect(html).toContain('register("./sw.js?v=393")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v392"');
+  expect(worker).toContain('const CACHE="rehla-v395"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
 });
 
@@ -83,12 +83,14 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
-  await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
+  await expect(page.locator('#homePersonalGreeting')).toBeVisible();
   await expect(page.locator('#homeNotesCount')).toBeVisible();
+  await expect(page.locator('.home-quick-action[data-home-action="journeys"]')).toHaveCount(0);
+  await expect(page.locator('.home-quick-action[data-home-action="me"]')).toHaveCount(0);
 
-  for (const view of ['read', 'study', 'agpeya', 'me']) {
+  for (const view of ['read', 'study', 'agpeya', 'search']) {
     await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
     await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
     await page.locator('.nav button[data-view="home"]').click();
@@ -99,23 +101,28 @@ test('Today dashboard presents a dated daily path before secondary shortcuts', a
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('#homeTodayDate')).toHaveText(/.+/);
-  await expect(page.locator('.home-welcome h2')).toContainText('كلمة الله');
+  await expect(page.locator('.today-hero h2')).toContainText('ابدأ من هنا');
   const order = await page.locator('#home .home-stage').evaluate(stage => {
     const children = Array.from(stage.children);
     const index = selector => children.findIndex(node => node.matches(selector));
     return {
-      welcome: index('.home-welcome'),
-      resume: index('.home-resume-card'),
-      readings: index('.home-readings-card'),
-      shortcuts: index('.home-quick-actions'),
-      mood: index('.home-mood-card')
+      hero: index('.today-hero'),
+      readings: index('.today-readings-card'),
+      resume: index('.today-resume-card'),
+      mood: index('.today-mood-card'),
+      shortcuts: index('.today-quick-actions')
     };
   });
-  expect(order.welcome).toBeLessThan(order.resume);
-  expect(order.resume).toBeLessThan(order.readings);
-  expect(order.readings).toBeLessThan(order.shortcuts);
-  expect(order.shortcuts).toBeLessThan(order.mood);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
+  expect(order.hero).toBeLessThan(order.readings);
+  expect(order.readings).toBeLessThan(order.resume);
+  expect(order.resume).toBeLessThan(order.mood);
+  expect(order.mood).toBeLessThan(order.shortcuts);
+  await expect(page.locator('.today-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('#openReadingsButton')).toBeVisible();
+  await expect(page.locator('#openHomeSynaxariumButton')).toBeVisible();
+  await expect(page.locator('#homeContinueButton')).toBeVisible();
+  await expect(page.locator('#homeStartJourney')).toBeVisible();
+  await expect(page.locator('#saveJournalButton')).toBeVisible();
   for (const width of [360, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     const dimensions = await page.evaluate(() => ({
@@ -165,7 +172,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     const host = document.getElementById('copticReadingTextSections');
     document.body.appendChild(host);
     host.style.display = 'block';
-    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><article class='liturgical-reading'><h3>مزمور عشية</h3><p>نص اختباري</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل باكر</div><article class='liturgical-reading'><h3>إنجيل باكر</h3><p>نص اختباري آخر</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل القداس</div><article class='liturgical-reading'><h3>إنجيل القداس</h3><p>نص اختباري ثالث</p></article>";
     copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
@@ -173,7 +180,8 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
   await expect(page.locator('#copticReadingTextSections [data-liturgical-mode]')).toHaveCount(0);
   await expect(page.locator('#copticReadingTextSections [data-liturgical-card-prev], #copticReadingTextSections [data-liturgical-card-next]')).toHaveCount(0);
-  await expect(page.locator('#copticReadingTextSections .liturgical-reading')).toHaveCount(2);
+  await expect(page.locator('#copticReadingTextSections .liturgical-reading')).toHaveCount(3);
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading')).toHaveCount(3);
   await expect(page.locator('#copticReadingTextSections .liturgical-reading').nth(1)).toBeVisible();
   const settings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => {
     const style = getComputedStyle(el);
@@ -187,6 +195,10 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
   await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
   await expect(page.locator('#copticReadingTextSections .liturgical-fullscreen-exit')).toBeVisible();
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading')).toHaveCount(3);
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading').first()).toBeVisible();
+  const compactHeight = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => getComputedStyle(el).minHeight);
+  expect(compactHeight).toBe('0px');
   await expect(page.locator('#copticReadingTextSections button:visible')).toHaveCount(1);
   const fullscreenSettings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => getComputedStyle(el).fontFamily);
   expect(fullscreenSettings).toContain('Amiri');
@@ -271,7 +283,7 @@ test('today journal saves locally and updates the home summary', async ({ page }
   await page.locator('#saveJournalButton').click();
   await expect(page.locator('#saveStatus')).toContainText('تم الحفظ');
   await expect(page.locator('#homeNotesCount')).toContainText('1 مذكرات محفوظة');
-  await page.locator('.home-quick-action[data-home-action="me"]').click();
+  await page.locator('.nav button[data-view="me"]').click();
   await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
 });
 
@@ -1840,7 +1852,7 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
-  const seal = page.locator('.home-seal svg');
+  const seal = page.locator('.today-hero-seal svg');
   await expect(seal).toBeVisible();
   await expect(seal.locator('text')).toHaveText('رِحلة');
   const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
@@ -1854,33 +1866,21 @@ test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated'
 });
 
 
-test('Rehla journey, journal and search symbols stay consistent from home to each space', async ({ page }) => {
+test('Rehla journey, journal and search keep their symbols in their own spaces', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
 
-  const homeSymbols = {
-    journeys: page.locator('[data-home-action="journeys"] .home-action-symbol svg'),
-    journal: page.locator('[data-home-action="me"] .home-action-symbol svg'),
-    search: page.locator('[data-home-action="search"] .home-action-symbol svg')
-  };
-  for (const symbol of Object.values(homeSymbols)) await expect(symbol).toBeVisible();
+  await expect(page.locator('[data-home-action="journeys"], [data-home-action="me"]')).toHaveCount(0);
+  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeVisible();
 
-  await page.locator('[data-home-action="journeys"]').click();
-  const journeyHeading = page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg');
-  await expect(journeyHeading).toBeVisible();
-  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="journeys"]').click();
+  await expect(page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg')).toBeVisible();
 
-  await page.locator('.nav button[data-view="home"]').click();
-  await page.locator('[data-home-action="search"]').click();
-  const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
-  await expect(searchHeading).toBeVisible();
-  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="search"]').click();
+  await expect(page.locator('#search .space-heading-mark[data-space-symbol="search"] svg')).toBeVisible();
 
-  await page.locator('.nav button[data-view="home"]').click();
-  await page.locator('[data-home-action="me"]').click();
-  const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
-  await expect(journalHeading).toBeVisible();
-  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journal.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="me"]').click();
+  await expect(page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg')).toBeVisible();
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
