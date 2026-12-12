@@ -149,6 +149,15 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
 });
 
 
+test('home church-day panel opens the suggested Agpeya hour', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await expect(page.locator('#homeSuggestedPrayer')).not.toHaveText('جاري تحديد الساعة المناسبة...');
+  await page.locator('#openHomeAgpeyaButton').click();
+  await expect(page.locator('#agpeya.view')).toHaveClass(/active/);
+  await expect(page.locator('#agpeyaReaderHost')).not.toHaveClass(/hidden/);
+  await expect(page.locator('#agpeyaPageFlip > *').first()).toBeVisible();
+});
+
 test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.evaluate(() => {
