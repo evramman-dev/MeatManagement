@@ -611,8 +611,10 @@ async function renderCopticReadingsForDate(date){
  if(!(date instanceof Date)||Number.isNaN(date.getTime()))return;
  const target=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12),dateKey=iso(target),token=++copticReadingDateRequest;
  if(input)input.value=dateKey;
- try{localStorage.setItem(COPTIC_READING_LAST_DATE_KEY,dateKey)}catch(e){}
- const selectedCoptic=copticDateFallback(target);copticCalendarCurrent={year:Number(selectedCoptic.year),month:rehlaSynaxCopticMonthNumber(selectedCoptic),selectedDate:dateKey};copticCalendarSave();
+ const selectedCoptic=copticDateFallback(target);
+ const statusLine=document.getElementById("copticReadingsDateStatus");
+ if(statusLine)statusLine.textContent="التاريخ المختار: "+new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric"}).format(target)+" · "+readerVerseNumberText(selectedCoptic.day)+" "+(selectedCoptic.month||"")+" "+readerVerseNumberText(selectedCoptic.year);
+ try{localStorage.setItem(COPTIC_READING_LAST_DATE_KEY,dateKey)}catch(e){}copticCalendarCurrent={year:Number(selectedCoptic.year),month:rehlaSynaxCopticMonthNumber(selectedCoptic),selectedDate:dateKey};copticCalendarSave();
  const readingTitle=document.querySelector("#copticReadings .coptic-reading-heading");
  if(readingTitle)readingTitle.textContent=dateKey===iso(todayLiturgicalDate())?"قراءات اليوم":"قراءات التاريخ المختار";
  const dateText=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(target);
