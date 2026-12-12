@@ -207,7 +207,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
     document.body.appendChild(host);
-    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><article class='synaxarium-entry synax-saint-card'>سيرة</article><article class='synaxarium-entry synax-saint-card'>سيرة أخرى</article>";
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='standaloneSynaxContent'>×</button><article class='synaxarium-entry synax-saint-card'>سيرة</article><article class='synaxarium-entry synax-saint-card'>سيرة أخرى</article>";
     window.setupLiturgicalReadingView('standaloneSynaxContent');
     window.applyCopticReadingDisplay();
   });
@@ -2010,8 +2010,9 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
 
 
 test('selected Coptic reading date shows a retry action when the reading API fails', async ({ page }) => {
-  await page.route('https://api.coptic.io/api/readings/2026-12-12', route => route.abort());
+  await page.route('**/api/readings/**', route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_unavailable"}'}));
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
   await page.evaluate(() => {
     localStorage.removeItem('rehla.copticReadings.2026-12-12');
     localStorage.removeItem('rehla.copticReadings.calendar.2026-12-12');
