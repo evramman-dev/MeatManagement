@@ -26,9 +26,9 @@ export const MATTHEW_STUDY = {
   keyPlaces:["بيت لحم","الجليل","كفرناحوم","أورشليم"],
   keyVerses:["متى 1:1","متى 5:17","متى 6:33","متى 16:16","متى 28:18-20"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    {sourceId:"tadros-yacoub-malty",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
+    {sourceId:"antonios-fikry",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
+    {sourceId:"st-mark-new-cairo",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
