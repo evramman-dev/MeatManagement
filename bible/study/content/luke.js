@@ -19,9 +19,9 @@ export const LUKE_STUDY = {
  keyPlaces:[{name:"الجليل",role:"بداية واسعة من خدمة المسيح."},{name:"السامرة",role:"سياق مهم في الرحلة والتعليم."},{name:"أورشليم",role:"نقطة الصليب والقيامة وبداية امتداد الرسالة في سفر الأعمال."},{name:"الهيكل",role:"مكان حاضر في بداية الإنجيل ونهايته."}],
  keyVerses:["لوقا 1:1-4","لوقا 4:18-19","لوقا 9:23-24","لوقا 15:1-7","لوقا 19:10","لوقا 24:46-49"],
  sourceRecords:[
-  {sourceId:"antonios-fikry",scope:"Gospel introduction and overview",informationType:"historical, literary and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"tadros-yacoub-malty",scope:"Gospel introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"st-mark-new-cairo",scope:"Gospel introduction",informationType:"church-based theological synthesis",reuse:"synthesis-only"},
+  
+  
+  
   {sourceId:"bible-encyclopedia-circle",scope:"Gospel background",informationType:"reference synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"
