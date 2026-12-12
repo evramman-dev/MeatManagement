@@ -1942,6 +1942,10 @@ test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', asyn
   await page.locator('#copticReadingsCopticGo').click();
   await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
   await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ');
+  const selectedDate = await page.locator('#copticReadingsDateInput').inputValue();
+  await page.locator('.nav button[data-view="home"]').click();
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).toHaveValue(selectedDate);
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 });
