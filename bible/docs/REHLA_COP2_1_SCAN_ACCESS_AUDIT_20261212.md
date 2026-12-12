@@ -134,3 +134,13 @@
 - W. E. Crum, *Egypt Exploration Fund, Archaeological Report 1897–1898*, pp. 55–56: https://ignca.gov.in/Asi_data/37166.pdf
 - مجلة الكرازة، 8 مارس 2019، مادة القمص عبد المسيح صليب المسعودي البرموسي: https://alkirazamagazine.com/PDFIssues/kiraza%208%20March%202019%20%289-10%29.pdf
 - مكتبة دير البراموس ومقتنيات خزانة المسعودي، تقرير صدى البلد 7 يناير 2020: https://www.elbalad.news/4123760
+
+
+## مرجع ببليوغرافي ثانٍ لتحديد المراجع والمصحح
+
+يسجل Winifred Kammerer في *A Coptic Bibliography*، المدخل 849، طبعة Labib للمزامير والأناشيد والصلوات في القاهرة سنة 1897، ويذكر أن العمل راجعه وصححه القمص «Abd al-Masīḥ Ṣalīb». يوافق هذا سجل Munir Basta في Claremont Coptic Encyclopedia، الذي يورد الاسم بصيغته الكاملة «Abd al-Masih Salib al-Masu'di».
+
+المصدر:
+- https://de.cdn-website.com/3e823bf7e8654767a06a86d670bf72af/files/uploaded/Kammerer-Bibliography.pdf
+
+النتيجة: هوية المراجع والمصحح في طبعة 1897 محددة ببليوغرافيًا باسم القمص عبد المسيح صليب المسعودي. يظل الربط الدقيق بين هذا الدور وبين وصف Crum لإعداد النص السابق بحاجة إلى فحص مقدمة الطبعة أو وثيقة أولية تشرح مراحل العمل. ولا تزال المقابلة المصورة مع COP 2 1 والنص المحلي غير منجزة.
