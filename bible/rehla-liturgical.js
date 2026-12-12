@@ -657,7 +657,7 @@ function copticCalendarYearMap(year){
  const start=new Date(Number(year)+283,8,1,12),map={};
  for(let i=0;i<400;i++){
   const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i,12),c=copticDateFallback(date);
-  if(Number(c.year)===Number(year)&&Number(c.month)>=1&&Number(c.month)<=13)(map[Number(c.month)]||(map[Number(c.month)]={}))[Number(c.day)]=date;
+  const monthNumber=rehlaSynaxCopticMonthNumber(c);\n  if(Number(c.year)===Number(year)&&monthNumber>=1&&monthNumber<=13)(map[monthNumber]||(map[monthNumber]={}))[Number(c.day)]=date;
  }
  return map;
 }
@@ -694,7 +694,7 @@ function copticCalendarShiftYear(delta){copticCalendarCurrent={...copticCalendar
 function setupCopticMonthlyCalendar(){
  const toggle=document.getElementById("copticCalendarToggle"),panel=document.getElementById("copticMonthlyCalendarPanel");if(!toggle||!panel)return;
  const savedDate=(()=>{try{return localStorage.getItem(COPTIC_READING_LAST_DATE_KEY)||""}catch(e){return ""}})();
- if(/^\\d{4}-\\d{2}-\\d{2}$/.test(savedDate)){const c=copticDateFallback(new Date(savedDate+"T12:00:00"));copticCalendarCurrent={year:Number(c.year),month:rehlaSynaxCopticMonthNumber(c),selectedDate:savedDate}}
+ if(/^\\d{4}-\\d{2}-\\d{2}$/.test(savedDate)&&!copticCalendarCurrent.selectedDate){const c=copticDateFallback(new Date(savedDate+"T12:00:00"));copticCalendarCurrent={year:Number(c.year),month:rehlaSynaxCopticMonthNumber(c),selectedDate:savedDate}}
  copticCalendarSave();
  toggle.addEventListener("click",()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"إخفاء التقويم الشهري":"افتح التقويم القبطي الشهري";if(open)copticCalendarRender()});
  document.getElementById("copticCalendarPrevMonth")?.addEventListener("click",()=>copticCalendarShiftMonth(-1));
