@@ -34,6 +34,36 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "synthesis-only"
   },
   {
+    id: "oxford-bibliographies-matthew-harrington",
+    name: "Daniel J. Harrington — Gospel of Matthew, Oxford Bibliographies",
+    type: "academic-bible-introduction",
+    language: "en",
+    url: "https://academic.oup.com/reference/62341/reference-article-abstract/554112562",
+    scope: "Matthew book introduction: literary relationship to Mark, traditional attribution, approximate date, five teaching discourses, post-70 Jewish-Christian context and proposed Antioch setting; locator: Introduction section, paragraphs 1-2",
+    access: "academic-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "burkett-matthew-introduction",
+    name: "Delbert Burkett — The Gospel of Matthew, Chapter 12",
+    type: "academic-bible-introduction",
+    language: "en",
+    url: "https://www.cambridge.org/highereducation/books/an-introduction-to-the-new-testament-and-the-origins-of-christianity/32A6751C4FE08D443DC4BDD934A3C343/the-gospel-of-matthew/7FF359C848331FB62140F92867D726E6",
+    scope: "Matthew authorship and Papias tradition; chapter 12, pp. 174-194, especially section AUTHOR OF THE GOSPEL",
+    access: "academic-book-chapter",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "myles-cdamm-matthew",
+    name: "Robert J. Myles — Gospel of Matthew, CDAMM (2021)",
+    type: "academic-bible-introduction",
+    language: "en",
+    url: "https://www.cdamm.org/articles/matthews-gospel",
+    scope: "Matthew introduction and background: anonymity, Mark/Q source theories, date 80-90 CE, Antioch and minority Galilean setting proposals, five teaching discourses; locator: Introduction and Background sections",
+    access: "open-academic-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
     id: "tadros-matthew-2-coptic-treasures",
     name: "تفسير تادرس يعقوب ملطي — متى 2",
     type: "commentary",
