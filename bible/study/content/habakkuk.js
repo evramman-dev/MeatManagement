@@ -17,8 +17,8 @@ export const HABAKKUK_STUDY = {
   keyPlaces:[{name:"يهوذا",role:"السياق الذي يظهر فيه ظلم الشعب وتهديد الكلدانيين."},{name:"الهيكل",role:"السياق الليتورجي المرتبط بصلاة السفر وتسبيحه."}],
   keyVerses:["حبقوق 1:2-4","حبقوق 2:4","حبقوق 2:14","حبقوق 3:17-19"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and study",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Prophet and book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"
