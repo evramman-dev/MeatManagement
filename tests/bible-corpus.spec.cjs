@@ -60,7 +60,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v392"');
+  expect(worker).toContain('const CACHE="rehla-v393"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
 });
 
@@ -83,12 +83,14 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
+  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
-  await expect(page.locator('#homePersonalGreeting')).toContainText('مساحتك مع كلمة الله');
+  await expect(page.locator('#homePersonalGreeting')).toBeVisible();
   await expect(page.locator('#homeNotesCount')).toBeVisible();
+  await expect(page.locator('.home-quick-action[data-home-action="journeys"]')).toHaveCount(0);
+  await expect(page.locator('.home-quick-action[data-home-action="me"]')).toHaveCount(0);
 
-  for (const view of ['read', 'study', 'agpeya', 'me']) {
+  for (const view of ['read', 'study', 'agpeya', 'search']) {
     await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
     await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
     await page.locator('.nav button[data-view="home"]').click();
@@ -99,23 +101,28 @@ test('Today dashboard presents a dated daily path before secondary shortcuts', a
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('#homeTodayDate')).toHaveText(/.+/);
-  await expect(page.locator('.home-welcome h2')).toContainText('كلمة الله');
+  await expect(page.locator('.today-hero h2')).toContainText('ابدأ من هنا');
   const order = await page.locator('#home .home-stage').evaluate(stage => {
     const children = Array.from(stage.children);
     const index = selector => children.findIndex(node => node.matches(selector));
     return {
-      welcome: index('.home-welcome'),
-      resume: index('.home-resume-card'),
-      readings: index('.home-readings-card'),
-      shortcuts: index('.home-quick-actions'),
-      mood: index('.home-mood-card')
+      hero: index('.today-hero'),
+      readings: index('.today-readings-card'),
+      resume: index('.today-resume-card'),
+      mood: index('.today-mood-card'),
+      shortcuts: index('.today-quick-actions')
     };
   });
-  expect(order.welcome).toBeLessThan(order.resume);
-  expect(order.resume).toBeLessThan(order.readings);
-  expect(order.readings).toBeLessThan(order.shortcuts);
-  expect(order.shortcuts).toBeLessThan(order.mood);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(6);
+  expect(order.hero).toBeLessThan(order.readings);
+  expect(order.readings).toBeLessThan(order.resume);
+  expect(order.resume).toBeLessThan(order.mood);
+  expect(order.mood).toBeLessThan(order.shortcuts);
+  await expect(page.locator('.today-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('#openReadingsButton')).toBeVisible();
+  await expect(page.locator('#openHomeSynaxariumButton')).toBeVisible();
+  await expect(page.locator('#homeContinueButton')).toBeVisible();
+  await expect(page.locator('#homeStartJourney')).toBeVisible();
+  await expect(page.locator('#saveJournalButton')).toBeVisible();
   for (const width of [360, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     const dimensions = await page.evaluate(() => ({
