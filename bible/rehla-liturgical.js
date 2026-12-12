@@ -649,7 +649,7 @@ async function renderCopticReadingsForDate(date){
   if(token!==copticReadingDateRequest)return;
   if(status)status.textContent=readings?"تعذر تحديث القراءات. نعرض النسخة المحفوظة.":"تعذر تحميل قراءات هذا التاريخ. تحقق من الاتصال ثم أعد المحاولة.";
   setCopticReadingDateStatus(readings?"نعرض النسخة المحفوظة من القراءات لهذا التاريخ.":"لم تتوفر قراءات لهذا التاريخ الآن. يمكنك إعادة المحاولة أو اختيار تاريخ آخر.");
-  if(!readings){if(rows)rows.innerHTML="<p class='note'>تعذر تحميل مراجع هذا التاريخ.</p>";if(textHost)textHost.innerHTML="<p class='note'>تعذر تحميل نصوص القراءات.</p>"}
+  if(!readings){if(rows)rows.innerHTML="<p class='note' role='status'>تعذر تحميل مراجع هذا التاريخ.</p><button type='button' class='secondary' id='retryCopticReadingsDate'>إعادة المحاولة</button>";if(textHost)textHost.innerHTML="<p class='note' role='status'>تعذر تحميل نصوص القراءات.</p><button type='button' class='secondary' id='retryCopticReadingsDateText'>إعادة المحاولة</button>";const retry=()=>window.renderCopticReadingsForDate(new Date(dateKey+'T12:00:00'));document.getElementById("retryCopticReadingsDate")?.addEventListener("click",retry);document.getElementById("retryCopticReadingsDateText")?.addEventListener("click",retry)}
  }
 }
 window.renderCopticReadingsForDate=renderCopticReadingsForDate;
