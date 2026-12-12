@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
 import { REHLA_STUDY_PILOTS, validateRehlaPilot } from "./index.js";
+import { REHLA_BIBLE_BOOKS } from "../books.js";
+import { REHLA_BOOK_STUDIES } from "../content/index.js";
 
 const expectedPilots = ["matthew", "psalm23"];
 assert.deepEqual(Object.keys(REHLA_STUDY_PILOTS).sort(), expectedPilots);
+
+// Every canonical catalog code must resolve to exactly its matching study record.
+for (const book of REHLA_BIBLE_BOOKS) {
+  const study = REHLA_BOOK_STUDIES[book.bookCode];
+  assert.ok(study, `missing study mapping for canonical book code ${book.bookCode} (${book.title})`);
+  assert.equal(study.bookCode, book.bookCode, `study code mismatch for ${book.bookCode} (${book.title})`);
+}
+assert.equal(Object.keys(REHLA_BOOK_STUDIES).length, REHLA_BIBLE_BOOKS.length,
+  "study registry must contain exactly one entry for every canonical book");
 
 function hasLocator(ref) {
   return typeof ref?.locator === "string" && ref.locator.trim().length > 0;
