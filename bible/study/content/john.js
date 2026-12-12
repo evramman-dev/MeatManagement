@@ -25,9 +25,9 @@ export const JOHN_STUDY = {
   keyPlaces:["الجليل","السامرة","بيت عنيا","أورشليم"],
   keyVerses:["يوحنا 1:1","يوحنا 1:14","يوحنا 3:16","يوحنا 11:25-26","يوحنا 20:31"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
