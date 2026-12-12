@@ -18,9 +18,9 @@ export const ACTS_STUDY = {
  keyPlaces:[{name:"أورشليم",role:"بداية الشهادة وتكوين الكنيسة."},{name:"أنطاكية",role:"مركز رئيسي للرسالة إلى الأمم."},{name:"أفسس",role:"مدينة بارزة في خدمة بولس."},{name:"أثينا",role:"موقع خطاب بولس أمام جمهور وثني وفلسفي."},{name:"روما",role:"نهاية المسار السردي وإقامة بولس في انتظار المحاكمة."}],
  keyVerses:["أعمال 1:8","أعمال 2:42-47","أعمال 4:31-35","أعمال 10:34-43","أعمال 15:7-11","أعمال 20:24","أعمال 28:30-31"],
  sourceRecords:[
-  {sourceId:"antonios-fikry",scope:"Acts introduction and study",informationType:"historical, literary and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"tadros-yacoub-malty",scope:"Acts introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"st-mark-new-cairo",scope:"New Testament church study",informationType:"church-based theological synthesis",reuse:"synthesis-only"},
+  
+  
+  
   {sourceId:"bible-dictionary",scope:"Acts historical background",informationType:"reference synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"
