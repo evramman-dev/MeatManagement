@@ -160,6 +160,7 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
 
 test('liturgical readings and Synaxarium stay continuous and fullscreen follows reading display settings', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => {
     const host = document.getElementById('copticReadingTextSections');
     document.body.appendChild(host);
