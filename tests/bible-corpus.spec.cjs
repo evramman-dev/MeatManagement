@@ -145,7 +145,7 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen="standaloneSynaxContent"]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/liturgical-fullscreen/);
   await page.locator('#standaloneSynaxContent [data-liturgical-exit="standaloneSynaxContent"]').click();
-  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/(?:^|\\s)liturgical-fullscreen(?:\\s|$)/);
+  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/(?:^|\s)liturgical-fullscreen(?:\s|$)/);
 });
 
 test('Bible reader restores the saved book and chapter after reload', async ({ page }) => {
