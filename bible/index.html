@@ -633,6 +633,35 @@ body:has(#home.active){background:#f4f2eb}
 .liturgical-fullscreen-host.reader-fullscreen .reading-verse-flow,
 .liturgical-fullscreen-host:fullscreen .reading-verse-flow{margin:8px 0}
 </style>
+
+<style id="rehla-reading-date-gateway-v1">
+.reading-date-gateway{margin:14px 0 18px;padding:17px;border:1px solid #dce5de;border-radius:22px;background:linear-gradient(145deg,#f8faf6 0%,#eef3ed 100%);box-shadow:0 8px 24px rgba(23,60,44,.055)}
+.reading-date-gateway-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.reading-date-gateway-mark{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:#173c2c;color:#e8d3a7;font-size:26px}
+.reading-date-gateway-copy{min-width:0}
+.reading-date-kicker{font-size:10px;font-weight:800;letter-spacing:.04em;color:#9a7845}
+.reading-date-gateway-copy h3{margin:3px 0 4px;color:#173c2c;font-size:19px;font-weight:850}
+.reading-date-gateway-copy p{margin:0;color:#68766c;font-size:11px;line-height:1.7}
+.reading-date-mode{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin-bottom:14px;border-radius:13px;background:#e4ebe4}
+.reading-date-mode button{min-height:39px;padding:8px 5px;border:0;border-radius:10px;background:transparent;color:#526358;font-size:12px;font-weight:700}
+.reading-date-mode button.is-active{background:#fff;color:#173c2c;box-shadow:0 2px 8px rgba(23,60,44,.1)}
+.reading-date-field-group[hidden]{display:none!important}
+.reading-date-field-group>label{display:block;margin:0 0 8px;color:#526358;font-size:11px;font-weight:750}
+.reading-date-input-row{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:7px;align-items:center}
+.reading-date-input-row input,.reading-date-coptic-row input,.reading-date-coptic-row select{width:100%;min-width:0;height:43px;margin:0;padding:8px 10px;border:1px solid #d7e0d8;border-radius:11px;background:#fff;color:#263b30;font-size:13px}
+.reading-date-step{height:43px;margin:0;padding:0;border:1px solid #d7e0d8;border-radius:11px;background:#fff;color:#173c2c;font-size:23px}
+.reading-date-coptic-row{display:grid;grid-template-columns:72px minmax(0,1fr) 62px;gap:7px}
+.reading-date-coptic-row input{text-align:center}
+.reading-date-submit{margin:0;padding:8px 10px;border:0;border-radius:11px;background:#173c2c;color:#fff;font-size:12px;font-weight:750}
+.reading-date-field-group small{display:block;margin-top:7px;color:#78847a;font-size:10px}
+.reading-date-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
+.reading-date-today{min-height:37px;margin:0;padding:8px 12px;border:1px solid #cbd9ce;border-radius:11px;background:#fff;color:#173c2c;font-size:11px;font-weight:750}
+.reading-date-action-note{color:#879187;font-size:9px}
+.reading-date-calendar-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;padding-top:12px;border-top:1px solid #dce5de;color:#69766d;font-size:10px}
+.reading-date-calendar-button{margin:0;padding:7px 10px;border:0;border-radius:9px;background:#e0e9e1;color:#173c2c;font-size:10px;font-weight:750}
+.reading-date-status{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.68);color:#718075;font-size:10px;line-height:1.7}
+@media(max-width:380px){.reading-date-gateway{padding:13px}.reading-date-gateway-copy h3{font-size:17px}.reading-date-action-note{display:none}.reading-date-coptic-row{grid-template-columns:62px minmax(0,1fr) 56px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -752,21 +781,46 @@ body:has(#home.active){background:#f4f2eb}
   </div></div>
   <div id="copticSeason" class="reading-season hidden"></div>
   <div id="copticReadingDayNotice" class="reading-meta hidden"></div>
-  <div class="synax-coptic-picker coptic-readings-date-picker" id="copticReadingsDatePicker">
-    <div class="synax-picker-title">ابحث عن قراءات أي يوم بالتاريخ القبطي أو الميلادي</div>
-    <div class="liturgical-day-picker">
-      <button id="copticReadingsPrevDay" class="secondary" type="button" aria-label="اليوم السابق">‹</button>
-      <input id="copticReadingsDateInput" type="date" aria-label="التاريخ الميلادي للقراءات">
-      <button id="copticReadingsNextDay" class="secondary" type="button" aria-label="اليوم التالي">›</button>
+  <section class="reading-date-gateway" id="copticReadingsDatePicker" aria-labelledby="readingDateGatewayTitle">
+    <div class="reading-date-gateway-head">
+      <div class="reading-date-gateway-mark" aria-hidden="true">⌑</div>
+      <div class="reading-date-gateway-copy">
+        <span class="reading-date-kicker">مواعيد القراءات الكنسية</span>
+        <h3 id="readingDateGatewayTitle">استكشف قراءات أي يوم</h3>
+        <p>اختر التاريخ الذي تبحث عنه، واعرض قراءات الكنيسة لذلك اليوم.</p>
+      </div>
     </div>
-    <div class="synax-coptic-fields">
-      <select id="copticReadingsCopticMonth" aria-label="الشهر القبطي للقراءات"><option value="">اختر الشهر القبطي</option><option>توت</option><option>بابه</option><option>هاتور</option><option>كيهك</option><option>طوبة</option><option>أمشير</option><option>برمهات</option><option>برمودة</option><option>بشنس</option><option>بؤونة</option><option>أبيب</option><option>مسرى</option><option>النسيء</option></select>
-      <input id="copticReadingsCopticDay" type="number" min="1" max="30" placeholder="اليوم القبطي" aria-label="اليوم القبطي للقراءات">
-      <button id="copticReadingsCopticGo" class="primary" type="button">اعرض القراءات</button>
+    <div class="reading-date-mode" role="group" aria-label="طريقة اختيار التاريخ">
+      <button type="button" class="is-active" data-reading-date-mode="gregorian" aria-pressed="true">التاريخ الميلادي</button>
+      <button type="button" data-reading-date-mode="coptic" aria-pressed="false">التاريخ القبطي</button>
     </div>
-    <button id="copticReadingsToday" class="secondary" type="button">العودة إلى قراءات اليوم</button>
-
-    <button id="copticCalendarToggle" class="secondary coptic-calendar-toggle" type="button" aria-expanded="false" aria-controls="copticMonthlyCalendarPanel">افتح التقويم القبطي الشهري</button>
+    <div class="reading-date-fields">
+      <div class="reading-date-field-group" data-reading-date-panel="gregorian">
+        <label for="copticReadingsDateInput">اختر اليوم من التقويم الميلادي</label>
+        <div class="reading-date-input-row">
+          <button id="copticReadingsPrevDay" class="reading-date-step" type="button" aria-label="اليوم السابق">‹</button>
+          <input id="copticReadingsDateInput" type="date" aria-label="التاريخ الميلادي للقراءات">
+          <button id="copticReadingsNextDay" class="reading-date-step" type="button" aria-label="اليوم التالي">›</button>
+        </div>
+      </div>
+      <div class="reading-date-field-group" data-reading-date-panel="coptic" hidden>
+        <label>اختر اليوم والشهر القبطي</label>
+        <div class="reading-date-coptic-row">
+          <input id="copticReadingsCopticDay" type="number" min="1" max="30" inputmode="numeric" placeholder="اليوم" aria-label="اليوم القبطي للقراءات">
+          <select id="copticReadingsCopticMonth" aria-label="الشهر القبطي للقراءات"><option value="">اختر الشهر</option><option>توت</option><option>بابه</option><option>هاتور</option><option>كيهك</option><option>طوبة</option><option>أمشير</option><option>برمهات</option><option>برمودة</option><option>بشنس</option><option>بؤونة</option><option>أبيب</option><option>مسرى</option><option>النسيء</option></select>
+          <button id="copticReadingsCopticGo" class="reading-date-submit" type="button">اعرض</button>
+        </div>
+        <small>يُحوَّل التاريخ القبطي إلى اليوم الميلادي الموافق له.</small>
+      </div>
+    </div>
+    <div class="reading-date-actions">
+      <button id="copticReadingsToday" class="reading-date-today" type="button">العودة إلى قراءات اليوم</button>
+      <span class="reading-date-action-note">التنقل يحافظ على ترتيب الأيام</span>
+    </div>
+    <div class="reading-date-calendar-link">
+      <span>تريد استعراض الشهر كاملًا؟</span>
+      <button id="copticCalendarToggle" class="reading-date-calendar-button" type="button" aria-expanded="false" aria-controls="copticMonthlyCalendarPanel">افتح التقويم القبطي الشهري</button>
+    </div>
     <div id="copticMonthlyCalendarPanel" class="coptic-calendar-panel" hidden>
       <div class="coptic-calendar-toolbar">
         <button id="copticCalendarPrevYear" type="button" aria-label="السنة القبطية السابقة">«</button>
@@ -779,8 +833,8 @@ body:has(#home.active){background:#f4f2eb}
       <div class="coptic-calendar-legend"><span><i class="today-dot"></i> اليوم</span><span><i class="event-dot"></i> تذكار مسجل في السنكسار</span></div>
       <button id="copticCalendarToday" class="secondary" type="button">قراءات اليوم</button>
     </div>
-    <div id="copticReadingsDateStatus" class="note" aria-live="polite">اختر تاريخًا قبطيًا أو ميلاديًا لعرض قراءاته.</div>
-  </div>
+    <div id="copticReadingsDateStatus" class="reading-date-status" aria-live="polite">اختر تاريخًا لعرض قراءاته.</div>
+  </section>
   <div class="coptic-reading-display-toolbar"><button id="copticReadingOptionsButton" class="secondary coptic-reading-options-button" type="button"><strong>خيارات القراءة</strong><span>شكل العرض</span></button></div>
   <div class="reading-source"><strong id="copticReadingsStatus">جاري تحميل مراجع اليوم...</strong></div>
   <h2 class="coptic-reading-heading">قراءات اليوم</h2>
@@ -2870,8 +2924,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=394").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=398").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-coptic-monthly-calendar"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-reading-date-gateway"></script>
 </body>
 </html>

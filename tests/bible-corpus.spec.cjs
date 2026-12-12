@@ -53,15 +53,15 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v155');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=394")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-monthly-calendar');
+  expect(html).toContain('register("./sw.js?v=398")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-reading-date-gateway');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v397"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-monthly-calendar"');
+  expect(worker).toContain('const CACHE="rehla-v398"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reading-date-gateway"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -1933,15 +1933,19 @@ test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).toBeVisible();
   await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  await expect(page.locator('#copticReadingsCopticMonth')).toBeHidden();
+  await expect(page.locator('#copticReadingsToday')).toBeVisible();
+  await page.locator('[data-reading-date-mode="coptic"]').click();
   await expect(page.locator('#copticReadingsCopticMonth')).toBeVisible();
   await expect(page.locator('#copticReadingsCopticDay')).toBeVisible();
-  await expect(page.locator('#copticReadingsToday')).toBeVisible();
+  await expect(page.locator('#copticReadingsDateInput')).toBeHidden();
   await page.locator('#copticReadingsCopticMonth').selectOption({ label: 'توت' });
   await page.locator('#copticReadingsCopticDay').fill('1');
   await page.locator('#copticReadingsCopticGo').click();
   await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
-  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ');
+  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ القبطي:');
   const selectedDate = await page.locator('#copticReadingsDateInput').inputValue();
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('.nav button[data-view="copticReadings"]').click();
