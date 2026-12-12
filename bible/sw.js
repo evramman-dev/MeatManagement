@@ -1,4 +1,4 @@
-// Rehla cache v393 refreshes liturgical reading and Synaxarium fixes.
+// Rehla cache v396 includes Coptic/Gregorian date search assets.
 const CACHE="rehla-v396";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
