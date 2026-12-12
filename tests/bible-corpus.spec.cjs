@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v153');
+  await expect(page.locator('.version')).toContainText('v154');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=393")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
@@ -60,7 +60,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v393"');
+  expect(worker).toContain('const CACHE="rehla-v394"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
 });
 
@@ -172,7 +172,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     const host = document.getElementById('copticReadingTextSections');
     document.body.appendChild(host);
     host.style.display = 'block';
-    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><article class='liturgical-reading'><h3>مزمور عشية</h3><p>نص اختباري</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل باكر</div><article class='liturgical-reading'><h3>إنجيل باكر</h3><p>نص اختباري آخر</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل القداس</div><article class='liturgical-reading'><h3>إنجيل القداس</h3><p>نص اختباري ثالث</p></article>";
     copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
@@ -180,7 +180,8 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
   await expect(page.locator('#copticReadingTextSections [data-liturgical-mode]')).toHaveCount(0);
   await expect(page.locator('#copticReadingTextSections [data-liturgical-card-prev], #copticReadingTextSections [data-liturgical-card-next]')).toHaveCount(0);
-  await expect(page.locator('#copticReadingTextSections .liturgical-reading')).toHaveCount(2);
+  await expect(page.locator('#copticReadingTextSections .liturgical-reading')).toHaveCount(3);
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading')).toHaveCount(3);
   await expect(page.locator('#copticReadingTextSections .liturgical-reading').nth(1)).toBeVisible();
   const settings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => {
     const style = getComputedStyle(el);
@@ -194,6 +195,10 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
   await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
   await expect(page.locator('#copticReadingTextSections .liturgical-fullscreen-exit')).toBeVisible();
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading')).toHaveCount(3);
+  await expect(page.locator('#copticReadingTextSections .coptic-reading-group-heading').first()).toBeVisible();
+  const compactHeight = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => getComputedStyle(el).minHeight);
+  expect(compactHeight).toBe('0px');
   await expect(page.locator('#copticReadingTextSections button:visible')).toHaveCount(1);
   const fullscreenSettings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => getComputedStyle(el).fontFamily);
   expect(fullscreenSettings).toContain('Amiri');
