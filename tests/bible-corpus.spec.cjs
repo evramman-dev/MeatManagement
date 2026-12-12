@@ -160,6 +160,7 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
 
 test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
   await page.evaluate(() => {
     const host = document.getElementById('copticReadingTextSections');
     host.className = 'coptic-reading-text-display liturgical-fullscreen-host reader-screen reading-font-naskh reading-paper-cream';
@@ -188,9 +189,10 @@ test('Synaxarium restores the last selected day and offers card and continuous m
   await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode="cards"]')).toBeVisible();
   await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
-  await page.locator('#synaxSearchInput').fill('ميخائيل');
-  await expect(page.locator('#synaxSearchResults .synax-search-result').first()).toBeVisible();
-  await page.locator('#synaxSearchResults .synax-search-result').first().click();
+  await page.locator('#synaxSearchInput').fill('رئيس الملائكة الجليل ميخائيل.');
+  const repeatedCommemoration = page.locator('#synaxSearchResults .synax-search-result').filter({ hasText: '12 Tout' }).first();
+  await expect(repeatedCommemoration).toBeVisible();
+  await repeatedCommemoration.click();
   await expect(page.locator('#standaloneSynaxContent [data-synax-related-day]').first()).toBeVisible();
   const selectedDay = await page.locator('#synaxDateInput').inputValue();
   await page.locator('#standaloneSynaxContent [data-synax-related-day]').first().click();
@@ -1884,6 +1886,7 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await page.locator('#synaxSearchInput').fill('النيروز');
   await expect(page.locator('.synax-search-result').first()).toContainText('النيروز');
   await page.locator('.synax-search-result').first().click();
+  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('.synax-saint-card').first()).toContainText('النيروز');
   await page.locator('.synax-favorite-button').first().click();
   await expect(page.locator('#synaxFavoritesList .synax-favorite-row')).toHaveCount(1);
