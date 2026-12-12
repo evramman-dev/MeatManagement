@@ -738,8 +738,7 @@ let synaxCopticCalendarCursor=null;
 function renderSynaxCopticCalendar(){
  const panel=document.getElementById("synaxCopticCalendarPanel"),grid=document.getElementById("synaxCopticCalendarGrid"),title=document.getElementById("synaxCopticCalendarTitle");if(!panel||!grid)return;
  const months=Array.isArray(copticMonths)?copticMonths:[],monthSelect=document.getElementById("synaxCopticMonth");
- if(!synaxCopticCalendarCursor){const current=copticDateFallback(synaxDateState||todayLiturgicalDate());synaxCopticCalendarCursor={year:Number(current.year),month:rehlaSynaxCopticMonthNumber(current)}}
- if(monthSelect?.value&&Number(monthSelect.value)>=1&&Number(monthSelect.value)<=13)synaxCopticCalendarCursor.month=Number(monthSelect.value);
+ if(!synaxCopticCalendarCursor){const current=copticDateFallback(synaxDateState||todayLiturgicalDate());synaxCopticCalendarCursor={year:Number(current.year),month:Number(monthSelect?.value)||rehlaSynaxCopticMonthNumber(current)}}
  const monthName=months[synaxCopticCalendarCursor.month-1]||"النسيء";
  if(title)title.textContent=monthName+" "+readerVerseNumberText(synaxCopticCalendarCursor.year)+" للشهداء";
  const days=copticCalendarYearMap(synaxCopticCalendarCursor.year)[synaxCopticCalendarCursor.month]||{},entries=Object.entries(days).map(([day,date])=>({day:Number(day),date})).sort((a,b)=>a.day-b.day),first=days[1],offset=first?first.getDay():0,total=Math.ceil((offset+entries.length)/7)*7;
@@ -750,6 +749,7 @@ function renderSynaxCopticCalendar(){
 }
 function setupSynaxCopticCalendar(){
  const toggle=document.getElementById("synaxCopticCalendarToggle"),panel=document.getElementById("synaxCopticCalendarPanel");if(!toggle||!panel)return;
+ document.getElementById("synaxCopticMonth")?.addEventListener("change",event=>{if(synaxCopticCalendarCursor){synaxCopticCalendarCursor.month=Number(event.target.value)||synaxCopticCalendarCursor.month;if(!panel.hidden)renderSynaxCopticCalendar()}});
  toggle.addEventListener("click",()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"إخفاء التقويم القبطي":"فتح التقويم القبطي الشهري";if(open){renderSynaxCopticCalendar();if(!rehlaLocalSynaxarium)ensureRehlaLocalSynaxarium().then(data=>{rehlaLocalSynaxarium=data;renderSynaxCopticCalendar()}).catch(()=>{})}});
  document.getElementById("synaxCopticCalendarPrev")?.addEventListener("click",()=>{if(!synaxCopticCalendarCursor)renderSynaxCopticCalendar();synaxCopticCalendarCursor.month--;if(synaxCopticCalendarCursor.month<1){synaxCopticCalendarCursor.month=13;synaxCopticCalendarCursor.year--}renderSynaxCopticCalendar()});
  document.getElementById("synaxCopticCalendarNext")?.addEventListener("click",()=>{if(!synaxCopticCalendarCursor)renderSynaxCopticCalendar();synaxCopticCalendarCursor.month++;if(synaxCopticCalendarCursor.month>13){synaxCopticCalendarCursor.month=1;synaxCopticCalendarCursor.year++}renderSynaxCopticCalendar()});
