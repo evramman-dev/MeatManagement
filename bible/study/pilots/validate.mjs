@@ -15,6 +15,44 @@ for (const book of REHLA_BIBLE_BOOKS) {
 assert.equal(Object.keys(REHLA_BOOK_STUDIES).length, REHLA_BIBLE_BOOKS.length,
   "study registry must contain exactly one entry for every canonical book");
 
+// Structural inventory of all 73 book-introduction records.
+// Fields absent from the current corpus are reported, not fabricated.
+const requiredIntroductionFields = [
+  "bookCode", "title", "summary", "introduction", "purpose",
+  "historicalContext", "authorship", "audience", "themes", "structure",
+  "keyPersons", "keyPlaces", "theology", "keyVerses", "sourceRecords", "status"
+];
+const schemaGapFields = [
+  "date", "setting", "keyEvents", "relationToBible", "chapterSummaries", "review"
+];
+const missingRequired = [];
+const schemaGapCounts = Object.fromEntries(schemaGapFields.map(field => [field, 0]));
+let totalSourceRefs = 0;
+let sourceRefsWithLocator = 0;
+for (const book of REHLA_BIBLE_BOOKS) {
+  const study = REHLA_BOOK_STUDIES[book.bookCode];
+  for (const field of requiredIntroductionFields) {
+    if (study[field] === undefined || study[field] === null) missingRequired.push(`${book.bookCode}.${field}`);
+  }
+  for (const field of schemaGapFields) {
+    if (study[field] === undefined || study[field] === null) schemaGapCounts[field] += 1;
+  }
+  assert.ok(Array.isArray(study.sourceRecords), `${book.bookCode}: sourceRecords must be an array`);
+  assert.ok(typeof study.status === "string" && study.status.length > 0, `${book.bookCode}: status is required`);
+  for (const source of study.sourceRecords) {
+    totalSourceRefs += 1;
+    if (typeof source.locator === "string" && source.locator.trim()) sourceRefsWithLocator += 1;
+  }
+}
+assert.deepEqual(missingRequired, [], `book introduction required fields missing: ${missingRequired.join(", ")}`);
+console.log("Rehla book inventory:", JSON.stringify({
+  books: REHLA_BIBLE_BOOKS.length,
+  requiredFieldCoverage: "all books",
+  schemaGapCounts,
+  sourceReferenceCount: totalSourceRefs,
+  sourceReferencesWithExactLocator: sourceRefsWithLocator
+}));
+
 function hasLocator(ref) {
   return typeof ref?.locator === "string" && ref.locator.trim().length > 0;
 }
