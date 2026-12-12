@@ -53,7 +53,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v152');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=391")');
+  expect(html).toContain('register("./sw.js?v=392")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
