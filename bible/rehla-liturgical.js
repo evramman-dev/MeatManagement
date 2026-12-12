@@ -130,6 +130,7 @@ function setupLiturgicalReadingView(hostId){
  host.ontouchend=event=>{if(!st||host.dataset.readingMode!=="cards")return;const dx=event.changedTouches[0].clientX-sx,dy=event.changedTouches[0].clientY-sy;if(Date.now()-st<1000&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)applyLiturgicalView(hostId,"cards",(liturgicalCardIndexes[hostId]||0)+(dx<0?1:-1));st=0};
  applyLiturgicalView(hostId,state,savedIndex);
 }
+window.setupLiturgicalReadingView=setupLiturgicalReadingView;
 async function toggleLiturgicalFullscreen(hostId,force){
  const host=document.getElementById(hostId);if(!host)return;const active=typeof force==="boolean"?force:!host.classList.contains("reader-fullscreen");
  if(active){host.classList.add("liturgical-fullscreen","reader-fullscreen");try{if(!document.fullscreenElement&&host.requestFullscreen)await host.requestFullscreen()}catch(e){}}
