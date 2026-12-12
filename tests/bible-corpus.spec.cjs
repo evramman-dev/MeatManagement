@@ -236,6 +236,18 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(synaxBodySettings.size).toBe('23px');
   expect(Math.abs(parseFloat(synaxBodySettings.line)-60.95)).toBeLessThan(1);
   expect(synaxBodySettings.word).toBe('3px');
+  await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
+  await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/reader-fullscreen/);
+  const fullscreenSynaxBodySettings = await page.locator('#standaloneSynaxContent .synaxarium-body p').first().evaluate(el => {
+    const style = getComputedStyle(el);
+    return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
+  });
+  expect(fullscreenSynaxBodySettings.font).toContain('Amiri');
+  expect(fullscreenSynaxBodySettings.size).toBe('23px');
+  expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-60.95)).toBeLessThan(1);
+  expect(fullscreenSynaxBodySettings.word).toBe('3px');
+  await page.locator('#standaloneSynaxContent [data-liturgical-exit]').click();
+  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/reader-fullscreen/);
 });
 
 // Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
