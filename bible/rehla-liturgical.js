@@ -623,7 +623,7 @@ window.renderAgpeyaHome=renderAgpeyaHome;
 window.openAgpeyaHour=openAgpeyaHour;
 document.addEventListener("DOMContentLoaded",()=>{
  const synPrev=document.getElementById("synaxPrevDay"),synNext=document.getElementById("synaxNextDay"),synInput=document.getElementById("synaxDateInput");
- if(synInput){let savedDay="";try{savedDay=localStorage.getItem("rh_synax_last_day.v1")||""}catch(e){}synInput.value=/^\\d{4}-\\d{2}-\\d{2}$/.test(savedDay)?savedDay:iso(todayLiturgicalDate())}
+ if(synInput){let savedDay="";try{savedDay=localStorage.getItem("rh_synax_last_day.v1")||""}catch(e){}synInput.value=/^\d{4}-\d{2}-\d{2}$/.test(savedDay)?savedDay:iso(todayLiturgicalDate())}
  synPrev?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()-1);synInput.value=iso(d);renderStandaloneSynaxarium()});
  synNext?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+1);synInput.value=iso(d);renderStandaloneSynaxarium()});
  synInput?.addEventListener("change",renderStandaloneSynaxarium);
