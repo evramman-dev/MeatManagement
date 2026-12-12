@@ -60,8 +60,8 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v400"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reading-date-gateway"');
+  expect(worker).toContain('const CACHE="rehla-v402"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
