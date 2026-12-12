@@ -19,8 +19,8 @@ export const LAMENTATIONS_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"المكان المحوري في المراثي."},{name:"صهيون",role:"اسم شعري للمدينة والمجتمع المقدس."}],
   keyVerses:["مراثي إرميا 1:16","مراثي إرميا 2:19","مراثي إرميا 3:22-24","مراثي إرميا 3:40-41","مراثي إرميا 5:21"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction",informationType:"literary and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and prayerful synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ], status:"synthesis-draft"
 };
