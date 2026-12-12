@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v157');
+  await expect(page.locator('.version')).toContainText('v158');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=402")');
+  expect(html).toContain('register("./sw.js?v=403")');
   expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-calendar-identical');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v402"');
+  expect(worker).toContain('const CACHE="rehla-v403"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
 });
 
@@ -83,21 +83,20 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
+  await expect(page.locator('.today-journey-card')).toBeHidden();
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homePersonalGreeting')).toBeVisible();
   await expect(page.locator('#homeNotesCount')).toBeVisible();
   await expect(page.locator('.home-quick-action[data-home-action="journeys"]')).toHaveCount(0);
   await expect(page.locator('.home-quick-action[data-home-action="me"]')).toHaveCount(0);
 
-  for (const view of ['read', 'study', 'agpeya', 'search']) {
-    await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
-    await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
-    await page.locator('.nav button[data-view="home"]').click();
-  }
+  await expect(page.locator('.nav button[data-view="read"]')).toBeVisible();
+  await expect(page.locator('.nav button[data-view="study"]')).toBeVisible();
+  await expect(page.locator('.nav button[data-view="me"]')).toBeVisible();
 });
 
-test('Today dashboard presents a dated daily path before secondary shortcuts', async ({ page }) => {
+test('Today dashboard presents a focused daily path without duplicated shortcuts', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('#homeTodayDate')).toHaveText(/.+/);
@@ -117,11 +116,12 @@ test('Today dashboard presents a dated daily path before secondary shortcuts', a
   expect(order.readings).toBeLessThan(order.resume);
   expect(order.resume).toBeLessThan(order.mood);
   expect(order.mood).toBeLessThan(order.shortcuts);
-  await expect(page.locator('.today-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.today-quick-actions')).toBeHidden();
+  await expect(page.locator('.today-journey-card')).toBeHidden();
   await expect(page.locator('#openReadingsButton')).toBeVisible();
   await expect(page.locator('#openHomeSynaxariumButton')).toBeVisible();
   await expect(page.locator('#homeContinueButton')).toBeVisible();
-  await expect(page.locator('#homeStartJourney')).toBeVisible();
+  await expect(page.locator('#homeStartJourney')).toBeHidden();
   await expect(page.locator('#saveJournalButton')).toBeVisible();
   for (const width of [360, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
