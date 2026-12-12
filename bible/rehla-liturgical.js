@@ -657,12 +657,13 @@ function copticCalendarYearMap(year){
  const start=new Date(Number(year)+283,8,1,12),map={};
  for(let i=0;i<400;i++){
   const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i,12),c=copticDateFallback(date);
-  const monthNumber=rehlaSynaxCopticMonthNumber(c);\n  if(Number(c.year)===Number(year)&&monthNumber>=1&&monthNumber<=13)(map[monthNumber]||(map[monthNumber]={}))[Number(c.day)]=date;
+  const monthNumber=rehlaSynaxCopticMonthNumber(c);
+  if(Number(c.year)===Number(year)&&monthNumber>=1&&monthNumber<=13)(map[monthNumber]||(map[monthNumber]={}))[Number(c.day)]=date;
  }
  return map;
 }
 function copticCalendarState(){
- try{const saved=JSON.parse(localStorage.getItem(COPTIC_CALENDAR_STATE_KEY)||"null");if(saved&&Number.isInteger(Number(saved.year))&&Number(saved.month)>=1&&Number(saved.month)<=13)return {year:Number(saved.year),month:Number(saved.month),selectedDate:/^\\d{4}-\\d{2}-\\d{2}$/.test(saved.selectedDate||"")?saved.selectedDate:""};}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(COPTIC_CALENDAR_STATE_KEY)||"null");if(saved&&Number.isInteger(Number(saved.year))&&Number(saved.month)>=1&&Number(saved.month)<=13)return {year:Number(saved.year),month:Number(saved.month),selectedDate:/^\d{4}-\d{2}-\d{2}$/.test(saved.selectedDate||"")?saved.selectedDate:""};}catch(e){}
  const today=copticDateFallback(todayLiturgicalDate());return {year:Number(today.year),month:rehlaSynaxCopticMonthNumber(today),selectedDate:""};
 }
 let copticCalendarCurrent=copticCalendarState();
@@ -694,7 +695,7 @@ function copticCalendarShiftYear(delta){copticCalendarCurrent={...copticCalendar
 function setupCopticMonthlyCalendar(){
  const toggle=document.getElementById("copticCalendarToggle"),panel=document.getElementById("copticMonthlyCalendarPanel");if(!toggle||!panel)return;
  const savedDate=(()=>{try{return localStorage.getItem(COPTIC_READING_LAST_DATE_KEY)||""}catch(e){return ""}})();
- if(/^\\d{4}-\\d{2}-\\d{2}$/.test(savedDate)&&!copticCalendarCurrent.selectedDate){const c=copticDateFallback(new Date(savedDate+"T12:00:00"));copticCalendarCurrent={year:Number(c.year),month:rehlaSynaxCopticMonthNumber(c),selectedDate:savedDate}}
+ if(/^\d{4}-\d{2}-\d{2}$/.test(savedDate)&&!copticCalendarCurrent.selectedDate){const c=copticDateFallback(new Date(savedDate+"T12:00:00"));copticCalendarCurrent={year:Number(c.year),month:rehlaSynaxCopticMonthNumber(c),selectedDate:savedDate}}
  copticCalendarSave();
  toggle.addEventListener("click",()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"إخفاء التقويم الشهري":"افتح التقويم القبطي الشهري";if(open)copticCalendarRender()});
  document.getElementById("copticCalendarPrevMonth")?.addEventListener("click",()=>copticCalendarShiftMonth(-1));
@@ -703,11 +704,13 @@ function setupCopticMonthlyCalendar(){
  document.getElementById("copticCalendarNextYear")?.addEventListener("click",()=>copticCalendarShiftYear(1));
  document.getElementById("copticCalendarToday")?.addEventListener("click",()=>{const today=todayLiturgicalDate(),c=copticDateFallback(today),key=iso(today);copticCalendarCurrent={year:Number(c.year),month:rehlaSynaxCopticMonthNumber(c),selectedDate:key};copticCalendarSave();copticCalendarRender();renderCopticReadingsForDate(today)});
 }
-\nfunction setupCopticReadingDateSearch(){
+
+function setupCopticReadingDateSearch(){
  const input=document.getElementById("copticReadingsDateInput"),month=document.getElementById("copticReadingsCopticMonth"),day=document.getElementById("copticReadingsCopticDay");
  if(!input)return;
  const shift=n=>{const d=new Date((input.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+n);renderCopticReadingsForDate(d)};
- const savedDate=(()=>{try{return localStorage.getItem(COPTIC_READING_LAST_DATE_KEY)||""}catch(e){return ""}})();\n input.value=/^\\d{4}-\\d{2}-\\d{2}$/.test(savedDate)?savedDate:iso(todayLiturgicalDate());
+ const savedDate=(()=>{try{return localStorage.getItem(COPTIC_READING_LAST_DATE_KEY)||""}catch(e){return ""}})();
+ input.value=/^\d{4}-\d{2}-\d{2}$/.test(savedDate)?savedDate:iso(todayLiturgicalDate());
  document.getElementById("copticReadingsPrevDay")?.addEventListener("click",()=>shift(-1));
  document.getElementById("copticReadingsNextDay")?.addEventListener("click",()=>shift(1));
  input.addEventListener("change",()=>{if(input.value)renderCopticReadingsForDate(new Date(input.value+"T12:00:00"))});
