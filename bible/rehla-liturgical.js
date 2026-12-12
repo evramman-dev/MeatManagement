@@ -119,6 +119,7 @@ function applyLiturgicalView(hostId,mode,index){
  host.querySelectorAll("[data-liturgical-card-prev]").forEach(b=>b.disabled=activeMode==="continuous"||current===0);
  host.querySelectorAll("[data-liturgical-card-next]").forEach(b=>b.disabled=activeMode==="continuous"||current===cards.length-1);
  saveLiturgicalViewState(hostId,activeMode,current);
+ if(activeMode==="cards"&&host.classList.contains("reader-fullscreen")){host.scrollTop=0;host.scrollTo?.({top:0,left:0,behavior:"auto"})}
 }
 function setupLiturgicalReadingView(hostId){
  const host=document.getElementById(hostId);if(!host)return;host.classList.add("liturgical-fullscreen-host","reader-screen");
