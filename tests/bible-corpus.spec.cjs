@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v150');
+  await expect(page.locator('.version')).toContainText('v151');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=390")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-readings-synaxarium');
+  expect(html).toContain('register("./sw.js?v=391")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-reader-parity');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v390"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-readings-synaxarium"');
+  expect(worker).toContain('const CACHE="rehla-v391"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reader-parity"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -146,6 +146,36 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/liturgical-fullscreen/);
   await page.locator('#standaloneSynaxContent [data-liturgical-exit="standaloneSynaxContent"]').click();
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/(?:^|\s)liturgical-fullscreen(?:\s|$)/);
+});
+
+
+test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]')).toBeVisible();
+  await page.locator('#copticReadingTextSections [data-liturgical-mode="continuous"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
+  await page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]').click();
+  await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
+  await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
+  await expect(page.locator('#copticReadingTextSections .liturgical-fullscreen-exit')).toBeVisible();
+  await expect(page.locator('#copticReadingTextSections button:visible')).toHaveCount(1);
+  await page.locator('#copticReadingTextSections .liturgical-fullscreen-exit').click();
+  await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
+});
+
+test('Synaxarium restores the last selected day and offers card and continuous modes', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2026-12-12'));
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue('2026-12-12');
+  await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode="cards"]')).toBeVisible();
+  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
+  await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
+  await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
+  await expect(page.locator('#standaloneSynaxContent button:visible')).toHaveCount(1);
+  await expect(page.locator('#standaloneSynaxContent .liturgical-fullscreen-exit')).toBeVisible();
 });
 
 test('Bible reader restores the saved book and chapter after reload', async ({ page }) => {
