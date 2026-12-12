@@ -1148,7 +1148,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
   }
  }
  host.innerHTML="<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button type='button' data-liturgical-mode='cards'>بطاقة ببطاقة</button><button type='button' data-liturgical-mode='continuous'>عرض متصل</button></div><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span class='liturgical-card-count' data-liturgical-card-count></span><button type='button' data-liturgical-card-prev>السابق</button><button type='button' data-liturgical-card-next>التالي</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
- setupLiturgicalReadingView("copticReadingTextSections");
+ if(typeof window.setupLiturgicalReadingView==="function")window.setupLiturgicalReadingView("copticReadingTextSections");else window.addEventListener("load",()=>window.setupLiturgicalReadingView?.("copticReadingTextSections"),{once:true});
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
