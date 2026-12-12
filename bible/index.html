@@ -595,6 +595,102 @@ body:has(#home.active){background:#f4f2eb}
 }
 </style>
 
+<style id="rehla-today-editorial-v158">
+/* Today becomes a focused daily experience; navigation remains in the bottom bar. */
+body:has(#home.active){background:#f3f2eb}
+#home .today-stage{max-width:780px;gap:13px;padding-bottom:24px}
+#home .today-hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:172px;
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ margin:2px 0 5px;padding:23px 22px;border:1px solid #254d39;border-radius:26px;
+ color:#fff;background:linear-gradient(125deg,#173c2c 0%,#285640 62%,#45664d 100%);
+ box-shadow:0 16px 34px #173c2c20
+}
+#home .today-hero:before,#home .today-hero:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff19;border-radius:50%;pointer-events:none}
+#home .today-hero:before{width:250px;height:250px;inset-inline-end:-105px;top:-135px}
+#home .today-hero:after{width:180px;height:180px;inset-inline-end:-68px;top:-100px}
+#home .today-hero-copy{position:relative;z-index:1;min-width:0}
+#home .home-kicker{color:#e0c99d;font-size:10px;letter-spacing:.02em}
+#home .home-date-line{gap:8px;margin-top:13px;color:#d9e4dc;font-size:11px}
+#home .home-date-separator{background:#c6a66d}
+#home .today-hero h2{margin:8px 0 4px;color:#fff;font-size:clamp(27px,6vw,36px);font-weight:700;letter-spacing:0}
+#home .today-hero p{max-width:390px;color:#e0e9e2;font-size:12px;line-height:1.9}
+#home .today-hero-seal{width:82px;height:82px;filter:drop-shadow(0 7px 12px #081d1428)}
+#home .today-hero-seal svg{transform:rotate(7deg)}
+#home .today-section-label,#home .today-tools-heading{margin:3px 4px -5px}
+#home .today-section-label{color:#31513d}
+#home .today-readings-card{
+ padding:19px;border:1px solid #e4ddce;border-radius:23px;
+ background:linear-gradient(145deg,#fffefa 0%,#f8f5eb 100%);
+ box-shadow:0 9px 24px #273d300a
+}
+#home .today-readings-card .home-reading-topline{color:#8b795b}
+#home .today-readings-card h2{margin:11px 0 5px;font-size:23px}
+#home .today-readings-card .reading-date-compact{font-size:13px;font-weight:700;color:#354e3d}
+#home .today-readings-card .reading-date-sub{font-size:11px}
+#home .today-readings-card .home-church-prayer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 13px;border:1px solid #e7dfcf;border-radius:15px;background:#f2efe5}
+#home .today-readings-card .home-church-prayer span{color:#7c806f;font-size:10px}
+#home .today-readings-card .home-church-prayer strong{color:#31513d;font-size:13px}
+#home .today-readings-card .home-church-prayer button{margin:0;padding:7px 11px;font-size:10px}
+#home .today-readings-card .home-reading-divider{margin:15px 0 12px;background:#e8e1d4}
+#home .today-readings-card .reading-summary{line-height:1.9}
+#home .today-readings-card .home-reading-actions{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:9px;margin-top:16px}
+#home .today-readings-card .home-reading-actions button{min-height:44px;font-size:11px}
+#home .today-resume-card{
+ position:relative;overflow:hidden;margin:0;padding:20px 19px;border:0;border-radius:22px;
+ background:linear-gradient(115deg,#1d4532,#315b43);box-shadow:0 12px 25px #173c2c19
+}
+#home .today-resume-card:after{content:"";position:absolute;inset-inline-end:-45px;bottom:-95px;width:190px;height:190px;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+#home .today-resume-card .home-resume-top,#home .today-resume-card h2,#home .today-resume-card p,#home .today-resume-card .home-resume-actions,#home .today-resume-card .home-resume-foot{position:relative;z-index:1}
+#home .today-resume-card h2{font-size:22px}
+#home .today-resume-card p{max-width:480px;font-size:11px;line-height:1.8}
+#home .today-resume-card .home-resume-actions{grid-template-columns:1.2fr 1fr .8fr;gap:7px}\n#home .today-resume-card .home-resume-actions button{min-height:43px;font-size:11px;padding:8px 6px}\n#home .today-resume-card .home-resume-journey{background:#ffffff12;border-color:#ffffff40;color:#fff}
+#home .today-resume-card .primary{background:#f2e7ce;color:#294735;border-color:#f2e7ce}
+#home .today-resume-card .secondary{background:#ffffff12;border-color:#ffffff40}
+#home .today-resume-card .home-resume-foot{border-top:1px solid #ffffff25;color:#dbe7de}
+#home .today-section-heading{margin:8px 4px -5px;align-items:center}
+#home .today-section-heading h2{font-size:21px;color:#263f33}
+#home .today-section-heading p{font-size:11px;line-height:1.8}
+#home .today-section-heading .home-section-index{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d8d0bd;border-radius:50%;color:#9b8050;font-size:13px}
+#home .today-mood-card{padding:13px;border:1px solid #e3e2d8;border-radius:21px;background:#fffefa;box-shadow:0 8px 20px #263b3507}
+#home .today-mood-card .choices{gap:8px}
+#home .today-mood-card .choice{min-height:59px;border-radius:15px;background:#f7f7f1;transition:border-color .15s,background .15s,transform .15s}
+#home .today-mood-card .choice:active{transform:scale(.985)}
+#home #journeyCard{margin:0;padding:17px;border:1px solid #d9e1d6;border-radius:19px;background:#edf2e9}
+#home #journeyCard h2{margin:6px 0;color:#254733;font-size:19px}
+#home #journeyCard p{font-size:11px;line-height:1.8}
+#home #journeyCard .pill{display:inline-flex;margin:3px;padding:6px 9px;border-radius:20px;background:#fffefa;color:#31513d}
+#home .today-tools-heading,#home .today-quick-actions{display:none!important}
+#home .today-journal-card{margin:0;padding:16px 17px;border:1px solid #e3e3d9;border-radius:20px;background:#fffefa}
+#home .today-journal-card .home-journal-heading h2{font-size:17px}
+#home .today-journal-card>p{font-size:11px;line-height:1.8}
+#home .today-journal-card textarea{min-height:74px;border:1px solid #e2e3da;border-radius:13px;background:#fafaf6}
+#home .today-journal-card button{min-height:42px}
+@media(max-width:520px){
+ #home.view{padding-inline:11px}
+ #home .today-stage{gap:11px}
+ #home .today-hero{min-height:154px;padding:18px 16px;border-radius:22px}
+ #home .today-hero-seal{width:66px;height:66px}
+ #home .home-kicker{font-size:9px}
+ #home .home-date-line{font-size:10px}
+ #home .today-hero h2{font-size:29px}
+ #home .today-hero p{max-width:245px;font-size:11px}
+ #home .today-readings-card{padding:16px;border-radius:20px}
+ #home .today-readings-card .home-reading-actions{grid-template-columns:1.2fr .8fr}
+ #home .today-readings-card .home-reading-actions button{padding:9px 5px;font-size:10px}
+ #home .today-resume-card{padding:17px 15px}
+ #home .today-resume-card h2{font-size:20px}
+ #home .today-resume-card .home-resume-actions{grid-template-columns:1fr 1fr;gap:7px}\n #home .today-resume-card .home-resume-journey{grid-column:1/-1}
+ #home .today-resume-card .home-resume-actions button{min-width:0;padding:9px 7px}
+ #home .today-section-heading h2{font-size:19px}
+ #home .today-mood-card .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .today-resume-card,#home .today-readings-card{transition:box-shadow .2s ease,transform .2s ease}
+ #home .today-resume-card:active,#home .today-readings-card:active{transform:translateY(1px)}
+}
+</style>
+
 <style id="rehla-liturgical-flow-v154">
 /* Keep each liturgical reading and Synaxarium entry sized to its content. */
 .liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,
@@ -693,7 +789,7 @@ body:has(#home.active){background:#f4f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v157 · توحيد تقويم السنكسار والقراءات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v158 · تطوير تجربة صفحة اليوم</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -735,6 +831,7 @@ body:has(#home.active){background:#f4f2eb}
       <div class="home-resume-actions">
         <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
         <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
+        <button id="homeStartJourney" class="secondary home-resume-journey" type="button">افتح رحلتي</button>
       </div>
       <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
     </div>
@@ -753,14 +850,6 @@ body:has(#home.active){background:#f4f2eb}
     </div>
 
     <div id="journeyCard" class="card home-selected-journey hidden"></div>
-    <div class="card home-journey-resume today-journey-card">
-      <div class="home-journey-orbit" aria-hidden="true">30</div>
-      <div class="eyebrow">مسار مستمر</div>
-      <h2>رحلتك يومًا بعد يوم</h2>
-      <p>ارجع إلى المحطة التي وصلت إليها، واحتفظ بتأملاتك دون سباق أو مقارنة.</p>
-      <button id="homeStartJourney" class="secondary" type="button">افتح رحلتي <span aria-hidden="true">←</span></button>
-    </div>
-
     <div class="card home-journal-card today-journal-card">
       <div class="home-journal-heading"><div><span class="home-section-kicker">مساحة خاصة</span><h2>احتفظ بما لمسته اليوم</h2></div><span aria-hidden="true">✎</span></div>
       <p>اكتب فكرة أو صلاة أو شيئًا تريد الرجوع إليه.</p>
@@ -2950,7 +3039,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=402").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=403").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-synax-calendar-identical"></script>
 </body>

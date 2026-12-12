@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v157');
+  await expect(page.locator('.version')).toContainText('v158');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=402")');
+  expect(html).toContain('register("./sw.js?v=403")');
   expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-calendar-identical');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v402"');
+  expect(worker).toContain('const CACHE="rehla-v403"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
 });
 
@@ -83,21 +83,20 @@ test('today dashboard quick actions open their matching local sections', async (
   await page.screenshot({ path: 'test-results/today-dashboard-mobile.png', fullPage: true });
   const homeWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(homeWidth.scroll).toBeLessThanOrEqual(homeWidth.client + 1);
-  await expect(page.locator('.home-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
+  await expect(page.locator('.today-journey-card')).toBeHidden();
   await expect(page.locator('#homeJourneyStatus')).toBeVisible();
   await expect(page.locator('#homePersonalGreeting')).toBeVisible();
   await expect(page.locator('#homeNotesCount')).toBeVisible();
   await expect(page.locator('.home-quick-action[data-home-action="journeys"]')).toHaveCount(0);
   await expect(page.locator('.home-quick-action[data-home-action="me"]')).toHaveCount(0);
 
-  for (const view of ['read', 'study', 'agpeya', 'search']) {
-    await page.locator(`.home-quick-action[data-home-action="${view}"]`).click();
-    await expect(page.locator(`#${view}.view`)).toHaveClass(/active/);
-    await page.locator('.nav button[data-view="home"]').click();
-  }
+  await expect(page.locator('.nav button[data-view="read"]')).toBeVisible();
+  await expect(page.locator('.nav button[data-view="study"]')).toBeVisible();
+  await expect(page.locator('.nav button[data-view="me"]')).toBeVisible();
 });
 
-test('Today dashboard presents a dated daily path before secondary shortcuts', async ({ page }) => {
+test('Today dashboard presents a focused daily path without duplicated shortcuts', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('#homeTodayDate')).toHaveText(/.+/);
@@ -117,7 +116,8 @@ test('Today dashboard presents a dated daily path before secondary shortcuts', a
   expect(order.readings).toBeLessThan(order.resume);
   expect(order.resume).toBeLessThan(order.mood);
   expect(order.mood).toBeLessThan(order.shortcuts);
-  await expect(page.locator('.today-quick-actions .home-quick-action')).toHaveCount(4);
+  await expect(page.locator('.today-quick-actions')).toBeHidden();
+  await expect(page.locator('.today-journey-card')).toBeHidden();
   await expect(page.locator('#openReadingsButton')).toBeVisible();
   await expect(page.locator('#openHomeSynaxariumButton')).toBeVisible();
   await expect(page.locator('#homeContinueButton')).toBeVisible();
@@ -321,10 +321,11 @@ test('last activity keeps a stable action label and shows the destination separa
   await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
 });
 
-test('Agpeya shortcut uses a custom prayer-book symbol instead of a letter', async ({ page }) => {
+test('Agpeya home shortcut retains its custom prayer-book symbol without duplicating navigation', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const symbol = page.locator('.home-quick-action[data-home-action="agpeya"] .home-action-symbol');
-  await expect(symbol.locator('svg')).toBeVisible();
+  await expect(symbol.locator('svg')).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
   await expect(symbol).not.toContainText('ص');
 });
 
@@ -1874,14 +1875,15 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 });
 
 
-test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
+test('Rehla brand marks are custom SVGs and reader shortcuts stay out of the home body', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   const seal = page.locator('.today-hero-seal svg');
   await expect(seal).toBeVisible();
   await expect(seal.locator('text')).toHaveText('رِحلة');
   const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
-  await expect(bookCard).toBeVisible();
+  await expect(bookCard).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
   await expect(page.locator('[data-home-action="read"] .home-action-symbol')).not.toContainText('ك');
   await page.locator('.nav button[data-view="read"]').click();
   await expect(page.locator('#readerViewButton')).toBeVisible();
@@ -1891,12 +1893,13 @@ test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated'
 });
 
 
-test('Rehla journey, journal and search keep their symbols in their own spaces', async ({ page }) => {
+test('Rehla journey, journal and search keep their symbols in their own spaces without duplicate home shortcuts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
 
   await expect(page.locator('[data-home-action="journeys"], [data-home-action="me"]')).toHaveCount(0);
-  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeVisible();
+  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
 
   await page.locator('.nav button[data-view="journeys"]').click();
   await expect(page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg')).toBeVisible();
