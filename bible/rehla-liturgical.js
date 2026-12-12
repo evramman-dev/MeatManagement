@@ -604,7 +604,72 @@ function renderAgpeyaHome(){
 }
 window.renderAgpeyaHome=renderAgpeyaHome;
 window.openAgpeyaHour=openAgpeyaHour;
+let copticReadingDateRequest=0;
+function setCopticReadingDateStatus(message){const el=document.getElementById("copticReadingsDateStatus");if(el)el.textContent=message}
+async function renderCopticReadingsForDate(date){
+ const input=document.getElementById("copticReadingsDateInput"),status=document.getElementById("copticReadingsStatus"),gregorian=document.getElementById("copticGregorianDate"),coptic=document.getElementById("copticDateText"),rows=document.getElementById("copticReadingRows"),textHost=document.getElementById("copticReadingTextSections");
+ if(!(date instanceof Date)||Number.isNaN(date.getTime()))return;
+ const target=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12),dateKey=iso(target),token=++copticReadingDateRequest;
+ if(input)input.value=dateKey;
+ const readingTitle=document.querySelector("#copticReadings .coptic-reading-heading");
+ if(readingTitle)readingTitle.textContent=dateKey===iso(todayLiturgicalDate())?"قراءات اليوم":"قراءات التاريخ المختار";
+ const dateText=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(target);
+ if(gregorian)gregorian.textContent=dateText;
+ const cacheKey="rehla.copticReadings."+dateKey,calendarKey="rehla.copticReadings.calendar."+dateKey;
+ let readings=null,calendar=null;
+ try{readings=JSON.parse(localStorage.getItem(cacheKey)||"null");calendar=JSON.parse(localStorage.getItem(calendarKey)||"null")}catch(e){}
+ const paint=async()=>{
+  if(token!==copticReadingDateRequest)return;
+  const c=calendar?.coptic||copticDateFallback(target);
+  if(coptic)coptic.textContent="الموافق "+readerVerseNumberText(c.day)+" "+(c.month||"")+" "+readerVerseNumberText(c.year)+" للشهداء";
+  const season=document.getElementById("copticSeason");
+  if(season){if(readings?.season){season.textContent="الموسم: "+formatCopticSeason(readings.season);season.classList.remove("hidden")}else season.classList.add("hidden")}
+  if(rows)rows.innerHTML=readingRowsHtml(readings);
+  if(textHost){textHost.innerHTML="<div class='coptic-reading-loading'>جاري تجهيز نصوص القراءات...</div>";await renderCopticReadingText(readings,dateKey)}
+ };
+ if(readings){await paint();if(status)status.textContent="نعرض القراءات المحفوظة لهذا التاريخ."}
+ else {if(rows)rows.innerHTML="<div class='coptic-reading-loading'>جاري تحميل مراجع هذا التاريخ...</div>";if(textHost)textHost.innerHTML="<div class='coptic-reading-loading'>جاري تحميل نصوص القراءات...</div>";if(status)status.textContent="جاري تحميل قراءات التاريخ المختار..."}
+ setCopticReadingDateStatus("التاريخ الميلادي: "+dateText+" · جارٍ جلب القراءات المحلية.");
+ try{
+  const response=await fetch(COPTIC_READINGS_API+"/"+dateKey,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("readings_"+response.status);
+  readings=await response.json();
+  try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
+  if(token!==copticReadingDateRequest)return;
+  try{localStorage.setItem(cacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarKey,JSON.stringify(calendar))}catch(e){}
+  await paint();
+  if(status)status.textContent="تم تحميل قراءات التاريخ المختار.";
+  const c=calendar?.coptic||copticDateFallback(target);
+  setCopticReadingDateStatus("التاريخ القبطي: "+readerVerseNumberText(c.day)+" "+(c.month||"")+" "+readerVerseNumberText(c.year)+" للشهداء · "+dateText);
+ }catch(error){
+  if(token!==copticReadingDateRequest)return;
+  if(status)status.textContent=readings?"تعذر تحديث القراءات. نعرض النسخة المحفوظة.":"تعذر تحميل قراءات هذا التاريخ. تحقق من الاتصال ثم أعد المحاولة.";
+  setCopticReadingDateStatus(readings?"نعرض النسخة المحفوظة من القراءات لهذا التاريخ.":"لم تتوفر قراءات لهذا التاريخ الآن. يمكنك إعادة المحاولة أو اختيار تاريخ آخر.");
+  if(!readings){if(rows)rows.innerHTML="<p class='note'>تعذر تحميل مراجع هذا التاريخ.</p>";if(textHost)textHost.innerHTML="<p class='note'>تعذر تحميل نصوص القراءات.</p>"}
+ }
+}
+function setupCopticReadingDateSearch(){
+ const input=document.getElementById("copticReadingsDateInput"),month=document.getElementById("copticReadingsCopticMonth"),day=document.getElementById("copticReadingsCopticDay");
+ if(!input)return;
+ const shift=n=>{const d=new Date((input.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+n);renderCopticReadingsForDate(d)};
+ input.value=iso(todayLiturgicalDate());
+ document.getElementById("copticReadingsPrevDay")?.addEventListener("click",()=>shift(-1));
+ document.getElementById("copticReadingsNextDay")?.addEventListener("click",()=>shift(1));
+ input.addEventListener("change",()=>{if(input.value)renderCopticReadingsForDate(new Date(input.value+"T12:00:00"))});
+ document.getElementById("copticReadingsToday")?.addEventListener("click",()=>renderCopticReadingsForDate(todayLiturgicalDate()));
+ document.getElementById("copticReadingsCopticGo")?.addEventListener("click",()=>{
+  const monthNumber=month?.selectedIndex||0,dayNumber=Number(day?.value);
+  if(monthNumber<1||monthNumber>13||!Number.isInteger(dayNumber)||dayNumber<1||dayNumber>(monthNumber===13?6:30)){
+   day?.setCustomValidity("أدخل يومًا صحيحًا للشهر القبطي");day?.reportValidity();return;
+  }
+  day.setCustomValidity("");
+  const date=synaxFindGregorianDate(dayNumber,monthNumber,todayLiturgicalDate());
+  if(date)renderCopticReadingsForDate(date);
+ });
+ day?.addEventListener("input",()=>day.setCustomValidity(""));
+}
 document.addEventListener("DOMContentLoaded",()=>{
+ setupCopticReadingDateSearch();
  const synPrev=document.getElementById("synaxPrevDay"),synNext=document.getElementById("synaxNextDay"),synInput=document.getElementById("synaxDateInput");
  if(synInput){let savedDay="";try{savedDay=localStorage.getItem("rh_synax_last_day.v1")||""}catch(e){}synInput.value=/^\d{4}-\d{2}-\d{2}$/.test(savedDay)?savedDay:iso(todayLiturgicalDate())}
  synPrev?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()-1);synInput.value=iso(d);renderStandaloneSynaxarium()});
