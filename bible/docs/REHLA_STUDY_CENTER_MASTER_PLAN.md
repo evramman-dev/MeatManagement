@@ -1875,3 +1875,60 @@ O. H. E. Burmester, “The Bohairic Pericope of III Kingdoms xviii 36–39,” J
 - Claremont Coptic Encyclopedia، Iqladiyus Labib: https://ccdl.claremont.edu/digital/api/collection/cce/id/1039/download
 
 لا تغيير في نصوص التطبيق أو corpus أو ترقيم الآيات أو Supabase.
+
+
+## إثبات موضع الورقة 300r وتدقيق هوية Bible 7 — تحديث 2026-12-12
+
+### رابط مباشر إلى موضع الورقة
+
+تم فتح رابط الحاشية 18 في مقال The Coptist نفسه، وليس تخمين رقم صورة من ترتيب الملف. رابط f.300r يقود مباشرة إلى:
+
+https://archive.org/details/COP2-1/page/n305/mode/1up
+
+إذن n305 هو فهرس صفحة Internet Archive الذي يربطه المؤلف مباشرة بالوجه 300r. نحتفظ بالتمييز بين:
+- رقم الورقة المادي: f.300r.
+- رقم صفحة/فهرس BookReader: n305.
+- لا نعيد تسمية n305 إلى folio 305، ولا نستنتج أن كل صفحة رقمها n يتطابق حسابيًا مع الورقة المادية.
+
+هذا يحقق تحديد موضع العرض الرقمي. لكن قراءة النص نفسه ما زالت تحتاج فتح الصورة وفحصها بصريًا؛ واجهة النص المستخرجة لا تعرض صورة الورقة أو تفريغًا موثوقًا لها.
+
+### شاهد أكاديمي مستقل على هوية Bible 7
+
+أطروحة Abraham Josiah Chappell، *Approaching the Psalms: The Psalm Headings in the Early Versions*، UCLA، 2015، تسجل في جدول الشواهد القبطية (ص 71، siglum F):
+- Cairo, Patriarchal Library, Bible 7.
+- التاريخ 1742–1743.
+- موازاة عربية.
+- لا توجد عناوين للمزامير؛ تظهر بدلًا منها عبارة ⲙⲟⲥ ⲛⲏⲙⲓ مع الرقم بحسب قراءة الجدول.
+
+وتشرح الأطروحة أن الشواهد المائلة في جدولها كانت horologia لا تتضمن نص عناوين المزامير، بينما Bible 7 مدرج بحرف مائل F. هذا يضيف وصفًا نصيًا/كوديكولوجيًا مهمًا لمخطوط Bible 7، ويجعله شاهدًا ذا خصائص يمكن مقارنتها بصور COP 2 1.
+
+### تقييم المطابقة مع COP 2 1
+
+لدينا الآن تطابق متضافر في:
+- الجهة المالكة: مكتبة البطريركية القبطية الأرثوذكسية بالقاهرة.
+- التاريخ: 1742–1743.
+- المحتوى: المزامير والأناشيد.
+- رابط f.300r في The Coptist يقود إلى نسخة COP 2 1 نفسها.
+- أطروحة Chappell تسجل Bible 7 في مكتبة البطريركية في التاريخ نفسه، وتصفه بأنه ثنائي اللغة مع العربية.
+
+بناء على ذلك، نرفع التقييم من «فرضية مطابقة قوية» إلى «تحديد مرجح بدرجة عالية أن COP 2 1 هو الشاهد الرقمي لمخطوط Cairo Orth. Pat. Lib. Bible 7». مع ذلك، لا نسجل التطابق القطعي في خانة الهوية الرسمية حتى يظهر رقم Bible 7 على غلاف/صفحة عنوان النسخة أو تؤكده جهة الحفظ.
+
+### تمييز Bib.8–10
+
+Bib.8 وBib.9 وBib.10 في واجهة كتالوج المركز البابوي هي سجلات منفصلة، ولا نخلطها مع التسمية القديمة Patriarchal Library, Bible 7 الواردة في Chappell وThe Coptist. وبالأخص، وصف Bib.10 بأنه قبطي فقط وتاريخه غير مثبت في واجهة الكتالوج لا يطابق وصف Bible 7 عند Chappell بأنه قبطي وعربي ومؤرخ 1742–1743.
+
+### الخطوة العملية
+
+الرابط المباشر المتاح الآن:
+https://archive.org/details/COP2-1/page/n305/mode/1up
+
+يفتح على صفحة BookReader المرتبطة صراحةً بالورقة f.300r. نحتاج إلى قراءة الصورة نفسها، ثم نسخ نص 3 ملوك 18:36–39 ومقابلته بصفحات طبعة لبيب 1897. لم يتم حتى الآن تفريغ النص أو إصدار حكم على التغييرات.
+
+### مراجع أكاديمية وأولية
+
+- Abraham Josiah Chappell, *Approaching the Psalms: The Psalm Headings in the Early Versions*, UCLA PhD dissertation (2015), pp. 70–71: https://escholarship.org/uc/item/7hn7g86z
+- The Coptist, “The Coptic Bible: (ⲃ̅) Historical Books”, footnote 18: https://www.coptist.com/2024/03/25/the-coptic-bible-historical-books/
+- رابط f.300r المباشر في Internet Archive: https://archive.org/details/COP2-1/page/n305/mode/1up
+- سجل COP 2 1 وبياناته: https://archive.org/details/COP2-1
+
+لا تغيير في نصوص التطبيق أو corpus أو ترقيم الآيات أو Supabase.
