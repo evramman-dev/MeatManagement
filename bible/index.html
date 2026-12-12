@@ -491,7 +491,7 @@ body:has(#home.active){background:#f4f2eb}
 .liturgical-fullscreen-host.reader-fullscreen .synaxarium-preamble{font-size:var(--reading-size,20px)!important;line-height:var(--reading-line,2.2)!important;word-spacing:var(--reading-word,0px)!important}
 </style>
 <style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}</style>
-<style id="rehla-today-v153">
+<style id="rehla-today-v154">
 /* Rehla Today: a calmer daily reading flow */
 #home.view{padding:5px 15px 34px;background:#f2f1e9}
 #home .today-stage{max-width:820px;margin:0 auto;gap:15px}
@@ -551,11 +551,50 @@ body:has(#home.active){background:#f4f2eb}
 }
 </style>
 
+<style id="rehla-liturgical-flow-v154">
+/* Keep each liturgical reading and Synaxarium entry sized to its content. */
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,
+.liturgical-fullscreen-host:fullscreen .liturgical-reading,
+.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,
+.liturgical-fullscreen-host:fullscreen .synax-reading-card,
+.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card,
+.liturgical-fullscreen-host:fullscreen .synax-saint-card,
+.liturgical-fullscreen-host.reader-fullscreen .synaxarium-in-liturgy,
+.liturgical-fullscreen-host:fullscreen .synaxarium-in-liturgy,
+.liturgical-fullscreen-host.reader-fullscreen .synaxarium-entry,
+.liturgical-fullscreen-host:fullscreen .synaxarium-entry{
+ min-height:0!important;
+ height:auto!important;
+ margin:0 auto 14px!important;
+ padding:12px 2px 18px!important;
+ box-sizing:border-box!important;
+}
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{
+ display:block!important;
+ max-width:760px;
+ margin:14px auto 8px!important;
+ padding:8px 12px!important;
+ border:1px solid #e6dece;
+ border-right:3px solid #a88750;
+ border-radius:10px;
+ background:#f6f2e9;
+ color:#315441;
+ font-size:15px!important;
+ font-weight:800;
+ line-height:1.6;
+ text-align:right;
+}
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading-head,
+.liturgical-fullscreen-host:fullscreen .liturgical-reading-head{margin-bottom:8px}
+.liturgical-fullscreen-host.reader-fullscreen .reading-verse-flow,
+.liturgical-fullscreen-host:fullscreen .reading-verse-flow{margin:8px 0}
+</style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v153 · تجربة القراءة الكنسية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v154 · تجربة القراءة الكنسية</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
