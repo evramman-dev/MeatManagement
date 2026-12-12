@@ -465,11 +465,37 @@ body:has(#home.active){background:#f4f2eb}
 .liturgical-fullscreen-host.liturgical-fullscreen .synaxarium-entry,.liturgical-fullscreen-host:fullscreen .synaxarium-entry{max-width:760px;margin:0 auto 18px}
 .liturgical-fullscreen-host.liturgical-fullscreen .synax-day-banner,.liturgical-fullscreen-host:fullscreen .synax-day-banner,.liturgical-fullscreen-host.liturgical-fullscreen .synaxarium-preamble,.liturgical-fullscreen-host:fullscreen .synaxarium-preamble{max-width:760px;margin-left:auto;margin-right:auto}
 @media(max-width:520px){.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{padding-left:14px!important;padding-right:14px!important}}
-</style></head>
+</style><style id="rehla-liturgical-reader-parity">
+.home-church-prayer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:13px;background:#f2f0e7}.home-church-prayer span{width:100%;font-size:10px;color:#8b754d}.home-church-prayer strong{flex:1;color:#284b39;font-size:13px}.home-church-prayer button{padding:7px 10px;border-radius:10px;font-size:11px}
+.liturgical-view-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fffdf8}.liturgical-view-toolbar .liturgical-mode-switch{display:flex;gap:4px;flex:1;min-width:190px;padding:3px;border-radius:10px;background:#f0eee6}.liturgical-view-toolbar button{padding:8px 10px;border:1px solid #d8d0c2;border-radius:9px;background:#fff;color:#294b3d;font:inherit;font-size:11px}.liturgical-view-toolbar .liturgical-mode-switch button{flex:1;border-color:transparent;background:transparent}.liturgical-view-toolbar button.is-active,.liturgical-view-toolbar .liturgical-mode-switch button.is-active{border-color:#31584b;background:#31584b;color:#fff}.liturgical-view-toolbar .liturgical-card-count{min-width:54px;text-align:center;color:var(--muted);font-size:10px}
+.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;background:#fffdf8!important;color:#302b24!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:calc(64px + env(safe-area-inset-top)) 20px calc(82px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+.liturgical-fullscreen-host.liturgical-fullscreen .liturgical-view-toolbar,.liturgical-fullscreen-host:fullscreen .liturgical-view-toolbar{display:none!important}.liturgical-fullscreen-host.liturgical-fullscreen button:not(.liturgical-fullscreen-exit),.liturgical-fullscreen-host:fullscreen button:not(.liturgical-fullscreen-exit){display:none!important}
+.liturgical-fullscreen-host.liturgical-fullscreen .liturgical-fullscreen-exit,.liturgical-fullscreen-host:fullscreen .liturgical-fullscreen-exit{display:grid!important;place-items:center;position:fixed!important;left:12px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:10001!important;width:38px!important;height:38px!important;padding:0!important;border:1px solid #c9bda8!important;border-radius:50%!important;background:#fffdf7!important;color:#5d513e!important;font-size:26px!important;line-height:1!important;box-shadow:0 5px 18px #263b3530!important}
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,.liturgical-fullscreen-host:fullscreen .liturgical-reading,.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,.liturgical-fullscreen-host:fullscreen .synax-reading-card,.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card,.liturgical-fullscreen-host:fullscreen .synax-saint-card{max-width:760px;min-height:calc(100dvh - 150px);margin:0 auto!important;padding:26px 2px 34px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;box-sizing:border-box}
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{display:none!important}.liturgical-fullscreen-host.reader-fullscreen .synax-day-banner,.liturgical-fullscreen-host:fullscreen .synax-day-banner,.liturgical-fullscreen-host.reader-fullscreen .synaxarium-preamble,.liturgical-fullscreen-host:fullscreen .synaxarium-preamble{max-width:760px;margin-left:auto;margin-right:auto}
+.liturgical-fullscreen-host.reader-fullscreen .synax-reading-intro-card,.liturgical-fullscreen-host:fullscreen .synax-reading-intro-card{max-width:760px;min-height:calc(100dvh - 150px);margin:0 auto;padding:26px 2px;box-sizing:border-box}.liturgical-fullscreen-host.reader-fullscreen .synax-source-links,.liturgical-fullscreen-host:fullscreen .synax-source-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:11px}
+.liturgical-fullscreen-host.reader-fullscreen [hidden]{display:none!important}.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card{font-family:inherit;font-size:var(--reading-size,18px);line-height:var(--reading-line,2.15);word-spacing:var(--reading-word,0px)}
+#copticReadingTextSections.liturgical-fullscreen-host.reader-fullscreen.reading-paper-white,#standaloneSynaxContent.liturgical-fullscreen-host.reader-fullscreen.reading-paper-white{background:#fff!important}#copticReadingTextSections.liturgical-fullscreen-host.reader-fullscreen.reading-paper-old,#standaloneSynaxContent.liturgical-fullscreen-host.reader-fullscreen.reading-paper-old{background:#f1e4c9!important;background-image:linear-gradient(90deg,#ead9b966,#fff0 18%,#fff0 82%,#ead9b966)!important}#copticReadingTextSections.liturgical-fullscreen-host.reader-fullscreen.reading-paper-ivory,#standaloneSynaxContent.liturgical-fullscreen-host.reader-fullscreen.reading-paper-ivory{background:#f7f1df!important}.liturgical-fullscreen-host.reader-fullscreen::-webkit-scrollbar{width:0;height:0}
+@media(max-width:420px){.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{padding-left:16px!important;padding-right:16px!important}.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,.liturgical-fullscreen-host.reader-fullscreen .synax-reading-card,.liturgical-fullscreen-host.reader-fullscreen .synax-saint-card{padding-top:22px!important}}
+</style>
+<style id="rehla-liturgical-font-parity">.liturgical-fullscreen-host.reader-fullscreen .synaxarium-body p,.liturgical-fullscreen-host:fullscreen .synaxarium-body p{font-family:inherit!important;font-size:var(--reading-size,20px)!important;line-height:var(--reading-line,2.2)!important;word-spacing:var(--reading-word,0px)!important}</style>
+<style id="rehla-agpeya-language-source-note">.agpeya-language-note{margin:5px 2px 10px;color:var(--muted);font-size:10px;line-height:1.7;text-align:right}</style>
+<style id="rehla-synax-reader-fonts">
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-naskh .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-naskh .synaxarium-body{font-family:"Noto Naskh Arabic","Amiri",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-amiri .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-amiri .synaxarium-body{font-family:"Amiri","Noto Naskh Arabic",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-scheherazade .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-scheherazade .synaxarium-body{font-family:"Scheherazade New","Noto Naskh Arabic",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-markazi .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-markazi .synaxarium-body{font-family:"Markazi Text","Noto Naskh Arabic",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-lateef .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-lateef .synaxarium-body{font-family:"Lateef","Noto Naskh Arabic",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-ruqaa .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-ruqaa .synaxarium-body{font-family:"Aref Ruqaa","Amiri",serif}
+.liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-entry,.liturgical-fullscreen-host.reader-fullscreen.reading-font-amoshref-naskh .synaxarium-body{font-family:"Amoshref Naskh","Noto Naskh Arabic",serif}
+.liturgical-fullscreen-host.reader-fullscreen .synaxarium-preamble{font-size:var(--reading-size,20px)!important;line-height:var(--reading-line,2.2)!important;word-spacing:var(--reading-word,0px)!important}
+</style>
+<style id="rehla-synax-related-days">.synax-related-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}.synax-related-days small{color:var(--muted);font-size:10px}.synax-related-days button{padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#f8f7f1;color:var(--accent);font-size:10px}</style>
+</head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v150 · رموز المساحات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v151 · تجربة القراءة الكنسية</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -497,12 +523,13 @@ body:has(#home.active){background:#f4f2eb}
       <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
     </div>
 
-    <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>اليوم في الكنيسة</h2></div><span class="home-section-index">01</span></div>
+    <div class="home-section-heading"><div><span class="home-section-kicker">إيقاع اليوم الكنسي</span><h2>حياة الكنيسة اليوم</h2></div><span class="home-section-index">01</span></div>
     <div class="card home-readings-card" id="homeReadingsCard">
       <div class="home-reading-topline"><span>الكنيسة القبطية الأرثوذكسية</span><span class="home-reading-cross" aria-hidden="true">✣</span></div>
       <h2 id="homeReadingsTitle">قراءات اليوم</h2>
       <div id="homeReadingDate" class="reading-date-compact">جاري تحميل تاريخ اليوم...</div>
       <div id="homeCopticDate" class="reading-date-sub">جاري تحميل التاريخ القبطي...</div>
+      <div class="home-church-prayer"><span>صلاة الساعة المناسبة</span><strong id="homeSuggestedPrayer">جاري تحديد الساعة المناسبة...</strong><button id="openHomeAgpeyaButton" class="secondary" type="button">افتح الأجبية</button></div>
       <div class="home-reading-divider"></div>
       <div id="homeSynaxariumNames" class="reading-summary"><div class="reading-heading">التذكارات</div><span>جاري تحميل تذكارات اليوم...</span></div>
       <div class="home-reading-actions">
@@ -1067,7 +1094,7 @@ const copticReadingDisplayKey="rehla.copticReadingDisplay.v1";
 const copticReadingDisplayDefaults={font:"naskh",lineSpacing:"normal",wordSpacing:"normal",fontSize:"normal",paper:"cream"};
 let copticReadingDisplay=(()=>{try{return Object.assign({},copticReadingDisplayDefaults,JSON.parse(localStorage.getItem(copticReadingDisplayKey)||"null")||{})}catch(e){return Object.assign({},copticReadingDisplayDefaults)}})();
 function saveCopticReadingDisplay(){localStorage.setItem(copticReadingDisplayKey,JSON.stringify(copticReadingDisplay))}
-function applyCopticReadingDisplay(){const host=document.getElementById("copticReadingTextSections");if(!host)return;const lineMap={normal:"2.15",wide:"2.55",extra:"2.95"},wordMap={normal:"0px",wide:"3px",extra:"6px"},sizeMap={normal:"18px",large:"21px",xl:"24px"};host.className="coptic-reading-text-display reading-font-"+copticReadingDisplay.font+" reading-paper-"+copticReadingDisplay.paper;host.style.setProperty("--reading-line",lineMap[copticReadingDisplay.lineSpacing]||"2.15");host.style.setProperty("--reading-word",wordMap[copticReadingDisplay.wordSpacing]||"0px");host.style.setProperty("--reading-size",sizeMap[copticReadingDisplay.fontSize]||"18px")}
+function applyCopticReadingDisplay(){const host=document.getElementById("copticReadingTextSections"),synaxHost=document.getElementById("standaloneSynaxContent");const lineMap={normal:"2.2",wide:"2.65",extra:"3.05"},wordMap={normal:"0px",wide:"3px",extra:"6px"},sizeMap={normal:"20px",large:"23px",xl:"26px"};const font=copticReadingDisplay.font||readerSelection.font||"naskh",paper=copticReadingDisplay.paper||readerDisplay.paper||"cream",line=lineMap[copticReadingDisplay.lineSpacing]||"2.2",word=wordMap[copticReadingDisplay.wordSpacing]||"0px",size=sizeMap[copticReadingDisplay.fontSize]||"20px";[host,synaxHost].filter(Boolean).forEach(el=>{if(el===host)el.className="coptic-reading-text-display liturgical-fullscreen-host reader-screen reading-font-"+font+" reading-paper-"+paper;else{el.classList.add("liturgical-fullscreen-host","reader-screen","reading-font-"+font,"reading-paper-"+paper)}el.style.setProperty("--reading-line",line);el.style.setProperty("--reading-word",word);el.style.setProperty("--reading-size",size)})}
 function updateCopticReadingDisplayOptions(){const map={copticReadingFontNaskh:["font","naskh"],copticReadingFontAmiri:["font","amiri"],copticReadingFontScheherazade:["font","scheherazade"],copticReadingFontMarkazi:["font","markazi"],copticReadingFontLateef:["font","lateef"],copticReadingFontRuqaa:["font","ruqaa"],copticReadingFontAmoshrefNaskh:["font","amoshref-naskh"],copticReadingLineNormal:["lineSpacing","normal"],copticReadingLineWide:["lineSpacing","wide"],copticReadingLineExtra:["lineSpacing","extra"],copticReadingWordNormal:["wordSpacing","normal"],copticReadingWordWide:["wordSpacing","wide"],copticReadingWordExtra:["wordSpacing","extra"],copticReadingSizeNormal:["fontSize","normal"],copticReadingSizeLarge:["fontSize","large"],copticReadingSizeXL:["fontSize","xl"],copticReadingPaperCream:["paper","cream"],copticReadingPaperWhite:["paper","white"],copticReadingPaperOld:["paper","old"],copticReadingPaperIvory:["paper","ivory"]};Object.entries(map).forEach(([id,pair])=>{const el=document.getElementById(id);if(el)el.classList.toggle("filter-active",copticReadingDisplay[pair[0]]===pair[1])})}
 async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())){
  const host=document.getElementById("copticReadingTextSections");
@@ -1120,7 +1147,8 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
  }
- host.innerHTML="<div class='liturgical-fullscreen-toolbar'><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>عرض القراءة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
+ host.innerHTML="<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button type='button' data-liturgical-mode='cards'>بطاقة ببطاقة</button><button type='button' data-liturgical-mode='continuous'>عرض متصل</button></div><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span class='liturgical-card-count' data-liturgical-card-count></span><button type='button' data-liturgical-card-prev>السابق</button><button type='button' data-liturgical-card-next>التالي</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
+ if(typeof window.setupLiturgicalReadingView==="function")window.setupLiturgicalReadingView("copticReadingTextSections");else window.addEventListener("load",()=>window.setupLiturgicalReadingView?.("copticReadingTextSections"),{once:true});
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
@@ -2620,18 +2648,15 @@ document.getElementById("readerNextChapter")?.addEventListener("click",()=>{if(r
 document.getElementById("readerViewButton").addEventListener("click",enterReaderView);
 document.getElementById("readerExitViewButton").addEventListener("click",exitReaderView);
 document.addEventListener("fullscreenchange",()=>{
+ const screen=document.querySelector("#read .reader-screen");if(!screen)return;
+ const isReaderFullscreen=screen.classList.contains("reader-fullscreen")||document.fullscreenElement===screen;
+ if(!isReaderFullscreen)return;
  if(!document.fullscreenElement){
-  setReaderViewMode(false);
-  readerTurnCleanup();
-  readerPageIndex=0;
-  readerPageCount=1;
-  requestAnimationFrame(()=>renderCurrentReader())
- }else{
-  setReaderViewMode(true);
-  readerTurnCleanup();
-  readerPageIndex=0;
-  readerPageCount=1;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>renderCurrentReader()))
+  setReaderViewMode(false);readerTurnCleanup();readerPageIndex=0;readerPageCount=1;
+  requestAnimationFrame(()=>renderCurrentReader());
+ }else if(document.fullscreenElement===screen){
+  setReaderViewMode(true);readerTurnCleanup();readerPageIndex=0;readerPageCount=1;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>renderCurrentReader()));
  }
 });
 
@@ -2680,8 +2705,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=390").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=391").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-readings-synaxarium"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-reader-parity"></script>
 </body>
 </html>

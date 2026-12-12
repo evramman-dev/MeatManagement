@@ -104,16 +104,38 @@ window.rehlaSynaxPreamble=rehlaSynaxPreamble;
 window.rehlaSynaxTextParagraphHtml=synaxTextParagraphHtml;
 window.renderLocalSynaxariumHome=renderLocalSynaxariumHome;
 window.renderRehlaSynaxariumSummary=renderLocalSynaxariumHome;
+const LITURGICAL_VIEW_STATE_KEY="rh_liturgical_view_state.v1";
+const liturgicalCardIndexes={};
+function liturgicalSavedMode(hostId){try{const state=JSON.parse(localStorage.getItem(LITURGICAL_VIEW_STATE_KEY)||"{}");return state[hostId]?.mode==="continuous"?"continuous":"cards"}catch(e){return "cards"}}
+function saveLiturgicalViewState(hostId,mode,index){try{const state=JSON.parse(localStorage.getItem(LITURGICAL_VIEW_STATE_KEY)||"{}");state[hostId]={mode,index:Number(index)||0};localStorage.setItem(LITURGICAL_VIEW_STATE_KEY,JSON.stringify(state))}catch(e){}}
+function liturgicalCards(hostId,host){return hostId==="standaloneSynaxContent"?Array.from(host.querySelectorAll(".synax-reading-card,.synax-saint-card")):Array.from(host.querySelectorAll(".liturgical-reading"))}
+function applyLiturgicalView(hostId,mode,index){
+ const host=document.getElementById(hostId);if(!host)return;const cards=liturgicalCards(hostId,host);if(!cards.length)return;
+ const activeMode=mode==="continuous"?"continuous":"cards",current=Math.max(0,Math.min(Number(index)||0,cards.length-1));liturgicalCardIndexes[hostId]=current;host.dataset.readingMode=activeMode;
+ cards.forEach((card,i)=>{const show=activeMode==="continuous"||i===current;card.hidden=!show;card.setAttribute("aria-hidden",show?"false":"true")});
+ host.querySelectorAll(".coptic-reading-group-heading").forEach(el=>el.hidden=activeMode==="cards");
+ host.querySelectorAll("[data-liturgical-mode]").forEach(button=>button.classList.toggle("is-active",button.dataset.liturgicalMode===activeMode));
+ const count=host.querySelector("[data-liturgical-card-count]");if(count)count.textContent=activeMode==="continuous"?"عرض متصل":(current+1)+" / "+cards.length;
+ host.querySelectorAll("[data-liturgical-card-prev]").forEach(b=>b.disabled=activeMode==="continuous"||current===0);
+ host.querySelectorAll("[data-liturgical-card-next]").forEach(b=>b.disabled=activeMode==="continuous"||current===cards.length-1);
+ saveLiturgicalViewState(hostId,activeMode,current);
+ if(activeMode==="cards"&&host.classList.contains("reader-fullscreen")){host.scrollTop=0;host.scrollTo?.({top:0,left:0,behavior:"auto"})}
+}
+function setupLiturgicalReadingView(hostId){
+ const host=document.getElementById(hostId);if(!host)return;host.classList.add("liturgical-fullscreen-host","reader-screen");
+ const state=liturgicalSavedMode(hostId),savedIndex=(()=>{try{return JSON.parse(localStorage.getItem(LITURGICAL_VIEW_STATE_KEY)||"{}")[hostId]?.index||0}catch(e){return 0}})();
+ host.querySelectorAll("[data-liturgical-mode]").forEach(button=>button.addEventListener("click",()=>applyLiturgicalView(hostId,button.dataset.liturgicalMode,0)));
+ host.querySelector("[data-liturgical-card-prev]")?.addEventListener("click",()=>applyLiturgicalView(hostId,"cards",(liturgicalCardIndexes[hostId]||0)-1));
+ host.querySelector("[data-liturgical-card-next]")?.addEventListener("click",()=>applyLiturgicalView(hostId,"cards",(liturgicalCardIndexes[hostId]||0)+1));
+ let sx=0,sy=0,st=0;host.ontouchstart=event=>{if(event.touches.length!==1)return;sx=event.touches[0].clientX;sy=event.touches[0].clientY;st=Date.now()};
+ host.ontouchend=event=>{if(!st||host.dataset.readingMode!=="cards")return;const dx=event.changedTouches[0].clientX-sx,dy=event.changedTouches[0].clientY-sy;if(Date.now()-st<1000&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)applyLiturgicalView(hostId,"cards",(liturgicalCardIndexes[hostId]||0)+(dx<0?1:-1));st=0};
+ applyLiturgicalView(hostId,state,savedIndex);
+}
+window.setupLiturgicalReadingView=setupLiturgicalReadingView;
 async function toggleLiturgicalFullscreen(hostId,force){
- const host=document.getElementById(hostId);if(!host)return;
- const active=typeof force==="boolean"?force:!host.classList.contains("liturgical-fullscreen");
- if(active){
-  host.classList.add("liturgical-fullscreen");
-  try{if(!document.fullscreenElement&&host.requestFullscreen)await host.requestFullscreen()}catch(e){}
- }else{
-  try{if(document.fullscreenElement===host&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}
-  host.classList.remove("liturgical-fullscreen");
- }
+ const host=document.getElementById(hostId);if(!host)return;const active=typeof force==="boolean"?force:!host.classList.contains("reader-fullscreen");
+ if(active){host.classList.add("liturgical-fullscreen","reader-fullscreen");try{if(!document.fullscreenElement&&host.requestFullscreen)await host.requestFullscreen()}catch(e){}}
+ else{try{if(document.fullscreenElement===host&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}host.classList.remove("liturgical-fullscreen","reader-fullscreen")}
 }
 document.addEventListener("click",event=>{
  const enter=event.target.closest("[data-liturgical-fullscreen]");
@@ -129,7 +151,7 @@ document.addEventListener("click",event=>{
 document.addEventListener("fullscreenchange",()=>{
  ["copticReadingTextSections","standaloneSynaxContent"].forEach(id=>{
   const host=document.getElementById(id);
-  if(host&&document.fullscreenElement!==host&&!document.fullscreenElement)host.classList.remove("liturgical-fullscreen");
+  if(host&&document.fullscreenElement!==host&&!document.fullscreenElement)host.classList.remove("liturgical-fullscreen","reader-fullscreen");
  });
 });
 window.renderLocalSynaxariumInline=renderLocalSynaxariumInline;
@@ -147,9 +169,9 @@ function renderSynaxFavorites(){const host=document.getElementById("synaxFavorit
 function renderStandaloneSynaxarium(){
  const input=document.getElementById("synaxDateInput"),host=document.getElementById("standaloneSynaxContent");if(!input||!host)return;
  if(!input.value)input.value=iso(todayLiturgicalDate());const date=new Date(input.value+"T12:00:00");if(Number.isNaN(date.getTime()))return;
- synaxDateState=date;host.innerHTML="<div class='coptic-reading-loading'>جاري تحميل السنكسار المحلي...</div>";
+ synaxDateState=date;try{localStorage.setItem("rh_synax_last_day.v1",input.value)}catch(e){}host.innerHTML="<div class='coptic-reading-loading'>جاري تحميل السنكسار المحلي...</div>";
  document.getElementById("standaloneSynaxDate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
- (async()=>{try{const syn=await window.rehlaGetLocalSynaxarium(date);document.getElementById("standaloneSynaxDateSub").textContent=copticDisplay(syn.coptic);const entries=syn.entries||[],favorites=synaxFavorites();host.classList.add("liturgical-fullscreen-host");host.innerHTML="<div class='liturgical-fullscreen-toolbar'><button type='button' data-liturgical-fullscreen='standaloneSynaxContent'>عرض القراءة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='standaloneSynaxContent' aria-label='إنهاء عرض القراءة'>×</button><div class='synax-day-banner'><span>تذكار اليوم</span><strong>"+esc(copticDisplay(syn.coptic))+"</strong><button type='button' class='synax-open-readings' data-synax-open-readings>افتح قراءات اليوم</button></div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div>"+(entries.length?entries.map((e,i)=>{const id=String(e.id||e.name||syn.key+"-"+i),saved=favorites.includes(id);return "<article class='synaxarium-entry synax-saint-card'><div class='synax-saint-card-head'><span class='synax-saint-mark' aria-hidden='true'>✦</span><h3>"+esc(e.name||"تذكار")+"</h3><button type='button' class='synax-favorite-button"+(saved?" is-saved":"")+"' data-synax-favorite='"+esc(id)+"' aria-label='"+(saved?"إزالة من المفضلة":"أضف للمفضلة")+"'>"+(saved?"★":"☆")+"</button></div><div class='synaxarium-body' dir='rtl'>"+synaxTextParagraphHtml(e.text||"")+"</div><div class='synax-card-actions'><button type='button' data-synax-copy='"+i+"'>نسخ السيرة</button><button type='button' data-synax-share='"+i+"'>مشاركة</button></div></article>"}).join(""):"<p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p>")+"</div>";host.querySelectorAll("[data-synax-favorite]").forEach(button=>button.addEventListener("click",()=>{const id=button.dataset.synaxFavorite,list=synaxFavorites(),next=list.includes(id)?list.filter(x=>x!==id):list.concat(id);synaxSaveFavorites(next);button.classList.toggle("is-saved",next.includes(id));button.textContent=next.includes(id)?"★":"☆";button.setAttribute("aria-label",next.includes(id)?"إزالة من المفضلة":"أضف للمفضلة");renderSynaxFavorites()}));host.querySelector("[data-synax-open-readings]")?.addEventListener("click",()=>{const button=document.querySelector('.nav button[data-view="copticReadings"]');showView("copticReadings",button);loadCopticReadings()});host.querySelectorAll("[data-synax-copy]").forEach(button=>button.addEventListener("click",()=>synaxCopyOrShare(entries[Number(button.dataset.synaxCopy)],false)));host.querySelectorAll("[data-synax-share]").forEach(button=>button.addEventListener("click",()=>synaxCopyOrShare(entries[Number(button.dataset.synaxShare)],true)))}catch(e){host.innerHTML="<div class='study-empty' role='status'>تعذر تحميل سجل السنكسار المحلي. تحقق من الاتصال ثم أعد المحاولة.</div><button type='button' class='secondary' id='retryStandaloneSynaxarium'>إعادة المحاولة</button>";document.getElementById("retryStandaloneSynaxarium")?.addEventListener("click",renderStandaloneSynaxarium)}})();
+ (async()=>{try{const syn=await window.rehlaGetLocalSynaxarium(date);document.getElementById("standaloneSynaxDateSub").textContent=copticDisplay(syn.coptic);const entries=syn.entries||[],favorites=synaxFavorites();let relatedByName={};try{const corpus=await ensureRehlaLocalSynaxarium(),normalizeName=value=>String(value||"").normalize("NFD").replace(/[ًٌٍَُِّْٰ]/g,"").replace(/\s+/g,"").toLocaleLowerCase("ar");Object.entries(corpus).forEach(([key,items])=>(Array.isArray(items)?items:[]).forEach(item=>{const name=normalizeName(item.name);if(!name)return;(relatedByName[name]||(relatedByName[name]=[])).push(key)}));entries.forEach(entry=>{entry.__rehlaRelatedDays=(relatedByName[normalizeName(entry.name)]||[]).filter((key,index,list)=>key!==syn.key&&list.indexOf(key)===index)})}catch(e){}host.classList.add("liturgical-fullscreen-host");host.innerHTML="<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button type='button' data-liturgical-mode='cards'>بطاقة ببطاقة</button><button type='button' data-liturgical-mode='continuous'>عرض متصل</button></div><button type='button' data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button><span class='liturgical-card-count' data-liturgical-card-count></span><button type='button' data-liturgical-card-prev>السابق</button><button type='button' data-liturgical-card-next>التالي</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='standaloneSynaxContent' aria-label='إنهاء عرض القراءة'>×</button><div class='synax-reading-card synax-reading-intro-card'><div class='synax-day-banner'><span>تذكار اليوم</span><strong>"+esc(copticDisplay(syn.coptic))+"</strong><button type='button' class='synax-open-readings' data-synax-open-readings>افتح قراءات اليوم</button></div><div class='synaxarium-preamble'>"+esc(window.rehlaSynaxPreamble(syn.coptic))+"</div></div>"+(entries.length?entries.map((e,i)=>{const id=String(e.id||e.name||syn.key+"-"+i),saved=favorites.includes(id),source=e.url?"<a href='"+esc(e.url)+"' target='_blank' rel='noopener noreferrer'>مصدر نص السيرة</a>":"",bio=e.biographyUrl?"<a href='"+esc(e.biographyUrl)+"' target='_blank' rel='noopener noreferrer'>مرجع تعريف القديس</a>":"",related=e.__rehlaRelatedDays?.length?"<div class='synax-related-days'><small>تذكارات أخرى</small>"+e.__rehlaRelatedDays.map(key=>"<button type='button' data-synax-related-day='"+esc(key)+"'>"+esc(key)+"</button>").join("")+"</div>":"";return "<article class='synaxarium-entry synax-saint-card'><div class='synax-saint-card-head'><span class='synax-saint-mark' aria-hidden='true'>✦</span><h3>"+esc(e.name||"تذكار")+"</h3><button type='button' class='synax-favorite-button"+(saved?" is-saved":"")+"' data-synax-favorite='"+esc(id)+"' aria-label='"+(saved?"إزالة من المفضلة":"أضف للمفضلة")+"'>"+(saved?"★":"☆")+"</button></div><div class='synaxarium-body' dir='rtl'>"+synaxTextParagraphHtml(e.text||"")+"</div><div class='synax-related-days-wrap'>"+related+"</div><div class='synax-source-links'>"+source+bio+"</div><div class='synax-card-actions'><button type='button' data-synax-copy='"+i+"'>نسخ السيرة</button><button type='button' data-synax-share='"+i+"'>مشاركة</button></div></article>"}).join(""):"<div class='synax-reading-card synax-reading-empty'><p class='note'>لا توجد تذكارات مسجلة لهذا اليوم في السجل المحلي.</p></div>");setupLiturgicalReadingView('standaloneSynaxContent');window.applyCopticReadingDisplay?.();host.querySelectorAll("[data-synax-favorite]").forEach(button=>button.addEventListener("click",()=>{const id=button.dataset.synaxFavorite,list=synaxFavorites(),next=list.includes(id)?list.filter(x=>x!==id):list.concat(id);synaxSaveFavorites(next);button.classList.toggle("is-saved",next.includes(id));button.textContent=next.includes(id)?"★":"☆";button.setAttribute("aria-label",next.includes(id)?"إزالة من المفضلة":"أضف للمفضلة");renderSynaxFavorites()}));host.querySelector("[data-synax-open-readings]")?.addEventListener("click",()=>{const button=document.querySelector('.nav button[data-view="copticReadings"]');showView("copticReadings",button);loadCopticReadings()});host.querySelectorAll("[data-synax-copy]").forEach(button=>button.addEventListener("click",()=>synaxCopyOrShare(entries[Number(button.dataset.synaxCopy)],false)));host.querySelectorAll("[data-synax-share]").forEach(button=>button.addEventListener("click",()=>synaxCopyOrShare(entries[Number(button.dataset.synaxShare)],true)));host.querySelectorAll("[data-synax-related-day]").forEach(button=>button.addEventListener("click",()=>{const c=synaxCopticDateFromKey(button.dataset.synaxRelatedDay),nextDate=c?synaxFindGregorianDate(c.day,c.month,todayLiturgicalDate()):null;if(nextDate){input.value=iso(nextDate);renderStandaloneSynaxarium();host.scrollIntoView({behavior:"smooth",block:"start"})}}))}catch(e){host.innerHTML="<div class='study-empty' role='status'>تعذر تحميل سجل السنكسار المحلي. تحقق من الاتصال ثم أعد المحاولة.</div><button type='button' class='secondary' id='retryStandaloneSynaxarium'>إعادة المحاولة</button>";document.getElementById("retryStandaloneSynaxarium")?.addEventListener("click",renderStandaloneSynaxarium)}})();
 }
 window.renderStandaloneSynaxarium=renderStandaloneSynaxarium;
 function litText(value){return String(value??"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
@@ -543,7 +565,7 @@ async function openAgpeyaHour(hourId,watch){
   document.getElementById("agpeyaMidnightBack")?.addEventListener("click",closeAgpeyaReader);
   return;
  }
- host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-primary'><select id='agpeyaQuickJump' aria-label='فهرس الصلاة'></select><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button></div><div class='agpeya-language-switch' role='group' aria-label='لغة الصلاة'><button type='button' class='is-active'>عربي</button><button type='button' disabled title='لا يتوفر نص قبطي موثق ضمن بيانات الأجبية الحالية'>قبطي</button><button type='button' disabled title='لا يتوفر نص قبطي موثق للتعريب'>قبطي معرّب</button></div><div class='agpeya-reading-mode' role='group' aria-label='طريقة عرض الصلاة'><button type='button' class='is-active' data-agpeya-mode='cards'>بطاقة ببطاقة</button><button type='button' data-agpeya-mode='continuous'>عرض متصل</button></div><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-secondary'><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaQuietBtn' class='secondary' type='button'>وضع الصلاة الهادئ</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div><button id='agpeyaQuietExit' class='secondary agpeya-quiet-exit' type='button' hidden>إنهاء وضع الصلاة</button></div>";
+ host.innerHTML="<div class='agpeya-reader-shell reader-font-"+((typeof readerSelection!=="undefined"?readerSelection.font:"naskh"))+"'><div class='agpeya-reader-toolbar'><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-primary'><select id='agpeyaQuickJump' aria-label='فهرس الصلاة'></select><button id='agpeyaFullBtn' class='secondary' type='button'>عرض القراءة</button></div><div class='agpeya-language-switch' role='group' aria-label='لغة الصلاة'><button type='button' class='is-active'>عربي</button><button type='button' disabled title='لا يتوفر نص قبطي موثق ضمن بيانات الأجبية الحالية'>قبطي</button><button type='button' disabled title='لا يتوفر نص قبطي موثق للتعريب'>قبطي معرّب</button></div><p class='agpeya-language-note'>النص المحلي المتاح حاليًا عربي. سنفعّل النص القبطي والقبطي المعرّب بعد توثيق مصدرهما ومراجعتهما.</p><div class='agpeya-reading-mode' role='group' aria-label='طريقة عرض الصلاة'><button type='button' class='is-active' data-agpeya-mode='cards'>بطاقة ببطاقة</button><button type='button' data-agpeya-mode='continuous'>عرض متصل</button></div><div class='agpeya-reader-toolbar-row agpeya-reader-toolbar-row-secondary'><button id='agpeyaGospelBtn' class='secondary' type='button'>الإنجيل</button><button id='agpeyaQuietBtn' class='secondary' type='button'>وضع الصلاة الهادئ</button><button id='agpeyaCloseBtn' class='secondary' type='button'>رجوع</button></div></div><div id='agpeyaPageFlip' class='agpeya-reader-pageflip'></div><div class='agpeya-reader-controls'><button id='agpeyaPrev' class='secondary' type='button'>السابق</button><button id='agpeyaNext' class='secondary' type='button'>التالي</button></div><button id='agpeyaQuietExit' class='secondary agpeya-quiet-exit' type='button' hidden>إنهاء وضع الصلاة</button></div>";
  const hour=agpeyaData[hourId];if(!hour){host.innerHTML="<div class='study-empty'>هذه الصلاة غير متاحة.</div>";return}
  
  let sections=resolveHourSections(hourId,watch);
@@ -590,6 +612,7 @@ async function openAgpeyaHour(hourId,watch){
 }
 function renderAgpeyaHome(){
  const grid=document.getElementById("agpeyaHours"),host=document.getElementById("agpeyaReaderHost");if(!grid)return;
+ const suggestedName=HOURS.find(h=>h.id===agpeyaSuggestedHour())?.name||"باكر",suggestedLabel=document.getElementById("homeSuggestedPrayer");if(suggestedLabel)suggestedLabel.textContent=suggestedName;
  closeAgpeyaReader();
  grid.classList.remove("hidden");
  const suggested=agpeyaSuggestedHour(),progress=agpeyaReadProgress();
@@ -602,7 +625,7 @@ window.renderAgpeyaHome=renderAgpeyaHome;
 window.openAgpeyaHour=openAgpeyaHour;
 document.addEventListener("DOMContentLoaded",()=>{
  const synPrev=document.getElementById("synaxPrevDay"),synNext=document.getElementById("synaxNextDay"),synInput=document.getElementById("synaxDateInput");
- if(synInput)synInput.value=iso(todayLiturgicalDate());
+ if(synInput){let savedDay="";try{savedDay=localStorage.getItem("rh_synax_last_day.v1")||""}catch(e){}synInput.value=/^\d{4}-\d{2}-\d{2}$/.test(savedDay)?savedDay:iso(todayLiturgicalDate())}
  synPrev?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()-1);synInput.value=iso(d);renderStandaloneSynaxarium()});
  synNext?.addEventListener("click",()=>{const d=new Date((synInput.value||iso(todayLiturgicalDate()))+"T12:00:00");d.setDate(d.getDate()+1);synInput.value=iso(d);renderStandaloneSynaxarium()});
  synInput?.addEventListener("change",renderStandaloneSynaxarium);
@@ -610,12 +633,14 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("synaxCopticGo")?.addEventListener("click",()=>{const month=document.getElementById("synaxCopticMonth")?.selectedIndex||0,field=document.getElementById("synaxCopticDay"),day=Number(field?.value);if(month<1||month>13||!Number.isInteger(day)||day<1||day>(month===13?6:30)){field?.setCustomValidity("أدخل يومًا صحيحًا للشهر القبطي");field?.reportValidity();return}const d=synaxFindGregorianDate(day,month,todayLiturgicalDate());if(d){synInput.value=iso(d);renderStandaloneSynaxarium()}});
  document.getElementById("synaxCopticDay")?.addEventListener("input",e=>e.target.setCustomValidity(""));
  renderStandaloneSynaxarium();renderSynaxFavorites();renderAgpeyaHome();
+ document.getElementById("openHomeAgpeyaButton")?.addEventListener("click",()=>{const button=document.querySelector(".nav button[data-view=\"agpeya\"]");showView("agpeya",button);openAgpeyaHour(agpeyaSuggestedHour())});
 });
 })();
 document.addEventListener("fullscreenchange",()=>{
  const screen=document.querySelector("#agpeyaReaderHost .agpeya-reader-shell"),exit=document.getElementById("agpeyaCloseReaderFullscreen");
  if(!screen)return;
- const active=!!document.fullscreenElement;
+ const active=document.fullscreenElement===screen;
+ if(!active&&!screen.classList.contains("reader-fullscreen"))return;
  screen.classList.toggle("reader-fullscreen",active);
  document.getElementById("agpeyaPrev")?.toggleAttribute("hidden",active);
  document.getElementById("agpeyaNext")?.toggleAttribute("hidden",active);

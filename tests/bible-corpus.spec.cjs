@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v150');
+  await expect(page.locator('.version')).toContainText('v151');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=390")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-readings-synaxarium');
+  expect(html).toContain('register("./sw.js?v=391")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-reader-parity');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v390"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-readings-synaxarium"');
+  expect(worker).toContain('const CACHE="rehla-v391"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reader-parity"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -146,6 +146,61 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/liturgical-fullscreen/);
   await page.locator('#standaloneSynaxContent [data-liturgical-exit="standaloneSynaxContent"]').click();
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/(?:^|\s)liturgical-fullscreen(?:\s|$)/);
+});
+
+
+test('home church-day panel opens the suggested Agpeya hour', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await expect(page.locator('#homeSuggestedPrayer')).not.toHaveText('جاري تحديد الساعة المناسبة...');
+  await page.locator('#openHomeAgpeyaButton').click();
+  await expect(page.locator('#agpeya.view')).toHaveClass(/active/);
+  await expect(page.locator('#agpeyaReaderHost')).not.toHaveClass(/hidden/);
+  await expect(page.locator('#agpeyaReaderHost')).toContainText('صلاة');
+});
+
+test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    const host = document.getElementById('copticReadingTextSections');
+    document.body.appendChild(host);
+    host.style.display = 'block';
+    host.className = 'coptic-reading-text-display liturgical-fullscreen-host reader-screen reading-font-naskh reading-paper-cream';
+    host.innerHTML = "<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button data-liturgical-mode='cards'>بطاقة ببطاقة</button><button data-liturgical-mode='continuous'>عرض متصل</button></div><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span data-liturgical-card-count></span><button data-liturgical-card-prev>السابق</button><button data-liturgical-card-next>التالي</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    window.setupLiturgicalReadingView('copticReadingTextSections');
+  });
+  await expect(page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]')).toBeVisible();
+  await page.locator('#copticReadingTextSections [data-liturgical-mode="continuous"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
+  await page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]').click();
+  await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
+  await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
+  await expect(page.locator('#copticReadingTextSections .liturgical-fullscreen-exit')).toBeVisible();
+  await expect(page.locator('#copticReadingTextSections button:visible')).toHaveCount(1);
+  await page.locator('#copticReadingTextSections .liturgical-fullscreen-exit').click();
+  await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
+});
+
+// Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
+test('Synaxarium restores the last selected day and offers card and continuous modes', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2026-12-12'));
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue('2026-12-12');
+  await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode="cards"]')).toBeVisible();
+  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
+  await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
+  await page.locator('#synaxSearchInput').fill('رئيس الملائكة الجليل ميخائيل.');
+  const repeatedCommemoration = page.locator('#synaxSearchResults .synax-search-result').filter({ hasText: '12 Tout' }).first();
+  await expect(repeatedCommemoration).toBeVisible();
+  await repeatedCommemoration.click();
+  await expect(page.locator('#standaloneSynaxContent [data-synax-related-day]').first()).toBeVisible();
+  const selectedDay = await page.locator('#synaxDateInput').inputValue();
+  await page.locator('#standaloneSynaxContent [data-synax-related-day]').first().click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue(selectedDay);
+  await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
+  await expect(page.locator('#standaloneSynaxContent button:visible')).toHaveCount(1);
+  await expect(page.locator('#standaloneSynaxContent .liturgical-fullscreen-exit')).toBeVisible();
 });
 
 test('Bible reader restores the saved book and chapter after reload', async ({ page }) => {
@@ -1832,6 +1887,7 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await page.locator('#synaxSearchInput').fill('النيروز');
   await expect(page.locator('.synax-search-result').first()).toContainText('النيروز');
   await page.locator('.synax-search-result').first().click();
+  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('.synax-saint-card').first()).toContainText('النيروز');
   await page.locator('.synax-favorite-button').first().click();
   await expect(page.locator('#synaxFavoritesList .synax-favorite-row')).toHaveCount(1);
