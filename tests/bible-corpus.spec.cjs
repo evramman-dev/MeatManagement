@@ -2031,6 +2031,11 @@ test('Synaxarium date gateway switches between Gregorian and Coptic selection wi
   await expect(page.locator('#synaxDateGateway')).toBeVisible();
   await expect(page.locator('#standaloneSynaxDate')).not.toBeEmpty();
   await expect(page.locator('#synaxDateInput')).toBeVisible();
+  const initialGregorianDate = await page.locator('#synaxDateInput').inputValue();
+  await page.locator('#synaxPrevDay').click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue(initialGregorianDate);
+  await page.locator('#synaxNextDay').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue(initialGregorianDate);
   await page.locator('[data-synax-date-mode="coptic"]').click();
   await expect(page.locator('[data-synax-date-panel="coptic"]')).toBeVisible();
   await expect(page.locator('#synaxCopticMonth')).toBeVisible();
