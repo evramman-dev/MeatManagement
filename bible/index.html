@@ -644,7 +644,7 @@ body:has(#home.active){background:#f3f2eb}
 #home .today-resume-card .home-resume-top,#home .today-resume-card h2,#home .today-resume-card p,#home .today-resume-card .home-resume-actions,#home .today-resume-card .home-resume-foot{position:relative;z-index:1}
 #home .today-resume-card h2{font-size:22px}
 #home .today-resume-card p{max-width:480px;font-size:11px;line-height:1.8}
-#home .today-resume-card .home-resume-actions button{min-height:43px;font-size:11px}
+#home .today-resume-card .home-resume-actions{grid-template-columns:1.2fr 1fr .8fr;gap:7px}\n#home .today-resume-card .home-resume-actions button{min-height:43px;font-size:11px;padding:8px 6px}\n#home .today-resume-card .home-resume-journey{background:#ffffff12;border-color:#ffffff40;color:#fff}
 #home .today-resume-card .primary{background:#f2e7ce;color:#294735;border-color:#f2e7ce}
 #home .today-resume-card .secondary{background:#ffffff12;border-color:#ffffff40}
 #home .today-resume-card .home-resume-foot{border-top:1px solid #ffffff25;color:#dbe7de}
@@ -660,7 +660,7 @@ body:has(#home.active){background:#f3f2eb}
 #home #journeyCard h2{margin:6px 0;color:#254733;font-size:19px}
 #home #journeyCard p{font-size:11px;line-height:1.8}
 #home #journeyCard .pill{display:inline-flex;margin:3px;padding:6px 9px;border-radius:20px;background:#fffefa;color:#31513d}
-#home .today-tools-heading,#home .today-quick-actions,#home .today-journey-card{display:none!important}
+#home .today-tools-heading,#home .today-quick-actions{display:none!important}
 #home .today-journal-card{margin:0;padding:16px 17px;border:1px solid #e3e3d9;border-radius:20px;background:#fffefa}
 #home .today-journal-card .home-journal-heading h2{font-size:17px}
 #home .today-journal-card>p{font-size:11px;line-height:1.8}
@@ -680,7 +680,7 @@ body:has(#home.active){background:#f3f2eb}
  #home .today-readings-card .home-reading-actions button{padding:9px 5px;font-size:10px}
  #home .today-resume-card{padding:17px 15px}
  #home .today-resume-card h2{font-size:20px}
- #home .today-resume-card .home-resume-actions{gap:7px}
+ #home .today-resume-card .home-resume-actions{grid-template-columns:1fr 1fr;gap:7px}\n #home .today-resume-card .home-resume-journey{grid-column:1/-1}
  #home .today-resume-card .home-resume-actions button{min-width:0;padding:9px 7px}
  #home .today-section-heading h2{font-size:19px}
  #home .today-mood-card .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -831,6 +831,7 @@ body:has(#home.active){background:#f3f2eb}
       <div class="home-resume-actions">
         <button id="homeContinueButton" class="primary" type="button"><span>متابعة القراءة</span><span aria-hidden="true">←</span></button>
         <button id="homeLastActivityButton" class="secondary" type="button"><span>متابعة آخر نشاط</span><small id="homeLastActivityLabel">آخر مساحة استخدمتها</small></button>
+        <button id="homeStartJourney" class="secondary home-resume-journey" type="button">افتح رحلتي</button>
       </div>
       <div class="home-resume-foot"><span id="homeJourneyStatus">لم تبدأ رحلة بعد</span><span class="home-foot-separator"></span><span id="homeNotesCount">لا توجد مذكرات محفوظة</span></div>
     </div>
@@ -849,14 +850,6 @@ body:has(#home.active){background:#f3f2eb}
     </div>
 
     <div id="journeyCard" class="card home-selected-journey hidden"></div>
-    <div class="card home-journey-resume today-journey-card">
-      <div class="home-journey-orbit" aria-hidden="true">30</div>
-      <div class="eyebrow">مسار مستمر</div>
-      <h2>رحلتك يومًا بعد يوم</h2>
-      <p>ارجع إلى المحطة التي وصلت إليها، واحتفظ بتأملاتك دون سباق أو مقارنة.</p>
-      <button id="homeStartJourney" class="secondary" type="button">افتح رحلتي <span aria-hidden="true">←</span></button>
-    </div>
-
     <div class="card home-journal-card today-journal-card">
       <div class="home-journal-heading"><div><span class="home-section-kicker">مساحة خاصة</span><h2>احتفظ بما لمسته اليوم</h2></div><span aria-hidden="true">✎</span></div>
       <p>اكتب فكرة أو صلاة أو شيئًا تريد الرجوع إليه.</p>
