@@ -60,6 +60,7 @@ const sourceRegistryById = new Map(REHLA_SOURCE_REGISTRY.map(source => [source.i
 const referencedSourceIds = new Set();
 const unresolvedSourceIds = new Set();
 const matthewScopedReferences = [];
+const matthewScopedReferencesOutsideMatthew = [];
 for (const book of REHLA_BIBLE_BOOKS) {
   const study = REHLA_BOOK_STUDIES[book.bookCode];
   for (const ref of study.sourceRecords) {
@@ -68,6 +69,7 @@ for (const book of REHLA_BIBLE_BOOKS) {
     if (!registered) unresolvedSourceIds.add(ref.sourceId);
     else if (/Matthew 1|chapter-01\\.html/i.test(`${registered.scope || ""} ${registered.url || ""}`)) {
       matthewScopedReferences.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
+      if (book.bookCode !== "MAT") matthewScopedReferencesOutsideMatthew.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
     }
   }
 }
@@ -77,6 +79,8 @@ const unusedSourceRegistryIds = REHLA_SOURCE_REGISTRY
 const sourceRegistryEntriesWithoutUrl = REHLA_SOURCE_REGISTRY
   .filter(source => !source.url)
   .map(source => source.id);
+assert.equal(matthewScopedReferencesOutsideMatthew.length, 0,
+  "Matthew 1-only sources must not be cited by other book introductions");
 assert.deepEqual([...unresolvedSourceIds].sort(), ["antonios-fahmy"],
   "unresolved book-introduction source IDs changed; review registry before updating this baseline");
 console.log("Rehla source registry audit:", JSON.stringify({
@@ -86,7 +90,8 @@ console.log("Rehla source registry audit:", JSON.stringify({
   unusedSourceRegistryEntryCount: unusedSourceRegistryIds.length,
   sourceRegistryEntriesWithoutUrl: sourceRegistryEntriesWithoutUrl.length,
   matthewScopedReferenceCount: matthewScopedReferences.length,
-  matthewScopedBookCodes: [...new Set(matthewScopedReferences.map(ref => ref.bookCode))].sort()
+  matthewScopedReferenceBookCodes: [...new Set(matthewScopedReferences.map(ref => ref.bookCode))].sort(),
+  matthewScopedReferencesOutsideMatthew: matthewScopedReferencesOutsideMatthew.length
 }));
 
 function hasLocator(ref) {
