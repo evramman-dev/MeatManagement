@@ -737,10 +737,10 @@ function setupCopticReadingDateSearch(){
 let synaxCopticCalendarCursor=null;
 function renderSynaxCopticCalendar(){
  const panel=document.getElementById("synaxCopticCalendarPanel"),grid=document.getElementById("synaxCopticCalendarGrid"),title=document.getElementById("synaxCopticCalendarTitle");if(!panel||!grid)return;
- const months=rehlaSynaxMonthKeys||[],monthSelect=document.getElementById("synaxCopticMonth");
+ const months=Array.isArray(copticMonths)?copticMonths:[],monthSelect=document.getElementById("synaxCopticMonth");
  if(!synaxCopticCalendarCursor){const current=copticDateFallback(synaxDateState||todayLiturgicalDate());synaxCopticCalendarCursor={year:Number(current.year),month:rehlaSynaxCopticMonthNumber(current)}}
  if(monthSelect?.value&&Number(monthSelect.value)>=1&&Number(monthSelect.value)<=13)synaxCopticCalendarCursor.month=Number(monthSelect.value);
- const monthName=months[synaxCopticCalendarCursor.month-1]||copticMonths[synaxCopticCalendarCursor.month-1]||"النسيء";
+ const monthName=months[synaxCopticCalendarCursor.month-1]||"النسيء";
  if(title)title.textContent=monthName+" "+readerVerseNumberText(synaxCopticCalendarCursor.year)+" للشهداء";
  const days=copticCalendarYearMap(synaxCopticCalendarCursor.year)[synaxCopticCalendarCursor.month]||{},entries=Object.entries(days).map(([day,date])=>({day:Number(day),date})).sort((a,b)=>a.day-b.day),first=days[1],offset=first?first.getDay():0,total=Math.ceil((offset+entries.length)/7)*7;
  const weekdays=["أح","إث","ث","أر","خ","ج","س"],cells=[];
