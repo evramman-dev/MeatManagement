@@ -193,7 +193,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
-    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><article class='synax-saint-card'>سيرة</article><article class='synax-saint-card'>سيرة أخرى</article>";
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><article class='synaxarium-entry synax-saint-card'>سيرة</article><article class='synaxarium-entry synax-saint-card'>سيرة أخرى</article>";
     window.setupLiturgicalReadingView('standaloneSynaxContent');
     window.applyCopticReadingDisplay();
   });
@@ -201,6 +201,14 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode]')).toHaveCount(0);
   await expect(page.locator('#standaloneSynaxContent .synax-saint-card')).toHaveCount(2);
   await expect(page.locator('#standaloneSynaxContent .synax-saint-card').nth(1)).toBeVisible();
+  const synaxSettings = await page.locator('#standaloneSynaxContent .synax-saint-card').first().evaluate(el => {
+    const style = getComputedStyle(el);
+    return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
+  });
+  expect(synaxSettings.font).toContain('Amiri');
+  expect(synaxSettings.size).toBe('23px');
+  expect(Math.abs(parseFloat(synaxSettings.line)-60.95)).toBeLessThan(1);
+  expect(synaxSettings.word).toBe('3px');
 });
 
 // Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
