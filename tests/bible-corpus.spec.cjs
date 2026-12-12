@@ -51,9 +51,9 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v152');
+  await expect(page.locator('.version')).toContainText('v153');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=392")');
+  expect(html).toContain('register("./sw.js?v=393")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -278,7 +278,7 @@ test('today journal saves locally and updates the home summary', async ({ page }
   await page.locator('#saveJournalButton').click();
   await expect(page.locator('#saveStatus')).toContainText('تم الحفظ');
   await expect(page.locator('#homeNotesCount')).toContainText('1 مذكرات محفوظة');
-  await page.locator('.home-quick-action[data-home-action="me"]').click();
+  await page.locator('.nav button[data-view="me"]').click();
   await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
 });
 
@@ -1847,7 +1847,7 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
-  const seal = page.locator('.home-seal svg');
+  const seal = page.locator('.today-hero-seal svg');
   await expect(seal).toBeVisible();
   await expect(seal.locator('text')).toHaveText('رِحلة');
   const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
@@ -1861,33 +1861,21 @@ test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated'
 });
 
 
-test('Rehla journey, journal and search symbols stay consistent from home to each space', async ({ page }) => {
+test('Rehla journey, journal and search keep their symbols in their own spaces', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
 
-  const homeSymbols = {
-    journeys: page.locator('[data-home-action="journeys"] .home-action-symbol svg'),
-    journal: page.locator('[data-home-action="me"] .home-action-symbol svg'),
-    search: page.locator('[data-home-action="search"] .home-action-symbol svg')
-  };
-  for (const symbol of Object.values(homeSymbols)) await expect(symbol).toBeVisible();
+  await expect(page.locator('[data-home-action="journeys"], [data-home-action="me"]')).toHaveCount(0);
+  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeVisible();
 
-  await page.locator('[data-home-action="journeys"]').click();
-  const journeyHeading = page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg');
-  await expect(journeyHeading).toBeVisible();
-  expect(await journeyHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journeys.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="journeys"]').click();
+  await expect(page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg')).toBeVisible();
 
-  await page.locator('.nav button[data-view="home"]').click();
-  await page.locator('[data-home-action="search"]').click();
-  const searchHeading = page.locator('#search .space-heading-mark[data-space-symbol="search"] svg');
-  await expect(searchHeading).toBeVisible();
-  expect(await searchHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.search.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="search"]').click();
+  await expect(page.locator('#search .space-heading-mark[data-space-symbol="search"] svg')).toBeVisible();
 
-  await page.locator('.nav button[data-view="home"]').click();
-  await page.locator('[data-home-action="me"]').click();
-  const journalHeading = page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg');
-  await expect(journalHeading).toBeVisible();
-  expect(await journalHeading.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, ''))).toBe(await homeSymbols.journal.evaluate(el => el.innerHTML.replace(/width="\d+" height="\d+"/g, '')));
+  await page.locator('.nav button[data-view="me"]').click();
+  await expect(page.locator('#me .space-heading-mark[data-space-symbol="journal"] svg')).toBeVisible();
 
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
