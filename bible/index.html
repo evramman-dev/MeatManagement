@@ -662,6 +662,19 @@ body:has(#home.active){background:#f4f2eb}
 .reading-date-status{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.68);color:#718075;font-size:10px;line-height:1.7}
 @media(max-width:380px){.reading-date-gateway{padding:13px}.reading-date-gateway-copy h3{font-size:17px}.reading-date-action-note{display:none}.reading-date-coptic-row{grid-template-columns:62px minmax(0,1fr) 56px}}
 </style>
+
+<style id="rehla-coptic-inspired-ornaments-v1">
+/* Subtle geometric ornament inspired by repeating borders and rosettes in Coptic manuscript decoration. */
+.space-heading,.home-section-heading{position:relative;padding-bottom:11px}
+.space-heading:after,.home-section-heading:after{content:"";position:absolute;right:0;bottom:0;width:86px;height:9px;pointer-events:none;opacity:.78;background:radial-gradient(circle at 4px 4px,#a7834b 1.35px,transparent 1.8px),radial-gradient(circle at 14px 4px,#a7834b 1.35px,transparent 1.8px),linear-gradient(135deg,transparent 43%,#c6ad7d 44% 49%,transparent 50%) 0 0/10px 9px repeat-x,linear-gradient(45deg,transparent 43%,#c6ad7d 44% 49%,transparent 50%) 5px 0/10px 9px repeat-x}
+.space-heading-mark{position:relative;overflow:hidden}
+.space-heading-mark:after{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:10px;opacity:.14;pointer-events:none}
+.home-seal{position:relative}
+.home-seal:after{content:"";position:absolute;inset:5px;border:1px dashed #b79a68;border-radius:50%;opacity:.62;pointer-events:none}
+.home-readings-card{position:relative;overflow:hidden}
+.home-readings-card:before{content:"";position:absolute;top:0;right:18px;width:72px;height:3px;background:repeating-linear-gradient(90deg,#b99a65 0 4px,transparent 4px 8px);opacity:.7}
+@media(prefers-reduced-motion:reduce){.space-heading:after,.home-section-heading:after{transition:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2924,7 +2937,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=398").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=399").catch(()=>{}));}
 </script>
 <script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-reading-date-gateway"></script>
 </body>
