@@ -54,7 +54,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v154');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=393")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-date-search');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
