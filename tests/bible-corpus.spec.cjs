@@ -1945,6 +1945,8 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await expect(page.locator('.synax-saint-card').first()).toContainText('النيروز');
   await page.locator('.synax-favorite-button').first().click();
   await expect(page.locator('#synaxFavoritesList .synax-favorite-row')).toHaveCount(1);
+  await page.locator('[data-synax-date-mode="coptic"]').click();
+  await expect(page.locator('#synaxCopticMonth')).toBeVisible();
   await page.locator('#synaxCopticMonth').selectOption({ label: 'توت' });
   await page.locator('#synaxCopticDay').fill('1');
   await page.locator('#synaxCopticGo').click();
