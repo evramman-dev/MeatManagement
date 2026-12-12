@@ -170,6 +170,7 @@ test('liturgical reading modes and fullscreen match the book reading surface', a
   await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
 });
 
+// Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
 test('Synaxarium restores the last selected day and offers card and continuous modes', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2026-12-12'));
   await page.goto(new URL('bible/', baseURL).toString());
