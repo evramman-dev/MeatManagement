@@ -742,6 +742,21 @@ body:has(#home.active){background:#f4f2eb}
   </div></div>
   <div id="copticSeason" class="reading-season hidden"></div>
   <div id="copticReadingDayNotice" class="reading-meta hidden"></div>
+  <div class="synax-coptic-picker coptic-readings-date-picker" id="copticReadingsDatePicker">
+    <div class="synax-picker-title">ابحث عن قراءات أي يوم بالتاريخ القبطي أو الميلادي</div>
+    <div class="liturgical-day-picker">
+      <button id="copticReadingsPrevDay" class="secondary" type="button" aria-label="اليوم السابق">‹</button>
+      <input id="copticReadingsDateInput" type="date" aria-label="التاريخ الميلادي للقراءات">
+      <button id="copticReadingsNextDay" class="secondary" type="button" aria-label="اليوم التالي">›</button>
+    </div>
+    <div class="synax-coptic-fields">
+      <select id="copticReadingsCopticMonth" aria-label="الشهر القبطي للقراءات"><option value="">اختر الشهر القبطي</option><option>توت</option><option>بابه</option><option>هاتور</option><option>كيهك</option><option>طوبة</option><option>أمشير</option><option>برمهات</option><option>برمودة</option><option>بشنس</option><option>بؤونة</option><option>أبيب</option><option>مسرى</option><option>النسيء</option></select>
+      <input id="copticReadingsCopticDay" type="number" min="1" max="30" placeholder="اليوم القبطي" aria-label="اليوم القبطي للقراءات">
+      <button id="copticReadingsCopticGo" class="primary" type="button">اعرض القراءات</button>
+    </div>
+    <button id="copticReadingsToday" class="secondary" type="button">العودة إلى قراءات اليوم</button>
+    <div id="copticReadingsDateStatus" class="note" aria-live="polite">اختر تاريخًا قبطيًا أو ميلاديًا لعرض قراءاته.</div>
+  </div>
   <div class="coptic-reading-display-toolbar"><button id="copticReadingOptionsButton" class="secondary coptic-reading-options-button" type="button"><strong>خيارات القراءة</strong><span>شكل العرض</span></button></div>
   <div class="reading-source"><strong id="copticReadingsStatus">جاري تحميل مراجع اليوم...</strong></div>
   <h2 class="coptic-reading-heading">قراءات اليوم</h2>
@@ -2833,6 +2848,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=393").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-continuous-reader-settings"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-coptic-date-search"></script>
 </body>
 </html>
