@@ -61,7 +61,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v398"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-monthly-calendar"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reading-date-gateway"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -1945,7 +1945,7 @@ test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', asyn
   await page.locator('#copticReadingsCopticDay').fill('1');
   await page.locator('#copticReadingsCopticGo').click();
   await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
-  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ المختار');
+  await expect(page.locator('#copticReadingsDateStatus')).toContainText('التاريخ القبطي:');
   const selectedDate = await page.locator('#copticReadingsDateInput').inputValue();
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('.nav button[data-view="copticReadings"]').click();
