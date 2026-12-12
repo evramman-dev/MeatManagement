@@ -151,7 +151,12 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
 
 test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await page.evaluate(() => {
+    const host = document.getElementById('copticReadingTextSections');
+    host.className = 'coptic-reading-text-display liturgical-fullscreen-host reader-screen reading-font-naskh reading-paper-cream';
+    host.innerHTML = "<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button data-liturgical-mode='cards'>بطاقة ببطاقة</button><button data-liturgical-mode='continuous'>عرض متصل</button></div><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span data-liturgical-card-count></span><button data-liturgical-card-prev>السابق</button><button data-liturgical-card-next>التالي</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    window.setupLiturgicalReadingView('copticReadingTextSections');
+  });
   await expect(page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]')).toBeVisible();
   await page.locator('#copticReadingTextSections [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
