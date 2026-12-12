@@ -26,9 +26,9 @@ export const DEUTERONOMY_STUDY = {
   keyPlaces:["سهول موآب","جبل حوريب","أرض الموعد"],
   keyVerses:["تثنية 6:4-5","تثنية 8:2","تثنية 18:15","تثنية 30:19-20","تثنية 34:10"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
