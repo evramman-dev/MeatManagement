@@ -1961,7 +1961,11 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
   const monthBefore = await page.locator('#copticCalendarMonthTitle').textContent();
   await page.locator('#copticCalendarNextMonth').click();
   await expect(page.locator('#copticCalendarMonthTitle')).not.toHaveText(monthBefore);
-  for (let i = 0; i < 9; i++) await page.locator('#copticCalendarNextMonth').click();
+  for (let i = 0; i < 13; i++) {
+    if ((await page.locator('#copticCalendarMonthTitle').textContent()).includes('النسيء')) break;
+    await page.locator('#copticCalendarNextMonth').click();
+  }
+  await expect(page.locator('#copticCalendarMonthTitle')).toContainText('النسيء');
   await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(5);
   await page.locator('#copticCalendarNextYear').click();
   await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(6);
