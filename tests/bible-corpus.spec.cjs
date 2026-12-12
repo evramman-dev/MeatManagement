@@ -121,7 +121,7 @@ test('Today dashboard presents a focused daily path without duplicated shortcuts
   await expect(page.locator('#openReadingsButton')).toBeVisible();
   await expect(page.locator('#openHomeSynaxariumButton')).toBeVisible();
   await expect(page.locator('#homeContinueButton')).toBeVisible();
-  await expect(page.locator('#homeStartJourney')).toBeHidden();
+  await expect(page.locator('#homeStartJourney')).toBeVisible();
   await expect(page.locator('#saveJournalButton')).toBeVisible();
   for (const width of [360, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
@@ -321,10 +321,11 @@ test('last activity keeps a stable action label and shows the destination separa
   await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
 });
 
-test('Agpeya shortcut uses a custom prayer-book symbol instead of a letter', async ({ page }) => {
+test('Agpeya home shortcut retains its custom prayer-book symbol without duplicating navigation', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const symbol = page.locator('.home-quick-action[data-home-action="agpeya"] .home-action-symbol');
-  await expect(symbol.locator('svg')).toBeVisible();
+  await expect(symbol.locator('svg')).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
   await expect(symbol).not.toContainText('ص');
 });
 
@@ -1874,14 +1875,15 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 });
 
 
-test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated', async ({ page }) => {
+test('Rehla brand marks are custom SVGs and reader shortcuts stay out of the home body', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
   const seal = page.locator('.today-hero-seal svg');
   await expect(seal).toBeVisible();
   await expect(seal.locator('text')).toHaveText('رِحلة');
   const bookCard = page.locator('[data-home-action="read"] .home-action-symbol svg');
-  await expect(bookCard).toBeVisible();
+  await expect(bookCard).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
   await expect(page.locator('[data-home-action="read"] .home-action-symbol')).not.toContainText('ك');
   await page.locator('.nav button[data-view="read"]').click();
   await expect(page.locator('#readerViewButton')).toBeVisible();
@@ -1891,12 +1893,13 @@ test('Rehla brand marks are custom SVGs and reader shortcuts are not duplicated'
 });
 
 
-test('Rehla journey, journal and search keep their symbols in their own spaces', async ({ page }) => {
+test('Rehla journey, journal and search keep their symbols in their own spaces without duplicate home shortcuts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
 
   await expect(page.locator('[data-home-action="journeys"], [data-home-action="me"]')).toHaveCount(0);
-  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeVisible();
+  await expect(page.locator('[data-home-action="search"] .home-action-symbol svg')).toBeAttached();
+  await expect(page.locator('.home-quick-actions')).toBeHidden();
 
   await page.locator('.nav button[data-view="journeys"]').click();
   await expect(page.locator('#journeys .space-heading-mark[data-space-symbol="journeys"] svg')).toBeVisible();
