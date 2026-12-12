@@ -495,7 +495,7 @@ body:has(#home.active){background:#f4f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v151 · تجربة القراءة الكنسية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v152 · تجربة القراءة الكنسية</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1147,7 +1147,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
  }
- host.innerHTML="<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button type='button' data-liturgical-mode='cards'>بطاقة ببطاقة</button><button type='button' data-liturgical-mode='continuous'>عرض متصل</button></div><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span class='liturgical-card-count' data-liturgical-card-count></span><button type='button' data-liturgical-card-prev>السابق</button><button type='button' data-liturgical-card-next>التالي</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
+ host.innerHTML="<div class='liturgical-view-toolbar'><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
  if(typeof window.setupLiturgicalReadingView==="function")window.setupLiturgicalReadingView("copticReadingTextSections");else window.addEventListener("load",()=>window.setupLiturgicalReadingView?.("copticReadingTextSections"),{once:true});
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
@@ -2707,6 +2707,6 @@ normalizeReaderState();
 loadCopticReadings();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=391").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-reader-parity"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261212-continuous-reader-settings"></script>
 </body>
 </html>
