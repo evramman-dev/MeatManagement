@@ -2022,3 +2022,20 @@ test('selected Coptic reading date shows a retry action when the reading API fai
   await expect(page.locator('#retryCopticReadingsDate')).toBeVisible();
   await expect(page.locator('#retryCopticReadingsDateText')).toBeVisible();
 });
+
+test('Synaxarium date gateway switches between Gregorian and Coptic selection without hiding name search', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxDateGateway')).toBeVisible();
+  await expect(page.locator('#standaloneSynaxDate')).not.toBeEmpty();
+  await expect(page.locator('#synaxDateInput')).toBeVisible();
+  await page.locator('[data-synax-date-mode="coptic"]').click();
+  await expect(page.locator('[data-synax-date-panel="coptic"]')).toBeVisible();
+  await expect(page.locator('#synaxCopticMonth')).toBeVisible();
+  await expect(page.locator('[data-synax-date-panel="gregorian"]')).toBeHidden();
+  await page.locator('[data-synax-date-mode="gregorian"]').click();
+  await expect(page.locator('#synaxDateInput')).toBeVisible();
+  await expect(page.locator('#synaxSearchInput')).toBeVisible();
+  await expect(page.locator('#synaxSearchInput')).toHaveAttribute('placeholder', /مارمينا/);
+  await expect(page.locator('#synaxToday')).toBeVisible();
+});
