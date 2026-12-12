@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v154');
+  await expect(page.locator('.version')).toContainText('v155');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=393")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-date-search');
+  expect(html).toContain('register("./sw.js?v=394")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-monthly-calendar');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v396"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-date-search"');
+  expect(worker).toContain('const CACHE="rehla-v397"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-monthly-calendar"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -1946,6 +1946,35 @@ test('Rehla Coptic readings can be searched by Coptic and Gregorian dates', asyn
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('.nav button[data-view="copticReadings"]').click();
   await expect(page.locator('#copticReadingsDateInput')).toHaveValue(selectedDate);
+  const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(noHorizontalOverflow).toBe(true);
+});
+
+
+test('Rehla Coptic monthly calendar navigates months and years and restores the selected date', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await page.locator('#copticCalendarToggle').click();
+  await expect(page.locator('#copticMonthlyCalendarPanel')).toBeVisible();
+  await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(30);
+  const monthBefore = await page.locator('#copticCalendarMonthTitle').textContent();
+  await page.locator('#copticCalendarNextMonth').click();
+  await expect(page.locator('#copticCalendarMonthTitle')).not.toHaveText(monthBefore);
+  for (let i = 0; i < 13; i++) {
+    if ((await page.locator('#copticCalendarMonthTitle').textContent()).includes('النسيء')) break;
+    await page.locator('#copticCalendarNextMonth').click();
+  }
+  await expect(page.locator('#copticCalendarMonthTitle')).toContainText('النسيء');
+  await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(6);
+  await page.locator('#copticCalendarNextYear').click();
+  await expect(page.locator('#copticCalendarGrid .coptic-calendar-day')).toHaveCount(5);
+  await page.locator('#copticCalendarToday').click();
+  await expect(page.locator('#copticReadingsDateInput')).not.toHaveValue('');
+  const selected = await page.locator('#copticReadingsDateInput').inputValue();
+  await page.reload();
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingsDateInput')).toHaveValue(selected);
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
 });
