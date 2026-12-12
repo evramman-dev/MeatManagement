@@ -155,7 +155,7 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
   await page.locator('#openHomeAgpeyaButton').click();
   await expect(page.locator('#agpeya.view')).toHaveClass(/active/);
   await expect(page.locator('#agpeyaReaderHost')).not.toHaveClass(/hidden/);
-  await expect(page.locator('#agpeyaPageFlip > *').first()).toBeVisible();
+  await expect(page.locator('#agpeyaReaderHost')).toContainText('صلاة');
 });
 
 test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
