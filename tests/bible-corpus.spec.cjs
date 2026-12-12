@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v151');
+  await expect(page.locator('.version')).toContainText('v152');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=391")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261212-reader-parity');
+  expect(html).toContain('./rehla-liturgical.js?v=20261212-continuous-reader-settings');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v391"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-reader-parity"');
+  expect(worker).toContain('const CACHE="rehla-v392"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -212,13 +212,11 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
 });
 
 // Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
-test('Synaxarium restores the last selected day and offers card and continuous modes', async ({ page }) => {
+test('Synaxarium restores the last selected day and stays continuous', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2026-12-12'));
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="synaxarium"]').click();
   await expect(page.locator('#synaxDateInput')).toHaveValue('2026-12-12');
-  await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode="cards"]')).toBeVisible();
-  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
   await page.locator('#synaxSearchInput').fill('رئيس الملائكة الجليل ميخائيل.');
   const repeatedCommemoration = page.locator('#synaxSearchResults .synax-search-result').filter({ hasText: '12 Tout' }).first();
@@ -1917,7 +1915,6 @@ test('Rehla Synaxarium searches local saints, navigates Coptic dates and saves f
   await page.locator('#synaxSearchInput').fill('النيروز');
   await expect(page.locator('.synax-search-result').first()).toContainText('النيروز');
   await page.locator('.synax-search-result').first().click();
-  await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('.synax-saint-card').first()).toContainText('النيروز');
   await page.locator('.synax-favorite-button').first().click();
   await expect(page.locator('#synaxFavoritesList .synax-favorite-row')).toHaveCount(1);
