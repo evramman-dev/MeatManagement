@@ -179,6 +179,13 @@ test('Synaxarium restores the last selected day and offers card and continuous m
   await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode="cards"]')).toBeVisible();
   await page.locator('#standaloneSynaxContent [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
+  await page.locator('#synaxSearchInput').fill('ميخائيل');
+  await expect(page.locator('#synaxSearchResults .synax-search-result').first()).toBeVisible();
+  await page.locator('#synaxSearchResults .synax-search-result').first().click();
+  await expect(page.locator('#standaloneSynaxContent [data-synax-related-day]').first()).toBeVisible();
+  const selectedDay = await page.locator('#synaxDateInput').inputValue();
+  await page.locator('#standaloneSynaxContent [data-synax-related-day]').first().click();
+  await expect(page.locator('#synaxDateInput')).not.toHaveValue(selectedDay);
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
   await expect(page.locator('#standaloneSynaxContent button:visible')).toHaveCount(1);
   await expect(page.locator('#standaloneSynaxContent .liturgical-fullscreen-exit')).toBeVisible();
