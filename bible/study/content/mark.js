@@ -18,9 +18,9 @@ export const MARK_STUDY = {
  keyPlaces:[{name:"الجليل",role:"المجال الرئيسي للمرحلة الأولى من الخدمة."},{name:"كفرناحوم",role:"مركز بارز للخدمة والتعليم والشفاء."},{name:"أورشليم",role:"مكان الآلام والقيامة."}],
  keyVerses:["مرقس 1:1","مرقس 1:14-15","مرقس 8:29-35","مرقس 10:45","مرقس 15:39","مرقس 16:6"],
  sourceRecords:[
-  {sourceId:"antonios-fikry",scope:"Gospel introduction and overview",informationType:"historical, literary and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"tadros-yacoub-malty",scope:"Gospel introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"st-mark-new-cairo",scope:"Gospel introduction",informationType:"church-based theological synthesis",reuse:"synthesis-only"},
+  
+  
+  
   {sourceId:"bible-dictionary",scope:"Gospel background",informationType:"reference synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"
