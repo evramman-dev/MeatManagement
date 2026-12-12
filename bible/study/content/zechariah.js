@@ -17,8 +17,8 @@ export const ZECHARIAH_STUDY = {
  keyPlaces:[{name:"أورشليم",role:"مركز الرؤى والرجاء."},{name:"الهيكل",role:"مركز العمل بعد العودة من السبي."}],
  keyVerses:["زكريا 1:3","زكريا 4:6-10","زكريا 8:3-8","زكريا 9:9-10","زكريا 12:10","زكريا 14:9"],
  sourceRecords:[
-  {sourceId:"antonios-fikry",scope:"Book introduction and commentary index",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+  
+  
   {sourceId:"bible-encyclopedia-circle",scope:"Prophet and book background",informationType:"reference synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"
