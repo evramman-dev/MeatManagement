@@ -25,9 +25,9 @@ export const EXODUS_STUDY = {
   keyPlaces:["مصر","مديان","البحر الأحمر","سيناء"],
   keyVerses:["خروج 3:7-8","خروج 12:13","خروج 19:5-6","خروج 20:1-17","خروج 40:34"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
