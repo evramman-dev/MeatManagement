@@ -60,8 +60,8 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v395"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-continuous-reader-settings"');
+  expect(worker).toContain('const CACHE="rehla-v396"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-date-search"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
