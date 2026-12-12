@@ -9,7 +9,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "commentary",
     language: "ar",
     url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
-    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: sections 1-3",
+    scope: "Matthew 1:1-17 only; genealogy sections 1-3. Not a general source for other book introductions.",
     access: "web-reference",
     reuse: "synthesis-only"
   },
@@ -19,7 +19,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "commentary",
     language: "ar",
     url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
-    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: chapter 1 genealogy section",
+    scope: "Matthew 1:1-17 only; chapter 1 genealogy section. Not a general source for other book introductions.",
     access: "web-reference",
     reuse: "synthesis-only"
   },
@@ -29,7 +29,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "commentary",
     language: "ar",
     url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html",
-    scope: "Bible books and verse commentary; Matthew 1:1-17 locator: genealogy section and verse notes",
+    scope: "Matthew 1:1-17 only; genealogy section and verse notes. Not a general source for other book introductions.",
     access: "web-reference",
     reuse: "synthesis-only"
   },
