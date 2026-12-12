@@ -18,8 +18,8 @@ export const ZEPHANIAH_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"المركز الرئيسي للتوبيخ والرجاء."},{name:"يهوذا",role:"السياق القومي للرسالة."}],
   keyVerses:["صفنيا 1:14-18","صفنيا 2:3","صفنيا 3:9-13","صفنيا 3:14-17"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and commentary index",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Prophet and book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

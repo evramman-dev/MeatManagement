@@ -18,6 +18,6 @@ export const ESTHER_STUDY = {
  keyPersons:[{name:"أستير",role:"الملكة اليهودية التي تخاطر بحياتها من أجل شعبها."},{name:"مردخاي",role:"قريب أستير ومستشارها، ويكشف المؤامرة."},{name:"هامان",role:"صاحب مؤامرة إبادة اليهود."},{name:"أحشويروش",role:"الملك الفارسي في إطار أحداث السفر."},{name:"وشتي",role:"الملكة التي يسبق عزلها صعود أستير."}],
  keyPlaces:[{name:"شوشن",role:"العاصمة الملكية ومركز معظم أحداث السفر."},{name:"الإمبراطورية الفارسية",role:"المجال السياسي الذي تنتشر فيه الجماعات اليهودية."}],
  keyVerses:["أستير 4:14","أستير 4:16","أستير 7:3-6","أستير 8:16-17","أستير 9:20-22","تتمة أستير 13:8-18","تتمة أستير 14:1-19"],
- sourceRecords:[{sourceId:"antonios-fikry",scope:"Introduction, historical setting and book outline",informationType:"historical and theological synthesis",reuse:"synthesis-only"},{sourceId:"st-mark-new-cairo",scope:"Introduction, canonical status and Greek additions",informationType:"Coptic Orthodox canonical and ecclesiastical synthesis",reuse:"synthesis-only"}],
+ sourceRecords:[],
  status:"synthesis-draft"
 };

@@ -27,9 +27,9 @@ export const REVELATION_STUDY = {
  keyPlaces:[{name:"جزيرة بطمس",role:"المكان الذي كان فيه يوحنا عندما تسلّم الرؤيا."},{name:"آسيا الصغرى",role:"موطن الكنائس السبع التي وُجّه إليها السفر."},{name:"أورشليم الجديدة",role:"صورة اكتمال سكنى الله مع شعبه وتجديد الخليقة."}],
  keyVerses:["رؤيا 1:3","رؤيا 1:17-18","رؤيا 2:10","رؤيا 3:20-21","رؤيا 5:9-13","رؤيا 7:9-17","رؤيا 12:11","رؤيا 21:1-5","رؤيا 22:20"],
  sourceRecords:[
-  {sourceId:"tadros-yacoub-malty",scope:"Introduction and overall structure of Revelation",informationType:"Coptic Orthodox theological and spiritual synthesis",reuse:"synthesis-only"},
-  {sourceId:"antonios-fikry",scope:"Introduction, historical setting, symbolic reading and pastoral themes",informationType:"Coptic Orthodox interpretive synthesis",reuse:"synthesis-only"},
-  {sourceId:"st-mark-new-cairo",scope:"Church Encyclopedia introduction: authorship, audience, date, place and purpose",informationType:"ecclesiastical and historical synthesis",reuse:"synthesis-only"},
+  
+  
+  
  ],
  status:"synthesis-draft"
 };

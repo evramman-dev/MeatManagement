@@ -19,8 +19,8 @@ export const PSALMS_STUDY = {
   keyPlaces:[{name:"صهيون",role:"رمز ومكان مرتبط بحضور الله وعبادة الشعب."},{name:"الهيكل",role:"مركز العبادة الذي يظهر في عدد من المزامير."}],
   keyVerses:["مزمور 1:1-3","مزمور 22:1","مزمور 23:1-6","مزمور 50:15","مزمور 51:10-12","مزمور 90:12","مزمور 119:105","مزمور 150:1-6"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Psalm studies and introductions",informationType:"prayer, literary and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Psalm introductions and commentary index",informationType:"patristic and liturgical synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Psalms background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

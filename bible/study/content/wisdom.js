@@ -49,7 +49,7 @@ export const WISDOM_STUDY = {
   ],
   sourceRecords: [
     { sourceId: "antonios-fahmy", scope: "Book introduction and overview", informationType: "introductory synthesis", reuse: "synthesis-only" },
-    { sourceId: "tadros-yacoub-malty", scope: "Book introduction and commentary index", informationType: "patristic and theological synthesis", reuse: "synthesis-only" },
+    
     { sourceId: "bible-dictionary", scope: "Book identity and historical framing", informationType: "reference synthesis", reuse: "synthesis-only" }
   ],
   status: "synthesis-draft"

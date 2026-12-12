@@ -19,8 +19,8 @@ export const EZEKIEL_STUDY = {
   keyPlaces:[{name:"بابل",role:"بيئة خدمة حزقيال بين المسبيين."},{name:"أورشليم",role:"موضوع الإنذارات ثم الرجاء."},{name:"الهيكل",role:"محور رؤية التجديد والحضور الإلهي."}],
   keyVerses:["حزقيال 1:26-28","حزقيال 11:19-20","حزقيال 18:30-32","حزقيال 34:11-16","حزقيال 36:25-27","حزقيال 37:1-14","حزقيال 43:1-5"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and overview",informationType:"prophetic, symbolic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ], status:"synthesis-draft"
 };

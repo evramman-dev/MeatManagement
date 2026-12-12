@@ -25,9 +25,9 @@ export const JOSHUA_STUDY = {
   keyPlaces:["الأردن","الجلجال","أريحا","عاي","جبل جرزيم","شكيم"],
   keyVerses:["يشوع 1:8-9","يشوع 3:17","يشوع 21:45","يشوع 23:6","يشوع 24:15"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],

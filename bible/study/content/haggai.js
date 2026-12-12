@@ -18,8 +18,8 @@ export const HAGGAI_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"مركز إعادة بناء الهيكل."},{name:"الهيكل",role:"المشروع الذي يدور حوله نداء السفر."}],
   keyVerses:["حجي 1:5-8","حجي 1:12-14","حجي 2:4-9","حجي 2:18-19","حجي 2:23"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and commentary index",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Post-exilic prophet background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

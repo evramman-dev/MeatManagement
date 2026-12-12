@@ -19,8 +19,8 @@ export const JEREMIAH_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"مركز رسالة النبي وسقوط المملكة."},{name:"بابل",role:"قوة السبي والدينونة."},{name:"عناثوث",role:"بلدة إرميا الأصلية."}],
   keyVerses:["إرميا 1:4-10","إرميا 17:7-10","إرميا 29:11-14","إرميا 31:31-34","إرميا 32:17-19","إرميا 33:14-16"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and overview",informationType:"historical, prophetic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ], status:"synthesis-draft"
 };

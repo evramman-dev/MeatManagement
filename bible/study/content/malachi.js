@@ -20,8 +20,8 @@ export const MALACHI_STUDY = {
  keyPlaces:[{name:"أورشليم",role:"سياق جماعة ما بعد السبي."},{name:"الهيكل",role:"السياق الليتورجي لتوبيخ العبادة والكهنوت."}],
  keyVerses:["ملاخي 1:2","ملاخي 1:11","ملاخي 3:1-4","ملاخي 3:10","ملاخي 3:16-18","ملاخي 4:2-5"],
  sourceRecords:[
-  {sourceId:"antonios-fikry",scope:"Book introduction and commentary index",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-  {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+  
+  
   {sourceId:"bible-dictionary",scope:"Prophet and book background",informationType:"reference synthesis",reuse:"synthesis-only"}
  ],
  status:"synthesis-draft"

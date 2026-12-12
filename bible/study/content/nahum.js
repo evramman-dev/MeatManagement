@@ -17,8 +17,8 @@ export const NAHUM_STUDY = {
   keyPlaces:[{name:"نينوى",role:"عاصمة آشور وموضوع الدينونة."},{name:"يهوذا",role:"الشعب الذي يسمع إعلان الخلاص من نير آشور."}],
   keyVerses:["ناحوم 1:2-8","ناحوم 1:15","ناحوم 2:8-10","ناحوم 3:1-7"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and commentary index",informationType:"historical, literary and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Nahum background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

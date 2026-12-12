@@ -26,9 +26,9 @@ export const GENESIS_STUDY = {
   keyPlaces:["عدن","أرض كنعان","حاران","مصر","سدوم وعمورة"],
   keyVerses:["تكوين 1:1","تكوين 3:15","تكوين 12:1-3","تكوين 22:18","تكوين 50:20"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"},
     {sourceId:"joseph-nathan-overview",scope:"overview"}

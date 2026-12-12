@@ -17,6 +17,6 @@ export const JONAH_STUDY = {
  keyPersons:[{name:"يونان بن أمتاي",role:"النبي الذي يقاوم الدعوة ثم يذهب إلى نينوى."},{name:"أهل السفينة",role:"بحارة أمميون يستجيبون لله أثناء العاصفة."},{name:"ملك نينوى",role:"يقود إعلان التوبة في المدينة."}],
  keyPlaces:[{name:"جت حافر",role:"موطن يونان بحسب سفر الملوك الثاني."},{name:"يافا",role:"الميناء الذي انطلق منه يونان."},{name:"ترشيش",role:"الوجهة التي قصدها هربًا من الدعوة."},{name:"نينوى",role:"المدينة الآشورية التي ناداها يونان بالتوبة."}],
  keyVerses:["يونان 1:1-3","يونان 2:2-10","يونان 3:5-10","يونان 4:2","يونان 4:10-11","متى 12:39-41","لوقا 11:29-32"],
- sourceRecords:[{sourceId:"antonios-fikry",scope:"Introduction, historical context, themes and chapter outline",informationType:"biblical and Coptic Orthodox interpretive synthesis",reuse:"synthesis-only"},{sourceId:"bible-dictionary",scope:"Jonah, Gath-hepher and Nineveh background",informationType:"historical and geographical synthesis",reuse:"synthesis-only"}],
+ sourceRecords:[{sourceId:"bible-dictionary",scope:"Jonah, Gath-hepher and Nineveh background",informationType:"historical and geographical synthesis",reuse:"synthesis-only"}],
  status:"synthesis-draft"
 };

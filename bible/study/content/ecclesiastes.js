@@ -18,8 +18,8 @@ export const ECCLESIASTES_STUDY = {
   keyPlaces:[{name:"أورشليم",role:"الخلفية الملكية المرتبطة بصوت ابن داود."}],
   keyVerses:["الجامعة 1:2","الجامعة 3:1-11","الجامعة 5:18-20","الجامعة 7:14","الجامعة 11:9-10","الجامعة 12:13-14"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction",informationType:"literary and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

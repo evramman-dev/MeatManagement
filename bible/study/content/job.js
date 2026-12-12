@@ -19,8 +19,8 @@ export const JOB_STUDY = {
   keyPlaces:[{name:"أرض عوص",role:"موطن أيوب في إطار القصة."}],
   keyVerses:["أيوب 1:20-22","أيوب 19:25-27","أيوب 23:10","أيوب 38:1-4","أيوب 42:1-6"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and overview",informationType:"literary, theological and thematic synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction and commentary index",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-encyclopedia-circle",scope:"Book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

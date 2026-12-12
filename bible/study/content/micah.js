@@ -17,8 +17,8 @@ export const MICAH_STUDY = {
   keyPlaces:[{name:"مورشة جت",role:"موطن ميخا."},{name:"السامرة",role:"عاصمة المملكة الشمالية ومحل إعلان الدينونة."},{name:"أورشليم",role:"مركز المملكة الجنوبية وموضوع توبيخ ورجاء."},{name:"بيت لحم",role:"المكان الذي يرتبط بخروج الحاكم الموعود."}],
   keyVerses:["ميخا 4:1-5","ميخا 5:2-5","ميخا 6:8","ميخا 7:7-9","ميخا 7:18-20"],
   sourceRecords:[
-    {sourceId:"antonios-fikry",scope:"Book introduction and overview",informationType:"historical, thematic and theological synthesis",reuse:"synthesis-only"},
-    {sourceId:"tadros-yacoub-malty",scope:"Book introduction",informationType:"patristic and theological synthesis",reuse:"synthesis-only"},
+    
+    
     {sourceId:"bible-dictionary",scope:"Prophet and book background",informationType:"reference synthesis",reuse:"synthesis-only"}
   ],
   status:"synthesis-draft"

@@ -26,9 +26,9 @@ export const LEVITICUS_STUDY = {
   keyPlaces:["جبل سيناء","خيمة الاجتماع"],
   keyVerses:["لاويين 11:44-45","لاويين 16:30","لاويين 17:11","لاويين 19:18","لاويين 19:2"],
   sourceRecords:[
-    {sourceId:"tadros-yacoub-malty",scope:"introduction"},
-    {sourceId:"antonios-fikry",scope:"introduction"},
-    {sourceId:"st-mark-new-cairo",scope:"introduction"},
+    
+    
+    
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"}
   ],
