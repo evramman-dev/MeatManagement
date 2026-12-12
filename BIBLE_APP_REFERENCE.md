@@ -5050,3 +5050,14 @@ https://stgeorgesaman.com/coptic/coptic-bible/
 - لم نفحص بعد صفحات طبعة لبيب نفسها؛ لذلك تبقى نسبة النص المحلي إليها نسبة موروثة من بيانات Coptic Reader، لا تحققًا مباشرًا من النسخة المطبوعة.
 - صفحة SCRIPTORIUM الحالية تعرض للوثيقة ترخيص CC-BY-SA وتصنيف Bohairic Coptic، بينما ملف TEI المثبت يعرض CC-BY 4.0 ويذكر Sahidic في `profileDesc`. يبقى التعارضان مفتوحين لحين توضيح المحررين. يستمر تعليق إعادة توزيع النص.
 - لا تغيير في نص التطبيق أو corpus أو الترقيم أو Supabase. المرحلة الأولى مفتوحة.
+
+
+## 2026-12-12 — PR #1068 merged and manuscript witness located
+
+- PR #1068 merged: `d53013b68ffc2fc2c2b326b35f04908662e0b0b7`.
+- Rehla Bible corpus browser QA #1527 succeeded, including source archive checks and canon/catalog checks.
+- MeatManagement cloud browser tests #3701 succeeded for safe browser checks and local Bible corpus checks. The full browser suite requiring separate explicit approval remained skipped.
+- Located the digitized manuscript COP 2 1 at Internet Archive. Its item record identifies 339 folios, date 1742/3, and ownership by the Coptic Orthodox Patriarchate, al-Azbakiyah, Cairo. The item page lists an Attribution-Noncommercial-No Derivative Works 3.0 usage restriction. The manuscript is accessible as a scan, but page-level images for Psalm 22 have not yet been inspected. This usage restriction is not treated as permission to reproduce or modify its images/text.
+- UCLA dissertation *Approaching the Psalms: The Psalm Headings in the Early Versions* (2015) catalogs Patriarchal Library Bible 7 as witness F, dated 1742–1743, with Arabic parallel and without Psalm headings. It is therefore relevant to the Psalm body, not to textual analysis of superscriptions.
+- Labib 1897 is independently listed in the dissertation bibliography as a Bohairic primary source. Direct comparison with its printed pages remains outstanding.
+- No app text, corpus, verse numbering, or Supabase data changed. Research phase one remains open.
