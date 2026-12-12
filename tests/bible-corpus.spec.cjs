@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v154');
+  await expect(page.locator('.version')).toContainText('v155');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=394")');
   expect(html).toContain('./rehla-liturgical.js?v=20261212-coptic-monthly-calendar');
@@ -61,7 +61,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v397"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-date-search"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261212-coptic-monthly-calendar"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
