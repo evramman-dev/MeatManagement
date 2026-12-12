@@ -2636,18 +2636,15 @@ document.getElementById("readerNextChapter")?.addEventListener("click",()=>{if(r
 document.getElementById("readerViewButton").addEventListener("click",enterReaderView);
 document.getElementById("readerExitViewButton").addEventListener("click",exitReaderView);
 document.addEventListener("fullscreenchange",()=>{
+ const screen=document.querySelector("#read .reader-screen");if(!screen)return;
+ const isReaderFullscreen=screen.classList.contains("reader-fullscreen")||document.fullscreenElement===screen;
+ if(!isReaderFullscreen)return;
  if(!document.fullscreenElement){
-  setReaderViewMode(false);
-  readerTurnCleanup();
-  readerPageIndex=0;
-  readerPageCount=1;
-  requestAnimationFrame(()=>renderCurrentReader())
- }else{
-  setReaderViewMode(true);
-  readerTurnCleanup();
-  readerPageIndex=0;
-  readerPageCount=1;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>renderCurrentReader()))
+  setReaderViewMode(false);readerTurnCleanup();readerPageIndex=0;readerPageCount=1;
+  requestAnimationFrame(()=>renderCurrentReader());
+ }else if(document.fullscreenElement===screen){
+  setReaderViewMode(true);readerTurnCleanup();readerPageIndex=0;readerPageCount=1;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>renderCurrentReader()));
  }
 });
 
