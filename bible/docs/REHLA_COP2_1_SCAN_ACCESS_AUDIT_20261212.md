@@ -55,3 +55,12 @@
 - Claremont, Claudius Labib biographical/bibliographical notice: https://ccdl.claremont.edu/digital/api/collection/cce/id/1039/download
 - Chappell, Approaching the Psalms: https://escholarship.org/content/qt7hn7g86z/qt7hn7g86z_noSplash_c7890ec5e9ecae32b90a56747f00fd1b.pdf
 
+
+
+## إضافة مصدر تاريخي معاصر — 2026-12-12
+
+- عُثر على مراجعة W. E. Crum ضمن *Egypt Exploration Fund, Archaeological Report 1897–1898*, قسم Coptic Studies، ص 55–56. النص الرقمي متاح عبر مكتبة Archaeological Survey of India: https://ignca.gov.in/Asi_data/37166.pdf
+- يذكر Crum أن طبعة المزامير البحيرية أعاد إصدارها الأب البطريرك بمشاركة الأستاذ لبيب وأسقف أسيوط، وأن النص المطبوع مبني على نص أعده سابقًا القمص المسعودي.
+- يصف الطبعة بأنها موجهة للاستخدام الكنسي، ويذكر أنها تضم 23 نشيدًا، مع ترجمة عربية مرافقة. كما يسرد مواضع إضافية من مراثي إرميا وباروخ والملوك والأخبار وسوسنة ضمن المجموعة.
+- هذه شهادة مراجعة معاصرة نافعة لتاريخ إعداد الطبعة وبنيتها ووظيفتها الكنسية. لكنها لا تقدم مقابلة نصية لمزمور 22 ولا تحدد مخطوط COP 2 1 بوصفه أصلًا للطبعة. لا تزال نسبة النص المحلي إلى صفحات طبعة لبيب غير مثبتة مباشرة.
+- لم نعثر بعد على نسخة مصورة من طبعة لبيب 1897، ولم نحدد صفحة مزمور 22 في COP 2 1. لا تغيير في النصوص أو corpus أو الترقيم أو Supabase.
