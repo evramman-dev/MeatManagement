@@ -29,8 +29,9 @@ export const MATTHEW_STUDY = {
     {sourceId:"tadros-yacoub-malty",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
     {sourceId:"antonios-fikry",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
     {sourceId:"st-mark-new-cairo",scope:"Matthew 1:1-17 genealogy only; limited support, not the full book introduction"},
-    {sourceId:"applied-commentary",scope:"overview"},
-    {sourceId:"study-bible",scope:"overview"}
+    {sourceId:"oxford-bibliographies-matthew-harrington",scope:"Book-level literary overview, date range, five teaching discourses and post-70 Jewish-Christian setting",locator:"Introduction, paragraphs 1-2"},
+    {sourceId:"burkett-matthew-introduction",scope:"Authorship tradition and Papias; distinguish the reported sayings collection from the canonical Greek Gospel",locator:"Chapter 12, pp. 174-194, section AUTHOR OF THE GOSPEL"},
+    {sourceId:"myles-cdamm-matthew",scope:"Authorship, Synoptic source theories, date range, proposed setting and five teaching discourses",locator:"Introduction and Background"}
   ],
   status:"synthesis-draft"
 };
