@@ -158,27 +158,49 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
   await expect(page.locator('#agpeyaReaderHost')).toContainText('صلاة');
 });
 
-test('liturgical reading modes and fullscreen match the book reading surface', async ({ page }) => {
+test('liturgical readings and Synaxarium stay continuous and fullscreen follows reading display settings', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.evaluate(() => {
     const host = document.getElementById('copticReadingTextSections');
     document.body.appendChild(host);
     host.style.display = 'block';
-    host.className = 'coptic-reading-text-display liturgical-fullscreen-host reader-screen reading-font-naskh reading-paper-cream';
-    host.innerHTML = "<div class='liturgical-view-toolbar'><div class='liturgical-mode-switch'><button data-liturgical-mode='cards'>بطاقة ببطاقة</button><button data-liturgical-mode='continuous'>عرض متصل</button></div><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button><span data-liturgical-card-count></span><button data-liturgical-card-prev>السابق</button><button data-liturgical-card-next>التالي</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><article class='liturgical-reading'><h3>القراءة الأولى</h3><p>نص اختباري</p></article><article class='liturgical-reading'><h3>القراءة الثانية</h3><p>نص اختباري آخر</p></article>";
+    copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
+    window.applyCopticReadingDisplay();
   });
-  await expect(page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]')).toBeVisible();
-  await page.locator('#copticReadingTextSections [data-liturgical-mode="continuous"]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
-  await page.locator('#copticReadingTextSections [data-liturgical-mode="cards"]').click();
+  await expect(page.locator('#copticReadingTextSections [data-liturgical-mode]')).toHaveCount(0);
+  await expect(page.locator('#copticReadingTextSections [data-liturgical-card-prev], #copticReadingTextSections [data-liturgical-card-next]')).toHaveCount(0);
+  await expect(page.locator('#copticReadingTextSections .liturgical-reading')).toHaveCount(2);
+  await expect(page.locator('#copticReadingTextSections .liturgical-reading').nth(1)).toBeVisible();
+  const settings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => {
+    const style = getComputedStyle(el);
+    return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
+  });
+  expect(settings.font).toContain('Amiri');
+  expect(settings.size).toBe('23px');
+  expect(Math.abs(parseFloat(settings.line)-60.95)).toBeLessThan(1);
+  expect(settings.word).toBe('3px');
   await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
   await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
   await expect(page.locator('#copticReadingTextSections .liturgical-fullscreen-exit')).toBeVisible();
   await expect(page.locator('#copticReadingTextSections button:visible')).toHaveCount(1);
+  const fullscreenSettings = await page.locator('#copticReadingTextSections .liturgical-reading').first().evaluate(el => getComputedStyle(el).fontFamily);
+  expect(fullscreenSettings).toContain('Amiri');
   await page.locator('#copticReadingTextSections .liturgical-fullscreen-exit').click();
   await expect(page.locator('#copticReadingTextSections')).not.toHaveClass(/reader-fullscreen/);
+  await page.evaluate(() => {
+    const host = document.getElementById('standaloneSynaxContent');
+    host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='standaloneSynaxContent'>ملء الشاشة</button></div><article class='synax-saint-card'>سيرة</article><article class='synax-saint-card'>سيرة أخرى</article>";
+    window.setupLiturgicalReadingView('standaloneSynaxContent');
+    window.applyCopticReadingDisplay();
+  });
+  await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
+  await expect(page.locator('#standaloneSynaxContent [data-liturgical-mode]')).toHaveCount(0);
+  await expect(page.locator('#standaloneSynaxContent .synax-saint-card')).toHaveCount(2);
+  await expect(page.locator('#standaloneSynaxContent .synax-saint-card').nth(1)).toBeVisible();
 });
 
 // Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
