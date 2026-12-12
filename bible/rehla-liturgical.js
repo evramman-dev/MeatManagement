@@ -648,6 +648,7 @@ async function renderCopticReadingsForDate(date){
   if(!readings){if(rows)rows.innerHTML="<p class='note'>تعذر تحميل مراجع هذا التاريخ.</p>";if(textHost)textHost.innerHTML="<p class='note'>تعذر تحميل نصوص القراءات.</p>"}
  }
 }
+window.renderCopticReadingsForDate=renderCopticReadingsForDate;
 function setupCopticReadingDateSearch(){
  const input=document.getElementById("copticReadingsDateInput"),month=document.getElementById("copticReadingsCopticMonth"),day=document.getElementById("copticReadingsCopticDay");
  if(!input)return;
