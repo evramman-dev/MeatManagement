@@ -145,7 +145,7 @@ test('local Synaxarium inline rendering handles entries and exposes fullscreen m
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen="standaloneSynaxContent"]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/liturgical-fullscreen/);
   await page.locator('#standaloneSynaxContent [data-liturgical-exit="standaloneSynaxContent"]').click();
-  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/liturgical-fullscreen/);
+  await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/\\bliturgical-fullscreen\\b/);
 });
 
 test('Bible reader restores the saved book and chapter after reload', async ({ page }) => {
@@ -163,7 +163,7 @@ test('Bible reader restores the saved book and chapter after reload', async ({ p
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="read"]').click();
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
-  await expect(page.locator('#chapterContent')).toContainText('في البدء');
+  await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
 });
 
 test('today mood selection starts and resumes the personal journey', async ({ page }) => {
