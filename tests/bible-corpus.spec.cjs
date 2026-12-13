@@ -144,6 +144,7 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
 
 test('liturgical readings expose quick navigation between date, references, and reading text', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
   const navigation = page.locator('#copticReadings .reading-section-nav');
   await expect(navigation).toBeVisible();
   await expect(navigation.locator('a')).toHaveCount(3);
