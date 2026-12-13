@@ -2118,3 +2118,11 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - تحديث رقم الواجهة إلى v160 وتغيير عنوان ملف JavaScript ورقم تسجيل Service Worker إلى 405 لضمان وصول التحديث إلى أجهزة PWA.
 - إضافة اختبار متصفح للتحقق من الروابط الثلاثة، والتنقل بين الأقسام، وعمل الشريط على عروض هاتفية ولوحية.
 - لا تغيير في نصوص القراءات أو مصادرها أو تحويل التواريخ أو بيانات السنكسار أو إعدادات عرض النص.
+
+
+## 2026-12-13 — Readings navigation release QA follow-up
+
+- Corrected the browser release assertions to match the shipped v160 build, service-worker URL/cache v405, and `rehla-liturgical.js?v=20261213-reading-navigation`.
+- Updated the service worker precache entry to the exact liturgical script URL used by `bible/index.html`, and advanced its cache namespace to `rehla-v405` so installed clients receive the navigation update.
+- The initial PR #1084 browser runs exposed stale v159/v404 expectations and a stale precache URL. The readings-navigation interaction checks themselves passed; the release/cache consistency check is now aligned with the current build.
+- Follow-up branch: `fix/rehla-readings-release-qa-20261213`, based on PR #1084.
