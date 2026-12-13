@@ -142,6 +142,25 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
   await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
 });
 
+test('liturgical readings expose quick navigation between date, references, and reading text', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const navigation = page.locator('#copticReadings .reading-section-nav');
+  await expect(navigation).toBeVisible();
+  await expect(navigation.locator('a')).toHaveCount(3);
+  await expect(navigation.locator('a[href="#copticReadingsDatePicker"]')).toContainText('التاريخ والتقويم');
+  await expect(navigation.locator('a[href="#copticReadingRows"]')).toContainText('مراجع القراءات');
+  await expect(navigation.locator('a[href="#copticReadingTextSections"]')).toContainText('نصوص القراءات');
+  await navigation.locator('a[href="#copticReadingTextSections"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
+  await navigation.locator('a[href="#copticReadingsDatePicker"]').click();
+  await expect(page.locator('#copticReadingsDatePicker')).toBeInViewport();
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await navigation.evaluate(el => ({scroll:el.scrollWidth,client:el.clientWidth}));
+    expect(dimensions.scroll).toBeGreaterThanOrEqual(dimensions.client);
+  }
+});
+
 test('readings restore the local Synaxarium names after visiting the standalone Synaxarium', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const dateKey = await page.locator('#copticReadingsDateInput').inputValue();
