@@ -3074,8 +3074,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
    else item.removeAttribute("aria-current");
   });
   if(link&&nav.scrollWidth>nav.clientWidth){
-   const left=link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2;
-   nav.scrollTo({left:Math.max(0,left),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+   link.scrollIntoView({block:"nearest",inline:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
  }
  links.forEach(link=>link.addEventListener("click",()=>activate(link)));
