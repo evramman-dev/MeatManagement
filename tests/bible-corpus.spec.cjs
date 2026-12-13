@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v159');
+  await expect(page.locator('.version')).toContainText('v160');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=404")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-summary-resume');
+  expect(html).toContain('register("./sw.js?v=405")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261213-reading-navigation');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v404"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
+  expect(worker).toContain('const CACHE="rehla-v405"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-reading-navigation"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
