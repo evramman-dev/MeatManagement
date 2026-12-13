@@ -3079,10 +3079,13 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
  links.forEach(link=>link.addEventListener("click",()=>activate(link)));
  if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(visible){const link=links.find(item=>item.hash==="#"+visible.target.id);if(link)activate(link)}
-  },{root:null,rootMargin:"-18% 0px -62% 0px",threshold:[0,.15,.35,.6]});
+  const observer=new IntersectionObserver(()=>{
+   const bandTop=window.innerHeight*.18,bandBottom=window.innerHeight*.42;
+   const candidates=targets.map(target=>({target,rect:target.getBoundingClientRect()}))
+    .filter(item=>item.rect.bottom>bandTop&&item.rect.top<bandBottom);
+   const active=candidates.sort((a,b)=>Math.abs(a.rect.top-bandTop)-Math.abs(b.rect.top-bandTop))[0];
+   if(active){const link=links.find(item=>item.hash==="#"+active.target.id);if(link)activate(link)}
+  },{root:null,rootMargin:"-18% 0px -58% 0px",threshold:[0,.1,.25]});
   targets.forEach(target=>observer.observe(target));
  }
 })();
