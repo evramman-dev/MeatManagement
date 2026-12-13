@@ -6147,3 +6147,13 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - Updated the service worker precache entry to the exact liturgical script URL used by `bible/index.html`, and advanced its cache namespace to `rehla-v405` so installed clients receive the navigation update.
 - The initial PR #1084 browser runs exposed stale v159/v404 expectations and a stale precache URL. The readings-navigation interaction checks themselves passed; the release/cache consistency check is now aligned with the current build.
 - Follow-up branch: `fix/rehla-readings-release-qa-20261213`, based on PR #1084.
+
+
+## 2026-12-13 — v161: تحسين تنقل القراءات على الهاتف
+
+- تمييز الوجهة النشطة في شريط التنقل بلون واضح مع aria-current="location" لتسهيل معرفة القسم الحالي بصريًا وبقارئات الشاشة.
+- جعل الشريط الأفقي أكثر استجابة للمس مع نقاط توقف scroll-snap، وتحريك الوجهة النشطة إلى منتصف الشريط عند الحاجة.
+- إضافة مؤشر القسم النشط أثناء التمرير عبر IntersectionObserver، مع احترام إعداد تقليل الحركة.
+- تحسين حالات التركيز بلوحة المفاتيح، مع اختبار عروض 360 و390 و768 بكسل ومنع التمرير الأفقي للصفحة كلها.
+- تحديث Service Worker إلى rehla-v406 لضمان وصول ملفات الإصدار v161.
+- لم يتغير ترتيب القراءات أو محتواها أو طريقة عرض النصوص.
