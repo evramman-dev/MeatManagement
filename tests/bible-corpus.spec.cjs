@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v160');
+  await expect(page.locator('.version')).toContainText('v161');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=405")');
+  expect(html).toContain('register("./sw.js?v=406")');
   expect(html).toContain('./rehla-liturgical.js?v=20261213-reading-navigation');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v405"');
+  expect(worker).toContain('const CACHE="rehla-v406"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261213-reading-navigation"');
 });
 
@@ -142,7 +142,7 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
   await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
 });
 
-test('liturgical readings expose quick navigation between date, references, and reading text', async ({ page }) => {
+test('liturgical readings navigation stays usable and indicates the active section on mobile', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="copticReadings"]').click();
   const navigation = page.locator('#copticReadings .reading-section-nav');
@@ -151,14 +151,22 @@ test('liturgical readings expose quick navigation between date, references, and 
   await expect(navigation.locator('a[href="#copticReadingsDatePicker"]')).toContainText('التاريخ والتقويم');
   await expect(navigation.locator('a[href="#copticReadingRows"]')).toContainText('مراجع القراءات');
   await expect(navigation.locator('a[href="#copticReadingTextSections"]')).toContainText('نصوص القراءات');
-  await navigation.locator('a[href="#copticReadingTextSections"]').click();
+  const textLink = navigation.locator('a[href="#copticReadingTextSections"]');
+  await textLink.click();
   await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
-  await navigation.locator('a[href="#copticReadingsDatePicker"]').click();
+  await expect(textLink).toHaveAttribute('aria-current', 'location');
+  await expect(textLink).toHaveClass(/is-current/);
+  const dateLink = navigation.locator('a[href="#copticReadingsDatePicker"]');
+  await dateLink.click();
   await expect(page.locator('#copticReadingsDatePicker')).toBeInViewport();
+  await expect(dateLink).toHaveAttribute('aria-current', 'location');
+  await expect(dateLink).toHaveClass(/is-current/);
   for (const width of [360, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     const dimensions = await navigation.evaluate(el => ({scroll:el.scrollWidth,client:el.clientWidth}));
     expect(dimensions.scroll).toBeGreaterThanOrEqual(dimensions.client);
+    const bodyWidth = await page.locator('body').evaluate(el => el.scrollWidth);
+    expect(bodyWidth).toBeLessThanOrEqual(width);
   }
 });
 
