@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v159');
+  await expect(page.locator('.version')).toContainText('v160');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=404")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-summary-resume');
+  expect(html).toContain('register("./sw.js?v=405")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261213-reading-navigation');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v404"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
+  expect(worker).toContain('const CACHE="rehla-v405"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-reading-navigation"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -140,6 +140,26 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('#openHomeSynaxariumButton').click();
   await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
+});
+
+test('liturgical readings expose quick navigation between date, references, and reading text', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  const navigation = page.locator('#copticReadings .reading-section-nav');
+  await expect(navigation).toBeVisible();
+  await expect(navigation.locator('a')).toHaveCount(3);
+  await expect(navigation.locator('a[href="#copticReadingsDatePicker"]')).toContainText('التاريخ والتقويم');
+  await expect(navigation.locator('a[href="#copticReadingRows"]')).toContainText('مراجع القراءات');
+  await expect(navigation.locator('a[href="#copticReadingTextSections"]')).toContainText('نصوص القراءات');
+  await navigation.locator('a[href="#copticReadingTextSections"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
+  await navigation.locator('a[href="#copticReadingsDatePicker"]').click();
+  await expect(page.locator('#copticReadingsDatePicker')).toBeInViewport();
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await navigation.evaluate(el => ({scroll:el.scrollWidth,client:el.clientWidth}));
+    expect(dimensions.scroll).toBeGreaterThanOrEqual(dimensions.client);
+  }
 });
 
 test('readings restore the local Synaxarium names after visiting the standalone Synaxarium', async ({ page }) => {

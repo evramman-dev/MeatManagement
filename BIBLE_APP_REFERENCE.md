@@ -5507,3 +5507,21 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - الإبقاء على نقطة التذكار المسجل في السنكسار داخل اليوم، مع مشاركة نفس قواعد العرض والتنسيق مع تقويم القراءات.
 - تحديث واجهة التطبيق إلى v157 وتحديث Service Worker إلى rehla-v402 لتجنب عرض النسخة القديمة.
 - التغيير يخص تجربة التقويم فقط، ولا يغير بيانات السنكسار أو قواعد تحويل التاريخ القبطي.
+
+
+## 2026-12-13 — تحسين سهولة التنقل داخل صفحة القراءات
+
+- الحفاظ على بنية صفحة القراءات الحالية وطريقة عرض القراءات والسنكسار وخيارات القارئ دون إعادة تصميم جذرية.
+- إضافة شريط تنقل داخلي واضح بثلاث وجهات: التاريخ والتقويم، مراجع القراءات، ونصوص القراءات. الروابط تقفز مباشرة إلى القسم المطلوب بدل التمرير الطويل على الهاتف.
+- تصميم الشريط أفقي قابل للسحب على الشاشات الصغيرة، مع أهداف تنقل واضحة وتسميات وصول لقارئات الشاشة، دون التأثير على ترتيب القراءات أو محتواها.
+- تحديث رقم الواجهة إلى v160 وتغيير عنوان ملف JavaScript ورقم تسجيل Service Worker إلى 405 لضمان وصول التحديث إلى أجهزة PWA.
+- إضافة اختبار متصفح للتحقق من الروابط الثلاثة، والتنقل بين الأقسام، وعمل الشريط على عروض هاتفية ولوحية.
+- لا تغيير في نصوص القراءات أو مصادرها أو تحويل التواريخ أو بيانات السنكسار أو إعدادات عرض النص.
+
+
+## 2026-12-13 — Readings navigation release QA follow-up
+
+- Corrected the browser release assertions to match the shipped v160 build, service-worker URL/cache v405, and `rehla-liturgical.js?v=20261213-reading-navigation`.
+- Updated the service worker precache entry to the exact liturgical script URL used by `bible/index.html`, and advanced its cache namespace to `rehla-v405` so installed clients receive the navigation update.
+- The initial PR #1084 browser runs exposed stale v159/v404 expectations and a stale precache URL. The readings-navigation interaction checks themselves passed; the release/cache consistency check is now aligned with the current build.
+- Follow-up branch: `fix/rehla-readings-release-qa-20261213`, based on PR #1084.
