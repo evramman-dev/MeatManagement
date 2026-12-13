@@ -783,13 +783,23 @@ body:has(#home.active){background:#f3f2eb}
 .reading-date-status{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.68);color:#718075;font-size:10px;line-height:1.7}
 @media(max-width:380px){.reading-date-gateway{padding:13px}.reading-date-gateway-copy h3{font-size:17px}.reading-date-action-note{display:none}.reading-date-coptic-row{grid-template-columns:62px minmax(0,1fr) 56px}}
 </style>
+<style id="rehla-reading-section-navigation-v1">
+.reading-section-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 9px;margin:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reading-section-nav::-webkit-scrollbar{display:none}
+.reading-section-nav a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:39px;padding:8px 12px;border:1px solid #dce5de;border-radius:12px;background:#f7f9f6;color:#315747;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;transition:background .18s,border-color .18s}
+.reading-section-nav a:active{background:#e7eee8;border-color:#b9cbbd}
+.reading-section-nav a span{display:grid;place-items:center;width:19px;height:19px;border-radius:6px;background:#e6eee7;color:#9a7845;font-size:13px}
+#copticReadingsDatePicker,#copticReadingRows,#copticReadingTextSections{scroll-margin-top:16px}
+@media(min-width:700px){.reading-section-nav{justify-content:flex-start}.reading-section-nav a:hover{background:#edf3ee;border-color:#c4d4c7}}
+@media(max-width:380px){.reading-section-nav a{min-height:37px;padding:7px 10px;font-size:10px}}
+</style>
 
 
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v159 · استعادة تذكارات السنكسار عند الرجوع للقراءات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v160 · تنقل أسرع داخل القراءات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -952,6 +962,11 @@ body:has(#home.active){background:#f3f2eb}
     <div id="copticReadingsDateStatus" class="reading-date-status" aria-live="polite">اختر تاريخًا لعرض قراءاته.</div>
   </section>
   <div class="coptic-reading-display-toolbar"><button id="copticReadingOptionsButton" class="secondary coptic-reading-options-button" type="button"><strong>خيارات القراءة</strong><span>شكل العرض</span></button></div>
+  <nav class="reading-section-nav" aria-label="التنقل داخل قراءات اليوم">
+    <a href="#copticReadingsDatePicker"><span aria-hidden="true">⌑</span> التاريخ والتقويم</a>
+    <a href="#copticReadingRows"><span aria-hidden="true">§</span> مراجع القراءات</a>
+    <a href="#copticReadingTextSections"><span aria-hidden="true">▤</span> نصوص القراءات</a>
+  </nav>
   <div class="reading-source"><strong id="copticReadingsStatus">جاري تحميل مراجع اليوم...</strong></div>
   <h2 class="coptic-reading-heading">قراءات اليوم</h2>
   <div id="copticReadingRows"><div class="coptic-reading-loading">جاري تجهيز شواهد القراءات...</div></div>
@@ -3039,8 +3054,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=404").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=405").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-synax-summary-resume"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-reading-navigation"></script>
 </body>
 </html>
