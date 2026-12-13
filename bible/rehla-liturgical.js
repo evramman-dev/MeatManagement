@@ -33,6 +33,7 @@ async function loadAgpeyaData(){
  return agpeyaData;
 }
 let rehlaLocalSynaxarium=null;
+let rehlaSynaxSummaryRequest=0;
 async function ensureRehlaLocalSynaxarium(){
  if(rehlaLocalSynaxarium)return rehlaLocalSynaxarium;
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
@@ -76,14 +77,17 @@ function synaxNamesHtml(entries){
 async function renderLocalSynaxariumHome(dateKey,coptic){
  const host=document.getElementById("homeSynaxariumNames");
  if(!host)return;
+ const request=++rehlaSynaxSummaryRequest;
  try{
   const syn=await rehlaGetLocalSynaxarium(new Date(dateKey+"T12:00:00"));
+  if(request!==rehlaSynaxSummaryRequest)return;
   const names=(syn.entries||[]).map(e=>e.name||"تذكار");
   const html=names.length?names.map(n=>"<span>"+esc(n)+"</span>").join(""):"<span>لا توجد تذكارات مسجلة لهذا اليوم.</span>";
   host.innerHTML="<div class='reading-heading'>التذكارات</div>"+html;
   const readingHost=document.getElementById("readingSynaxNames");
   if(readingHost)readingHost.innerHTML=html;
  }catch(e){
+  if(request!==rehlaSynaxSummaryRequest)return;
   const html="<span>تعذر تحميل تذكارات اليوم. يمكنك إعادة المحاولة.</span><button type='button' class='secondary' id='retryHomeSynaxarium'>إعادة المحاولة</button>";
   host.innerHTML="<div class='reading-heading'>التذكارات</div>"+html;
   document.getElementById("retryHomeSynaxarium")?.addEventListener("click",()=>renderLocalSynaxariumHome(dateKey,coptic));
@@ -629,6 +633,7 @@ async function renderCopticReadingsForDate(date){
   const season=document.getElementById("copticSeason");
   if(season){if(readings?.season){season.textContent="الموسم: "+formatCopticSeason(readings.season);season.classList.remove("hidden")}else season.classList.add("hidden")}
   if(rows)rows.innerHTML=readingRowsHtml(readings);
+  if(window.renderLocalSynaxariumHome)window.renderLocalSynaxariumHome(dateKey,c);
   if(textHost){textHost.innerHTML="<div class='coptic-reading-loading'>جاري تجهيز نصوص القراءات...</div>";await renderCopticReadingText(readings,dateKey)}
  };
  if(readings){await paint();if(status)status.textContent="نعرض القراءات المحفوظة لهذا التاريخ."}

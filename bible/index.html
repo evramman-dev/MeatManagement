@@ -789,7 +789,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v158 · تطوير تجربة صفحة اليوم</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v159 · استعادة تذكارات السنكسار عند الرجوع للقراءات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3039,8 +3039,8 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=403").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=404").catch(()=>{}));}
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-synax-calendar-identical"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-synax-summary-resume"></script>
 </body>
 </html>

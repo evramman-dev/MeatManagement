@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v158');
+  await expect(page.locator('.version')).toContainText('v159');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=403")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-calendar-identical');
+  expect(html).toContain('register("./sw.js?v=404")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261213-synax-summary-resume');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v403"');
+  expect(worker).toContain('const CACHE="rehla-v404"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261213-synax-calendar-identical"');
 });
 
@@ -140,6 +140,36 @@ test('today liturgical shortcuts open readings and synaxarium', async ({ page })
   await page.locator('.nav button[data-view="home"]').click();
   await page.locator('#openHomeSynaxariumButton').click();
   await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
+});
+
+test('readings restore the local Synaxarium names after visiting the standalone Synaxarium', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const dateKey = await page.locator('#copticReadingsDateInput').inputValue();
+  expect(dateKey).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  await page.evaluate(({ dateKey }) => {
+    localStorage.setItem('rehla.copticReadings.' + dateKey, JSON.stringify({
+      reference: {
+        Pauline: 'Romans 1:1',
+        Catholic: 'James 1:1',
+        Acts: 'Acts 1:1',
+        LPsalm: 'Psalms 23:1',
+        LGospel: 'John 1:1'
+      }
+    }));
+  }, { dateKey });
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadings.view')).toHaveClass(/active/);
+  const summary = page.locator('#readingSynaxNames');
+  await expect(summary).not.toContainText('جاري تحميل التذكارات');
+  const firstNames = (await summary.innerText()).trim();
+  expect(firstNames.length).toBeGreaterThan(0);
+
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxarium.view')).toHaveClass(/active/);
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadings.view')).toHaveClass(/active/);
+  await expect(summary).not.toContainText('جاري تحميل التذكارات');
+  await expect(summary).not.toBeEmpty();
 });
 
 test('local Synaxarium inline rendering handles entries and exposes fullscreen mode', async ({ page }) => {
