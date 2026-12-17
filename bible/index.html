@@ -798,11 +798,49 @@ body:has(#home.active){background:#f3f2eb}
 </style>
 
 
+<style id="rehla-readings-experience-v163">
+.reading-content-section{margin:22px 0 28px;scroll-margin-top:18px}
+.reading-content-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px;padding:0 0 11px;border-bottom:1px solid #e2e9e2}
+.reading-content-heading-copy{min-width:0}
+.reading-content-heading-copy>span{display:block;margin-bottom:3px;color:#a17b43;font-size:10px;font-weight:850;letter-spacing:.04em}
+.reading-content-heading-copy .coptic-reading-heading{margin:0;color:#173c2c;font-size:21px;line-height:1.35;font-weight:900}
+.reading-content-heading-copy p{margin:5px 0 0;color:#6d796f;font-size:11px;line-height:1.65}
+.reading-content-index{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #d9e3da;border-radius:14px;background:#f2f6f1;color:#315747;font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.coptic-reference-card{margin:10px 0 13px;padding:12px 13px;border:1px solid #e0e8e0;border-radius:17px;background:linear-gradient(160deg,#fff 0%,#f8faf7 100%);box-shadow:0 4px 14px rgba(23,60,44,.035)}
+.coptic-reference-group{display:flex;align-items:center;gap:8px;margin:0 0 5px;padding:0 0 8px;border-bottom:1px solid #e8eee8;color:#173c2c;font-size:14px;font-weight:900}
+.coptic-reference-group:before{content:"";width:4px;height:17px;border-radius:5px;background:#b58b4b}
+.coptic-reference-link{display:flex;align-items:center;gap:9px;min-height:43px;padding:9px 2px;border-bottom:1px solid #edf1ed;color:#344b3e;font-size:12px;line-height:1.7;transition:background .16s,color .16s}
+.coptic-reference-link:before{content:counter(reading-ref);counter-increment:reading-ref;display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid #e1e8e1;border-radius:8px;background:#f4f7f3;color:#8a7046;font-size:10px;font-weight:850;font-variant-numeric:tabular-nums}
+.coptic-reference-card{counter-reset:reading-ref}
+.coptic-reference-link strong{flex:none;color:#173c2c}
+.coptic-reference-link:focus-visible{position:relative;z-index:1;outline:3px solid #b58b4b;outline-offset:2px;border-radius:8px}
+.coptic-reference-link:last-child{border-bottom:0}
+.coptic-reference-link.synax-reference-link{align-items:flex-start}
+.coptic-reference-link.synax-reference-link:before{content:"✦";counter-increment:none;font-size:12px}
+.synax-reading-names{gap:2px}
+.coptic-reading-group-heading{display:flex;align-items:center;gap:9px;margin:25px 0 12px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:12px;background:#f3f7f2;color:#234b38;font-size:15px;font-weight:900}
+.coptic-reading-group-heading:before{content:"";width:5px;height:20px;border-radius:5px;background:#b58b4b}
+.liturgical-reading{margin:11px 0 18px;padding:17px 15px 18px;border:1px solid #e3e9e3;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(23,60,44,.045);scroll-margin-top:20px}
+.liturgical-reading-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 8px}
+.liturgical-reading-head h3{margin:0;color:#173c2c;font-size:17px;line-height:1.5;font-weight:900}
+.liturgical-reading-head .reading-back-button{flex:none;min-height:34px;padding:6px 9px;border:1px solid #dce6dc;border-radius:10px;background:#f7faf6;color:#496353;font-size:10px}
+.reading-ref-line{display:inline-flex;max-width:100%;margin:0 0 12px;padding:5px 10px;border-radius:9px;background:#f3f6f2;color:#637368;font-size:11px;line-height:1.6}
+.liturgical-reading .reading-rubric{margin:10px 0 13px;padding:11px 12px;border-right:3px solid #b58b4b;border-radius:10px 0 0 10px;background:#fbf8f0;color:#665a43;font-size:12px;line-height:1.95}
+.liturgical-reading .reading-preamble{margin:10px 0 13px;padding:10px 12px;border-right:3px solid #d4c19b;border-radius:10px 0 0 10px;background:#faf8f2;color:#6d624d;font-size:12px;line-height:1.9}
+.liturgical-reading .reading-verse-flow{margin:0;padding:4px 0;color:#28392f;font-size:var(--reading-size,20px);line-height:var(--reading-line,2.2);letter-spacing:var(--reading-word,0);overflow-wrap:anywhere}
+.liturgical-reading .reading-verse-inline{display:inline}
+.liturgical-reading .reading-verse-number{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin:0 2px;border-radius:6px;background:#edf3ed;color:#8b7044;font-size:.66em;font-weight:850;vertical-align:baseline}
+.liturgical-reading .reading-ending{margin:15px 0 0;padding:10px 8px;border-top:1px solid #edf0e9;color:#8a7046;text-align:center;font-size:12px;font-weight:800;line-height:1.8}
+#copticReadingRows:focus,#copticReadingTextSections:focus{outline:none}
+@media(min-width:700px){.reading-content-section{margin-top:28px}.liturgical-reading{padding:21px 24px}.coptic-reference-card{padding:15px 18px}.liturgical-reading .reading-verse-flow{max-width:900px;margin-inline:auto}}
+@media(max-width:380px){.reading-content-heading-copy .coptic-reading-heading{font-size:19px}.reading-content-index{width:37px;height:37px;border-radius:12px}.coptic-reference-card{padding:10px}.liturgical-reading{padding:14px 11px}.liturgical-reading-head h3{font-size:15px}.liturgical-reading-head .reading-back-button{font-size:9px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.coptic-reference-link{transition:none}}
+</style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v162 · إصلاح التنقل والبحث بالتاريخ</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v163 · تطوير تجربة القراءات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -971,11 +1009,20 @@ body:has(#home.active){background:#f3f2eb}
     <a href="#copticReadingTextSections"><span aria-hidden="true">▤</span> نصوص القراءات</a>
   </nav>
   <div class="reading-source"><strong id="copticReadingsStatus">جاري تحميل مراجع اليوم...</strong></div>
-  <h2 class="coptic-reading-heading">قراءات اليوم</h2>
-  <div id="copticReadingRows"><div class="coptic-reading-loading">جاري تجهيز شواهد القراءات...</div></div>
-  
-  <h2 class="coptic-reading-heading">نص قراءات اليوم</h2>
-  <div id="copticReadingTextSections"><div class="coptic-reading-loading">جاري تحميل نصوص القراءات...</div></div>
+  <section class="reading-content-section" aria-labelledby="copticReadingRowsTitle">
+    <div class="reading-content-heading">
+      <div class="reading-content-heading-copy"><span>المحطة الأولى</span><h2 id="copticReadingRowsTitle" class="coptic-reading-heading">مراجع القراءات</h2><p>اختر أي مرجع للانتقال مباشرة إلى نص القراءة.</p></div>
+      <span class="reading-content-index" aria-hidden="true">01</span>
+    </div>
+    <div id="copticReadingRows" role="region" aria-labelledby="copticReadingRowsTitle"><div class="coptic-reading-loading">جاري تجهيز شواهد القراءات...</div></div>
+  </section>
+  <section class="reading-content-section reading-text-section" aria-labelledby="copticReadingTextTitle">
+    <div class="reading-content-heading">
+      <div class="reading-content-heading-copy"><span>المحطة الثانية</span><h2 id="copticReadingTextTitle" class="coptic-reading-heading">النصوص الكاملة</h2><p>اقرأ النصوص بترتيبها الطقسي، من عشية وباكر إلى القداس.</p></div>
+      <span class="reading-content-index" aria-hidden="true">02</span>
+    </div>
+    <div id="copticReadingTextSections" role="region" aria-labelledby="copticReadingTextTitle"><div class="coptic-reading-loading">جاري تحميل نصوص القراءات...</div></div>
+  </section>
  </div>
 </section>
 
@@ -3057,7 +3104,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=407").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=408").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3088,6 +3135,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261217-navigation-date-fix"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261217-reading-experience"></script>
 </body>
 </html>
