@@ -1547,7 +1547,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
     if(!translationHasBook(edition,part.bookCode)){verseHtml+="<p class='note'>السفر "+escapeHtml(part.book)+" غير متوفر في "+escapeHtml(editionInfo?editionInfo.name:edition)+".</p>";continue}
     try{
      const chapterBlocks=await loadReadingPartVerses(edition,part);
-     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><span class='reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</span>").join(" ")+"</div>").join("");
+     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</span>").join(" ")+"</div>").join("");
     }catch(e){verseHtml+="<p class='note'>تعذر تحميل هذا الجزء من القراءة.</p>"}
    }
    const firstPart=parts[0];
