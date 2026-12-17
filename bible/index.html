@@ -89,7 +89,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .liturgical-reading h3{font-size:19px;color:var(--accent);margin:0 0 10px}
 .liturgical-reading .reading-rubric{font-size:14px;line-height:2.1;text-align:center;margin:12px 4px;color:var(--muted)}
 .liturgical-reading .reading-verse{font-size:18px;line-height:2.15;margin:8px 0;text-align:justify}
-.liturgical-reading .reading-verse-number{color:var(--gold);font-size:12px;font-weight:800;margin-inline-end:5px}
+
 .liturgical-reading .reading-verse-flow{font-size:18px;line-height:2.15;text-align:justify;margin:12px 0}
 .liturgical-reading .reading-verse-inline{display:inline}
 .liturgical-reading .reading-verse-inline+.reading-verse-inline{margin-inline-start:7px}
@@ -798,7 +798,7 @@ body:has(#home.active){background:#f3f2eb}
 </style>
 
 
-<style id="rehla-readings-experience-v163">
+<style id="rehla-readings-experience-v164">
  #copticReadings .reading-content-section{margin:22px 0 28px;scroll-margin-top:18px}
  #copticReadings .reading-content-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px;padding:0 0 11px;border-bottom:1px solid #e2e9e2}
  #copticReadings .reading-content-heading-copy{min-width:0}
@@ -829,18 +829,28 @@ body:has(#home.active){background:#f3f2eb}
  #copticReadings .liturgical-reading .reading-preamble{margin:10px 0 13px;padding:10px 12px;border-right:3px solid #d4c19b;border-radius:10px 0 0 10px;background:#faf8f2;color:#6d624d;font-size:12px;line-height:1.9}
  #copticReadings .liturgical-reading .reading-verse-flow{margin:0;padding:4px 0;color:#28392f;font-size:var(--reading-size,20px);line-height:var(--reading-line,2.2);letter-spacing:var(--reading-word,0);overflow-wrap:anywhere}
  #copticReadings .liturgical-reading .reading-verse-inline{display:inline}
- #copticReadings .liturgical-reading .reading-verse-number{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin:0 2px;border-radius:6px;background:#edf3ed;color:#8b7044;font-size:.66em;font-weight:850;vertical-align:baseline}
+ 
  #copticReadings .liturgical-reading .reading-ending{margin:15px 0 0;padding:10px 8px;border-top:1px solid #edf0e9;color:#8a7046;text-align:center;font-size:12px;font-weight:800;line-height:1.8}
  #copticReadings #copticReadingRows:focus, #copticReadings #copticReadingTextSections:focus{outline:none}
 @media(min-width:700px){ #copticReadings .reading-content-section{margin-top:28px}#copticReadings .liturgical-reading{padding:21px 24px}#copticReadings .coptic-reference-card{padding:15px 18px}#copticReadings .liturgical-reading .reading-verse-flow{max-width:900px;margin-inline:auto}}
 @media(max-width:380px){ #copticReadings .reading-content-heading-copy .coptic-reading-heading{font-size:19px}#copticReadings .reading-content-index{width:37px;height:37px;border-radius:12px}#copticReadings .coptic-reference-card{padding:10px}#copticReadings .liturgical-reading{padding:14px 11px}#copticReadings .liturgical-reading-head h3{font-size:15px}#copticReadings .liturgical-reading-head .reading-back-button{font-size:9px;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){ #copticReadings .coptic-reference-link{transition:none}}
+
+ #copticReadings .reading-reflection{margin:28px 0 10px;padding:17px 15px;border:1px solid #dfe8df;border-radius:18px;background:linear-gradient(145deg,#f7faf6,#fff)}
+ #copticReadings .reading-reflection-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+ #copticReadings .reading-reflection-mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#e8f0e8;color:#315747;font-size:17px}
+ #copticReadings .reading-reflection h3{margin:0;color:#173c2c;font-size:16px;font-weight:850}
+ #copticReadings .reading-reflection p{margin:4px 0 12px;color:#69766d;font-size:11px;line-height:1.8}
+ #copticReadings .reading-reflection textarea{width:100%;min-height:104px;padding:12px;border:1px solid #dce5dc;border-radius:12px;background:#fff;color:#263b30;font:inherit;font-size:14px;line-height:1.9;resize:vertical}
+ #copticReadings .reading-reflection-actions{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+ #copticReadings .reading-reflection-actions button{min-height:40px;padding:9px 14px;border:0;border-radius:11px;background:#173c2c;color:#fff;font:inherit;font-size:12px;font-weight:750}
+ #copticReadings .reading-reflection-status{margin:0;color:#52685b;font-size:11px}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v163 · تطوير تجربة القراءات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v164 · ربط القراءة بالتأمل</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1446,7 +1456,7 @@ async function openReadingReference(raw,label){
   if(!translationHasBook(edition,part.bookCode)){blocks.push("<div class='card'><div class='eyebrow'>"+escapeHtml(part.book)+"</div><p class='note'>السفر غير متوفر في "+escapeHtml(editionInfo?editionInfo.name:edition)+" ولن نستبدل النص بترجمة أخرى.</p></div>");continue}
   try{
    const chapterBlocks=await loadReadingPartVerses(edition,part);
-   const textBlocks=chapterBlocks.map(x=>"<div class='reading-chapter-label'>"+(part.bookCode==="PSA"?"المزمور ":"الفصل ")+x.chapter+"</div>"+x.verses.map(v=>"<p class='reading-verse' lang='ar' dir='rtl'><span class='reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</p>").join("")).join("");
+   const textBlocks=chapterBlocks.map(x=>"<div class='reading-chapter-label'>"+(part.bookCode==="PSA"?"المزمور ":"الفصل ")+x.chapter+"</div>"+x.verses.map(v=>"<p class='reading-verse' lang='ar' dir='rtl'><span class='reader-verse-number reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</p>").join("")).join("");
    blocks.push("<div class='card'><div class='eyebrow'>"+escapeHtml(formatReadingReference(part.display||part.book+" "+part.chapter))+"</div>"+(textBlocks||"<p class='note'>لا توجد آيات مطابقة لهذا المرجع في هذه الطبعة.</p>")+"</div>");
   }catch(e){blocks.push("<p class='note'>تعذر تحميل هذا الجزء من القراءة.</p>")}
  }
@@ -1546,7 +1556,10 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
  }
- host.innerHTML="<div class='liturgical-view-toolbar'><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("");
+ const reflectionPanel="<section class='reading-reflection' aria-labelledby='copticReadingReflectionTitle'><div class='reading-reflection-head'><span class='reading-reflection-mark' aria-hidden='true'>✎</span><div><h3 id='copticReadingReflectionTitle'>ماذا احتفظت من قراءة اليوم؟</h3><p>اكتب فكرة أو صلاة أو خطوة تريد أن تعيش بها. ستُحفظ في مذكّراتي على هذا الجهاز.</p></div></div><label class='sr-only' for='copticReadingReflection'>تأملك أو خطوتك العملية</label><textarea id='copticReadingReflection' rows='3' maxlength='3000' placeholder='الكلمة التي توقفت عندها، وما تريد أن تطبقه اليوم...'></textarea><div class='reading-reflection-actions'><button type='button' id='saveCopticReadingReflection'>احفظ التأمل في مذكّراتي</button><p id='copticReadingReflectionStatus' class='reading-reflection-status' role='status' aria-live='polite'></p></div></section>";
+ host.innerHTML="<div class='liturgical-view-toolbar'><button type='button' data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button type='button' class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections' aria-label='إنهاء عرض القراءة'>×</button>"+sections.join("")+reflectionPanel;
+ const reflectionField=document.getElementById("copticReadingReflection"),reflectionSave=document.getElementById("saveCopticReadingReflection"),reflectionStatus=document.getElementById("copticReadingReflectionStatus");
+ reflectionSave?.addEventListener("click",()=>{const value=reflectionField?.value.trim();if(!value){reflectionStatus.textContent="اكتب تأملك أولًا.";reflectionField?.focus();return}saveNote(value,{ref:"قراءات "+dateKey});reflectionField.value="";reflectionStatus.textContent="تم حفظ تأملك في مذكّراتي وربطه بتاريخ القراءات.";});
  if(typeof window.setupLiturgicalReadingView==="function")window.setupLiturgicalReadingView("copticReadingTextSections");else window.addEventListener("load",()=>window.setupLiturgicalReadingView?.("copticReadingTextSections"),{once:true});
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+readerSelection.font));
@@ -3104,7 +3117,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=408").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=409").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3135,6 +3148,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261217-reading-experience"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261217-reading-reflection-v164"></script>
 </body>
 </html>
