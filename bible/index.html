@@ -802,7 +802,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v161 · تنقل أوضح على الهاتف</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v162 · إصلاح التنقل والبحث بالتاريخ</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3057,7 +3057,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=406").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=407").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3073,10 +3073,8 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
    if(active)item.setAttribute("aria-current","location");
    else item.removeAttribute("aria-current");
   });
-  if(link&&nav.scrollWidth>nav.clientWidth){
-   link.scrollIntoView({block:"nearest",inline:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  }
  }
+ // Preserve native anchor scrolling. The observer only updates the active state.
  links.forEach(link=>link.addEventListener("click",()=>activate(link)));
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(()=>{
@@ -3088,8 +3086,8 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   },{root:null,rootMargin:"-18% 0px -58% 0px",threshold:[0,.1,.25]});
   targets.forEach(target=>observer.observe(target));
  }
-})();
+})();;
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261213-reading-navigation"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261217-navigation-date-fix"></script>
 </body>
 </html>
