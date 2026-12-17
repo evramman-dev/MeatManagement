@@ -2174,6 +2174,7 @@ test('v164 shares Bible verse-number styling and saves reading reflection to not
   await page.goto(new URL('bible/', baseURL).toString());
   const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
   expect(markup).toContain("reader-verse-number reading-verse-number");
+  expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>\"");
   expect(markup).toContain("saveCopticReadingReflection");
   expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
   const css = await page.locator('#rehla-readings-experience-v164').textContent();
