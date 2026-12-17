@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v161');
+  await expect(page.locator('.version')).toContainText('v162');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=406")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261213-reading-navigation');
+  expect(html).toContain('register("./sw.js?v=407")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261217-navigation-date-fix');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v406"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261213-reading-navigation"');
+  expect(worker).toContain('const CACHE="rehla-v407"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-navigation-date-fix"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -152,8 +152,12 @@ test('liturgical readings navigation stays usable and indicates the active secti
   await expect(navigation.locator('a[href="#copticReadingRows"]')).toContainText('مراجع القراءات');
   await expect(navigation.locator('a[href="#copticReadingTextSections"]')).toContainText('نصوص القراءات');
   const textLink = navigation.locator('a[href="#copticReadingTextSections"]');
+  const beforeTextJump = await page.evaluate(() => window.scrollY);
   await textLink.click();
   await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
+  await page.waitForTimeout(350);
+  await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeTextJump);
   await expect(textLink).toHaveAttribute('aria-current', 'location');
   await expect(textLink).toHaveClass(/is-current/);
   const dateLink = navigation.locator('a[href="#copticReadingsDatePicker"]');
@@ -2118,4 +2122,23 @@ test('Synaxarium date gateway switches between Gregorian and Coptic selection wi
   await expect(page.locator('#synaxCopticCalendarTitle')).toContainText('طوبة');
   await page.locator('#synaxCopticCalendarGrid [data-synax-coptic-date]').first().click();
   await expect(page.locator('#synaxDateInput')).not.toHaveValue('');
+});
+
+
+test('old saved liturgical dates never override today on a fresh page load', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('rh_coptic_reading_last_date.v1', '2020-01-01');
+    localStorage.setItem('rh_synax_last_day.v1', '2020-01-01');
+    localStorage.setItem('rehla.copticCalendar.state.v1', JSON.stringify({year:1736,month:4,selectedDate:'2020-01-01'}));
+  });
+  await page.goto(new URL('bible/', baseURL).toString());
+  const today = await page.evaluate(() => {
+    const d = new Date();
+    if (d.getHours() >= 17) d.setDate(d.getDate() + 1);
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  });
+  await expect(page.locator('#copticReadingsDateInput')).toHaveValue(today);
+  await page.locator('.nav button[data-view="synaxarium"]').click();
+  await expect(page.locator('#synaxDateInput')).toHaveValue(today);
+  await expect(page.locator('#synaxSearchInput')).toHaveValue('');
 });
