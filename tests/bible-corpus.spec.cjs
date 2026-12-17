@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v162');
+  await expect(page.locator('.version')).toContainText('v163');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=407")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261217-navigation-date-fix');
+  expect(html).toContain('register("./sw.js?v=408")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261217-reading-experience');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v407"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-navigation-date-fix"');
+  expect(worker).toContain('const CACHE="rehla-v408"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-experience"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -2146,4 +2146,24 @@ test('old saved liturgical dates never override today on a fresh page load', asy
   await page.locator('.nav button[data-view="synaxarium"]').click();
   await expect(page.locator('#synaxDateInput')).toHaveValue(today);
   await expect(page.locator('#synaxSearchInput')).toHaveValue('');
+});
+
+test('readings page presents clear accessible sections and a structured reading hierarchy', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingRowsTitle')).toHaveText('مراجع القراءات');
+  await expect(page.locator('#copticReadingTextTitle')).toHaveText('النصوص الكاملة');
+  await expect(page.locator('#copticReadingRows')).toHaveAttribute('role', 'region');
+  await expect(page.locator('#copticReadingRows')).toHaveAttribute('aria-labelledby', 'copticReadingRowsTitle');
+  await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('aria-labelledby', 'copticReadingTextTitle');
+  await expect(page.locator('.reading-content-index')).toHaveText(['01', '02']);
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth
+    }));
+    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+  }
 });
