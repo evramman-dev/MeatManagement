@@ -312,12 +312,17 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/reader-fullscreen/);
 });
 
-// Synaxarium checks also cover persisted dates and local cross-links between repeated commemorations.
-test('Synaxarium restores the last selected day and stays continuous', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2026-12-12'));
+// A stale date from a previous session must not replace today's Synaxarium date.
+test('Synaxarium ignores stale saved dates and stays continuous', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2020-01-01'));
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="synaxarium"]').click();
-  await expect(page.locator('#synaxDateInput')).toHaveValue('2026-12-12');
+  const today = await page.evaluate(() => {
+    const d = new Date();
+    if (d.getHours() >= 17) d.setDate(d.getDate() + 1);
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  });
+  await expect(page.locator('#synaxDateInput')).toHaveValue(today);
   await expect(page.locator('#standaloneSynaxContent')).toHaveAttribute('data-reading-mode', 'continuous');
   await page.locator('#synaxSearchInput').fill('رئيس الملائكة الجليل ميخائيل.');
   const repeatedCommemoration = page.locator('#synaxSearchResults .synax-search-result').filter({ hasText: '12 Tout' }).first();
