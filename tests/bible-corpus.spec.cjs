@@ -2169,3 +2169,21 @@ test('readings page presents clear accessible sections and a structured reading 
     expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
   }
 });
+
+test('v164 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
+  expect(markup).toContain("reader-verse-number reading-verse-number");
+  expect(markup).toContain("saveCopticReadingReflection");
+  expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
+  const css = await page.locator('#rehla-readings-experience-v164').textContent();
+  expect(css).not.toContain('.liturgical-reading .reading-verse-number{');
+  expect(css).not.toContain('#copticReadings .liturgical-reading .reading-verse-number{');
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('aria-labelledby', 'copticReadingTextTitle');
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dims = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth}));
+    expect(dims.scroll).toBeLessThanOrEqual(dims.client + 1);
+  }
+});
