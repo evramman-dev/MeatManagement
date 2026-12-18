@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v166');
+  await expect(page.locator('.version')).toContainText('v167');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=411")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261218-verse-number-parity-v166');
+  expect(html).toContain('register("./sw.js?v=412")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261218-typography-parity-v167');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v411"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-verse-number-parity-v166"');
+  expect(worker).toContain('const CACHE="rehla-v412"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-typography-parity-v167"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -233,7 +233,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     document.body.appendChild(host);
     host.style.display = 'block';
     host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><article class='liturgical-reading'><h3>مزمور عشية</h3><p>نص اختباري</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل باكر</div><article class='liturgical-reading'><h3>إنجيل باكر</h3><p>نص اختباري آخر</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل القداس</div><article class='liturgical-reading'><h3>إنجيل القداس</h3><p>نص اختباري ثالث</p></article>";
-    copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
+    readerSelection.fontByScript.ar = 'amiri'; readerSelection.font = 'amiri'; readerDisplay = Object.assign({}, readerDisplay, {lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
   });
@@ -2168,7 +2168,7 @@ test('readings page presents clear accessible sections and a structured reading 
   }
 });
 
-test('v166 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
+test('v167 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
   expect(markup).toContain("<bdi class='reader-verse-number' dir='rtl'>");
@@ -2176,8 +2176,9 @@ test('v166 shares Bible verse-number styling and saves reading reflection to not
   expect(markup).toContain("saveCopticReadingReflection");
   expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
   const css = (await page.locator('style').allTextContents()).join('\\n');
-  expect(css).toContain('#copticReadings .reader-verse-number{display:inline;color:#8a6b35;font-size:.7em;font-weight:700;vertical-align:baseline;min-width:0;height:auto;margin-inline-end:.42em;margin-inline-start:0;border:0;background:transparent;border-radius:0;line-height:1}');
-  expect(css).toContain('.reader-page-flow .reader-verse-number{font-size:.7em;color:#8a6b35}');
+  expect(css).toContain('.reader-page-flow .reader-verse-number,#copticReadings .reader-verse-number{font-size:.7em;color:#8a6b35}');
+  expect(css).toContain('.reader-page-flow .reader-verse-number,#copticReadings .reader-verse-number{font-size:.7em;color:#8a6b35}');
+  expect(css).toContain('#copticReadings .liturgical-reading .reading-verse-flow{margin:0;padding:4px 0;color:#28392f;font-size:var(--reader-size,20px);line-height:var(--reader-line,2.2);word-spacing:var(--reader-word,0px);overflow-wrap:anywhere}');
   const parity = await page.evaluate(() => {
     const host = document.createElement('div');
     host.innerHTML = '<div class="reader-page-flow" style="font-size:20px;line-height:2.2"><bdi class="reader-verse-number">1</bdi></div><div id="copticReadings"><div class="liturgical-reading"><div style="font-size:20px;line-height:2.2"><bdi class="reader-verse-number">1</bdi></div></div></div>';
