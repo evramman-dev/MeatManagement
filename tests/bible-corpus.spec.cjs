@@ -61,7 +61,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v410"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-reflection-v165"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-verse-number-parity-v165"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
