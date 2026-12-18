@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v164');
+  await expect(page.locator('.version')).toContainText('v165');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=409")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261217-reading-reflection-v164');
+  expect(html).toContain('./rehla-liturgical.js?v=20261217-reading-reflection-v165');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v409"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-reflection-v164"');
+  expect(worker).toContain('const CACHE="rehla-v410"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-reflection-v165"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -2168,14 +2168,14 @@ test('readings page presents clear accessible sections and a structured reading 
   }
 });
 
-test('v164 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
+test('v165 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
   expect(markup).toContain("reader-verse-number reading-verse-number");
   expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>\"");
   expect(markup).toContain("saveCopticReadingReflection");
   expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
-  const css = await page.locator('#rehla-readings-experience-v164').textContent();
+  const css = await page.locator('#rehla-readings-experience-v165').textContent();
   expect(css).not.toContain('.liturgical-reading .reading-verse-number{');
   expect(css).not.toContain('#copticReadings .liturgical-reading .reading-verse-number{');
   await page.locator('.nav button[data-view="copticReadings"]').click();
