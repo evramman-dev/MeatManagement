@@ -54,7 +54,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v167');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=412")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261218-verse-number-parity-v167');
+  expect(html).toContain('./rehla-liturgical.js?v=20261218-typography-parity-v167');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
@@ -233,7 +233,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     document.body.appendChild(host);
     host.style.display = 'block';
     host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><article class='liturgical-reading'><h3>مزمور عشية</h3><p>نص اختباري</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل باكر</div><article class='liturgical-reading'><h3>إنجيل باكر</h3><p>نص اختباري آخر</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل القداس</div><article class='liturgical-reading'><h3>إنجيل القداس</h3><p>نص اختباري ثالث</p></article>";
-    copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
+    readerSelection.fontByScript.ar = 'amiri'; readerSelection.font = 'amiri'; readerDisplay = Object.assign({}, readerDisplay, {lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
   });
