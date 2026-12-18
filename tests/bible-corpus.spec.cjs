@@ -53,7 +53,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v165');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=409")');
+  expect(html).toContain('register("./sw.js?v=410")');
   expect(html).toContain('./rehla-liturgical.js?v=20261218-verse-number-parity-v165');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
