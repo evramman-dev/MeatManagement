@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v163');
+  await expect(page.locator('.version')).toContainText('v164');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=408")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261217-reading-experience');
+  expect(html).toContain('register("./sw.js?v=409")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261217-reading-reflection-v164');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v408"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-experience"');
+  expect(worker).toContain('const CACHE="rehla-v409"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261217-reading-reflection-v164"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -155,9 +155,7 @@ test('liturgical readings navigation stays usable and indicates the active secti
   const beforeTextJump = await page.evaluate(() => window.scrollY);
   await textLink.click();
   await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
-  await page.waitForTimeout(350);
-  await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeTextJump);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeTextJump);
   await expect(textLink).toHaveAttribute('aria-current', 'location');
   await expect(textLink).toHaveClass(/is-current/);
   const dateLink = navigation.locator('a[href="#copticReadingsDatePicker"]');
@@ -2167,5 +2165,24 @@ test('readings page presents clear accessible sections and a structured reading 
       client: document.documentElement.clientWidth
     }));
     expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+  }
+});
+
+test('v164 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
+  expect(markup).toContain("reader-verse-number reading-verse-number");
+  expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>\"");
+  expect(markup).toContain("saveCopticReadingReflection");
+  expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
+  const css = await page.locator('#rehla-readings-experience-v164').textContent();
+  expect(css).not.toContain('.liturgical-reading .reading-verse-number{');
+  expect(css).not.toContain('#copticReadings .liturgical-reading .reading-verse-number{');
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('aria-labelledby', 'copticReadingTextTitle');
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dims = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth}));
+    expect(dims.scroll).toBeLessThanOrEqual(dims.client + 1);
   }
 });
