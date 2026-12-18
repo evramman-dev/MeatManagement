@@ -2175,7 +2175,7 @@ test('v165 shares Bible verse-number styling and saves reading reflection to not
   expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>\"");
   expect(markup).toContain("saveCopticReadingReflection");
   expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
-  const css = await page.locator('#rehla-readings-experience-v165').textContent();
+  const css = (await page.locator('style').allTextContents()).join('\\n');
   expect(css).toContain('#copticReadings .liturgical-reading .reading-verse-number{font-size:.7em;color:#8a6b35;vertical-align:baseline;margin-inline-end:.42em;margin-inline-start:0}');
   expect(css).toContain('.reader-page-flow .reader-verse-number{font-size:.7em;color:#8a6b35}');
   await page.locator('.nav button[data-view="copticReadings"]').click();
