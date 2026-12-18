@@ -51,17 +51,17 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v165');
+  await expect(page.locator('.version')).toContainText('v166');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=410")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261218-verse-number-parity-v165');
+  expect(html).toContain('register("./sw.js?v=411")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261218-verse-number-parity-v166');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v410"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-verse-number-parity-v165"');
+  expect(worker).toContain('const CACHE="rehla-v411"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-verse-number-parity-v166"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
@@ -2168,16 +2168,27 @@ test('readings page presents clear accessible sections and a structured reading 
   }
 });
 
-test('v165 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
+test('v166 shares Bible verse-number styling and saves reading reflection to notes', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const markup = await page.locator('script').evaluateAll(nodes => nodes.map(node => node.textContent || '').join('\\n'));
-  expect(markup).toContain("reader-verse-number reading-verse-number");
-  expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>\"");
+  expect(markup).toContain("<bdi class='reader-verse-number' dir='rtl'>");
+  expect(markup).toContain("block.verses.map(v=>\"<span class='reading-verse-inline'><bdi class='reader-verse-number' dir='\"+((edition===\"COP-BOHAIRIC-UNIFIED\")?\"ltr\":\"rtl\")+\"'>\"");
   expect(markup).toContain("saveCopticReadingReflection");
   expect(markup).toContain('saveNote(value,{ref:"قراءات "+dateKey})');
   const css = (await page.locator('style').allTextContents()).join('\\n');
-  expect(css).toContain('#copticReadings .liturgical-reading .reading-verse-number{font-size:.7em;color:#8a6b35;vertical-align:baseline;margin-inline-end:.42em;margin-inline-start:0}');
+  expect(css).toContain('#copticReadings .reader-verse-number{display:inline;color:#8a6b35;font-size:.7em;font-weight:700;vertical-align:baseline;min-width:0;height:auto;margin-inline-end:.42em;margin-inline-start:0;border:0;background:transparent;border-radius:0;line-height:1}');
   expect(css).toContain('.reader-page-flow .reader-verse-number{font-size:.7em;color:#8a6b35}');
+  const parity = await page.evaluate(() => {
+    const host = document.createElement('div');
+    host.innerHTML = '<div class="reader-page-flow" style="font-size:20px;line-height:2.2"><bdi class="reader-verse-number">1</bdi></div><div id="copticReadings"><div class="liturgical-reading"><div style="font-size:20px;line-height:2.2"><bdi class="reader-verse-number">1</bdi></div></div></div>';
+    document.body.append(host);
+    const nodes = host.querySelectorAll('.reader-verse-number');
+    const read = node => { const s = getComputedStyle(node); return {fontSize:s.fontSize,fontWeight:s.fontWeight,lineHeight:s.lineHeight,verticalAlign:s.verticalAlign,marginInlineEnd:s.marginInlineEnd,marginInlineStart:s.marginInlineStart,display:s.display}; };
+    const result = [read(nodes[0]),read(nodes[1])];
+    host.remove();
+    return result;
+  });
+  expect(parity[1]).toEqual(parity[0]);
   await page.locator('.nav button[data-view="copticReadings"]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('aria-labelledby', 'copticReadingTextTitle');
   for (const width of [360, 390, 768]) {
