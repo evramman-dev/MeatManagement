@@ -61,7 +61,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v412"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-verse-number-parity-v167"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-typography-parity-v167"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
