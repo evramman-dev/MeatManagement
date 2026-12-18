@@ -798,7 +798,7 @@ body:has(#home.active){background:#f3f2eb}
 </style>
 
 
-<style id="rehla-readings-experience-v165">
+<style id="rehla-readings-experience-v166">
  #copticReadings .reading-content-section{margin:22px 0 28px;scroll-margin-top:18px}
  #copticReadings .reading-content-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px;padding:0 0 11px;border-bottom:1px solid #e2e9e2}
  #copticReadings .reading-content-heading-copy{min-width:0}
@@ -846,14 +846,14 @@ body:has(#home.active){background:#f3f2eb}
  #copticReadings .reading-reflection-actions button{min-height:40px;padding:9px 14px;border:0;border-radius:11px;background:#173c2c;color:#fff;font:inherit;font-size:12px;font-weight:750}
  #copticReadings .reading-reflection-status{margin:0;color:#52685b;font-size:11px}
 
-/* Match the Bible reader's .reader-page-flow .reader-verse-number typography and inline position. */
-#copticReadings .liturgical-reading .reading-verse-number{font-size:.7em;color:#8a6b35;vertical-align:baseline;margin-inline-end:.42em;margin-inline-start:0}
+/* Use the same verse-number element metrics as the Bible reader in all readings renderers. */
+#copticReadings .reader-verse-number{display:inline;color:#8a6b35;font-size:.7em;font-weight:700;vertical-align:baseline;min-width:0;height:auto;margin-inline-end:.42em;margin-inline-start:0;border:0;background:transparent;border-radius:0;line-height:1}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v165 · توحيد تنسيق أرقام الآيات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v166 · مطابقة أرقام الآيات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1459,7 +1459,7 @@ async function openReadingReference(raw,label){
   if(!translationHasBook(edition,part.bookCode)){blocks.push("<div class='card'><div class='eyebrow'>"+escapeHtml(part.book)+"</div><p class='note'>السفر غير متوفر في "+escapeHtml(editionInfo?editionInfo.name:edition)+" ولن نستبدل النص بترجمة أخرى.</p></div>");continue}
   try{
    const chapterBlocks=await loadReadingPartVerses(edition,part);
-   const textBlocks=chapterBlocks.map(x=>"<div class='reading-chapter-label'>"+(part.bookCode==="PSA"?"المزمور ":"الفصل ")+x.chapter+"</div>"+x.verses.map(v=>"<p class='reading-verse' lang='ar' dir='rtl'><span class='reader-verse-number reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</p>").join("")).join("");
+   const textBlocks=chapterBlocks.map(x=>"<div class='reading-chapter-label'>"+(part.bookCode==="PSA"?"المزمور ":"الفصل ")+x.chapter+"</div>"+x.verses.map(v=>"<p class='reading-verse' lang='ar' dir='rtl'><bdi class='reader-verse-number' dir='rtl'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</p>").join("")).join("");
    blocks.push("<div class='card'><div class='eyebrow'>"+escapeHtml(formatReadingReference(part.display||part.book+" "+part.chapter))+"</div>"+(textBlocks||"<p class='note'>لا توجد آيات مطابقة لهذا المرجع في هذه الطبعة.</p>")+"</div>");
   }catch(e){blocks.push("<p class='note'>تعذر تحميل هذا الجزء من القراءة.</p>")}
  }
@@ -1550,7 +1550,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
     if(!translationHasBook(edition,part.bookCode)){verseHtml+="<p class='note'>السفر "+escapeHtml(part.book)+" غير متوفر في "+escapeHtml(editionInfo?editionInfo.name:edition)+".</p>";continue}
     try{
      const chapterBlocks=await loadReadingPartVerses(edition,part);
-     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><span class='reader-verse-number reading-verse-number'>"+escapeHtml(readerVerseNumberText(v.verse))+"</span>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</span>").join(" ")+"</div>").join("");
+     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><bdi class='reader-verse-number' dir='"+((edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</span>").join(" ")+"</div>").join("");
     }catch(e){verseHtml+="<p class='note'>تعذر تحميل هذا الجزء من القراءة.</p>"}
    }
    const firstPart=parts[0];
@@ -3120,7 +3120,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=410").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=411").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3151,6 +3151,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261218-verse-number-parity-v165"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261218-verse-number-parity-v166"></script>
 </body>
 </html>
