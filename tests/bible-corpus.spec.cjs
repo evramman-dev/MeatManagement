@@ -155,9 +155,7 @@ test('liturgical readings navigation stays usable and indicates the active secti
   const beforeTextJump = await page.evaluate(() => window.scrollY);
   await textLink.click();
   await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
-  await page.waitForTimeout(350);
-  await expect(page.locator('#copticReadingTextSections')).toBeInViewport();
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeTextJump);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeTextJump);
   await expect(textLink).toHaveAttribute('aria-current', 'location');
   await expect(textLink).toHaveClass(/is-current/);
   const dateLink = navigation.locator('a[href="#copticReadingsDatePicker"]');
