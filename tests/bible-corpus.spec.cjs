@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v172');
+  await expect(page.locator('.version')).toContainText('v173');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=417")');
+  expect(html).toContain('register("./sw.js?v=418")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v417"');
+  expect(worker).toContain('const CACHE="rehla-v418"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2255,8 +2255,12 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(page.locator('#patriarchCount')).toContainText('118');
   await expect(page.locator('#patriarchRows')).toContainText('البابا مرقس الأول');
   await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
+  await expect(page.locator('#studyPanel')).toContainText('118 ملفًا تفصيليًا');
   await expect(page.locator('#studyPanel')).toContainText('20 موضع مقارنة مصدرية');
   const khail = page.locator('[data-patriarch-sequence="46"]');
+  await khail.locator('.study-patriarch-profile summary').click();
+  await expect(khail).toContainText('المدينة الأصلية له');
+  await expect(khail).toContainText('دير أبو مقار');
   await expect(khail).toContainText('743 – 742');
   await khail.locator('summary').click();
   await expect(khail).toContainText('743–767');
