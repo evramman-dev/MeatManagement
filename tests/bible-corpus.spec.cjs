@@ -70,6 +70,7 @@ test('all liturgical headings and preambles follow the selected reading font and
     const host = document.getElementById('copticReadingTextSections');
     host.className = 'coptic-reading-text-display reading-font-lateef';
     host.style.setProperty('--reading-size', '23px');
+    host.style.setProperty('--reader-size', '23px');
     host.style.setProperty('--reading-line', '2.65');
     host.style.setProperty('--reading-word', '6px');
     host.innerHTML = "<div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><div class='reading-rubric reading-gospel-opening'>قفوا بخوف أمام الله، وأنصتوا لسماع الإنجيل المقدس.</div><article class='liturgical-reading'><h3>إنجيل عشية</h3><div class='reading-rubric'>مبارك الآتي باسم الرب.</div><div class='reading-verse-flow'>نص القراءة</div></article>";
