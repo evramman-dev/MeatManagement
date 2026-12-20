@@ -53,7 +53,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v170');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=414")');
+  expect(html).toContain('register("./sw.js?v=415")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -73,6 +73,7 @@ test('all liturgical headings and preambles follow the selected reading font and
     host.style.setProperty('--reader-size', '23px');
     host.style.setProperty('--reading-line', '2.65');
     host.style.setProperty('--reading-word', '6px');
+    host.style.setProperty('--reader-word', '6px');
     host.innerHTML = "<div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><div class='reading-rubric reading-gospel-opening'>قفوا بخوف أمام الله، وأنصتوا لسماع الإنجيل المقدس.</div><article class='liturgical-reading'><h3>إنجيل عشية</h3><div class='reading-rubric'>مبارك الآتي باسم الرب.</div><div class='reading-verse-flow'>نص القراءة</div></article>";
     const selectors = ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow'];
     return Object.fromEntries(selectors.map(selector => {
