@@ -763,7 +763,17 @@ export const REHLA_SOURCE_REGISTRY = [
     "access": "CC-BY-SA-4.0",
     "reuse": "Cite the exact TLA lemma, dialect and Form ID when supplied; preserve attribution and distinguish automatically extracted examples from verified textual readings."
   }
-
+,
+  {
+    id: "antonios-fahmy",
+    name: "مقدمة سفر باروخ للقس أنطونيوس فهمي — موقع الأنبا تكلا",
+    type: "overview",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Introductions-Elkalima-Arabic-Bible-Fr-A-F/Mokademat-ArabicBible-01-Old-Testament/Scripture-Bible-Study-OT-30-Book-of-Barukh.html",
+    scope: "Baruch book introduction: themes, purpose, traditional setting and date, literary characteristics and divisions; locators are the named sections on the page. Traditional historical claims require independent academic review.",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  }
 ];
 
 export function getRehlaSource(id) {
