@@ -774,6 +774,118 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "web-reference",
     reuse: "synthesis-only"
   }
+  ,
+  {
+    id: "tadros-yacoub-malty-matthew-1-18-25",
+    name: "تفسير تادرس يعقوب ملطي — متى 1:18-25",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
+    scope: "Matthew 1:18-25 only; sections 4-6 on Mary, Joseph's dream and the birth narrative",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-1-18-25",
+    name: "تفسير القمص أنطونيوس فكري — متى 1:18-25",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html",
+    scope: "Matthew 1:18-25 only; birth narrative and Joseph's response",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "st-mark-new-cairo-matthew-1-18-25",
+    name: "تفسير كنيسة مارمرقس مصر الجديدة — متى 1:18-25",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html",
+    scope: "Matthew 1:18-25 only; commentary on the birth narrative and Joseph",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "antonios-fikry-matthew-5",
+    name: "تفسير القمص أنطونيوس فكري — متى 5",
+    type: "commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-05.html",
+    scope: "Matthew 5:27-48 commentary, including adultery, divorce, oaths, retaliation and enemy love",
+    access: "web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "matthew-5-parallel-text",
+    name: "النص الكتابي لمتى 5 — موقع الأنبا تكلا",
+    type: "canonical-scripture-text",
+    language: "ar",
+    url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=50&chapter=5",
+    scope: "Matthew 5 chapter text. Matthew 18:8-9 and Mark 9:43-48 are separate internal canonical cross-references, not content supplied by this URL.",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
+    id: "matthew-19-marriage-context",
+    name: "النص الكتابي لمتى 19 — موقع الأنبا تكلا",
+    type: "canonical-scripture-text",
+    language: "ar",
+    url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=50&chapter=19",
+    scope: "Matthew 19 chapter text, especially 19:3-9. Mark 10:2-12 and Deuteronomy 24:1-4 are separate internal canonical cross-references.",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
+    id: "james-5-12-parallel",
+    name: "النص الكتابي ليعقوب 5 — موقع الأنبا تكلا",
+    type: "canonical-scripture-text",
+    language: "ar",
+    url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=66&chapter=5",
+    scope: "James 5:12 only for the cited parallel. Leviticus 19:12 and Psalm 15:4 are separate internal canonical cross-references.",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
+    id: "romans-12-nonretaliation",
+    name: "النص الكتابي لرومية 12 — موقع الأنبا تكلا",
+    type: "canonical-scripture-text",
+    language: "ar",
+    url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=52&chapter=12",
+    scope: "Romans 12:17-21 on non-retaliation. Luke 6:27-36 is a separate internal canonical cross-reference.",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  },
+  {
+    id: "matthew-5-enemy-love-parallels",
+    name: "النص الكتابي لرومية 12 — موقع الأنبا تكلا",
+    type: "canonical-scripture-text",
+    language: "ar",
+    url: "https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=52&chapter=12",
+    scope: "Romans 12:14,20 as parallels for enemy-love language. Leviticus 19:18 and Luke 6:27-36 are separate internal canonical cross-references.",
+    access: "web-reference",
+    reuse: "scripture-comparison"
+  }
+  ,
+  {
+    id: "psalm23-four-witness-extract",
+    name: "رِحلة — مقتطف الشواهد الأربعة لمزمور 23",
+    type: "internal-research-data",
+    language: "ar-he-grc-cop",
+    path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json",
+    scope: "Internal research extract aligning WLC, Brenton LXX, Van Dyck and Bohairic source records for Psalm 23:1-3 / Psalm 22:1-3 numbering as stated in the file",
+    access: "project-local",
+    reuse: "internal-research; preserve each witness numbering and source boundaries"
+  },
+  {
+    id: "psalm23-lexical-comparison",
+    name: "رِحلة — مقارنة مفردات مزمور 23",
+    type: "internal-research-document",
+    language: "ar-he-grc-cop",
+    path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md",
+    scope: "Internal preliminary lexical comparison for Psalm 23, sections 2-3; not an independently published source",
+    access: "project-local",
+    reuse: "internal working analysis; retain preliminary status until source-by-source review"
+  }
 ];
 
 export function getRehlaSource(id) {
