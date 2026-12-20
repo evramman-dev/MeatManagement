@@ -2164,7 +2164,7 @@ function showPatternsAndProphecies(){
    console.error('Rehla patterns and prophecies seed failed',error);
    const host=getHost();
    if(!host)return;
-   host.innerHTML='<section class="study-card"><h2>تعذر تحميل مواد الدراسة</h2><p class="note">يمكن إعادة المحاولة عند توفر ملف البيانات المحلي.</p><button type="button" class="secondary" id="patternsRetry">إعادة المحميل</button></section>';
+   host.innerHTML='<section class="study-card"><h2>تعذر تحميل مواد الدراسة</h2><p class="note">يمكن إعادة المحاولة عند توفر ملف البيانات المحلي.</p><button type="button" class="secondary" id="patternsRetry">إعادة المحاولة</button></section>';
    host.querySelector('#patternsRetry')?.addEventListener('click',showPatternsAndProphecies);
   }
  };
