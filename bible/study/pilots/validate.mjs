@@ -74,7 +74,7 @@ for (const book of REHLA_BIBLE_BOOKS) {
     referencedSourceIds.add(ref.sourceId);
     const registered = sourceRegistryById.get(ref.sourceId);
     if (!registered) unresolvedSourceIds.add(ref.sourceId);
-    else if (/Matthew 1|chapter-01\\.html/i.test(`${registered.scope || ""} ${registered.url || ""}`)) {
+    else if (/Matthew 1|chapter-01\.html/i.test(`${registered.scope || ""} ${registered.url || ""}`)) {
       matthewScopedReferences.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
       if (book.bookCode !== "MAT") matthewScopedReferencesOutsideMatthew.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
     }
