@@ -26,6 +26,13 @@ const requiredIntroductionFields = [
 const schemaGapFields = [
   "date", "setting", "keyEvents", "relationToBible", "chapterSummaries", "review"
 ];
+const hasAuditValue = value => {
+  if (value === null || value === undefined || value === "") return false;
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasAuditValue);
+  if (typeof value === "object") return Object.values(value).some(hasAuditValue);
+  return true;
+};
 const missingRequired = [];
 const schemaGapCounts = Object.fromEntries(schemaGapFields.map(field => [field, 0]));
 let totalSourceRefs = 0;
@@ -36,7 +43,7 @@ for (const book of REHLA_BIBLE_BOOKS) {
     if (study[field] === undefined || study[field] === null) missingRequired.push(`${book.bookCode}.${field}`);
   }
   for (const field of schemaGapFields) {
-    if (study[field] === undefined || study[field] === null) schemaGapCounts[field] += 1;
+    if (!hasAuditValue(study[field])) schemaGapCounts[field] += 1;
   }
   assert.ok(Array.isArray(study.sourceRecords), `${book.bookCode}: sourceRecords must be an array`);
   assert.ok(typeof study.status === "string" && study.status.length > 0, `${book.bookCode}: status is required`);
@@ -67,7 +74,7 @@ for (const book of REHLA_BIBLE_BOOKS) {
     referencedSourceIds.add(ref.sourceId);
     const registered = sourceRegistryById.get(ref.sourceId);
     if (!registered) unresolvedSourceIds.add(ref.sourceId);
-    else if (/Matthew 1|chapter-01\\.html/i.test(`${registered.scope || ""} ${registered.url || ""}`)) {
+    else if (/Matthew 1|chapter-01\.html/i.test(`${registered.scope || ""} ${registered.url || ""}`)) {
       matthewScopedReferences.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
       if (book.bookCode !== "MAT") matthewScopedReferencesOutsideMatthew.push({ bookCode: book.bookCode, sourceId: ref.sourceId });
     }
@@ -93,6 +100,49 @@ console.log("Rehla source registry audit:", JSON.stringify({
   matthewScopedReferenceBookCodes: [...new Set(matthewScopedReferences.map(ref => ref.bookCode))].sort(),
   matthewScopedReferencesOutsideMatthew: matthewScopedReferencesOutsideMatthew.length
 }));
+const introductionAuditFields = [
+  "summary", "introduction", "purpose", "historicalContext", "authorship",
+  "date", "audience", "setting", "themes", "structure", "keyPersons",
+  "keyPlaces", "keyEvents", "theology", "relationToBible", "keyVerses",
+  "chapterSummaries", "sourceRecords", "review"
+];
+const bookStatusCounts = {};
+const fieldCoverage = Object.fromEntries(introductionAuditFields.map(field => [field, 0]));
+const perBookInventory = REHLA_BIBLE_BOOKS.map(book => {
+  const study = REHLA_BOOK_STUDIES[book.bookCode];
+  bookStatusCounts[study.status] = (bookStatusCounts[study.status] || 0) + 1;
+  for (const field of introductionAuditFields) {
+    if (hasAuditValue(study[field])) fieldCoverage[field] += 1;
+  }
+  return {
+    bookCode: book.bookCode,
+    title: book.title,
+    status: study.status,
+    populatedFields: introductionAuditFields.filter(field => hasAuditValue(study[field])),
+    missingOrEmptyFields: introductionAuditFields.filter(field => !hasAuditValue(study[field])),
+    sourceReferences: study.sourceRecords.length,
+    sourceReferencesWithLocator: study.sourceRecords.filter(ref =>
+      typeof ref.locator === "string" && ref.locator.trim()
+    ).length
+  };
+});
+const sourceRegistryAudit = {
+  duplicateIds: REHLA_SOURCE_REGISTRY
+    .map(source => source.id)
+    .filter((id, index, ids) => ids.indexOf(id) !== index),
+  entriesMissingName: REHLA_SOURCE_REGISTRY.filter(source => !hasAuditValue(source.name)).map(source => source.id),
+  entriesMissingScope: REHLA_SOURCE_REGISTRY.filter(source => !hasAuditValue(source.scope)).map(source => source.id),
+  entriesMissingAccessPolicy: REHLA_SOURCE_REGISTRY.filter(source => !hasAuditValue(source.access)).map(source => source.id),
+  entriesMissingReusePolicy: REHLA_SOURCE_REGISTRY.filter(source => !hasAuditValue(source.reuse)).map(source => source.id)
+};
+console.log("Rehla per-book introduction inventory:", JSON.stringify({
+  bookCount: perBookInventory.length,
+  statusCounts: bookStatusCounts,
+  populatedFieldCounts: fieldCoverage,
+  books: perBookInventory
+}));
+console.log("Rehla source metadata completeness:", JSON.stringify(sourceRegistryAudit));
+
 
 function hasLocator(ref) {
   return typeof ref?.locator === "string" && ref.locator.trim().length > 0;
