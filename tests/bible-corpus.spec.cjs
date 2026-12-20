@@ -228,7 +228,7 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
 test('liturgical readings and Synaxarium stay continuous and fullscreen follows reading display settings', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.waitForLoadState('networkidle');
-  await page.evaluate(() => {
+  const bibleDisplayBefore = await page.evaluate(() => {
     const host = document.getElementById('copticReadingTextSections');
     document.body.appendChild(host);
     host.style.display = 'block';
@@ -236,7 +236,9 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     readerDisplay = Object.assign({}, readerDisplay, {lineSpacing:'normal',wordSpacing:'normal',fontSize:'normal',paper:'cream'}); copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
+    return JSON.stringify(readerDisplay);
   });
+  expect(await page.evaluate(() => JSON.stringify(readerDisplay))).toBe(bibleDisplayBefore);
   await expect(page.locator('#copticReadingTextSections')).toHaveAttribute('data-reading-mode', 'continuous');
   await expect(page.locator('#copticReadingTextSections [data-liturgical-mode]')).toHaveCount(0);
   await expect(page.locator('#copticReadingTextSections [data-liturgical-card-prev], #copticReadingTextSections [data-liturgical-card-next]')).toHaveCount(0);
