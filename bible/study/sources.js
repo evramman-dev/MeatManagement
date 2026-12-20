@@ -896,6 +896,47 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "project-local",
     reuse: "internal working analysis; retain preliminary status until source-by-source review"
   }
+  ,
+  {
+    id: "copticorthodox-church-history-patriarchs",
+    name: "Coptic Orthodox Church — Coptic History",
+    type: "church-historical-reference",
+    language: "en",
+    url: "https://copticorthodox.church/en/coptic-church/coptic-history/",
+    scope: "Narrative chronology for the early Patriarchs of Alexandria, including the Apostolic age and Patriarchs 1-13; the page contains internal chronological inconsistencies that must be preserved as source variants, not silently harmonized.",
+    access: "official-church-web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "copticorthodox-patriarch-biographies",
+    name: "Coptic Orthodox Church — Individual Patriarch Biographies",
+    type: "church-historical-reference",
+    language: "en",
+    url: "https://copticorthodox.church/en/coptic-church/all-popes/",
+    scope: "Official individual biography pages for Patriarchs 46, 51, 52 and 53, including reign ranges and selected historical notes.",
+    access: "official-church-web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "copticchurch-net-popes-chronology",
+    name: "CopticChurch.net — Popes of Alexandria chronology",
+    type: "church-historical-chronology",
+    language: "ar-en-cop",
+    url: "https://copticchurch.net/synaxarium/saints/popes-of-alexandria-chron",
+    scope: "Chronological index of 118 successors of the See of Alexandria; names and reign ranges, with period groupings and selected biographical notes. Used as a comparison witness, not as a sole authority.",
+    access: "open-web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "spsa-popes-of-alexandria",
+    name: "Saint Peter and Saint Andrew Coptic Orthodox Church — The Popes of Alexandria",
+    type: "church-historical-reference",
+    language: "en",
+    url: "https://spsa.church/coptic-church/popes-of-alexandria/",
+    scope: "Annotated overview and 118-name list with footnotes; bibliography includes Tadros Malaty, Stephen J. Davis, Gawdat Gabra and Mark N. Swanson. Use to trace claims to cited works.",
+    access: "open-web-reference",
+    reuse: "citation-and-original-synthesis"
+  }
 ];
 
 export function getRehlaSource(id) {
