@@ -2041,36 +2041,48 @@ function showBiblicalTimeline(){
  document.getElementById('timelineBooks')?.addEventListener('click',()=>openLibraryChildScreen('الأسفار','فهرس الكتاب',showBooks));
  document.getElementById('timelineMaps')?.addEventListener('click',()=>openLibraryChildScreen('الخرائط','جغرافيا الكتاب',showMaps));
 }
-async function showPatriarchHistory(){
+function showPatriarchHistory(){
  const p=document.getElementById('studyPanel');
+ if(!p)return;
  p.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><p>جاري تحميل الفهرس التاريخي الأولي…</p></section>';
- try{
-  const response=await fetch('./data/research/coptic-patriarchs-user-seed-20261220.tsv',{cache:'no-cache'});
-  if(!response.ok)throw new Error('تعذر تحميل ملف التسلسل الأولي');
-  const raw=await response.text();
-  const rows=raw.trim().split(/\r?\n/).slice(1).map(line=>{const parts=line.split('\t');return{sequence:Number(parts[0]),name:parts[1]||'',startYear:Number(parts[2]),endText:parts[3]||'',endYear:parts[3]==='الآن'?null:Number(parts[3])}}).filter(x=>x.sequence&&x.name);
-  const reversed=rows.filter(x=>x.endYear!==null&&x.endYear<x.startYear);
-  const outOfOrder=rows.filter((x,i)=>i>0&&x.startYear<rows[i-1].startYear);
-  const render=()=>{
-   const query=searchKey(document.getElementById('patriarchSearch')?.value||'');
-   const filtered=rows.filter(x=>!query||searchKey(x.name+' '+x.startYear+' '+x.endText+' '+x.sequence).includes(query));
-   const groups=new Map();
-   filtered.forEach(x=>{const century=Math.floor((x.startYear-1)/100)+1;const label='القرن '+century; if(!groups.has(label))groups.set(label,[]);groups.get(label).push(x)});
-   const list=[...groups.entries()].map(([label,items])=>'<section class="study-card"><h3>'+esc(label)+'</h3><div class="study-list">'+items.map(x=>'<article class="study-card"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3></article>').join('')+'</div></section>').join('');
-   document.getElementById('patriarchRows').innerHTML=list||'<div class="study-empty">لا توجد نتيجة مطابقة.</div>';
-   document.getElementById('patriarchCount').textContent='عرض '+filtered.length+' من '+rows.length+' سجلًا';
-  };
-  p.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه البذرة مستخرجة من ملف «ملخص تاريخ البطاركة» المرسل. نحافظ على ترتيب ونصوص المصدر، ولا نعرضها كمرجع تاريخي معتمد قبل مقابلة الأسماء والتواريخ مع مصادر كنسية وتاريخية مستقلة.</p><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button></div></section>';
-  document.getElementById('patriarchSearch').addEventListener('input',render);
-  document.getElementById('patriarchSearchClear').addEventListener('click',()=>{document.getElementById('patriarchSearch').value='';render()});
-  document.getElementById('patriarchTimeline').addEventListener('click',()=>openLibraryChildScreen('الخط الزمني الكتابي','الحقب والأحداث ومواضع القراءة',showBiblicalTimeline));
-  document.getElementById('patriarchMaps').addEventListener('click',()=>openLibraryChildScreen('الخرائط','جغرافيا الكتاب',showMaps));
-  render();
- }catch(error){
-  console.error('Rehla patriarch history seed failed',error);
-  p.innerHTML='<section class="study-card"><h2>تعذر تحميل سجل البطاركة</h2><p class="note">يمكن إعادة المحاولة عند توفر ملف البيانات المحلي.</p><button type="button" class="secondary" id="patriarchRetry">إعادة المحاولة</button></section>';
-  document.getElementById('patriarchRetry')?.addEventListener('click',showPatriarchHistory);
- }
+ const load=async()=>{
+  const getHost=()=>document.querySelector('#studyPanel .study-library-child-content')||document.getElementById('studyPanel');
+  try{
+   const response=await fetch('./data/research/coptic-patriarchs-user-seed-20261220.tsv',{cache:'no-cache'});
+   if(!response.ok)throw new Error('تعذر تحميل ملف التسلسل الأولي');
+   const raw=await response.text();
+   const rows=raw.trim().split(/\r?\n/).slice(1).map(line=>{const parts=line.split('\t');return{sequence:Number(parts[0]),name:parts[1]||'',startYear:Number(parts[2]),endText:parts[3]||'',endYear:parts[3]==='الآن'?null:Number(parts[3])}}).filter(x=>x.sequence&&x.name);
+   const reversed=rows.filter(x=>x.endYear!==null&&x.endYear<x.startYear);
+   const outOfOrder=rows.filter((x,i)=>i>0&&x.startYear<rows[i-1].startYear);
+   const host=getHost();
+   if(!host)return;
+   const render=()=>{
+    const query=searchKey(host.querySelector('#patriarchSearch')?.value||'');
+    const filtered=rows.filter(x=>!query||searchKey(x.name+' '+x.startYear+' '+x.endText+' '+x.sequence).includes(query));
+    const groups=new Map();
+    filtered.forEach(x=>{const century=Math.floor((x.startYear-1)/100)+1;const label='القرن '+century;if(!groups.has(label))groups.set(label,[]);groups.get(label).push(x)});
+    const list=[...groups.entries()].map(([label,items])=>'<section class="study-card"><h3>'+esc(label)+'</h3><div class="study-list">'+items.map(x=>'<article class="study-card"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3></article>').join('')+'</div></section>').join('');
+    const rowsHost=host.querySelector('#patriarchRows');
+    if(rowsHost)rowsHost.innerHTML=list||'<div class="study-empty">لا توجد نتيجة مطابقة.</div>';
+    const count=host.querySelector('#patriarchCount');
+    if(count)count.textContent='عرض '+filtered.length+' من '+rows.length+' سجلًا';
+   };
+   host.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه البذرة مستخرجة من ملف «ملخص تاريخ البطاركة» المرسل. نحافظ على ترتيب ونصوص المصدر، ولا نعرضها كمرجع تاريخي معتمد قبل مقابلة الأسماء والتواريخ مع مصادر كنسية وتاريخية مستقلة.</p><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button><button type="button" class="secondary" id="patriarchTopics">موضوعات الكتاب</button></div></section>';
+   host.querySelector('#patriarchSearch')?.addEventListener('input',render);
+   host.querySelector('#patriarchSearchClear')?.addEventListener('click',()=>{host.querySelector('#patriarchSearch').value='';render()});
+   host.querySelector('#patriarchTimeline')?.addEventListener('click',()=>openLibraryChildScreen('الخط الزمني الكتابي','الحقب والأحداث ومواضع القراءة',showBiblicalTimeline));
+   host.querySelector('#patriarchMaps')?.addEventListener('click',()=>openLibraryChildScreen('الخرائط','جغرافيا الكتاب',showMaps));
+   host.querySelector('#patriarchTopics')?.addEventListener('click',()=>openLibraryChildScreen('الموضوعات','دراسة حسب الموضوع',showTopics));
+   render();
+  }catch(error){
+   console.error('Rehla patriarch history seed failed',error);
+   const host=getHost();
+   if(!host)return;
+   host.innerHTML='<section class="study-card"><h2>تعذر تحميل سجل البطاركة</h2><p class="note">يمكن إعادة المحاولة عند توفر ملف البيانات المحلي.</p><button type="button" class="secondary" id="patriarchRetry">إعادة المحاولة</button></section>';
+   host.querySelector('#patriarchRetry')?.addEventListener('click',showPatriarchHistory);
+  }
+ };
+ load();
 }
 async function showLibraryStatus(){
  const host=document.getElementById('studyPanel');
