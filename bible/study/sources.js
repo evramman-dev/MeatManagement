@@ -466,7 +466,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "patristic-commentary",
     language: "en-grc",
     url: "https://catholiclibrary.org/library/view?chunk.id=00000099&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Interpretatio_in_Psalmos.en.html",
-    scope: "Psalm 22, opening exposition of the shepherd and mystical feast; English and Greek text displayed",
+    scope: "Psalm 22 in Septuagint numbering (Masoretic Psalm 23), opening exposition of the shepherd image. The bracketed phrase about a mystical feast refers to the preceding psalm, not Psalm 22; this page does not provide verse-specific exposition of Psalm 23:5-6.",
     access: "digitized-patristic-text",
     reuse: "research-and-original-synthesis; verify critical edition and context"
   },
@@ -515,11 +515,11 @@ export const REHLA_SOURCE_REGISTRY = [
     id: "coptic-scriptorium-bohairic-psalm22",
     name: "Coptic SCRIPTORIUM — 19_Psalmi_22",
     type: "independent-coptic-psalm22-text-and-annotation-witness",
-    language: "cop (corpus path and URN identify bohairic_ed; TEI langUsage header says Sahidic Coptic, an unresolved metadata conflict)",
+    language: "cop (ANNIS metadata, corpus directory and URN identify Bohairic; TEI langUsage field says Sahidic Coptic, an unresolved metadata conflict)",
     url: "https://data.copticscriptorium.org/texts/bohairicot/19_psalmi_22/",
-    scope: "Psalm 22 witness, URN urn:cts:copticLit:ot.pss.bohairic_ed:22; source attribution Marcion and Hany Takla; version 6.0.0 (2024-10-31). TEI and CoNLL-U files are preserved in CopticScriptorium/corpora under bohairic.ot; CoNLL-U includes tokenization, lemmas, POS and dependency annotations. Not the local Claudius Labib 1897 witness. The TEI langUsage element explicitly labels the language 'Sahidic Coptic', which conflicts with the corpus directory and URN; do not silently normalize this inconsistency.",
-    access: "CC-BY-4.0 (as stated in the TEI publicationStmt)",
-    reuse: "cite URN, version and source attribution; retain CC-BY 4.0 attribution requirements; verify any later release-level license notice before redistribution"
+    scope: "Psalm 22 witness, URN urn:cts:copticLit:ot.pss.bohairic_ed:22; source attribution Marcion and Hany Takla; annotators Amir Zeldes, Nicholas Wagner and Nina Speranskaja; version 6.0.0 (2024-10-31). TEI and CoNLL-U files are preserved in CopticScriptorium/corpora under bohairic.ot. TEI p=1-7 and English style spans do not provide a one-to-one verse alignment with the Coptic text; do not map these paragraph numbers directly to verses or to Labib source records. CoNLL-U includes tokenization, lemmas, POS and dependency annotations that require manual review before lexical use. The TEI langUsage element says 'Sahidic Coptic', conflicting with ANNIS metadata and corpus namespace identifying Bohairic; retain this discrepancy.",
+    access: "License conflict: TEI publicationStmt says CC-BY 4.0; ANNIS page metadata says CC-BY-SA; treat reuse terms as unresolved",
+    reuse: "cite URN, version and source attribution; do not redistribute or republish text until the license discrepancy is resolved; do not treat TEI paragraph boundaries, English style spans or automatic annotations as verified verse-level analysis"
   },
   {
     id: "coptic-psalm22-liturgical-use",
