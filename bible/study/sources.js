@@ -895,8 +895,7 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Internal preliminary lexical comparison for Psalm 23, sections 2-3; not an independently published source",
     access: "project-local",
     reuse: "internal working analysis; retain preliminary status until source-by-source review"
-  }
-  ,
+  },
   {
     id: "copticorthodox-church-history-patriarchs",
     name: "Coptic Orthodox Church — Coptic History",
