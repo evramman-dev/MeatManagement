@@ -49,9 +49,7 @@ export const BARUCH_STUDY = {
     "باروخ 6:4-5"
   ],
   sourceRecords: [
-    { sourceId: "antonios-fahmy", scope: "Book introduction", informationType: "historical and thematic synthesis", reuse: "synthesis-only" },
-    
-    
+    { sourceId: "antonios-fahmy", scope: "Baruch book introduction: themes, purpose, literary divisions and traditional setting/date", locator: "sections: محور السفر; رسالة السفر; اللغة التي كتب بها السفر وتاريخ كتابته; غايته; سماته; محتويات السفر", informationType: "historical and thematic synthesis", reuse: "synthesis-only" },
     { sourceId: "bible-encyclopedia-circle", scope: "Book background", informationType: "reference synthesis", reuse: "synthesis-only" }
   ],
   status: "synthesis-draft"
