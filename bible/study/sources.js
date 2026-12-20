@@ -865,6 +865,27 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "web-reference",
     reuse: "scripture-comparison"
   }
+  ,
+  {
+    id: "psalm23-four-witness-extract",
+    name: "رِحلة — مقتطف الشواهد الأربعة لمزمور 23",
+    type: "internal-research-data",
+    language: "ar-he-grc-cop",
+    path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json",
+    scope: "Internal research extract aligning WLC, Brenton LXX, Van Dyck and Bohairic source records for Psalm 23:1-3 / Psalm 22:1-3 numbering as stated in the file",
+    access: "project-local",
+    reuse: "internal-research; preserve each witness numbering and source boundaries"
+  },
+  {
+    id: "psalm23-lexical-comparison",
+    name: "رِحلة — مقارنة مفردات مزمور 23",
+    type: "internal-research-document",
+    language: "ar-he-grc-cop",
+    path: "bible/docs/REHLA_PSALM_23_LEXICAL_COMPARISON_20261207.md",
+    scope: "Internal preliminary lexical comparison for Psalm 23, sections 2-3; not an independently published source",
+    access: "project-local",
+    reuse: "internal working analysis; retain preliminary status until source-by-source review"
+  }
 ];
 
 export function getRehlaSource(id) {
