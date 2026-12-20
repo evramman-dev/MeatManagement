@@ -5731,3 +5731,5 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - الإصدار v172، وService Worker cache `rehla-v417`، وملف الدراسة `rehla-study.js?v=590`.
 - التقرير: `bible/docs/REHLA_PATRIARCH_SOURCE_VARIANTS_20261220.md`.
 - لا تغيير في النصوص أو الترجمات أو ترقيم الآيات أو Supabase.
+
+- توسعت مقارنة البطاركة إلى 20 سجلًا بعد إضافة مراجعة SPSA ذات الهوامش، التي تربط روايتها بمراجع Tadros Malaty وStephen J. Davis وGawdat Gabra وMark N. Swanson. أضيفت صيغ إضافية لهيراكلاس وديونيسيوس ومكسيموس وثاؤنا.
