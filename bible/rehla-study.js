@@ -2058,6 +2058,17 @@ function showPatriarchHistory(){
     if(variantsResponse.ok)variantData=await variantsResponse.json();
    }catch(variantError){console.warn('Rehla patriarch source variants unavailable',variantError)}
    const variantMap=new Map((variantData.records||[]).map(item=>[item.sequence,item]));
+   const profileFiles=[
+    './data/research/coptic-patriarch-profiles-seed-001-020-20261220.json',
+    './data/research/coptic-patriarch-profiles-seed-021-040-20261220.json',
+    './data/research/coptic-patriarch-profiles-seed-041-060-20261220.json',
+    './data/research/coptic-patriarch-profiles-seed-061-080-20261220.json',
+    './data/research/coptic-patriarch-profiles-seed-081-100-20261220.json',
+    './data/research/coptic-patriarch-profiles-seed-101-118-20261220.json'
+   ];
+   const profileChunks=await Promise.all(profileFiles.map(async url=>{try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)return[];const data=await response.json();return data.records||[]}catch(error){console.warn('Rehla patriarch profile chunk unavailable',url,error);return[]}}));
+   const profileRecords=profileChunks.flat();
+   const profileMap=new Map(profileRecords.map(item=>[item.sequence,item]));
    const sourceLabels={
     'copticchurch-net-popes-chronology':'CopticChurch.net',
     'copticorthodox-church-history-patriarchs':'موقع الكنيسة القبطية الأرثوذكسية · التاريخ',
@@ -2070,20 +2081,30 @@ function showPatriarchHistory(){
    if(!host)return;
    const render=()=>{
     const query=searchKey(host.querySelector('#patriarchSearch')?.value||'');
-    const filtered=rows.filter(x=>{const comparison=variantMap.get(x.sequence);const comparisonText=comparison?[comparison.userFilePeriod,...comparison.variants.map(v=>v.period)].join(' '):'';return !query||searchKey(x.name+' '+x.startYear+' '+x.endText+' '+x.sequence+' '+comparisonText).includes(query)});
+    const filtered=rows.filter(x=>{const comparison=variantMap.get(x.sequence);const comparisonText=comparison?[comparison.userFilePeriod,...comparison.variants.map(v=>v.period)].join(' '):'';const profile=profileMap.get(x.sequence);const profileText=profile?(profile.fields||[]).map(field=>field.join(' ')).join(' '):'';return !query||searchKey(x.name+' '+x.startYear+' '+x.endText+' '+x.sequence+' '+comparisonText+' '+profileText).includes(query)});
     const groups=new Map();
     filtered.forEach(x=>{const century=Math.floor((x.startYear-1)/100)+1;const label='القرن '+century;if(!groups.has(label))groups.set(label,[]);groups.get(label).push(x)});
     const list=[...groups.entries()].map(([label,items])=>'<section class="study-card"><h3>'+esc(label)+'</h3><div class="study-list">'+items.map(x=>{
      const comparison=variantMap.get(x.sequence);
+     const profile=profileMap.get(x.sequence);
+     const profileHtml=profile&&profile.fields&&profile.fields.length?'<details class="study-patriarch-profile" data-patriarch-profile="'+x.sequence+'"><summary>تفاصيل السيرة ('+profile.fields.length+')</summary><div class="study-patriarch-profile-content"></div></details>':'';
      const comparisonHtml=comparison?'<details class="study-source-variants"><summary>مقارنة التواريخ</summary><p>ملف المستخدم: '+esc(comparison.userFilePeriod)+'</p>'+comparison.variants.map(v=>'<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabels[v.sourceId]||v.sourceId)+': '+esc(v.period)+'</a></p>').join('')+'<p class="note">'+esc(comparison.note)+'</p></details>':'';
-     return '<article class="study-card" data-patriarch-sequence="'+x.sequence+'"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3>'+comparisonHtml+'</article>';
+     return '<article class="study-card" data-patriarch-sequence="'+x.sequence+'"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3>'+profileHtml+comparisonHtml+'</article>';
     }).join('')+'</div></section>').join('');
     const rowsHost=host.querySelector('#patriarchRows');
     if(rowsHost)rowsHost.innerHTML=list||'<div class="study-empty">لا توجد نتيجة مطابقة.</div>';
+    host.querySelectorAll('[data-patriarch-profile]').forEach(details=>details.addEventListener('toggle',()=>{
+     if(!details.open||details.dataset.loaded==='true')return;
+     const profile=profileMap.get(Number(details.dataset.patriarchProfile));
+     const content=details.querySelector('.study-patriarch-profile-content');
+     if(!profile||!content)return;
+     content.innerHTML='<div class="study-grid">'+(profile.fields||[]).map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div><p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     details.dataset.loaded='true';
+    }));
     const count=host.querySelector('#patriarchCount');
-    if(count)count.textContent='عرض '+filtered.length+' من '+rows.length+' سجلًا';
+    if(count)count.textContent='عرض '+filtered.length+' من '+rows.length+' سجلًا · تفاصيل متاحة في '+profileMap.size+' سجلًا';
    };
-   host.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه البذرة مستخرجة من ملف «ملخص تاريخ البطاركة» المرسل. نحافظ على ترتيب ونصوص المصدر، ولا نعرضها كمرجع تاريخي معتمد قبل مقابلة الأسماء والتواريخ مع مصادر كنسية وتاريخية مستقلة.</p><div class="study-card"><strong>'+(variantData.records||[]).length+' موضع مقارنة مصدرية</strong><p>تظهر المقارنات عند السجلات التي وجدنا لها أكثر من صيغة تاريخية. اختلاف المصادر لا يُحسم تلقائيًا، والقيمة الأصلية في ملفك تظل محفوظة.</p></div><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button><button type="button" class="secondary" id="patriarchTopics">موضوعات الكتاب</button></div></section>';
+   host.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه البذرة مستخرجة من ملف «ملخص تاريخ البطاركة» المرسل. نحافظ على ترتيب ونصوص المصدر، ولا نعرضها كمرجع تاريخي معتمد قبل مقابلة الأسماء والتواريخ مع مصادر كنسية وتاريخية مستقلة.</p><div class="study-card"><strong>'+profileMap.size+' ملفًا تفصيليًا</strong><p>كل ملف يعرض بيانات الأصل والاسم قبل البطريركية والتقدمة والنياحة والإقامة والدفن والحكام المعاصرين كما وردت في المستند، مع إبقائها في حالة مراجعة.</p></div><div class="study-card"><strong>'+(variantData.records||[]).length+' موضع مقارنة مصدرية</strong><p>تظهر المقارنات عند السجلات التي وجدنا لها أكثر من صيغة تاريخية. اختلاف المصادر لا يُحسم تلقائيًا، والقيمة الأصلية في ملفك تظل محفوظة.</p></div><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button><button type="button" class="secondary" id="patriarchTopics">موضوعات الكتاب</button></div></section>';
    host.querySelector('#patriarchSearch')?.addEventListener('input',render);
    host.querySelector('#patriarchSearchClear')?.addEventListener('click',()=>{host.querySelector('#patriarchSearch').value='';render()});
    host.querySelector('#patriarchTimeline')?.addEventListener('click',()=>openLibraryChildScreen('الخط الزمني الكتابي','الحقب والأحداث ومواضع القراءة',showBiblicalTimeline));
