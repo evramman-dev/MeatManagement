@@ -54,14 +54,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v170');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=414")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v170');
+  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v415"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v170"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
