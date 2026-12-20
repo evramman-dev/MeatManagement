@@ -151,7 +151,8 @@ function hasLocator(ref) {
 function sourceUrlBase(value) {
   try {
     const parsed = new URL(value);
-    return `${parsed.origin}${parsed.pathname.replace(/\\/+$/, "")}`;
+    const path = parsed.pathname.endsWith("/") ? parsed.pathname.slice(0, -1) : parsed.pathname;
+    return `${parsed.origin}${path}`;
   } catch {
     return value;
   }
