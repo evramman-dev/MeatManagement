@@ -51,43 +51,48 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v169');
+  await expect(page.locator('.version')).toContainText('v170');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=414")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v169');
+  expect(html).toContain('register("./sw.js?v=415")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v414"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v169"');
+  expect(worker).toContain('const CACHE="rehla-v415"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
-test('liturgical group headings and Gospel preambles use the standard reading typography', async ({ page }) => {
+test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(() => {
     const host = document.getElementById('copticReadingTextSections');
-    host.innerHTML = "<div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><div class='reading-rubric reading-gospel-opening'>قفوا بخوف أمام الله، وأنصتوا لسماع الإنجيل المقدس.</div><article class='liturgical-reading'><h3>إنجيل عشية</h3><div class='reading-rubric'>مبارك الآتي باسم الرب.</div></article>";
-    const groupHeading = host.querySelector('.coptic-reading-group-heading');
-    const groupIntro = host.querySelector('.reading-gospel-opening');
-    const regularIntro = host.querySelector('.liturgical-reading .reading-rubric');
-    return {
-      headingSize: getComputedStyle(groupHeading).fontSize,
-      introSize: getComputedStyle(groupIntro).fontSize,
-      introLineHeight: getComputedStyle(groupIntro).lineHeight,
-      regularIntroSize: getComputedStyle(regularIntro).fontSize,
-      regularIntroLineHeight: getComputedStyle(regularIntro).lineHeight,
-      hasLegacyPreamble: host.querySelector('.reading-preamble-top') !== null
-    };
+    host.className = 'coptic-reading-text-display reading-font-lateef';
+    host.style.setProperty('--reading-size', '23px');
+    host.style.setProperty('--reader-size', '23px');
+    host.style.setProperty('--reading-line', '2.65');
+    host.style.setProperty('--reader-line', '2.65');
+    host.style.setProperty('--reading-word', '6px');
+    host.style.setProperty('--reader-word', '6px');
+    host.innerHTML = "<div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><div class='reading-rubric reading-gospel-opening'>قفوا بخوف أمام الله، وأنصتوا لسماع الإنجيل المقدس.</div><article class='liturgical-reading'><h3>إنجيل عشية</h3><div class='reading-rubric'>مبارك الآتي باسم الرب.</div><div class='reading-verse-flow'>نص القراءة</div></article>";
+    const selectors = ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow'];
+    return Object.fromEntries(selectors.map(selector => {
+      const style = getComputedStyle(host.querySelector(selector));
+      return [selector, {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing}];
+    }));
   });
-  expect(result.headingSize).toBe('15px');
-  expect(result.introSize).toBe(result.regularIntroSize);
-  expect(result.introLineHeight).toBe(result.regularIntroLineHeight);
-  expect(result.hasLegacyPreamble).toBe(false);
+  for (const selector of ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow']) {
+    expect(result[selector].font).toContain('Lateef');
+    expect(result[selector].size).toBe('23px');
+    expect(result[selector].word).toBe('6px');
+  }
+  expect(result['.coptic-reading-group-heading'].line).toBe(result['.reading-verse-flow'].line);
+  expect(result['.reading-gospel-opening'].line).toBe(result['.reading-verse-flow'].line);
   const source = await page.content();
   expect(source).toContain('group.title==="القداس الإلهي" ? "مزمور وإنجيل القداس"');
   expect(source).toContain('reading-rubric reading-gospel-opening');
+  expect(source).toContain('rehla-reading-options-typography-v170');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
