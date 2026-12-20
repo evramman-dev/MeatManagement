@@ -2098,7 +2098,30 @@ function showPatriarchHistory(){
      const profile=profileMap.get(Number(details.dataset.patriarchProfile));
      const content=details.querySelector('.study-patriarch-profile-content');
      if(!profile||!content)return;
-     content.innerHTML='<div class="study-grid">'+(profile.fields||[]).map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div><p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     const profileFields=profile.fields||[];
+     const linkableFields=new Set(['محل إقامة البطريرك','محل الدفن','المدينة الأصلية له','الانتماء إلى دير','الملوك المعاصرون','الملوك المعاصرون (قياصرة)']);
+     const shared=new Map();
+     profileFields.filter(field=>linkableFields.has(field[0])&&String(field[1]||'').trim()).forEach(field=>{
+      const value=String(field[1]).trim();
+      profileRecords.forEach(other=>{
+       if(other.sequence===profile.sequence)return;
+       const same=(other.fields||[]).find(candidate=>candidate[0]===field[0]&&String(candidate[1]||'').trim()===value);
+       if(!same)return;
+       if(!shared.has(other.sequence))shared.set(other.sequence,{record:other,fields:[]});
+       shared.get(other.sequence).fields.push(field[0]);
+      });
+     });
+     const related=[...shared.values()].sort((a,b)=>a.record.sequence-b.record.sequence);
+     const relatedHtml=related.length?'<section class="study-card"><h4>تطابقات داخل ملف البطاركة</h4><p class="note">تظهر هنا السجلات التي تحمل العبارة نفسها في الحقل نفسه. هذا تطابق نصي في المستند المرسل، ولا يثبت وحده علاقة تاريخية أو تزامنًا.</p><div class="study-list">'+related.map(item=>'<button type="button" class="secondary" data-patriarch-related="'+item.record.sequence+'">البطريرك رقم '+item.record.sequence+' · '+esc(rows.find(row=>row.sequence===item.record.sequence)?.name||'')+'<small> · '+esc([...new Set(item.fields)].join('، '))+'</small></button>').join('')+'</div></section>':'';
+     content.innerHTML='<div class="study-grid">'+profileFields.map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div>'+relatedHtml+'<p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     content.querySelectorAll('[data-patriarch-related]').forEach(button=>button.addEventListener('click',()=>{
+      const target=rows.find(row=>row.sequence===Number(button.dataset.patriarchRelated));
+      const search=host.querySelector('#patriarchSearch');
+      if(!target||!search)return;
+      search.value=target.name;
+      render();
+      host.querySelector('[data-patriarch-sequence="'+target.sequence+'"]')?.scrollIntoView({behavior:'smooth',block:'center'});
+     }));
      details.dataset.loaded='true';
     }));
     const count=host.querySelector('#patriarchCount');
