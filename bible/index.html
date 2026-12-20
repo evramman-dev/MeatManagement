@@ -853,7 +853,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v169 · توحيد تنسيق النص والآيات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v170 · توحيد تنسيق النص والآيات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3151,6 +3151,37 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v169"></script>
+<script src="./rehla-study.js?v=588"></script><script src="./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v170"></script>
+
+<style id="rehla-reading-options-typography-v170">
+/* Every reading text element follows the font and spacing selected in Reading Options. */
+.coptic-reading-text-display.reading-font-naskh{font-family:"Noto Naskh Arabic","Amiri",serif}
+.coptic-reading-text-display.reading-font-amiri{font-family:"Amiri","Noto Naskh Arabic",serif}
+.coptic-reading-text-display.reading-font-scheherazade{font-family:"Scheherazade New","Noto Naskh Arabic",serif}
+.coptic-reading-text-display.reading-font-markazi{font-family:"Markazi Text","Noto Naskh Arabic",serif}
+.coptic-reading-text-display.reading-font-lateef{font-family:"Lateef","Noto Naskh Arabic",serif}
+.coptic-reading-text-display.reading-font-ruqaa{font-family:"Aref Ruqaa","Amiri",serif}
+.coptic-reading-text-display.reading-font-amoshref-naskh{font-family:"Amoshref Naskh","Noto Naskh Arabic",serif}
+#copticReadings #copticReadingTextSections .coptic-reading-group-heading,
+#copticReadings #copticReadingTextSections .reading-gospel-opening,
+#copticReadings #copticReadingTextSections .reading-rubric,
+#copticReadings #copticReadingTextSections .liturgical-reading h3,
+#copticReadings #copticReadingTextSections .reading-ref-line,
+#copticReadings #copticReadingTextSections .reading-ending,
+#copticReadings #copticReadingTextSections .reading-preamble,
+#copticReadings #copticReadingTextSections .synaxarium-preamble{
+ font-family:inherit!important;
+ font-size:var(--reading-size,20px)!important;
+ line-height:var(--reading-line,2.2)!important;
+ word-spacing:var(--reading-word,0px)!important;
+}
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
+.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{
+ font-family:inherit!important;
+ font-size:var(--reading-size,20px)!important;
+ line-height:var(--reading-line,2.2)!important;
+ word-spacing:var(--reading-word,0px)!important;
+}
+</style>
 </body>
 </html>
