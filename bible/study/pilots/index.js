@@ -690,7 +690,6 @@ export const REHLA_STUDY_PILOTS = {
           { sourceId: "crum-coptic-psalm22-anointing", url: "https://remnqymi.com/crum/246.html", scope: "ⲑⲱϩⲥ, Bohairic verb anoint", locator: "Crum p. 461b; explicitly cites Psalm 22:5 B and Greek λιπαίνω", status: "lexicon-and-verse-locator-verified" },
           { sourceId: "crum-coptic-head", url: "https://remnqymi.com/crum/anatomy.html", scope: "ⲁⲫⲉ, Bohairic noun head", locator: "Crum entry 522", status: "lexicon-locator-verified-review-required" },
           { sourceId: "augustine-psalm-22", url: "https://theofons.net/la/enps/22/1", scope: "Augustine, Enarrationes in Psalmum XXII, verses 5-6", locator: "Latin text, [uers. 5]-[uers. 6], oil/anointing, cup, mercy and dwelling; Latin text hosted by TheoFons; verify critical edition before quotation", status: "patristic-text-locator-verified-review-required" },
-          ,
           { sourceId: "coptic-psalm22-liturgical-use", url: "https://copticssc.org/public/uploads/pdfs/Spiritual_Subjects.pdf#page=87", scope: "Coptic Orthodox Sunday School Program, Psalm 22 (23)", locator: "page 87, Psalm of the Third Hour", status: "coptic-liturgical-context-verified-review-required" },
           { sourceId: "horner-coptic-altar-consecration-1902", url: "https://www.coptic.org/language/serviceforconsec00hornuoft.pdf#page=31", scope: "Coptic rite for church and altar consecration", locator: "printed page 13, altar consecration rubric; Psalm xxiii (xxii)", status: "historical-liturgical-witness-verified" }
         ],
