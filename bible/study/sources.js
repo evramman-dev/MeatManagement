@@ -477,7 +477,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "critical-edition-text",
     language: "grc",
     url: "https://www.die-bibel.de/en/bible/LXX/PSA.22",
-    scope: "Greek Septuagint Psalm 22:1-6; edition explicitly identified as Rahlfs, revised second edition by Hanhart (2006)",
+    scope: "Greek Septuagint Psalm 22:1-6; edition explicitly identified as Rahlfs, revised second edition by Hanhart (2006). In v.5, R-H prints ἐξ ἐναντίας while Brenton GRCBRE prints ἐξεναντίας; preserve the source-specific form and spacing.",
     access: "publisher-hosted-text",
     reuse: "citation-and-original-synthesis; do not reproduce full text"
   },
