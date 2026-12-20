@@ -86,9 +86,9 @@ export const REHLA_STUDY_PILOTS = {
           action: "اقرأ متى 1:18-25، وحدد فعلًا واحدًا قام به يوسف، ثم اكتب استجابة عملية واحدة تناسب ما فهمته من النص دون مساواة ظروفك بظروفه."
         },
         sourceRefs: [
-          { sourceId: "tadros-yacoub-malty", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تقسيم الصفحة: «مريم المخطوبة» ع18، «حلم يوسف» ع19-24، «ميلاد المسيح المبكّر» ع25؛ مواضع الأقسام 4-6", status: "locator-verified-review-required" },
-          { sourceId: "antonios-fikry", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تفسير الإصحاح الأول، الآيات 18-25؛ من آية 18 إلى تنفيذ يوسف في ع25", status: "locator-verified-review-required" },
-          { sourceId: "st-mark-new-cairo", scope: "متى 1:18-25", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "تعليقات الإصحاح الأول على الميلاد وموقف يوسف وإعلان الملاك، الآيات 18-25", status: "locator-verified-review-required" }
+          { sourceId: "tadros-yacoub-malty-matthew-1-18-25", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تقسيم الصفحة: «مريم المخطوبة» ع18، «حلم يوسف» ع19-24، «ميلاد المسيح المبكّر» ع25؛ مواضع الأقسام 4-6", status: "locator-verified-review-required" },
+          { sourceId: "antonios-fikry-matthew-1-18-25", scope: "متى 1:18-25", url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Antonious-Fekry/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-01.html", locator: "تفسير الإصحاح الأول، الآيات 18-25؛ من آية 18 إلى تنفيذ يوسف في ع25", status: "locator-verified-review-required" },
+          { sourceId: "st-mark-new-cairo-matthew-1-18-25", scope: "متى 1:18-25", url: "https://st-takla.org/bible/commentary/ar/nt/church-encyclopedia/matthew/chapter-01.html", locator: "تعليقات الإصحاح الأول على الميلاد وموقف يوسف وإعلان الملاك، الآيات 18-25", status: "locator-verified-review-required" }
         ],
         review: {
           status: "source-checked-not-approved",
