@@ -148,6 +148,16 @@ function hasLocator(ref) {
   return typeof ref?.locator === "string" && ref.locator.trim().length > 0;
 }
 
+function sourceUrlBase(value) {
+  try {
+    const parsed = new URL(value);
+    const path = parsed.pathname.endsWith("/") ? parsed.pathname.slice(0, -1) : parsed.pathname;
+    return `${parsed.origin}${path}`;
+  } catch {
+    return value;
+  }
+}
+
 for (const [key, pilot] of Object.entries(REHLA_STUDY_PILOTS)) {
   const structural = validateRehlaPilot(pilot);
   assert.equal(structural.valid, true, `${key}: ${structural.errors.join("; ")}`);
@@ -161,6 +171,10 @@ for (const [key, pilot] of Object.entries(REHLA_STUDY_PILOTS)) {
       const registeredSource = sourceRegistryById.get(ref.sourceId);
       assert.ok(registeredSource, `${owner}: sourceId ${ref.sourceId} must resolve in the central source registry`);
       assert.ok(registeredSource.url || registeredSource.path, `${owner}: registered source ${ref.sourceId} must declare a URL or project-local path`);
+      if (ref.url) {
+        assert.ok(registeredSource.url, `${owner}: source ${ref.sourceId} has a URL but the central registry does not`);
+        assert.equal(sourceUrlBase(ref.url), sourceUrlBase(registeredSource.url), `${owner}: source URL host/path must match the central registry for ${ref.sourceId}`);
+      }
       if (ref.path) assert.equal(registeredSource.path, ref.path, `${owner}: local source path must match the central registry for ${ref.sourceId}`);
       if (!hasLocator(ref)) {
         assert.equal(ref.status, "locator-required", `${owner}: unresolved locator must be explicitly marked locator-required`);

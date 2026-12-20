@@ -421,12 +421,22 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "synthesis-only"
   },
   {
+    id: "brenton-greek-lxx-psalm22",
+    name: "Brenton Greek Septuagint 1851 (GRCBRE)",
+    type: "greek-septuagint-edition",
+    language: "grc",
+    url: "https://ebible.org/find/details.php?id=grcbrent",
+    scope: "Greek Septuagint edition GRCBRE, Psalm 22:1-6; source archive grcbrent_usfm.zip, Public Domain; the local corpus audit records the archive SHA-256 and exact corpus match",
+    access: "public-domain-source-edition",
+    reuse: "source-text-preservation; retain Brenton edition attribution and source numbering"
+  },
+  {
     id: "net-psalm-23-notes",
     name: "NET Bible — Psalm 23 translation and study notes",
     type: "translation-and-study-notes",
     language: "en-he-grc",
-    url: "https://study.bible.org/byverse/Psalms%2B23?side=studies",
-    scope: "Psalm 23:4 lexical note on צַלְמָוֶת; Psalm 23:5-6 notes on banquet imagery and חֶסֶד",
+    url: "https://www.biblegateway.com/passage/?search=Psalm+23&version=NET",
+    scope: "NET Bible Psalm 23:1-6 translation and study notes; lexical notes on צַלְמָוֶת (v.4), banquet imagery (v.5), חֶסֶד and רָדַף (v.6)",
     access: "web-reference",
     reuse: "citation-and-original-synthesis"
   },
@@ -872,7 +882,7 @@ export const REHLA_SOURCE_REGISTRY = [
     type: "internal-research-data",
     language: "ar-he-grc-cop",
     path: "bible/data/research/PSALM_23_FOUR_WITNESS_EXTRACT.json",
-    scope: "Internal research extract aligning WLC, Brenton LXX, Van Dyck and Bohairic source records for Psalm 23:1-3 / Psalm 22:1-3 numbering as stated in the file",
+    scope: "Internal research extract aligning all six WLC Psalm 23 verses, Brenton Greek LXX Psalm 22 verses, Van Dyck Psalm 23 verses, and six Bohairic Psalm 22 source paragraphs; preserve each witness numbering and paragraph boundaries",
     access: "project-local",
     reuse: "internal-research; preserve each witness numbering and source boundaries"
   },
