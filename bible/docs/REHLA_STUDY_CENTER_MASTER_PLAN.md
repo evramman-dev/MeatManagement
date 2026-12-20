@@ -2400,3 +2400,11 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - تحديث ملف الدراسة إلى `rehla-study.js?v=592` وذاكرة الأصول إلى `rehla-v419`.
 - لا تغيير في نصوص الكتاب أو الترجمات أو ترقيم الآيات أو corpus أو Supabase.
 - الحالة: تنفيذ على فرع مستقل؛ ينتظر اختبارات المتصفح وCI قبل الدمج.
+
+
+## تحديث ما بعد الدمج — 2026-12-20
+- دُمج PR #1107 في main بالالتزام squash.
+- Merge commit: `622dbfd141908e7fa1a0dbf4fd939c4d7c5626fa`.
+- اكتمل build وinline-js-syntax وpublish-verified-books وdeploy بنجاح.
+- عند تسجيل هذا التحديث، لا يزال browser-tests وbible-browser قيد التنفيذ؛ لا تُسجل المرحلة كاجتياز كامل لاختبارات المتصفح حتى تظهر نتيجتهما النهائية.
+- نسخة الواجهة المنشورة تستخدم `rehla-study.js?v=592` وذاكرة `rehla-v419`.
