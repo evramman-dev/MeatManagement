@@ -53,7 +53,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v168');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=412")');
+  expect(html).toContain('register("./sw.js?v=413")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-verse-position-independent-settings-v168');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -233,7 +233,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     document.body.appendChild(host);
     host.style.display = 'block';
     host.innerHTML = "<div class='liturgical-view-toolbar'><button data-liturgical-fullscreen='copticReadingTextSections'>ملء الشاشة</button></div><button class='liturgical-fullscreen-exit' data-liturgical-exit='copticReadingTextSections'>×</button><div class='coptic-reading-group-heading'>مزمور وإنجيل عشية</div><article class='liturgical-reading'><h3>مزمور عشية</h3><p>نص اختباري</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل باكر</div><article class='liturgical-reading'><h3>إنجيل باكر</h3><p>نص اختباري آخر</p></article><div class='coptic-reading-group-heading'>مزمور وإنجيل القداس</div><article class='liturgical-reading'><h3>إنجيل القداس</h3><p>نص اختباري ثالث</p></article>";
-    readerSelection.fontByScript.ar = 'amiri'; readerSelection.font = 'amiri'; readerDisplay = Object.assign({}, readerDisplay, {lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
+    readerDisplay = Object.assign({}, readerDisplay, {lineSpacing:'normal',wordSpacing:'normal',fontSize:'normal',paper:'cream'}); copticReadingDisplay = Object.assign({}, copticReadingDisplay, {font:'amiri',lineSpacing:'wide',wordSpacing:'wide',fontSize:'large',paper:'ivory'});
     window.setupLiturgicalReadingView('copticReadingTextSections');
     window.applyCopticReadingDisplay();
   });
@@ -2179,7 +2179,7 @@ test('v168 shares Bible verse-number styling and saves reading reflection to not
   expect(css).toContain('.reader-page-flow .reader-verse-number,#copticReadings .reader-verse-number{display:inline-block;font-size:.7em!important;color:#8a6b35;vertical-align:top;margin-top:2px;line-height:1}');
   expect(css).toContain('.reader-page-flow .reader-verse-number,#copticReadings .reader-verse-number{display:inline-block;font-size:.7em!important;color:#8a6b35;vertical-align:top;margin-top:2px;line-height:1}');
   expect(css).toContain('#copticReadings .liturgical-reading .reading-verse-flow{margin:0;padding:4px 0;color:#28392f;font-size:var(--reader-size,20px);line-height:var(--reader-line,2.2);word-spacing:var(--reader-word,0px);overflow-wrap:anywhere}');
-  expect(css).toContain('.reader-page .reader-verse-number{font-size:.7em}');
+  expect(css).toContain('.reader-page-flow .reader-verse-number,#copticReadings .reader-verse-number{display:inline-block;font-size:.7em!important;color:#8a6b35;vertical-align:top;margin-top:2px;line-height:1}');
   expect(css).toContain('vertical-align:top;margin-top:2px;line-height:1');
   expect(markup).toContain('const font=copticReadingDisplay.font||"naskh"');
   expect(markup).toContain('shared=copticReadingDisplay[pair[0]]');
