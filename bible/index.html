@@ -3129,6 +3129,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  nav.dataset.enhanced="true";
  const links=Array.from(nav.querySelectorAll("a[href^='#']"));
  const targets=links.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+ let selectedByClick=null;
  function activate(link){
   links.forEach(item=>{
    const active=item===link;
@@ -3138,10 +3139,19 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   });
  }
  // Preserve native anchor scrolling. The observer only updates the active state.
- links.forEach(link=>link.addEventListener("click",()=>activate(link)));
+ links.forEach(link=>link.addEventListener("click",()=>{selectedByClick=link;activate(link)}));
+ const releaseClickedSection=()=>{selectedByClick=null};
+ window.addEventListener("wheel",releaseClickedSection,{passive:true});
+ window.addEventListener("touchstart",releaseClickedSection,{passive:true});
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(()=>{
    const bandTop=window.innerHeight*.18,bandBottom=window.innerHeight*.42;
+   if(selectedByClick){
+    const selectedTarget=document.querySelector(selectedByClick.getAttribute("href"));
+    const rect=selectedTarget?.getBoundingClientRect();
+    if(rect&&rect.bottom>0&&rect.top<window.innerHeight){activate(selectedByClick);return}
+    selectedByClick=null;
+   }
    const candidates=targets.map(target=>({target,rect:target.getBoundingClientRect()}))
     .filter(item=>item.rect.bottom>bandTop&&item.rect.top<bandBottom);
    const active=candidates.sort((a,b)=>Math.abs(a.rect.top-bandTop)-Math.abs(b.rect.top-bandTop))[0];
