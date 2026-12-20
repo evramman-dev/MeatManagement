@@ -2264,6 +2264,9 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(simon).toContainText('849 – 851');
   await simon.locator('summary').click();
   await expect(simon).toContainText('830–831');
+  const heraclas = page.locator('[data-patriarch-sequence="13"]');
+  await heraclas.locator('summary').click();
+  await expect(heraclas).toContainText('231–247');
   await page.locator('#patriarchSearch').fill('تواضروس');
   await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
   await expect(page.locator('#patriarchRows')).not.toContainText('البابا مرقس الأول');
