@@ -54,14 +54,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v168');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=413")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-verse-position-independent-settings-v168');
+  expect(html).toContain('./rehla-liturgical.js?v=20261218-reading-verse-position-independent-settings-v168');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
   expect(worker).toContain('const CACHE="rehla-v413"');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-verse-position-independent-settings-v168"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261218-reading-verse-position-independent-settings-v168"');
 });
 
 test('all bottom navigation buttons switch to their matching screen', async ({ page }) => {
