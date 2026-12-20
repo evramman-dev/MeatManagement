@@ -2262,14 +2262,14 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(khail).toContainText('الاسم قبل البطريركية');
   await expect(khail).toContainText('دير أبو مقار');
   await expect(khail).toContainText('743 – 742');
-  await khail.locator('summary').click();
+  await khail.locator('.study-source-variants summary').click();
   await expect(khail).toContainText('743–767');
   const simon = page.locator('[data-patriarch-sequence="51"]');
   await expect(simon).toContainText('849 – 851');
-  await simon.locator('summary').click();
+  await simon.locator('.study-source-variants summary').click();
   await expect(simon).toContainText('830–831');
   const heraclas = page.locator('[data-patriarch-sequence="13"]');
-  await heraclas.locator('summary').click();
+  await heraclas.locator('.study-source-variants summary').click();
   await expect(heraclas).toContainText('231–247');
   await page.locator('#patriarchSearch').fill('دير أبو مقار');
   await expect(page.locator('#patriarchRows')).toContainText('البابا خائيل الأول');
