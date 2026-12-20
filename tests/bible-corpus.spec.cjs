@@ -2255,7 +2255,7 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(page.locator('#patriarchCount')).toContainText('118');
   await expect(page.locator('#patriarchRows')).toContainText('البابا مرقس الأول');
   await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
-  await expect(page.locator('#studyPanel')).toContainText('17 موضع مقارنة مصدرية');
+  await expect(page.locator('#studyPanel')).toContainText('20 موضع مقارنة مصدرية');
   const khail = page.locator('[data-patriarch-sequence="46"]');
   await expect(khail).toContainText('743 – 742');
   await khail.locator('summary').click();
