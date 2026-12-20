@@ -2061,7 +2061,8 @@ function showPatriarchHistory(){
    const sourceLabels={
     'copticchurch-net-popes-chronology':'CopticChurch.net',
     'copticorthodox-church-history-patriarchs':'موقع الكنيسة القبطية الأرثوذكسية · التاريخ',
-    'copticorthodox-patriarch-biographies':'موقع الكنيسة القبطية الأرثوذكسية · السيرة'
+    'copticorthodox-patriarch-biographies':'موقع الكنيسة القبطية الأرثوذكسية · السيرة',
+    'spsa-popes-of-alexandria':'SPSA · مراجعة تاريخية ذات هوامش'
    };
    const reversed=rows.filter(x=>x.endYear!==null&&x.endYear<x.startYear);
    const outOfOrder=rows.filter((x,i)=>i>0&&x.startYear<rows[i-1].startYear);
