@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v170');
+  await expect(page.locator('.version')).toContainText('v171');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=415")');
+  expect(html).toContain('register("./sw.js?v=416")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v415"');
+  expect(worker).toContain('const CACHE="rehla-v416"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2235,4 +2235,32 @@ test('v168 shares Bible verse-number styling and saves reading reflection to not
     const dims = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth}));
     expect(dims.scroll).toBeLessThanOrEqual(dims.client + 1);
   }
+});
+
+test('study library links the biblical timeline and Coptic patriarch history', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await expect(page.locator('[data-library-tab="timeline"]')).toBeVisible();
+  await expect(page.locator('[data-library-tab="patriarchs"]')).toBeVisible();
+
+  await page.locator('[data-library-tab="timeline"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('الخط الزمني للكتاب المقدس');
+  await expect(page.locator('[data-timeline-ref="تك 1"]')).toBeVisible();
+  await expect(page.locator('[data-timeline-ref="أع 2"]')).toBeVisible();
+
+  await page.locator('[data-library-back]').click();
+  await page.locator('[data-library-tab="patriarchs"]').click();
+  await expect(page.locator('#patriarchCount')).toContainText('118');
+  await expect(page.locator('#patriarchRows')).toContainText('البابا مرقس الأول');
+  await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
+  await page.locator('#patriarchSearch').fill('تواضروس');
+  await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
+  await expect(page.locator('#patriarchRows')).not.toContainText('البابا مرقس الأول');
+  const dimensions = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
