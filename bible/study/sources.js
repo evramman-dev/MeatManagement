@@ -935,6 +935,26 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Annotated overview and 118-name list with footnotes; bibliography includes Tadros Malaty, Stephen J. Davis, Gawdat Gabra and Mark N. Swanson. Use to trace claims to cited works.",
     access: "open-web-reference",
     reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "user-comprehensive-bible-research-seed-20261220",
+    name: "بحث شامل للكتاب المقدس — مادة تأسيسية مقدمة من المستخدم",
+    type: "user-provided-research-seed",
+    language: "ar",
+    path: "bible/data/research/messianic-patterns-and-prophecy-seeds-20261220.json",
+    scope: "Twenty initial study entries extracted from the user document: ten biblical patterns and ten messianic themes. Original claims remain preliminary and require contextual and source review.",
+    access: "project-local",
+    reuse: "internal-research-only"
+  },
+  {
+    id: "user-patriarch-history-seed-20261220",
+    name: "ملخص تاريخ البطاركة — مادة تأسيسية مقدمة من المستخدم",
+    type: "user-provided-historical-seed",
+    language: "ar",
+    path: "bible/data/research/coptic-patriarch-profiles-seed-001-020-20261220.json",
+    scope: "The six coptic-patriarch-profiles-seed JSON chunks preserve the 118 records and detailed fields extracted from the user's document. Values remain user-provided and unverified.",
+    access: "project-local",
+    reuse: "internal-research-only"
   }
 ];
 

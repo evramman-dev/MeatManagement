@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v173');
+  await expect(page.locator('.version')).toContainText('v174');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=418")');
+  expect(html).toContain('register("./sw.js?v=419")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v418"');
+  expect(worker).toContain('const CACHE="rehla-v419"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2281,4 +2281,28 @@ test('study library links the biblical timeline and Coptic patriarch history', a
     client: document.documentElement.clientWidth
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
+
+test('typology and messianic seed library distinguishes relationship types and opens Bible references', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await expect(page.locator('[data-library-tab="patterns"]')).toBeVisible();
+  await page.locator('[data-library-tab="patterns"]').click();
+  await expect(page.locator('#patternCount')).toContainText('20');
+  await expect(page.locator('#patternRows')).toContainText('آدم وآدم الأخير');
+  const hosea = page.locator('[data-pattern-id="hosea-out-of-egypt"]');
+  await expect(hosea).toContainText('تطبيق نمطي لا نبوءة مستقبلية مباشرة');
+  const psalm = page.locator('[data-pattern-id="psalm-22-suffering"]');
+  await expect(psalm).toContainText('خلاف نصي');
+  const zechariah = page.locator('[data-pattern-id="zechariah-thirty-silver"]');
+  await expect(zechariah).toContainText('اقتباس مركب');
+  await page.locator('[data-pattern-filter="messianic"]').click();
+  await expect(page.locator('#patternCount')).toContainText('10 من 20');
+  await page.locator('#patternSearch').fill('هوشع');
+  await expect(page.locator('#patternRows')).toContainText('من مصر دعوت ابني');
+  await page.locator('[data-pattern-ref="هو 11:1"]').click();
+  await expect(page.locator('#read')).toHaveClass(/active/);
+  await expect(page.locator('.nav button[data-view="read"]')).toHaveClass(/active/);
 });
