@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v168');
+  await expect(page.locator('.version')).toContainText('v169');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=414")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-group-intro-heading-style-v169');
@@ -81,7 +81,7 @@ test('liturgical group headings and Gospel preambles use the standard reading ty
       hasLegacyPreamble: host.querySelector('.reading-preamble-top') !== null
     };
   });
-  expect(result.headingSize).toBe('19px');
+  expect(result.headingSize).toBe('15px');
   expect(result.introSize).toBe(result.regularIntroSize);
   expect(result.introLineHeight).toBe(result.regularIntroLineHeight);
   expect(result.hasLegacyPreamble).toBe(false);
