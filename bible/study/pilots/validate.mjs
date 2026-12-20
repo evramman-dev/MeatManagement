@@ -88,8 +88,8 @@ const sourceRegistryEntriesWithoutUrl = REHLA_SOURCE_REGISTRY
   .map(source => source.id);
 assert.equal(matthewScopedReferencesOutsideMatthew.length, 0,
   "Matthew 1-only sources must not be cited by other book introductions");
-assert.deepEqual([...unresolvedSourceIds].sort(), ["antonios-fahmy"],
-  "unresolved book-introduction source IDs changed; review registry before updating this baseline");
+assert.deepEqual([...unresolvedSourceIds].sort(), [],
+  "all book-introduction source IDs must resolve in the central registry");
 console.log("Rehla source registry audit:", JSON.stringify({
   registryEntries: REHLA_SOURCE_REGISTRY.length,
   referencedSourceIds: [...referencedSourceIds].sort(),
