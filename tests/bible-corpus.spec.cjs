@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v171');
+  await expect(page.locator('.version')).toContainText('v172');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=416")');
+  expect(html).toContain('register("./sw.js?v=417")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v416"');
+  expect(worker).toContain('const CACHE="rehla-v417"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2255,6 +2255,18 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(page.locator('#patriarchCount')).toContainText('118');
   await expect(page.locator('#patriarchRows')).toContainText('البابا مرقس الأول');
   await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
+  await expect(page.locator('#studyPanel')).toContainText('20 موضع مقارنة مصدرية');
+  const khail = page.locator('[data-patriarch-sequence="46"]');
+  await expect(khail).toContainText('743 – 742');
+  await khail.locator('summary').click();
+  await expect(khail).toContainText('743–767');
+  const simon = page.locator('[data-patriarch-sequence="51"]');
+  await expect(simon).toContainText('849 – 851');
+  await simon.locator('summary').click();
+  await expect(simon).toContainText('830–831');
+  const heraclas = page.locator('[data-patriarch-sequence="13"]');
+  await heraclas.locator('summary').click();
+  await expect(heraclas).toContainText('231–247');
   await page.locator('#patriarchSearch').fill('تواضروس');
   await expect(page.locator('#patriarchRows')).toContainText('البابا تواضروس الثاني');
   await expect(page.locator('#patriarchRows')).not.toContainText('البابا مرقس الأول');
