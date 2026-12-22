@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v175');
+  await expect(page.locator('.version')).toContainText('v176');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=420")');
+  expect(html).toContain('register("./sw.js?v=421")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v420"');
+  expect(worker).toContain('const CACHE="rehla-v421"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2245,7 +2245,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
   await page.locator('[data-library-tab="collected"]').click();
   await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
-  await expect(page.locator('#studyPanel')).toContainText('20 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).toContainText('21 مادة محررة من أصل 64');
   await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
   await expect(page.locator('#collectedStudyQ')).toBeFocused();
@@ -2256,6 +2256,23 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-note-ref="تك 14:17-20"]')).toBeVisible();
   await page.locator('#collectedStudyBack').click();
   await expect(page.locator('#collectedStudyRows')).toBeVisible();
+});
+
+test('Rehla Egypt church-history study is linked from the timeline and exposes research sources', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="timeline"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('تاريخ الكنيسة في مصر');
+  await page.locator('[data-timeline-study="egypt-coptic-transition"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('مصر بعد الفتح العربي');
+  await expect(page.locator('#studyPanel')).toContainText('639–642م');
+  await expect(page.locator('#studyPanel')).toContainText('عام 706م');
+  await expect(page.locator('#studyPanel')).toContainText('جامعة ييل');
+  await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(2);
+  await expect(page.locator('#studyPanel')).toContainText('لم أدرجها كحقيقة');
+  await expect(page.locator('#studyPanel')).not.toContainText('ثلاثون مليون نسمة');
 });
 
 test('study library links the biblical timeline and Coptic patriarch history', async ({ page }) => {
