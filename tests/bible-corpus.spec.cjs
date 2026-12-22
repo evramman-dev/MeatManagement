@@ -2272,7 +2272,7 @@ test('Rehla Egypt church-history study is linked from the timeline and exposes r
   await expect(page.locator('#studyPanel')).toContainText('عام 706م');
   await expect(page.locator('#studyPanel')).toContainText('جامعة ييل');
   await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(2);
-  await expect(page.locator('#studyPanel')).toContainText('لم أدرجها كحقيقة');
+  await expect(page.locator('#studyPanel')).toContainText('لم أدرجه كحقيقة');
   await expect(page.locator('#studyPanel')).not.toContainText('ثلاثون مليون نسمة');
 });
 
