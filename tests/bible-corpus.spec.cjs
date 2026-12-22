@@ -2259,6 +2259,9 @@ test('study library links the biblical timeline and Coptic patriarch history', a
   await expect(page.locator('#studyPanel')).toContainText('20 موضع مقارنة مصدرية');
   const khail = page.locator('[data-patriarch-sequence="46"]');
   await khail.locator('.study-patriarch-profile summary').click();
+  await expect(khail.locator('.study-patriarch-profile summary')).toContainText('افتح بطاقة السيرة');
+  await expect(khail).toContainText('التعريف والنشأة');
+  await expect(khail).not.toContainText('تطابقات داخل ملف البطاركة');
   await expect(khail).toContainText('الاسم قبل البطريركية');
   await expect(khail).toContainText('دير أبو مقار');
   await expect(khail).toContainText('743 – 742');
