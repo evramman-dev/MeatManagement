@@ -2364,7 +2364,7 @@ test('study library links the biblical timeline and Coptic patriarch history', a
 });
 
 test('curated studies include new reviewed source materials', async ({ page }) => {
-  await page.goto(baseURL);
+  await page.goto(new URL('bible/', baseURL).toString());
   const data = await page.evaluate(async () => {
     const response = await fetch('./data/research/user-misc-studies-curated-20261222.json');
     if (!response.ok) throw new Error(`Study data request failed: ${response.status}`);
