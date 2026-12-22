@@ -2091,7 +2091,7 @@ function showPatriarchHistory(){
     const list=[...groups.entries()].map(([label,items])=>'<section class="study-card"><h3>'+esc(label)+'</h3><div class="study-list">'+items.map(x=>{
      const comparison=variantMap.get(x.sequence);
      const profile=profileMap.get(x.sequence);
-     const profileHtml=profile&&profile.fields&&profile.fields.length?'<details class="study-patriarch-profile" data-patriarch-profile="'+x.sequence+'"><summary>تفاصيل السيرة ('+profile.fields.length+')</summary><div class="study-patriarch-profile-content"></div></details>':'';
+     const profileHtml=profile&&profile.fields&&profile.fields.length?'<details class="study-patriarch-profile" data-patriarch-profile="'+x.sequence+'"><summary>افتح بطاقة السيرة</summary><div class="study-patriarch-profile-content"></div></details>':'';
      const comparisonHtml=comparison?'<details class="study-source-variants"><summary>مقارنة التواريخ بين المصادر</summary><p>ملف المستخدم: '+esc(comparison.userFilePeriod)+'</p>'+comparison.variants.map(v=>'<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabels[v.sourceId]||v.sourceId)+': '+esc(v.period)+'</a></p>').join('')+'<p class="note">'+esc(comparison.note)+'</p></details>':'';
      return '<article class="study-card" data-patriarch-sequence="'+x.sequence+'"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3>'+profileHtml+comparisonHtml+'</article>';
     }).join('')+'</div></section>').join('');
