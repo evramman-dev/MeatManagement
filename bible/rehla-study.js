@@ -1622,7 +1622,38 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 `;document.head.appendChild(st)}showStudyHome();}
 function setStudyScreenMode(home){const hero=document.getElementById('rehlaStudyCenter');const p=document.getElementById('studyPanel');if(hero)hero.hidden=!home;if(p)p.classList.toggle('study-full-screen',!home)}
 function showStudyHome(){setStudyScreenMode(true);const p=document.getElementById('studyPanel');if(!p)return;p.innerHTML='<section class="study-center-menu"><button type="button" class="study-center-menu-card" data-study-home="daily"><span class="study-menu-icon">01</span><span><b>قراءة اليوم من رحلتك</b><small>القراءة والسؤال والخطوة والصلاة</small></span><i>›</i></button><button type="button" class="study-center-menu-card" data-study-home="library"><span class="study-menu-icon">02</span><span><b>مكتبة رِحلة</b><small>الأسفار والبحث والقاموس والموضوعات والخرائط والإحصائيات ومسيرتي</small></span><i>›</i></button></section>';p.querySelector('[data-study-home="daily"]').onclick=showDailyScreen;p.querySelector('[data-study-home="library"]').onclick=showLibraryScreen}
-function openLibraryChildScreen(title,subtitle,renderer){setStudyScreenMode(false);const p=document.getElementById('studyPanel');if(!p)return;const temp=p.cloneNode(false);temp.id='studyPanel';p.replaceWith(temp);renderer();const contentNodes=[...temp.childNodes];p.innerHTML='<div class="study-screen-head study-library-child-head"><button type="button" class="study-back-button" data-library-back>‹ مكتبة رِحلة</button><div><span class="study-section-kicker">مكتبة رِحلة</span><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div></div>';const content=document.createElement('div');content.className='study-library-child-content';contentNodes.forEach(node=>content.appendChild(node));p.appendChild(content);temp.replaceWith(p);p.querySelector('[data-library-back]').onclick=showLibraryScreen}
+function openLibraryChildScreen(title,subtitle,renderer){
+ setStudyScreenMode(false);
+ const p=document.getElementById('studyPanel');
+ if(!p)return;
+ const temp=p.cloneNode(false);
+ temp.id='studyPanel';
+ p.replaceWith(temp);
+ const finish=()=>{
+  const contentNodes=[...temp.childNodes];
+  p.innerHTML='<div class="study-screen-head study-library-child-head"><button type="button" class="study-back-button" data-library-back>‹ مكتبة رِحلة</button><div><span class="study-section-kicker">مكتبة رِحلة</span><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div></div>';
+  const content=document.createElement('div');
+  content.className='study-library-child-content';
+  contentNodes.forEach(node=>content.appendChild(node));
+  p.appendChild(content);
+  temp.replaceWith(p);
+  p.querySelector('[data-library-back]').onclick=showLibraryScreen;
+ };
+ try{
+  const result=renderer();
+  if(result&&typeof result.then==='function'){
+   result.then(finish).catch(error=>{
+    console.error('Rehla library child screen failed',error);
+    temp.innerHTML='<div class="study-card"><h2>تعذر تحميل هذه المساحة</h2><p class="note">يمكنك العودة إلى مكتبة رِحلة والمحاولة مرة أخرى.</p></div>';
+    finish();
+   });
+  }else finish();
+ }catch(error){
+  console.error('Rehla library child screen failed',error);
+  temp.innerHTML='<div class="study-card"><h2>تعذر تحميل هذه المساحة</h2><p class="note">يمكنك العودة إلى مكتبة رِحلة والمحاولة مرة أخرى.</p></div>';
+  finish();
+ }
+}
 function showDailyScreen(){setStudyScreenMode(false);const p=document.getElementById('studyPanel');p.innerHTML='<div class="study-screen-head"><button type="button" class="study-back-button" data-study-back>‹ مركز الدراسة</button><div><span class="study-section-kicker">01 · رِحلة اليوم</span><h2>قراءة اليوم من رحلتك</h2><p>محتوى محطتك الحالية في شاشة مستقلة.</p></div></div><div id="studyDaily" class="study-daily-card study-daily-screen-card"></div>';renderDaily();p.querySelector('[data-study-back]').onclick=showStudyHome}
 function renderPilotBookStudy(bookId,host,textHost){
  if(!host)return;
