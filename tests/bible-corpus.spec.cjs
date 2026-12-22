@@ -2121,6 +2121,28 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
 });
 
 
+test('cached daily reading references render real local Bible verses when the readings API is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
+      translation: 'AR-SVD-1865', covenant: 'OT', section: 'التوراة', book: 'GEN',
+      chapter: 1, verse: 'all', mode: 'verses', font: 'naskh'
+    }));
+  });
+  await page.route('**/api/readings/**', route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_unavailable"}'}));
+  await page.goto(new URL('bible/', baseURL).toString());
+  const dateKey = await page.locator('#copticReadingsDateInput').inputValue();
+  await page.evaluate(date => {
+    localStorage.setItem('rehla.copticReadings.' + date, JSON.stringify({
+      reference: { LPsalm: 'Psalms 102:13', LGospel: 'Luke 1:1-25' }
+    }));
+    return window.renderCopticReadingsForDate(new Date(date + 'T12:00:00'));
+  }, dateKey);
+  const verses = page.locator('#copticReadingTextSections .reading-verse-inline');
+  await expect(verses.first()).toBeVisible({timeout:60000});
+  await expect.poll(async () => (await verses.allTextContents()).join(' ').trim().length).toBeGreaterThan(30);
+  await expect(page.locator('#copticReadingTextSections')).not.toContainText('تعذر تحميل Corpus المحلي');
+});
+
 test('selected Coptic reading date shows a retry action when the reading API fails', async ({ page }) => {
   await page.route('**/api/readings/**', route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_unavailable"}'}));
   await page.goto(new URL('bible/', baseURL).toString());
