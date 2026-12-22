@@ -302,6 +302,150 @@ export const REHLA_SOURCE_REGISTRY = [
   },
 
   {
+    id: "enduring-word-psalm-23",
+    name: "Enduring Word — تفسير مزمور 23، ديفيد كوزيك",
+    type: "commentary", language: "ar",
+    url: "https://enduringword.com/bible-commentary/ar/psalm-23/",
+    scope: "Psalm 23:1-6; shepherd imagery, provision, guidance, restoration, valley of death, table, anointing and dwelling with the Lord. One interpretive voice, not a substitute for Hebrew textual and Coptic patristic study.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "free-bible-commentary-arabic-library",
+    name: "التفسير الكتابي المجاني — المكتبة العربية",
+    type: "commentary-library", language: "ar",
+    url: "https://www.freebiblecommentary.org/arabic_bible_study.htm",
+    scope: "Arabic index of Old and New Testament book studies; individual book pages must be checked before attaching narrower claims.",
+    access: "web-reference", reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "free-bible-commentary-ot-survey",
+    name: "بوب أتلي — مسح شامل للعهد القديم",
+    type: "bible-survey", language: "ar",
+    url: "https://www.freebiblecommentary.org/pdf/ara/OTSURVEY_arabic.pdf",
+    scope: "Genesis to Malachi; hermeneutical method, historical setting, literary context and genre, book introductions, chronology, geography and selected textual/theological questions. Arabic edition revised 2010.",
+    access: "web-reference-pdf", reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "free-bible-commentary-nt-survey",
+    name: "بوب أتلي — مسح شامل للعهد الجديد",
+    type: "bible-survey", language: "ar",
+    url: "https://www.freebiblecommentary.org/pdf/ara/NTSURVEY_arabic.pdf",
+    scope: "Matthew to Revelation; book introductions, literary and historical context, interpretive method and selected themes. Arabic edition revised 2007.",
+    access: "web-reference-pdf", reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "huda-w-noor-book-overviews",
+    name: "هدى ونور — لمحة عامة لكل أسفار الكتاب المقدس",
+    type: "book-overview-collection", language: "ar",
+    url: "https://hudawanoor.com/%D9%86%D8%B8%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-%D8%B9%D9%84%D9%89-%D8%A3%D8%B3%D9%81%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8/",
+    scope: "Concise summaries across Bible books; compare for discovery while checking canon scope, authorship, dates and theological framing independently.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "huda-w-noor-genesis",
+    name: "هدى ونور — مقدمة سفر التكوين",
+    type: "book-introduction", language: "ar",
+    url: "https://hudawanoor.com/%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D9%86/",
+    scope: "Genesis overview, proposed date, relation to the Pentateuch, characters, themes, promise and redemptive trajectory; date and authorship claims require attribution and comparison.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "gospel-coalition-arabic-essays",
+    name: "ائتلاف الإنجيل — الدراسات اللاهوتية والمقالات",
+    type: "theological-essay-library", language: "ar",
+    url: "https://ar.thegospelcoalition.org/category/essays/",
+    scope: "Theological essays across biblical, doctrinal and Christian-life topics; cite individual essays only after reviewing authorship, argument and denominational perspective.",
+    access: "web-reference", reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "gotquestions-66-book-overview",
+    name: "Got Questions — ملخص أسفار الكتاب المقدس الـ66",
+    type: "book-overview", language: "ar",
+    url: "https://www.gotquestions.org/Arabic/Arabic-66-books-of-the-Bible.html",
+    scope: "Brief overview of the 66-book Protestant canon only; comparative reference, never the canon list or completeness standard for Rehla's Coptic Orthodox 73-book corpus.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "kingdomsat-bible-overview-video",
+    name: "مكتبة Kingdom SAT — نظرة عامة على الكتاب المقدس",
+    type: "video-library", language: "ar",
+    url: "https://kingdomsat.com/%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%86%D8%B8%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%82%D8%AF%D8%B3/",
+    scope: "Potential audiovisual overview; page could not be retrieved in this review, so no factual content has been extracted.",
+    access: "link-unverified", reuse: "pending-source-review"
+  },
+  {
+    id: "call-of-hope-bible-inspiration-study",
+    name: "نداء الرجاء — الكتاب المقدس: دراسة موجزة في معرفة ووحي وعصمة الكتاب المقدس",
+    type: "theological-study", language: "ar",
+    url: "https://call-of-hope.com/new/site/pages/itemFormat.php?lang=ara&section=books&item=4004ara&format=a4.pdf",
+    scope: "44-page Arabic study by Abu Dawud, first edition 1997, on knowledge, inspiration and inerrancy; use as a theological position, not a neutral consensus statement.",
+    access: "web-reference-pdf", reuse: "synthesis-only"
+  },
+  {
+    id: "injeel-vandyke-genesis-reader",
+    name: "إنجيل — قارئ فان دايك، سفر التكوين",
+    type: "bible-reader", language: "ar",
+    url: "https://injeel.com/read/vdv/Genesis/1",
+    scope: "Online Van Dyck Genesis reader for navigation comparison only; Rehla's local verified corpus remains the displayed text source.",
+    access: "link-unverified", reuse: "reference-only"
+  },
+  {
+    id: "injeel-bible-dictionary",
+    name: "إنجيل — قاموس الكتاب المقدس",
+    type: "bible-dictionary", language: "ar",
+    url: "https://injeel.com/dictionary",
+    scope: "Alphabetical Arabic Bible dictionary index; individual entries require review and precise locators before lexical use.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "kalimat-bible-atlas-index",
+    name: "كلمة الحياة — فهرس أطلس الكتاب المقدس",
+    type: "bible-atlas", language: "ar",
+    url: "https://www.kalimatalhayat.com/outlines/701-bible-useful-sources/289-atlas-of-the-bible/4102-maps-index.html",
+    scope: "Bible atlas map index; page currently requires JavaScript verification, so individual maps and geographic claims remain unreviewed.",
+    access: "link-unverified", reuse: "pending-source-review"
+  },
+  {
+    id: "kalimat-church-in-history",
+    name: "القس بسام مدني — الكنيسة في التاريخ، كلمة الحياة",
+    type: "church-history-overview", language: "ar",
+    url: "https://www.kalimatalhayat.com/church-related/church-history/80-church-in-history.html",
+    scope: "Early church origins, expansion, persecution, Pauline journeys, internal development and doctrinal controversies; author's evangelical perspective must be compared with Coptic Orthodox and academic histories.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "madraset-coptic-church-history-six-centuries",
+    name: "مدرسة الشمامسة — الكنيسة في مصر حتى القرن السادس",
+    type: "coptic-church-history-overview", language: "ar",
+    url: "https://madraset-elshamamsa.com/articles/Tari5Kenisa/Tari5CopticEra.php",
+    scope: "Educational outline of Egyptian church history across six centuries, including Alexandrian succession, catechetical school, persecution, monasticism and councils; dates and narratives require independent verification.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "madraset-church-history-index",
+    name: "مدرسة الشمامسة — فهرس تاريخ الكنيسة",
+    type: "church-history-index", language: "ar",
+    url: "https://madraset-elshamamsa.com/articles/html/Tari5Kenisa.php",
+    scope: "Index of educational church-history articles and council topics; each linked article needs independent review.",
+    access: "web-reference", reuse: "reference-only"
+  },
+  {
+    id: "st-takla-coptic-church-history-memoirs",
+    name: "القمص ميخائيل جريس ميخائيل — مذكرات في تاريخ الكنيسة",
+    type: "coptic-church-history", language: "ar",
+    url: "https://st-takla.org/Coptic-History/001-History-of-Christianity__Al-Tarikh-Al-Masi7i_index.html",
+    scope: "Church-history lecture index: apostolic age, first-century setting, Jerusalem, Antioch, Alexandria, apostles, heresies and early patriarchs; page identifies it as a summary based primarily on a book by Bishop Youannes, with additional articles.",
+    access: "web-reference", reuse: "synthesis-only"
+  },
+  {
+    id: "arabic-bible-avd-reader",
+    name: "الكتاب المقدس — القارئ العربي Bible App",
+    type: "bible-reader", language: "ar",
+    url: "https://app.arabic.bible/read/AVD/GEN.1",
+    scope: "Van Dyck reader and navigation reference; not a source for Rehla text or verse numbering without edition-level verification.",
+    access: "link-unverified", reuse: "reference-only"
+  },
+  {
     id: "coptic-dictionary-online",
     name: "Coptic Dictionary Online — Comprehensive Coptic Lexicon",
     type: "lexicon",
