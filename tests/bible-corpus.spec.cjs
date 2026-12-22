@@ -2275,7 +2275,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('#studyPanel')).toContainText('χαῖρε');
   await expect(page.locator('#studyPanel')).toContainText('الصفوف 9–13');
   await expect(page.locator('#studyPanel')).toContainText('Girgis');
-  await expect(page.locator('#studyPanel')).toContainText('لا تُعد الأشكال غير المحققة أمثلة معيارية');
+  await expect(page.locator('#studyPanel')).toContainText('لن يعرضه كحقيقة معتمدة');
 });
 
 test('Rehla Egypt church-history study is linked from the timeline and exposes research sources', async ({ page }) => {
