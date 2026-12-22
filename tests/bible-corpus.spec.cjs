@@ -2253,8 +2253,8 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
   await page.locator('[data-library-tab="collected"]').click();
   await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
-  await expect(page.locator('#studyPanel')).toContainText('23 مادة محررة من أصل 64');
-  await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
+  await expect(page.locator('#studyPanel')).toContainText('26 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح: هل تعني الواو «أو»؟');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
   await expect(page.locator('#collectedStudyQ')).toBeFocused();
   await expect(page.locator('[data-note-open="melchizedek"]')).toBeVisible();
@@ -2365,9 +2365,11 @@ test('study library links the biblical timeline and Coptic patriarch history', a
 
 test('curated studies include new reviewed source materials', async ({ page }) => {
   await page.goto(baseURL);
-  const response = await page.request.get(new URL('./data/research/user-misc-studies-curated-20261222.json', baseURL).toString());
-  expect(response.ok()).toBeTruthy();
-  const data = await response.json();
+  const data = await page.evaluate(async () => {
+    const response = await fetch('./data/research/user-misc-studies-curated-20261222.json');
+    if (!response.ok) throw new Error(`Study data request failed: ${response.status}`);
+    return response.json();
+  });
   const ids = new Set(data.records.map(record => record.id));
   for (const id of ['jephthah-vow-textual-debate','luke-anaideia-prayer','spirit-seal-ephesians']) expect(ids.has(id)).toBeTruthy();
   expect(data.records.find(record => record.id === 'jephthah-vow-textual-debate').summary).toContain('لا يحسم حرف الواو');
