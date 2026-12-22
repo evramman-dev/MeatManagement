@@ -31,7 +31,12 @@ export const GENESIS_STUDY = {
     
     {sourceId:"applied-commentary",scope:"overview"},
     {sourceId:"study-bible",scope:"overview"},
-    {sourceId:"joseph-nathan-overview",scope:"overview"}
+    {sourceId:"joseph-nathan-overview",scope:"overview"},
+    {sourceId:"free-bible-commentary-ot-survey",scope:"Genesis introduction and literary-historical method"},
+    {sourceId:"huda-w-noor-book-overviews",scope:"cross-check of concise book overview"},
+    {sourceId:"huda-w-noor-genesis",scope:"Genesis overview, characters and themes; proposed date remains attributed"},
+    {sourceId:"call-of-hope-bible-inspiration-study",scope:"theological discussion of inspiration; perspective identified"},
+    {sourceId:"injeel-vandyke-genesis-reader",scope:"reader navigation reference only"}
   ],
   status:"synthesis-draft"
 };
