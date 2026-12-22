@@ -58,7 +58,22 @@ jobs:
             echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
           elif [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
             changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
-            if printf '%s\\n' "$changed" | grep -Eq '^(bible/data/ar-(svd-1865|keh-2012)(\\.jsonl\\.gz|_audit\\.json)|bible/tools/(prepare_ebible_usfm|qa_corpus_samples)\\.py)
+            if printf '%s\n' "$changed" | grep -Eq '^(bible/data/ar-(svd-1865|keh-2012)(\.jsonl\.gz|_audit\.json)|bible/tools/(prepare_ebible_usfm|qa_corpus_samples)\.py)$'; then
+              echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run_source_audit=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify committed verses against exact source archives
+        if: steps.corpus_scope.outputs.run_source_audit == 'true'
+        run: python3 bible/tools/qa_corpus_samples.py
+
+      - name: Report source-audit scope
+        if: steps.corpus_scope.outputs.run_source_audit != 'true'
+        run: echo "Arabic source corpus and parser are unchanged; exact external-archive comparison is not applicable to this app-only change."
       - name: Validate Swete Ecclesiastes corpus admission
         run: python3 bible/tools/qa_swete_ecclesiastes.py
 
