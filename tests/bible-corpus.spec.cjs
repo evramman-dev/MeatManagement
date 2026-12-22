@@ -2251,7 +2251,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-note-open="melchizedek"]')).toBeVisible();
   await page.locator('[data-note-open="melchizedek"]').click();
   await expect(page.locator('#studyPanel')).toContainText('ملك البر وكاهن الله العلي');
-  await expect(page.locator('#studyPanel')).toContainText('عبرانيين 7');
+  await expect(page.locator('#studyPanel')).toContainText('عب 7:1-17');
   await expect(page.locator('[data-note-ref="تك 14:17-20"]')).toBeVisible();
   await page.locator('#collectedStudyBack').click();
   await expect(page.locator('#collectedStudyRows')).toBeVisible();
