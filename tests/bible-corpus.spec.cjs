@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v179');
+  await expect(page.locator('.version')).toContainText('v180');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=424")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
@@ -60,7 +60,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v424"');
+  expect(worker).toContain('const CACHE="rehla-v425"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2361,4 +2361,14 @@ test('study library links the biblical timeline and Coptic patriarch history', a
     client: document.documentElement.clientWidth
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
+
+test('curated studies include new reviewed source materials', async ({ page }) => {
+  await page.goto(baseURL);
+  const response = await page.request.get(new URL('./data/research/user-misc-studies-curated-20261222.json', baseURL).toString());
+  expect(response.ok()).toBeTruthy();
+  const data = await response.json();
+  const ids = new Set(data.records.map(record => record.id));
+  for (const id of ['jephthah-vow-textual-debate','luke-anaideia-prayer','spirit-seal-ephesians']) expect(ids.has(id)).toBeTruthy();
+  expect(data.records.find(record => record.id === 'jephthah-vow-textual-debate').summary).toContain('لا يحسم حرف الواو');
 });
