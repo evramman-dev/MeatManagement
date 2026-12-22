@@ -51,7 +51,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v176');
+  await expect(page.locator('.version')).toContainText('v177');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=421")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
@@ -60,7 +60,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v421"');
+  expect(worker).toContain('const CACHE="rehla-v422"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2245,7 +2245,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
   await page.locator('[data-library-tab="collected"]').click();
   await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
-  await expect(page.locator('#studyPanel')).toContainText('21 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).toContainText('22 مادة محررة من أصل 64');
   await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
   await expect(page.locator('#collectedStudyQ')).toBeFocused();
@@ -2274,6 +2274,24 @@ test('Rehla Egypt church-history study is linked from the timeline and exposes r
   await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(2);
   await expect(page.locator('#studyPanel')).toContainText('لم أدرجه كحقيقة');
   await expect(page.locator('#studyPanel')).not.toContainText('ثلاثون مليون نسمة');
+});
+
+test('Rehla Constantinople 1453 study is linked from church history timeline', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="timeline"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('تاريخ الكنيسة والإمبراطورية البيزنطية');
+  await page.locator('[data-timeline-study="constantinople-fall-1453-source-review"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('سقوط القسطنطينية سنة 1453');
+  await expect(page.locator('#studyPanel')).toContainText('ليوناردو دي خيوس');
+  await expect(page.locator('#studyPanel')).toContainText('زارْكولا');
+  await expect(page.locator('#studyPanel')).toContainText('Chronicon Maius');
+  await expect(page.locator('#studyPanel')).toContainText('جامعة كامبريدج');
+  await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(1);
+  await expect(page.locator('#studyPanel a[href*="springer.com"]')).toHaveCount(1);
+  await expect(page.locator('#studyPanel')).toContainText('النهضة الإيطالية لم تبدأ بسبب سقوط القسطنطينية وحده');
 });
 
 test('study library links the biblical timeline and Coptic patriarch history', async ({ page }) => {
