@@ -2069,6 +2069,12 @@ function showPatriarchHistory(){
    const profileChunks=await Promise.all(profileFiles.map(async url=>{try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)return[];const data=await response.json();return data.records||[]}catch(error){console.warn('Rehla patriarch profile chunk unavailable',url,error);return[]}}));
    const profileRecords=profileChunks.flat();
    const profileMap=new Map(profileRecords.map(item=>[item.sequence,item]));
+   let synaxCrosswalk={records:[]};
+   try{
+    const synaxLinksResponse=await fetch('./data/research/coptic-patriarch-synaxarium-crosswalk-20261222.json',{cache:'no-cache'});
+    if(synaxLinksResponse.ok)synaxCrosswalk=await synaxLinksResponse.json();
+   }catch(synaxLinksError){console.warn('Rehla patriarch synaxarium crosswalk unavailable',synaxLinksError)}
+
    const sourceLabels={
     'copticchurch-net-popes-chronology':'CopticChurch.net',
     'copticorthodox-church-history-patriarchs':'موقع الكنيسة القبطية الأرثوذكسية · التاريخ',
@@ -2113,7 +2119,15 @@ function showPatriarchHistory(){
      });
      const related=[...shared.values()].sort((a,b)=>a.record.sequence-b.record.sequence);
      const relatedHtml=related.length?'<section class="study-card"><h4>تطابقات داخل ملف البطاركة</h4><p class="note">تظهر هنا السجلات التي تحمل العبارة نفسها في الحقل نفسه. هذا تطابق نصي في المستند المرسل، ولا يثبت وحده علاقة تاريخية أو تزامنًا.</p><div class="study-list">'+related.map(item=>'<button type="button" class="secondary" data-patriarch-related="'+item.record.sequence+'">البطريرك رقم '+item.record.sequence+' · '+esc(rows.find(row=>row.sequence===item.record.sequence)?.name||'')+'<small> · '+esc([...new Set(item.fields)].join('، '))+'</small></button>').join('')+'</div></section>':'';
-     content.innerHTML='<div class="study-grid">'+profileFields.map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div>'+relatedHtml+'<p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     const synaxMatches=(synaxCrosswalk.records||[]).filter(item=>item.sequence===profile.sequence);
+     const synaxHtml=synaxMatches.length?'<section class="study-card"><h4>تذكارات السنكسار المرتبطة بهذا البطريرك</h4><p class="note">الربط مبني على رقم البطريرك المذكور صراحة في عنوان أو نص التذكار المحلي، وليس على تشابه الاسم وحده.</p><div class="study-list">'+synaxMatches.map(item=>'<button type="button" class="secondary" data-patriarch-synax-name="'+esc(item.entryName)+'"><strong>'+esc(item.entryName)+'</strong><small> · '+esc(item.day)+' · '+(item.matchBasis==='explicit-numeric-ordinal'?'رقم صريح في المصدر':'ترتيب مكتوب في المصدر')+'</small></button>').join('')+'</div></section>':'';
+     content.innerHTML='<div class="study-grid">'+profileFields.map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div>'+synaxHtml+relatedHtml+'<p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     content.querySelectorAll('[data-patriarch-synax-name]').forEach(button=>button.addEventListener('click',()=>{
+      const nav=document.querySelector('button[data-view="synaxarium"]');
+      if(nav)nav.click();
+      const search=document.getElementById('synaxSearchInput');
+      if(search){search.value=button.dataset.patriarchSynaxName||'';search.dispatchEvent(new Event('input',{bubbles:true}));search.scrollIntoView({behavior:'smooth',block:'center'});}
+     }));
      content.querySelectorAll('[data-patriarch-related]').forEach(button=>button.addEventListener('click',()=>{
       const target=rows.find(row=>row.sequence===Number(button.dataset.patriarchRelated));
       const search=host.querySelector('#patriarchSearch');
