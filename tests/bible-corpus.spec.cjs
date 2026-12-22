@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v177');
+  await expect(page.locator('.version')).toContainText('v178');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=422")');
+  expect(html).toContain('register("./sw.js?v=423")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v422"');
+  expect(worker).toContain('const CACHE="rehla-v423"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -1502,7 +1502,7 @@ test('Bohairic research lexicon keeps 100 unique source-traceable entries and st
   expect(result.idsUnique).toBe(true);
   expect(result.allHaveBohairicForm).toBe(true);
   expect(result.newEntryIds).toHaveLength(70);
-  expect(result.bohairicCardCount).toBe(29);
+  expect(result.bohairicCardCount).toBe(30);
   expect(result.hasTranslationHistoryCard).toBe(true);
   expect(result.hasAlphabetCard).toBe(true);
   expect(result.hasBaptismVerbNounCard).toBe(true);
@@ -1656,7 +1656,7 @@ test('Bohairic lexical attestation study card keeps form, dialect, POS and conte
   const data = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
   const language = data.languages.find(item => item.id === 'bohairic');
   const card = language.cards.find(item => item.id === 'boh-lexical-attestation-context');
-  expect(language.cards).toHaveLength(29);
+  expect(language.cards).toHaveLength(30);
   expect(card).toBeTruthy();
   expect(card.examples).toEqual(expect.arrayContaining([
     expect.stringContaining('C1841'), expect.stringContaining('C1288'), expect.stringContaining('C2237'),
@@ -1712,14 +1712,18 @@ test('foundational original-language lessons include guided exercises and prereq
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="languages"]').click();
   await expect(page.locator('.language-study-track')).toHaveCount(3);
-  await expect(page.locator('.language-exercises')).toHaveCount(48);
-  await expect(page.locator('.language-exercise')).toHaveCount(102);
+  await expect(page.locator('.language-exercises')).toHaveCount(49);
+  await expect(page.locator('.language-exercise')).toHaveCount(105);
   const first = page.locator('.language-exercise').first();
   await first.locator('summary').click();
   await expect(first.locator('.language-exercise-answer')).toBeVisible();
   await expect(first).toContainText('التفسير');
   const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noHorizontalOverflow).toBe(true);
+  await page.locator('[data-language-filter="bohairic"]').click();
+  await page.locator('#languageStudyQ').fill('الاختصارات المقدسة');
+  await expect(page.locator('#languageStudyRows')).toContainText('الاختصارات المقدسة في المخطوطات القبطية');
+  await expect(page.locator('#languageStudyRows')).toContainText('ⲫ̅ⲧ̅');
   const curriculum = await page.evaluate(async () => (await fetch('data/LANGUAGE_STUDY_CARDS.json')).json());
   const boh = curriculum.languages.find(item => item.id === 'bohairic');
   expect(boh.cards.find(item => item.id === 'boh-pronouns').prerequisite_ids).toContain('boh-alphabet-basics');
@@ -1743,6 +1747,10 @@ test('foundational original-language lessons include guided exercises and prereq
   expect(boh.cards.find(item => item.id === 'boh-articles-demonstratives').exercises).toHaveLength(2);
   expect(greek.cards.find(item => item.id === 'grc-participles').exercises).toHaveLength(2);
   expect(hebrew.cards.find(item => item.id === 'heb-genesis-analysis').exercises).toHaveLength(2);
+  const abbreviationLesson = boh.cards.find(item => item.id === 'boh-sacred-abbreviations-manuscripts');
+  expect(abbreviationLesson).toBeTruthy();
+  expect(abbreviationLesson.exercises).toHaveLength(3);
+  expect(abbreviationLesson.source_urls).toContain('https://iris.uniroma1.it/retrieve/8b75d33a-6b61-45d8-86dd-93d6a568235f/Soldati_nomen-sacrum_2023.pdf');
   const hebrewBinyanim = hebrew.cards.find(item => item.id === 'heb-verbs-binyanim');
   for (const form of ['קַל', 'נִפְעַל', 'פִּעֵל', 'פֻּעַל', 'הִפְעִיל', 'הָפְעַל', 'הִתְפַּעֵל']) {
     expect(hebrewBinyanim.details).toContain(form);
@@ -2245,7 +2253,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
   await page.locator('[data-library-tab="collected"]').click();
   await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
-  await expect(page.locator('#studyPanel')).toContainText('22 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).toContainText('23 مادة محررة من أصل 64');
   await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
   await expect(page.locator('#collectedStudyQ')).toBeFocused();
@@ -2256,6 +2264,12 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-note-ref="تك 14:17-20"]')).toBeVisible();
   await page.locator('#collectedStudyBack').click();
   await expect(page.locator('#collectedStudyRows')).toBeVisible();
+  await page.locator('#collectedStudyQ').fill('الاختصارات القبطية');
+  await expect(page.locator('[data-note-open="coptic-sacred-abbreviations-source-review"]')).toBeVisible();
+  await page.locator('[data-note-open="coptic-sacred-abbreviations-source-review"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('ⲫ̅ⲧ̅');
+  await expect(page.locator('#studyPanel')).toContainText('Agostino Soldati');
+  await expect(page.locator('#studyPanel')).toContainText('ϭⲟⲓⲥ ليست فكًا تاريخيًا يقينيًا؛ بل تخمين حديث');
 });
 
 test('Rehla Egypt church-history study is linked from the timeline and exposes research sources', async ({ page }) => {
