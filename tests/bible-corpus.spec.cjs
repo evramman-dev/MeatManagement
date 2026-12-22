@@ -51,16 +51,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v174');
+  await expect(page.locator('.version')).toContainText('v175');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=419")');
+  expect(html).toContain('register("./sw.js?v=420")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v419"');
+  expect(worker).toContain('const CACHE="rehla-v420"');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2235,6 +2235,27 @@ test('v168 shares Bible verse-number styling and saves reading reflection to not
     const dims = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth}));
     expect(dims.scroll).toBeLessThanOrEqual(dims.client + 1);
   }
+});
+
+test('Rehla collected study notebook exposes only curated articles and links them to local Bible references', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
+  await page.locator('[data-library-tab="collected"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
+  await expect(page.locator('#studyPanel')).toContainText('20 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
+  await page.locator('#collectedStudyQ').fill('ملكي صادق');
+  await expect(page.locator('#collectedStudyQ')).toBeFocused();
+  await expect(page.locator('[data-note-open="melchizedek"]')).toBeVisible();
+  await page.locator('[data-note-open="melchizedek"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('ملك البر وكاهن الله العلي');
+  await expect(page.locator('#studyPanel')).toContainText('عب 7:1-17');
+  await expect(page.locator('[data-note-ref="تك 14:17-20"]')).toBeVisible();
+  await page.locator('#collectedStudyBack').click();
+  await expect(page.locator('#collectedStudyRows')).toBeVisible();
 });
 
 test('study library links the biblical timeline and Coptic patriarch history', async ({ page }) => {
