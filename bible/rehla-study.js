@@ -2094,7 +2094,7 @@ function showPatriarchHistory(){
      const comparison=variantMap.get(x.sequence);
      const profile=profileMap.get(x.sequence);
      const profileHtml=profile&&profile.fields&&profile.fields.length?'<details class="study-patriarch-profile" data-patriarch-profile="'+x.sequence+'"><summary>تفاصيل السيرة ('+profile.fields.length+')</summary><div class="study-patriarch-profile-content"></div></details>':'';
-     const comparisonHtml=comparison?'<details class="study-source-variants"><summary>مقارنة التواريخ</summary><p>ملف المستخدم: '+esc(comparison.userFilePeriod)+'</p>'+comparison.variants.map(v=>'<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabels[v.sourceId]||v.sourceId)+': '+esc(v.period)+'</a></p>').join('')+'<p class="note">'+esc(comparison.note)+'</p></details>':'';
+     const comparisonHtml=comparison?'<details class="study-source-variants"><summary>مقارنة التواريخ بين المصادر</summary><p>ملف المستخدم: '+esc(comparison.userFilePeriod)+'</p>'+comparison.variants.map(v=>'<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabels[v.sourceId]||v.sourceId)+': '+esc(v.period)+'</a></p>').join('')+'<p class="note">'+esc(comparison.note)+'</p></details>':'';
      return '<article class="study-card" data-patriarch-sequence="'+x.sequence+'"><div class="study-stat"><span>البطريرك رقم '+x.sequence+'</span><span>'+x.startYear+' – '+esc(x.endText)+'</span></div><h3>'+esc(x.name)+'</h3>'+profileHtml+comparisonHtml+'</article>';
     }).join('')+'</div></section>').join('');
     const rowsHost=host.querySelector('#patriarchRows');
@@ -2105,43 +2105,32 @@ function showPatriarchHistory(){
      const content=details.querySelector('.study-patriarch-profile-content');
      if(!profile||!content)return;
      const profileFields=profile.fields||[];
-     const linkableFields=new Set(['محل إقامة البطريرك','محل الدفن','المدينة الأصلية له','الانتماء إلى دير','الملوك المعاصرون','الملوك المعاصرون (قياصرة)']);
-     const shared=new Map();
-     profileFields.filter(field=>linkableFields.has(field[0])&&String(field[1]||'').trim()).forEach(field=>{
-      const value=String(field[1]).trim();
-      profileRecords.forEach(other=>{
-       if(other.sequence===profile.sequence)return;
-       const same=(other.fields||[]).find(candidate=>candidate[0]===field[0]&&String(candidate[1]||'').trim()===value);
-       if(!same)return;
-       if(!shared.has(other.sequence))shared.set(other.sequence,{record:other,fields:[]});
-       shared.get(other.sequence).fields.push(field[0]);
-      });
-     });
-     const related=[...shared.values()].sort((a,b)=>a.record.sequence-b.record.sequence);
-     const relatedHtml=related.length?'<section class="study-card"><h4>تطابقات داخل ملف البطاركة</h4><p class="note">تظهر هنا السجلات التي تحمل العبارة نفسها في الحقل نفسه. هذا تطابق نصي في المستند المرسل، ولا يثبت وحده علاقة تاريخية أو تزامنًا.</p><div class="study-list">'+related.map(item=>'<button type="button" class="secondary" data-patriarch-related="'+item.record.sequence+'">البطريرك رقم '+item.record.sequence+' · '+esc(rows.find(row=>row.sequence===item.record.sequence)?.name||'')+'<small> · '+esc([...new Set(item.fields)].join('، '))+'</small></button>').join('')+'</div></section>':'';
+     const groups=[
+      {title:'التعريف والنشأة',keys:['الاسم قبل البطريركية','المدينة الأصلية له']},
+      {title:'الخدمة البطريركية',keys:['تاريخ التقدمة','مدة الإقامة على الكرسي','مدة خلو الكرسي','محل إقامة البطريرك']},
+      {title:'النهاية والدفن',keys:['تاريخ النياحة','محل الدفن']},
+      {title:'السياق التاريخي',keys:['الملوك المعاصرون','الملوك المعاصرون (قياصرة)']}
+     ];
+     const groupedFields=groups.map(group=>{
+      const fields=profileFields.filter(field=>group.keys.includes(field[0]));
+      return fields.length?'<section class="study-card"><h4>'+group.title+'</h4>'+fields.map(field=>'<p><strong>'+esc(field[0])+'</strong><br>'+esc(field[1])+'</p>').join('')+'</section>':'';
+     }).join('');
+     const otherFields=profileFields.filter(field=>!groups.some(group=>group.keys.includes(field[0])));
      const synaxMatches=(synaxCrosswalk.records||[]).filter(item=>item.sequence===profile.sequence);
      const synaxHtml=synaxMatches.length?'<section class="study-card"><h4>تذكارات السنكسار المرتبطة بهذا البطريرك</h4><p class="note">الربط مبني على رقم البطريرك المذكور صراحة في عنوان أو نص التذكار المحلي، وليس على تشابه الاسم وحده.</p><div class="study-list">'+synaxMatches.map(item=>'<button type="button" class="secondary" data-patriarch-synax-name="'+esc(item.entryName)+'"><strong>'+esc(item.entryName)+'</strong><small> · '+esc(item.day)+' · '+(item.matchBasis==='explicit-numeric-ordinal'?'رقم صريح في المصدر':'ترتيب مكتوب في المصدر')+'</small></button>').join('')+'</div></section>':'';
-     content.innerHTML='<div class="study-grid">'+profileFields.map(field=>'<div class="study-card"><strong>'+esc(field[0])+'</strong><p>'+esc(field[1])+'</p></div>').join('')+'</div>'+synaxHtml+relatedHtml+'<p class="note">هذه التفاصيل من ملف المستخدم الأصلي، وتظل قيد المراجعة المصدرية.</p>';
+     content.innerHTML=groupedFields+(otherFields.length?'<section class="study-card"><h4>بيانات إضافية من الملف</h4>'+otherFields.map(field=>'<p><strong>'+esc(field[0])+'</strong><br>'+esc(field[1])+'</p>').join('')+'</section>':'')+synaxHtml+'<p class="note">هذه بطاقة تنظيمية لبيانات الملف الذي أرسلته. التواريخ والأماكن والروايات تظل قيد المراجعة، ولا تمثل وحدها توثيقًا تاريخيًا نهائيًا.</p>';
      content.querySelectorAll('[data-patriarch-synax-name]').forEach(button=>button.addEventListener('click',()=>{
       const nav=document.querySelector('button[data-view="synaxarium"]');
       if(nav)nav.click();
       const search=document.getElementById('synaxSearchInput');
       if(search){search.value=button.dataset.patriarchSynaxName||'';search.dispatchEvent(new Event('input',{bubbles:true}));search.scrollIntoView({behavior:'smooth',block:'center'});}
      }));
-     content.querySelectorAll('[data-patriarch-related]').forEach(button=>button.addEventListener('click',()=>{
-      const target=rows.find(row=>row.sequence===Number(button.dataset.patriarchRelated));
-      const search=host.querySelector('#patriarchSearch');
-      if(!target||!search)return;
-      search.value=target.name;
-      render();
-      host.querySelector('[data-patriarch-sequence="'+target.sequence+'"]')?.scrollIntoView({behavior:'smooth',block:'center'});
-     }));
      details.dataset.loaded='true';
     }));
     const count=host.querySelector('#patriarchCount');
     if(count)count.textContent='عرض '+filtered.length+' من '+rows.length+' سجلًا · تفاصيل متاحة في '+profileMap.size+' سجلًا';
    };
-   host.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه البذرة مستخرجة من ملف «ملخص تاريخ البطاركة» المرسل. نحافظ على ترتيب ونصوص المصدر، ولا نعرضها كمرجع تاريخي معتمد قبل مقابلة الأسماء والتواريخ مع مصادر كنسية وتاريخية مستقلة.</p><div class="study-card"><strong>'+profileMap.size+' ملفًا تفصيليًا</strong><p>كل ملف يعرض بيانات الأصل والاسم قبل البطريركية والتقدمة والنياحة والإقامة والدفن والحكام المعاصرين كما وردت في المستند، مع إبقائها في حالة مراجعة.</p></div><div class="study-card"><strong>'+(variantData.records||[]).length+' موضع مقارنة مصدرية</strong><p>تظهر المقارنات عند السجلات التي وجدنا لها أكثر من صيغة تاريخية. اختلاف المصادر لا يُحسم تلقائيًا، والقيمة الأصلية في ملفك تظل محفوظة.</p></div><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button><button type="button" class="secondary" id="patriarchTopics">موضوعات الكتاب</button></div></section>';
+   host.innerHTML='<section class="study-card"><span class="study-section-kicker">موسوعة رِحلة · تاريخ الكنيسة</span><h2>بطاركة كرسي الإسكندرية</h2><div class="study-grid"><div class="study-card"><strong>'+rows.length.toLocaleString('ar-EG')+'</strong><p>سجل أولي</p></div><div class="study-card"><strong>'+reversed.length.toLocaleString('ar-EG')+'</strong><p>تواريخ تحتاج مراجعة</p></div><div class="study-card"><strong>'+outOfOrder.length.toLocaleString('ar-EG')+'</strong><p>مواضع ترتيب زمني تحتاج مراجعة</p></div></div><p class="note">هذه القائمة تنظّم الملف الذي أرسلته. افتح بطاقة أي بطريرك لرؤية بياناته مقسمة إلى النشأة والخدمة والوفاة والسياق التاريخي. الأسماء والتواريخ ما زالت قيد المراجعة، وليست سجلًا تاريخيًا معتمدًا.</p><div class="study-card"><strong>'+profileMap.size+' ملفًا تفصيليًا</strong><p>كل ملف يعرض بيانات الأصل والاسم قبل البطريركية والتقدمة والنياحة والإقامة والدفن والحكام المعاصرين كما وردت في المستند، مع إبقائها في حالة مراجعة.</p></div><div class="study-card"><strong>'+(variantData.records||[]).length+' موضع مقارنة مصدرية</strong><p>عند توفر أكثر من تاريخ في المصادر، افتح «مقارنة التواريخ بين المصادر» لرؤية الصيغ المختلفة. لا نختار تاريخًا نهائيًا دون توثيق.</p></div><div class="study-search"><input id="patriarchSearch" type="search" placeholder="ابحث باسم البابا أو سنة التقدمة"><button type="button" class="secondary" id="patriarchSearchClear">مسح</button></div><p class="note" id="patriarchCount"></p><div id="patriarchRows" class="study-list"></div><div class="study-actions"><button type="button" class="secondary" id="patriarchTimeline">الخط الزمني الكتابي</button><button type="button" class="secondary" id="patriarchMaps">الأطلس الكتابي</button><button type="button" class="secondary" id="patriarchTopics">موضوعات الكتاب</button></div></section>';
    host.querySelector('#patriarchSearch')?.addEventListener('input',render);
    host.querySelector('#patriarchSearchClear')?.addEventListener('click',()=>{host.querySelector('#patriarchSearch').value='';render()});
    host.querySelector('#patriarchTimeline')?.addEventListener('click',()=>openLibraryChildScreen('الخط الزمني الكتابي','الحقب والأحداث ومواضع القراءة',showBiblicalTimeline));
