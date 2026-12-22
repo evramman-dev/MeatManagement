@@ -2268,6 +2268,7 @@ test('Rehla Egypt church-history study is linked from the timeline and exposes r
   await page.locator('[data-timeline-study="egypt-coptic-transition"]').click();
   await expect(page.locator('#studyPanel')).toContainText('مصر بعد الفتح العربي');
   await expect(page.locator('#studyPanel')).toContainText('639–642م');
+  await expect(page.locator('#studyPanel')).toContainText('مادة تاريخية موسعة من ملخص الملف');
   await expect(page.locator('#studyPanel')).toContainText('عام 706م');
   await expect(page.locator('#studyPanel')).toContainText('جامعة ييل');
   await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(2);
