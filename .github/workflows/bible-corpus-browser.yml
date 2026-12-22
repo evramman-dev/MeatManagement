@@ -27,8 +27,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Checkout main
+      - name: Checkout PR merge commit with base history
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -47,9 +49,33 @@ jobs:
       - name: Validate Coptic canon catalog counts and order
         run: python3 bible/tools/qa_coptic_catalog.py
 
+      - name: Detect Arabic source-corpus changes
+        id: corpus_scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+            if printf '%s\n' "$changed" | grep -Eq '^(bible/data/ar-(svd-1865|keh-2012)(\.jsonl\.gz|_audit\.json)|bible/tools/(prepare_ebible_usfm|qa_corpus_samples)\.py)$'; then
+              echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run_source_audit=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "run_source_audit=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify committed verses against exact source archives
+        if: steps.corpus_scope.outputs.run_source_audit == 'true'
         run: python3 bible/tools/qa_corpus_samples.py
 
+      - name: Report source-audit scope
+        if: steps.corpus_scope.outputs.run_source_audit != 'true'
+        run: echo "Arabic source corpus and parser are unchanged; exact external-archive comparison is not applicable to this app-only change."
       - name: Validate Swete Ecclesiastes corpus admission
         run: python3 bible/tools/qa_swete_ecclesiastes.py
 

@@ -53,14 +53,15 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v180');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=424")');
+  expect(html).toContain('register("./sw.js?v=425")');
   expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v425"');
+  expect(worker).toContain('const CACHE="rehla-v427"');
+  expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
 });
 
@@ -2119,6 +2120,28 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
   expect(noHorizontalOverflow).toBe(true);
 });
 
+
+test('cached daily reading references render real local Bible verses when the readings API is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
+      translation: 'AR-SVD-1865', covenant: 'OT', section: 'التوراة', book: 'GEN',
+      chapter: 1, verse: 'all', mode: 'verses', font: 'naskh'
+    }));
+  });
+  await page.route('**/api/readings/**', route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_unavailable"}'}));
+  await page.goto(new URL('bible/', baseURL).toString());
+  const dateKey = await page.locator('#copticReadingsDateInput').inputValue();
+  await page.evaluate(date => {
+    localStorage.setItem('rehla.copticReadings.' + date, JSON.stringify({
+      reference: { LPsalm: 'Psalms 102:13', LGospel: 'Luke 1:1-25' }
+    }));
+  }, dateKey);
+  await page.locator('.nav button[data-view="copticReadings"]').click();
+  const verses = page.locator('#copticReadingTextSections .reading-verse-inline');
+  await expect(verses.first()).toBeVisible({timeout:60000});
+  await expect.poll(async () => (await verses.allTextContents()).join(' ').trim().length).toBeGreaterThan(30);
+  await expect(page.locator('#copticReadingTextSections')).not.toContainText('تعذر تحميل Corpus المحلي');
+});
 
 test('selected Coptic reading date shows a retry action when the reading API fails', async ({ page }) => {
   await page.route('**/api/readings/**', route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_unavailable"}'}));
