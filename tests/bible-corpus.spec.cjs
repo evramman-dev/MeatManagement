@@ -2288,7 +2288,7 @@ test('Rehla Constantinople 1453 study is linked from church history timeline', a
   await expect(page.locator('#studyPanel')).toContainText('ليوناردو دي خيوس');
   await expect(page.locator('#studyPanel')).toContainText('زارْكولا');
   await expect(page.locator('#studyPanel')).toContainText('Chronicon Maius');
-  await expect(page.locator('#studyPanel')).toContainText('جامعة كامبريدج');
+  await expect(page.locator('#studyPanel')).toContainText('Cambridge University Press');
   await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(1);
   await expect(page.locator('#studyPanel a[href*="springer.com"]')).toHaveCount(1);
   await expect(page.locator('#studyPanel')).toContainText('النهضة الإيطالية لم تبدأ بسبب سقوط القسطنطينية وحده');
