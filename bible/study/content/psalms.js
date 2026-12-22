@@ -21,7 +21,10 @@ export const PSALMS_STUDY = {
   sourceRecords:[
     
     
-    {sourceId:"bible-dictionary",scope:"Psalms background",informationType:"reference synthesis",reuse:"synthesis-only"}
+    {sourceId:"bible-dictionary",scope:"Psalms background",informationType:"reference synthesis",reuse:"synthesis-only"},
+    {sourceId:"free-bible-commentary-ot-survey",scope:"Psalms introduction, Hebrew poetry and book context"},
+    {sourceId:"free-bible-commentary-arabic-library",scope:"Arabic commentary index; use only after selecting a reviewed book-specific page"},
+    {sourceId:"enduring-word-psalm-23",scope:"Psalm 23:1-6 shepherd imagery and verse-by-verse interpretive observations"}
   ],
   status:"synthesis-draft"
 };
