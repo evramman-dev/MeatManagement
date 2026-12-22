@@ -2135,8 +2135,8 @@ test('cached daily reading references render real local Bible verses when the re
     localStorage.setItem('rehla.copticReadings.' + date, JSON.stringify({
       reference: { LPsalm: 'Psalms 102:13', LGospel: 'Luke 1:1-25' }
     }));
-    return window.renderCopticReadingsForDate(new Date(date + 'T12:00:00'));
   }, dateKey);
+  await page.locator('.nav button[data-view="copticReadings"]').click();
   const verses = page.locator('#copticReadingTextSections .reading-verse-inline');
   await expect(verses.first()).toBeVisible({timeout:60000});
   await expect.poll(async () => (await verses.allTextContents()).join(' ').trim().length).toBeGreaterThan(30);
