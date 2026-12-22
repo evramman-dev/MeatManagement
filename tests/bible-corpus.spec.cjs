@@ -2248,6 +2248,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('#studyPanel')).toContainText('20 مادة محررة من أصل 64');
   await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح وحرف الواو العبري');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
+  await expect(page.locator('#collectedStudyQ')).toBeFocused();
   await expect(page.locator('[data-note-open="melchizedek"]')).toBeVisible();
   await page.locator('[data-note-open="melchizedek"]').click();
   await expect(page.locator('#studyPanel')).toContainText('ملك البر وكاهن الله العلي');
