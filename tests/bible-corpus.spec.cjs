@@ -2269,7 +2269,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await page.locator('[data-note-open="coptic-sacred-abbreviations-source-review"]').click();
   await expect(page.locator('#studyPanel')).toContainText('ⲫ̅ⲧ̅');
   await expect(page.locator('#studyPanel')).toContainText('Agostino Soldati');
-  await expect(page.locator('#studyPanel')).toContainText('ϭⲟⲓⲥ تخمين حديث');
+  await expect(page.locator('#studyPanel')).toContainText('ϭⲟⲓⲥ ليست فكًا تاريخيًا يقينيًا؛ بل تخمين حديث');
 });
 
 test('Rehla Egypt church-history study is linked from the timeline and exposes research sources', async ({ page }) => {
