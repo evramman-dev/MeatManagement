@@ -2401,6 +2401,7 @@ test('curated studies include new reviewed source materials', async ({ page }) =
 
 test('full-text Bible search finds a local Arabic verse and opens it in the reader', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="search"]').click();
   await page.locator('#bibleSearchInput').fill('في البدء');
   await page.locator('#bibleSearchButton').click();
 
