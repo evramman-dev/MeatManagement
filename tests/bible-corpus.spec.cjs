@@ -2128,7 +2128,7 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
 test('cached daily reading references render real local Bible verses when the readings API is unavailable', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
-      translation: 'AR-SVD-1865', covenant: 'OT', section: 'التوراة', book: 'GEN',
+      translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN',
       chapter: 1, verse: 'all', mode: 'verses', font: 'naskh'
     }));
   });
