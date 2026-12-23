@@ -2397,3 +2397,20 @@ test('curated studies include new reviewed source materials', async ({ page }) =
   for (const id of ['jephthah-vow-textual-debate','luke-anaideia-prayer','spirit-seal-ephesians']) expect(ids.has(id)).toBeTruthy();
   expect(data.records.find(record => record.id === 'jephthah-vow-textual-debate').summary).toContain('لا يحسم حرف الواو');
 });
+
+
+test('full-text Bible search finds a local Arabic verse and opens it in the reader', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="search"]').click();
+  await page.locator('#bibleSearchInput').fill('في البدء');
+  await page.locator('#bibleSearchButton').click();
+
+  await expect(page.locator('#bibleSearchStatus')).toContainText('عُثر على', { timeout: 60000 });
+  const firstResult = page.locator('[data-bible-search-result]').first();
+  await expect(firstResult).toContainText('التكوين');
+  await expect(page.locator('#bibleSearchResults .result')).not.toHaveCount(0);
+
+  await firstResult.click();
+  await expect(page.locator('#read.view')).toHaveClass(/active/);
+  await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
+});
