@@ -396,6 +396,8 @@ test('today mood selection starts and resumes the personal journey', async ({ pa
   await expect(page.locator('#journeyTheme')).toContainText('بداية الرحلة');
   await page.locator('.nav button[data-view="home"]').click();
   await expect(page.locator('#homeJourneyStatus')).toContainText('رحلتك بدأت');
+  await page.reload();
+  await expect(page.locator('#homeJourneyStatus')).toContainText('رحلتك بدأت');
   await page.locator('#homeStartJourney').click();
   await expect(page.locator('#myJourney.view')).toHaveClass(/active/);
   await expect(page.locator('#journeyDay')).toContainText('محطتك الحالية');
@@ -406,6 +408,8 @@ test('today journal saves locally and updates the home summary', async ({ page }
   await page.locator('#journal').fill('فكرة أريد الاحتفاظ بها من اليوم');
   await page.locator('#saveJournalButton').click();
   await expect(page.locator('#saveStatus')).toContainText('تم الحفظ');
+  await expect(page.locator('#homeNotesCount')).toContainText('1 مذكرات محفوظة');
+  await page.reload();
   await expect(page.locator('#homeNotesCount')).toContainText('1 مذكرات محفوظة');
   await page.locator('.nav button[data-view="me"]').click();
   await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
@@ -2124,7 +2128,7 @@ test('Rehla Coptic monthly calendar navigates months and years and restores the 
 test('cached daily reading references render real local Bible verses when the readings API is unavailable', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('rehla.readerSelection.v13', JSON.stringify({
-      translation: 'AR-SVD-1865', covenant: 'OT', section: 'التوراة', book: 'GEN',
+      translation: 'AR-SVD-1865', covenant: 'OT', section: 'الشريعة', book: 'GEN',
       chapter: 1, verse: 'all', mode: 'verses', font: 'naskh'
     }));
   });
@@ -2413,4 +2417,39 @@ test('full-text Bible search finds a local Arabic verse and opens it in the read
   await firstResult.click();
   await expect(page.locator('#read.view')).toHaveClass(/active/);
   await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
+});
+
+
+test.describe('Rehla PWA offline recovery', () => {
+  test.use({ serviceWorkers: 'allow' });
+
+  test('cached Bible reader remains available after the network is disconnected', async ({ page, context }) => {
+    test.setTimeout(180000);
+    await page.goto(new URL('bible/', baseURL).toString());
+    await page.evaluate(async () => {
+      if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable');
+      await navigator.serviceWorker.ready;
+    });
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30000 }).toBe(true);
+
+    // Ensure the document itself is under service-worker control before priming the reader corpus.
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30000 }).toBe(true);
+    await page.locator('.nav button[data-view="read"]').click();
+    await openReaderChapter(page, {
+      translation: 'AR-SVD-1865',
+      covenant: 'OT',
+      section: 'الشريعة',
+      book: 'GEN',
+      chapter: 1
+    });
+    await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('.version')).toContainText('v180', { timeout: 30000 });
+    await page.locator('.nav button[data-view="read"]').click();
+    await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
+    await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
+  });
 });
