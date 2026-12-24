@@ -2435,10 +2435,11 @@ test.describe('Rehla PWA offline recovery', () => {
     // Ensure the document itself is under service-worker control before priming the reader corpus.
     await page.reload();
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30000 }).toBe(true);
+    await page.locator('.nav button[data-view="read"]').click();
     await openReaderChapter(page, {
       translation: 'AR-SVD-1865',
       covenant: 'OT',
-      section: 'التوراة',
+      section: 'الشريعة',
       book: 'GEN',
       chapter: 1
     });
