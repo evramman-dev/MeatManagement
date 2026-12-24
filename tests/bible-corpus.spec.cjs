@@ -415,6 +415,40 @@ test('today journal saves locally and updates the home summary', async ({ page }
   await expect(page.locator('#notesList')).toContainText('فكرة أريد الاحتفاظ بها من اليوم');
 });
 
+test('journal reports local storage failure and keeps the unsaved text', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('#journal').fill('مذكرة يجب ألا تضيع عند فشل التخزين');
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'rh_notes') throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      return original.call(this, key, value);
+    };
+  });
+  await page.locator('#saveJournalButton').click();
+  await expect(page.locator('#saveStatus')).toContainText('تعذر الحفظ');
+  await expect(page.locator('#journal')).toHaveValue('مذكرة يجب ألا تضيع عند فشل التخزين');
+  await expect(page.locator('#homeNotesCount')).toContainText('لا توجد مذكرات محفوظة');
+});
+
+test('journey reflection reports storage failure without claiming it was saved', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.home-mood-card .choice').first().click();
+  await page.locator('#startSelectedJourney').click();
+  await page.locator('#journeyReflection').fill('تأمل لم يتم حفظه بعد');
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'rh_journey_reflections') throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      return original.call(this, key, value);
+    };
+  });
+  await page.locator('#saveJourneyReflection').click();
+  await expect(page.locator('#journeyReflectionStatus')).toContainText('تعذر الحفظ');
+  await expect(page.locator('#journeyReflection')).toHaveValue('تأمل لم يتم حفظه بعد');
+  await expect(page.locator('#journeyReflectionStatus')).not.toContainText('تم حفظ التأمل');
+});
+
 test('last activity keeps a stable action label and shows the destination separately', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_last_activity.v1', 'myJourney'));
   await page.goto(new URL('bible/', baseURL).toString());
