@@ -226,7 +226,7 @@ def read_local(
             next_titles = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
             # 1 Kings 11:40 repeats a genuine phrase inside the verse and a
             # section heading at its end. Only the unique boundary suffix is removed.
-            allow_embedded = key != ("1KI", 11, "40")
+            allow_embedded = key not in {("1KI", 11, "40"), ("SNG", 5, "1")}
             for titles in (current_titles, next_titles):
                 text, removed = remove_section_heading(text, titles, allow_embedded=allow_embedded)
                 removed_headings += int(removed)
