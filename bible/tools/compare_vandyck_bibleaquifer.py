@@ -79,14 +79,27 @@ def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
 
 
 def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
-    if title and text.endswith(" " + title):
-        return text[:-(len(title) + 1)].rstrip(), True
+    if title and title in text:
+        return normalize(text.replace(title, "", 1)), True
     return text, False
 
 
-def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int]:
+PSALM119_STANZA_LABELS = set("ابجدهوزحطيكلمنسعفصقرشت")
+
+
+def remove_psalm119_stanza_label(book: str, chapter: int, verse: str, text: str) -> tuple[str, bool]:
+    if book != "PSA" or chapter != 119 or not verse.isdigit() or int(verse) % 8:
+        return text, False
+    parts = text.rsplit(" ", 1)
+    if len(parts) == 2 and parts[1] in PSALM119_STANZA_LABELS:
+        return parts[0].rstrip(), True
+    return text, False
+
+
+def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int, int]:
     rows: dict[tuple[str, int, str], str] = {}
     removed_headings = 0
+    removed_stanza_labels = 0
     with gzip.open(path, "rt", encoding="utf-8") as stream:
         for line_no, line in enumerate(stream, 1):
             if not line.strip():
@@ -101,8 +114,10 @@ def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[d
             for title in (current_title, next_title):
                 text, removed = remove_section_heading(text, title)
                 removed_headings += int(removed)
+            text, removed_label = remove_psalm119_stanza_label(key[0], key[1], key[2], text)
+            removed_stanza_labels += int(removed_label)
             rows[key] = text
-    return rows, removed_headings
+    return rows, removed_headings, removed_stanza_labels
 
 
 def download_source(destination: Path) -> str:
@@ -120,7 +135,7 @@ def download_source(destination: Path) -> str:
 
 def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
     headings = load_section_headings(headings_path)
-    local, removed_headings = read_local(local_path, headings)
+    local, removed_headings, removed_stanza_labels = read_local(local_path, headings)
     source: dict[tuple[str, int, str], str] = {}
     book_files = 0
     with zipfile.ZipFile(source_zip) as archive:
@@ -163,6 +178,7 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
         "external_book_files": book_files,
         "local_record_count": len(local),
         "local_section_heading_suffixes_separated": removed_headings,
+        "psalm119_stanza_labels_separated": removed_stanza_labels,
         "external_record_count": len(source),
         "common_record_count": len(common),
         "local_only_record_count": len(local_keys - source_keys),
