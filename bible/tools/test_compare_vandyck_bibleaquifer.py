@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare_vandyck_bibleaquifer import normalize, parse_usx, remove_section_heading, remove_psalm119_stanza_label
+from compare_vandyck_bibleaquifer import normalize, normalize_heading, parse_usx, remove_section_heading, remove_psalm119_stanza_label
 
 
 class BibleAquiferUsxTests(unittest.TestCase):
@@ -26,6 +26,29 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertTrue(removed)
         unchanged, removed = remove_section_heading("متن الآية.", "عنوان مختلف")
         self.assertEqual(unchanged, "متن الآية.")
+        self.assertFalse(removed)
+
+    def test_heading_match_ignores_arabic_diacritics_tatweel_and_punctuation(self):
+        text, removed = remove_section_heading("متن الآية. ثمن التبعية، ثم تتمة النص", "ثَمَنُ التَّبَعِيَّة")
+        self.assertEqual(text, "متن الآية. ، ثم تتمة النص")
+        self.assertTrue(removed)
+        self.assertEqual(normalize_heading("ثَمَنُ التَّبَعِيَّة"), "ثمن التبعية")
+
+    def test_heading_match_collapses_spacing_and_punctuation(self):
+        text, removed = remove_section_heading("نص العدد — دعوة   متى؛ متابعة النص", "دعوة مَتَّى")
+        self.assertEqual(text, "نص العدد — ؛ متابعة النص")
+        self.assertTrue(removed)
+
+    def test_ambiguous_repeated_heading_is_not_removed(self):
+        original = "عنوان ثم نص ثم عنوان"
+        text, removed = remove_section_heading(original, "عُنْوَان")
+        self.assertEqual(text, original)
+        self.assertFalse(removed)
+
+    def test_heading_inside_another_word_is_not_removed(self):
+        original = "متن غيرعنوان ملتصق"
+        text, removed = remove_section_heading(original, "عنوان")
+        self.assertEqual(text, original)
         self.assertFalse(removed)
 
     def test_separates_psalm119_stanza_letters(self):
