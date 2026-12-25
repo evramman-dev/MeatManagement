@@ -2693,3 +2693,16 @@ test('Genesis 1:5 study identifies its literary unit without changing the Bible 
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
+
+
+test('word study exposes word position, field-level provenance, and editorial review state', async () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'bible', 'rehla-study.js'), 'utf8');
+  expect(source).toContain('positionInVerse:Number(w.index)+1');
+  expect(source).toContain('lexiconSource:');
+  expect(source).toContain("morphologySource:w.source||''");
+  expect(source).toContain('موضعها في ترتيب كلمات هذه الآية');
+  expect(source).toContain('مصدر المعنى:');
+  expect(source).toContain('مصدر النص والتحليل:');
+  expect(source).toContain('حالة المراجعة');
+  expect(source).toContain('لا يوجد في سجل هذه المفردة اعتماد تحريري مستقل مثبت');
+});
