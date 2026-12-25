@@ -119,7 +119,7 @@ def compare(local_path: Path, source_zip: Path) -> dict:
          "local_text": local[key], "source_text": source[key]}
         for key in sorted(common) if local[key] != source[key]
     ]
-    by_book = Counter(key[0] for key in mismatches)
+    by_book = Counter(item["book_id"] for item in mismatches)
     return {
         "status": "MATCH" if local_keys == source_keys and not mismatches else "DIFFERENCES_FOUND",
         "local_source": "bible/data/ar-svd-1865.jsonl.gz",
