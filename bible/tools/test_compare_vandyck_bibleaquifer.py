@@ -90,7 +90,7 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertTrue(removed)
 
     def test_inline_speaker_heading_is_not_removed_when_anchor_follows_it(self):
-        original = "العريس فننظر إليك ماذا ترون في شولميت"
+        original = "العريس فننظر اليك ماذا ترون في شولميت"
         heading = {"title": "العريس", "afterText": "فننظر إليك"}
         text, removed = remove_inline_section_heading(original, heading)
         self.assertEqual(text, original)
