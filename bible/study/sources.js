@@ -1079,8 +1079,7 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Annotated overview and 118-name list with footnotes; bibliography includes Tadros Malaty, Stephen J. Davis, Gawdat Gabra and Mark N. Swanson. Use to trace claims to cited works.",
     access: "open-web-reference",
     reuse: "citation-and-original-synthesis"
-  }
-
+  },
   {
     id: "albishara-bible-encyclopedia",
     name: "البشارة — الموسوعة المسيحية العربية الإلكترونية",
