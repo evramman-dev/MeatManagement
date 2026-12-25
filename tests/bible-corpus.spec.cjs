@@ -2699,7 +2699,7 @@ test('word study exposes word position, field-level provenance, and editorial re
   const source = fs.readFileSync(path.join(__dirname, '..', 'bible', 'rehla-study.js'), 'utf8');
   expect(source).toContain('positionInVerse:Number(w.index)+1');
   expect(source).toContain('lexiconSource:');
-  expect(source).toContain('morphologySource:w.source||""');
+  expect(source).toContain("morphologySource:w.source||''");
   expect(source).toContain('موضعها في ترتيب كلمات هذه الآية');
   expect(source).toContain('مصدر المعنى:');
   expect(source).toContain('مصدر النص والتحليل:');
