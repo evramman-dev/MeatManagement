@@ -73,18 +73,24 @@ jobs:
         if: steps.corpus_scope.outputs.run_source_audit == 'true'
         run: python3 bible/tools/qa_corpus_samples.py
 
-      - name: Detect BibleAquifer comparison changes
-        id: bibleaquifer_scope
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.sha }}
+      - name: Test BibleAquifer USX parser
+        run: python3 -m unittest discover -s bible/tools -p "test_compare_vandyck_bibleaquifer.py"
+
+      - name: Compare Van Dyck corpus with pinned BibleAquifer USX
         run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "run_compare=true" >> "$GITHUB_OUTPUT"
-          elif [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
-            changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
-            if printf '%s\\n' "$changed" | grep -Eq '^(bible/tools/(compare_vandyck_bibleaquifer|test_compare_vandyck_bibleaquifer)\\.py|bible/data/ar-svd-1865\\.jsonl\\.gz)
+          python3 bible/tools/compare_vandyck_bibleaquifer.py \
+            --local bible/data/ar-svd-1865.jsonl.gz \
+            --output-dir bible-import-output/bibleaquifer-vandyck
+
+      - name: Upload BibleAquifer comparison report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: bibleaquifer-vandyck-comparison
+          path: bible-import-output/bibleaquifer-vandyck/comparison.*
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Report source-audit scope
         if: steps.corpus_scope.outputs.run_source_audit != 'true'
         run: echo "Arabic source corpus and parser are unchanged; exact external-archive comparison is not applicable to this app-only change."
