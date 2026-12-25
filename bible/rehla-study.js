@@ -771,7 +771,21 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    if(!tabLabels.some(([key])=>key===activeTab))activeTab=tabLabels[0]?.[0]||"meaning";
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
-   const cross=(verse.crossReferences||[]).map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
+    const crossReferences=[...new Set((Array.isArray(verse.crossReferences)?verse.crossReferences:[]).map(ref=>String(ref||'').trim()).filter(Boolean))];
+    const cross=crossReferences.map(ref=>'<button type="button" class="study-ref-pill" data-verse-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('');
+    const structureRows=Array.isArray(data.structure)?data.structure:[];
+    const verseUnit=structureRows.find(item=>{
+     const range=String(item?.range||'').trim();
+     const simple=range.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+     if(simple)return activeChapter>=Number(simple[1])&&activeChapter<=Number(simple[2]);
+     const detailed=range.match(/(?:\d+\s*[:：])?(\d+)\s*[-–—]\s*(?:(\d+)\s*[:：])?(\d+)/);
+     if(!detailed)return false;
+     const startVerse=Number(detailed[1]),endChapter=detailed[2]?Number(detailed[2]):activeChapter,endVerse=Number(detailed[3]);
+     const startChapter=range.match(/^(?:\D*?)(\d+)\s*[:：]/);
+     const fromChapter=startChapter?Number(startChapter[1]):activeChapter;
+     return (activeChapter>fromChapter||activeChapter===fromChapter&&verseNo>=startVerse)&&(activeChapter<endChapter||activeChapter===endChapter&&verseNo<=endVerse);
+    })||null;
+    const verseUnitCard=verseUnit?'<section class="study-literary-unit"><span>موضع الآية في تقسيم الإصحاح</span><strong>'+esc(verseUnit.title||'وحدة أدبية')+'</strong><small>'+esc(verseUnit.range||'')+'</small></section>':'';
    const bookLabel=readerBookHeading((books.find(b=>b.id===code)?.name||data.title||''),code);
    const notes=(Array.isArray(verse.interpretiveNotes)?verse.interpretiveNotes:[]).filter(x=>typeof x==='string'&&x.trim());
    const translations=(Array.isArray(verse.translationNotes)?verse.translationNotes:[]).filter(x=>typeof x==='string'&&x.trim());
@@ -802,6 +816,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    results.innerHTML=
     '<details class="study-chapter-overview"><summary><span>ملخص الإصحاح وتقسيمه</span><span class="study-overview-hint">عرض</span></summary><div class="study-overview-content"><div><span class="study-focus-label">ملخص الإصحاح</span><p>'+esc(data.summary||'')+'</p></div><div class="study-chapter-structure">'+(data.structure||[]).map(x=>'<div><strong>'+esc(x.range||'')+'</strong><span>'+esc(x.title||'')+'</span></div>').join('')+'</div></div></details>'+
     '<div class="study-verse-picker-head"><div><span class="study-section-kicker">تصفح الآيات</span><strong>الآية '+verseNo+' من '+total+'</strong></div><span class="study-chip">'+esc(verse.review?.status||data.review?.status||'draft')+'</span></div>'+
+    (verseUnitCard||'')+
     '<div class="study-verse-picker">'+(data.verses||[]).map(v=>'<button type="button" class="'+(Number(v.verse)===verseNo?'active':'')+'" data-pick-verse="'+v.verse+'">'+v.verse+'</button>').join('')+'</div>'+
     '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">سفر التكوين · الإصحاح '+new Intl.NumberFormat('ar-EG').format(activeChapter)+'</span><h3>الآية '+new Intl.NumberFormat('ar-EG').format(verseNo)+'</h3></div><button type="button" class="study-open-reader" data-open-reader>افتح في الكتاب</button></div>'+
     '<div class="study-stage-text-label">01 · النص الكتابي والترجمات</div><div class="study-verse-texts" data-study-verse-texts><div class="study-text-line"><b>العربية</b><p>جاري تحميل نص الآية...</p></div></div>'+
@@ -1393,6 +1408,10 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
 .study-source-card p{margin:5px 0;line-height:1.7}
 .study-source-card a{color:#315744;text-decoration:underline}
 .study-stage-text-label{margin:12px 0 7px;color:#315744;font-size:12px;font-weight:800}
+ .study-literary-unit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin:8px 0 12px;padding:11px 13px;border:1px solid #dce7dc;border-inline-start:3px solid #8b7447;border-radius:12px;background:#f6f8f4}
+ .study-literary-unit>span{grid-column:1/-1;color:#718075;font-size:10px}
+ .study-literary-unit strong{color:#294a38;font-size:13px;line-height:1.6}
+ .study-literary-unit small{color:#8a744c;font-size:10px;white-space:nowrap}
 .study-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .study-word-card{min-width:0;padding:12px;border:1px solid #e1e8e2;border-radius:14px;background:#f9fbf8}
 .study-word-original{font-size:20px;color:#244b37;font-weight:700;overflow-wrap:anywhere}

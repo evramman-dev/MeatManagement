@@ -2647,3 +2647,29 @@ test('optional Rehla cache failures stay silent and guarded reads return fallbac
   expect(result.cacheSaved).toBe(false);
   expect(result.errorMessage).toBe('');
 });
+
+
+test('Genesis 1:5 study identifies its literary unit without changing the Bible text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="books"]').click();
+  await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
+  await page.locator('[data-study-jump="integrated"]').click();
+  await page.locator('[data-integrated-pane="text"]').click();
+  const chapter = page.locator('[data-verse-study-chapter]');
+  await expect(chapter).toBeVisible();
+  await chapter.selectOption('1');
+  await page.locator('[data-pick-verse="5"]').click();
+  const unit = page.locator('.study-literary-unit');
+  await expect(unit).toContainText('النور واليوم الأول');
+  await expect(unit).toContainText('1:3-5');
+  await expect(page.locator('[data-study-verse-texts]')).toBeVisible();
+  await expect(page.locator('[data-study-verse-texts]')).not.toContainText('تعذر تحميل');
+  const dimensions = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
