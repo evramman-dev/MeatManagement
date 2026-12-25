@@ -2590,3 +2590,28 @@ test('Rehla persistent storage failures preserve prior values and surface a save
   expect(result.secondBatchValue).toBe('previous-second');
   expect(result.status).toContain('تعذر الحفظ على هذا الجهاز');
 });
+
+
+test('saving a verse keeps the user-entered reference and text when local storage is full', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="verses"]').click();
+  await page.locator('#verseReference').fill('مزمور 23:1');
+  await page.locator('#verseText').fill('الرب راعي فلا يعوزني شيء');
+  const previous = JSON.stringify([{ id: 'existing-verse', reference: 'مزمور 1:1', text: 'نص سابق' }]);
+  await page.evaluate(value => {
+    localStorage.setItem('rh_saved_verses', value);
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, nextValue) {
+      if (key === 'rh_saved_verses') throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, nextValue);
+    };
+  }, previous);
+
+  await page.locator('#saveVerseButton').click();
+  await expect(page.locator('#verseReference')).toHaveValue('مزمور 23:1');
+  await expect(page.locator('#verseText')).toHaveValue('الرب راعي فلا يعوزني شيء');
+  await expect(page.locator('#verseSaveStatus')).toContainText('تعذر الحفظ على هذا الجهاز');
+  await expect(page.locator('#verseSaveStatus')).not.toContainText('تم حفظ الآية');
+  const stored = await page.evaluate(() => localStorage.getItem('rh_saved_verses'));
+  expect(stored).toBe(previous);
+});
