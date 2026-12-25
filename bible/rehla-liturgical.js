@@ -114,7 +114,7 @@ function setupLiturgicalReadingView(hostId){
  host.dataset.readingMode="continuous";
  host.querySelectorAll(".liturgical-reading,.synax-reading-card,.synax-saint-card").forEach(card=>{card.hidden=false;card.removeAttribute("aria-hidden")});
  host.querySelectorAll(".coptic-reading-group-heading").forEach(el=>el.hidden=false);
- try{localStorage.removeItem("rh_liturgical_view_state.v1")}catch(e){}
+ window.rehlaSafeStorageRemove?.("rh_liturgical_view_state.v1");
 }
 window.setupLiturgicalReadingView=setupLiturgicalReadingView;
 async function toggleLiturgicalFullscreen(hostId,force){
