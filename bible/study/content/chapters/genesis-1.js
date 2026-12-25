@@ -55,7 +55,7 @@ export const GENESIS_1_VERSE_STUDY = {
         "pronunciation": "إن أرخي",
         "meaning": "في البدء",
         "note": "صياغة السبعينية، وتقابل افتتاح يوحنا 1:1.",
-        "crossReferences": [{ "reference": "يوحنا 1:1", "relationType": "مقابلة صياغية", "evidence": "صياغة السبعينية، وتقابل افتتاح يوحنا 1:1.", "sourceLabel": "ملاحظة الكلمة في دراسة رِحلة · تكوين 1:1", "reviewStatus": "draft" }]
+        "crossReferences": [{ "reference": "يوحنا 1:1", "relationType": "مقابلة صياغية", "scopeLabel": "العبارة اليونانية ἐν ἀρχῇ", "evidence": "صياغة السبعينية، وتقابل افتتاح يوحنا 1:1.", "sourceLabel": "ملاحظة الكلمة في دراسة رِحلة · تكوين 1:1", "reviewStatus": "draft" }]
       }
     ,
       {"hebrew":"בְּרֵאשִׁית","strongId":"H7225","note":"البداية أو الأصل، وتدل هنا على ابتداء فعل الخلق","source":"قاموس رِحلة المحلي، ربط صرفي أولي يحتاج مراجعة"},
