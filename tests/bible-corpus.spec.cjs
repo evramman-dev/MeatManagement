@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v430"');
+  expect(worker).toContain('const CACHE="rehla-v431"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -2734,7 +2734,6 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await page.locator('[data-study-jump="integrated"]').click();
   await page.locator('[data-integrated-pane="text"]').click();
   await page.locator('[data-verse-study-chapter]').selectOption('1');
-  await page.locator('[data-pick-verse="1"]').click();
   const words = page.locator('[data-study-word-list]');
   await expect(words.locator('.study-word-chip').first()).toBeVisible();
   await words.locator('.study-word-chip').filter({ hasText: 'בְּרֵאשִׁית' }).click();
