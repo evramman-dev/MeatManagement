@@ -39,6 +39,12 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertEqual(text, "نص العدد —")
         self.assertTrue(removed)
 
+    def test_embedded_unresolved_title_does_not_block_unique_boundary_title(self):
+        original = "نص العدد. الأصدقاء ثم تتمة النص. العروس"
+        text, removed = remove_section_heading(original, ["الأصدقاء", "العروس"], allow_embedded=False)
+        self.assertEqual(text, "نص العدد. الأصدقاء ثم تتمة النص.")
+        self.assertTrue(removed)
+
     def test_ambiguous_repeated_heading_is_not_removed(self):
         original = "عنوان ثم نص ثم عنوان"
         text, removed = remove_section_heading(original, "عُنْوَان")
