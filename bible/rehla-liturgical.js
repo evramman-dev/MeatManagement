@@ -7,8 +7,8 @@ let agpeyaPages=[];
 let agpeyaPageIndex=0;
 let agpeyaReadingMode="cards",agpeyaActiveHour="prime",agpeyaActiveWatch=null;
 const AGPEYA_PROGRESS_KEY="rh_agpeya_progress.v1";
-function agpeyaReadProgress(){try{return JSON.parse(localStorage.getItem(AGPEYA_PROGRESS_KEY)||"{}")}catch(e){return {}}}
-function agpeyaWriteProgress(hour,watch,index){const value=JSON.stringify({hour,watch:watch||null,index:Number(index)||0,updatedAt:new Date().toISOString()});if(typeof window.rehlaSafeStorageWrite==="function")return window.rehlaSafeStorageWrite(AGPEYA_PROGRESS_KEY,value);try{localStorage.setItem(AGPEYA_PROGRESS_KEY,value);return true}catch(e){return false}}
+function agpeyaReadProgress(){try{return JSON.parse((window.rehlaSafeStorageRead?.(AGPEYA_PROGRESS_KEY,"{}")??"{}"))}catch(e){return {}}}
+function agpeyaWriteProgress(hour,watch,index){const value=JSON.stringify({hour,watch:watch||null,index:Number(index)||0,updatedAt:new Date().toISOString()});return typeof window.rehlaSafeStorageWrite==="function"?window.rehlaSafeStorageWrite(AGPEYA_PROGRESS_KEY,value):false}
 function updateAgpeyaResumeCard(){const grid=document.getElementById("agpeyaHours"),progress=agpeyaReadProgress();if(!grid||!progress.hour)return;let card=document.getElementById("agpeyaResumeLast");if(!card){card=document.createElement("button");card.type="button";card.id="agpeyaResumeLast";card.className="agpeya-resume-card";grid.prepend(card)}card.innerHTML="<strong>استكمال آخر صلاة</strong><span>"+esc(HOURS.find(h=>h.id===progress.hour)?.name||"")+"</span>";card.onclick=()=>openAgpeyaHour(progress.hour,progress.watch||null)}
 function agpeyaSuggestedHour(){const h=new Date().getHours();if(h>=5&&h<9)return "prime";if(h>=9&&h<12)return "terce";if(h>=12&&h<15)return "sext";if(h>=15&&h<18)return "none";if(h>=18&&h<21)return "vespers";if(h>=21)return "compline";return "midnight"}
 const HOURS=[
@@ -114,7 +114,7 @@ function setupLiturgicalReadingView(hostId){
  host.dataset.readingMode="continuous";
  host.querySelectorAll(".liturgical-reading,.synax-reading-card,.synax-saint-card").forEach(card=>{card.hidden=false;card.removeAttribute("aria-hidden")});
  host.querySelectorAll(".coptic-reading-group-heading").forEach(el=>el.hidden=false);
- try{localStorage.removeItem("rh_liturgical_view_state.v1")}catch(e){}
+ window.rehlaSafeStorageRemove?.("rh_liturgical_view_state.v1");
 }
 window.setupLiturgicalReadingView=setupLiturgicalReadingView;
 async function toggleLiturgicalFullscreen(hostId,force){
@@ -146,8 +146,8 @@ function copticDisplay(c){
 }
 function synaxCopticDateFromKey(key){const m=String(key||"").match(/^(\d{1,2})\s+(.+)$/);if(!m)return null;const ix=rehlaSynaxMonthKeys.indexOf(m[2]);return ix<0?null:{day:Number(m[1]),month:ix+1}}
 function synaxFindGregorianDate(day,month,anchor){const base=anchor instanceof Date?anchor:todayLiturgicalDate(),found=[];for(let n=-380;n<=380;n++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+n,12),c=copticDateFallback(d);if(Number(c.day)===Number(day)&&rehlaSynaxCopticMonthNumber(c)===Number(month))found.push(d)}found.sort((x,y)=>Math.abs(x-base)-Math.abs(y-base));return found[0]||null}
-function synaxFavorites(){try{return JSON.parse(localStorage.getItem("rh_synax_favorites.v1")||"[]")}catch(e){return []}}
-function synaxSaveFavorites(v){const value=JSON.stringify(v);if(typeof window.rehlaSafeStorageWrite==="function")return window.rehlaSafeStorageWrite("rh_synax_favorites.v1",value);try{localStorage.setItem("rh_synax_favorites.v1",value);return true}catch(e){return false}}
+function synaxFavorites(){try{return JSON.parse((window.rehlaSafeStorageRead?.("rh_synax_favorites.v1","[]")??"[]"))}catch(e){return []}}
+function synaxSaveFavorites(v){const value=JSON.stringify(v);return typeof window.rehlaSafeStorageWrite==="function"?window.rehlaSafeStorageWrite("rh_synax_favorites.v1",value):false}
 function renderSynaxSearchResults(query){const host=document.getElementById("synaxSearchResults");if(!host)return;const normalize=v=>String(v||"").normalize("NFD").replace(/[ًٌٍَُِّْٰ]/g,"").replace(/\s+/g,"").toLocaleLowerCase("ar");const q=normalize(query);if(!q){host.innerHTML="<div class='synax-search-hint'>ابحث باسم قديس أو مناسبة، أو اختر شهرًا قبطيًا ويومًا.</div>";return}ensureRehlaLocalSynaxarium().then(data=>{const results=[];Object.entries(data).forEach(([key,entries])=>{const c=synaxCopticDateFromKey(key);(Array.isArray(entries)?entries:[]).forEach(entry=>{if(normalize(entry.name).includes(q)){const date=c?synaxFindGregorianDate(c.day,c.month,todayLiturgicalDate()):null;results.push({key,entry,date})}})});results.sort((x,y)=>String(x.entry.name).localeCompare(String(y.entry.name),"ar"));host.innerHTML=results.length?results.slice(0,40).map((r,i)=>"<button type='button' class='synax-search-result' data-synax-result='"+i+"'><strong>"+esc(r.entry.name||"تذكار")+"</strong><span>"+esc(r.key)+"</span></button>").join(""):"<div class='synax-search-hint'>لا توجد نتيجة مطابقة في السجل المحلي.</div>";host.querySelectorAll("[data-synax-result]").forEach((button,i)=>button.addEventListener("click",()=>{const r=results[i];if(!r?.date)return;document.getElementById("synaxDateInput").value=iso(r.date);renderStandaloneSynaxarium();document.getElementById("standaloneSynaxContent")?.scrollIntoView({behavior:"smooth",block:"start"})}))}).catch(()=>{host.innerHTML="<div class='synax-search-hint'>تعذر البحث في السجل المحلي. أعد المحاولة.</div>"})}
 async function synaxCopyOrShare(entry,share){const text=String(entry?.name||"تذكار")+"\n\n"+String(entry?.text||"");if(share&&navigator.share){try{await navigator.share({title:entry?.name||"السنكسار القبطي",text});return}catch(e){if(e?.name==="AbortError")return}}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return}}catch(e){}const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();try{document.execCommand("copy")}catch(e){}area.remove()}
 function renderSynaxFavorites(){const host=document.getElementById("synaxFavoritesList"),count=document.getElementById("synaxFavoritesCount");if(!host)return;const ids=synaxFavorites();if(count)count.textContent=String(ids.length);if(!ids.length){host.innerHTML="<div class='synax-search-hint'>لم تحفظ تذكارات بعد. استخدم النجمة بجوار اسم القديس.</div>";return}ensureRehlaLocalSynaxarium().then(data=>{const rows=[];Object.entries(data).forEach(([key,entries])=>(Array.isArray(entries)?entries:[]).forEach((entry,i)=>{const id=String(entry.id||entry.name||key+"-"+i);if(ids.includes(id))rows.push({key,entry})}));host.innerHTML=rows.length?rows.map((r,i)=>"<button type='button' class='synax-favorite-row' data-synax-fav-row='"+i+"'><strong>"+esc(r.entry.name||"تذكار")+"</strong><span>"+esc(r.key)+"</span></button>").join(""):"<div class='synax-search-hint'>لا توجد تفاصيل محفوظة لهذه العناصر في السجل الحالي.</div>";host.querySelectorAll("[data-synax-fav-row]").forEach((button,i)=>button.addEventListener("click",()=>{const c=synaxCopticDateFromKey(rows[i].key),d=c&&synaxFindGregorianDate(c.day,c.month,todayLiturgicalDate());if(d){document.getElementById("synaxDateInput").value=iso(d);renderStandaloneSynaxarium()}}))}).catch(()=>{host.innerHTML="<div class='synax-search-hint'>تعذر تحميل المفضلة.</div>"})}
@@ -624,7 +624,7 @@ async function renderCopticReadingsForDate(date){
  if(gregorian)gregorian.textContent=dateText;
  const cacheKey="rehla.copticReadings."+dateKey,calendarKey="rehla.copticReadings.calendar."+dateKey;
  let readings=null,calendar=null;
- try{readings=JSON.parse(localStorage.getItem(cacheKey)||"null");calendar=JSON.parse(localStorage.getItem(calendarKey)||"null")}catch(e){}
+ try{readings=JSON.parse(window.rehlaSafeStorageRead?.(cacheKey)||"null");calendar=JSON.parse(window.rehlaSafeStorageRead?.(calendarKey)||"null")}catch(e){}
  const paint=async()=>{
   if(token!==copticReadingDateRequest)return;
   const c=calendar?.coptic||copticDateFallback(target);
@@ -644,7 +644,7 @@ async function renderCopticReadingsForDate(date){
   readings=await response.json();
   try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
   if(token!==copticReadingDateRequest)return;
-  try{localStorage.setItem(cacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarKey,JSON.stringify(calendar))}catch(e){}
+  if(typeof window.rehlaSafeStorageCacheWrite==="function"){window.rehlaSafeStorageCacheWrite(cacheKey,JSON.stringify(readings));if(calendar)window.rehlaSafeStorageCacheWrite(calendarKey,JSON.stringify(calendar))}
   await paint();
   if(status)status.textContent="تم تحميل قراءات التاريخ المختار.";
   const c=calendar?.coptic||copticDateFallback(target);
@@ -671,11 +671,11 @@ function copticCalendarYearMap(year){
  return map;
 }
 function copticCalendarState(){
- try{const saved=JSON.parse(localStorage.getItem(COPTIC_CALENDAR_STATE_KEY)||"null");if(saved&&Number.isInteger(Number(saved.year))&&Number(saved.month)>=1&&Number(saved.month)<=13)return {year:Number(saved.year),month:Number(saved.month),selectedDate:/^\d{4}-\d{2}-\d{2}$/.test(saved.selectedDate||"")?saved.selectedDate:""};}catch(e){}
+ try{const saved=JSON.parse(window.rehlaSafeStorageRead?.(COPTIC_CALENDAR_STATE_KEY)||"null");if(saved&&Number.isInteger(Number(saved.year))&&Number(saved.month)>=1&&Number(saved.month)<=13)return {year:Number(saved.year),month:Number(saved.month),selectedDate:/^\d{4}-\d{2}-\d{2}$/.test(saved.selectedDate||"")?saved.selectedDate:""};}catch(e){}
  const today=copticDateFallback(todayLiturgicalDate());return {year:Number(today.year),month:rehlaSynaxCopticMonthNumber(today),selectedDate:""};
 }
 let copticCalendarCurrent=copticCalendarState();
-function copticCalendarSave(){const value=JSON.stringify(copticCalendarCurrent);if(typeof window.rehlaSafeStorageWrite==="function")return window.rehlaSafeStorageWrite(COPTIC_CALENDAR_STATE_KEY,value);try{localStorage.setItem(COPTIC_CALENDAR_STATE_KEY,value);return true}catch(e){return false}}
+function copticCalendarSave(){const value=JSON.stringify(copticCalendarCurrent);return typeof window.rehlaSafeStorageWrite==="function"?window.rehlaSafeStorageWrite(COPTIC_CALENDAR_STATE_KEY,value):false}
 function copticCalendarRender(){
  const host=document.getElementById("copticMonthlyCalendarPanel");if(!host)return;
  const map=copticCalendarYearMap(copticCalendarCurrent.year),days=map[copticCalendarCurrent.month]||{},entries=Object.entries(days).map(([day,date])=>({day:Number(day),date})).sort((a,b)=>a.day-b.day);
