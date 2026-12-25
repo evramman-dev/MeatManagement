@@ -2665,6 +2665,11 @@ test('Genesis 1:5 study identifies its literary unit without changing the Bible 
   const unit = page.locator('.study-literary-unit');
   await expect(unit).toContainText('النور واليوم الأول');
   await expect(unit).toContainText('1:3-5');
+  const unitVerses = unit.locator('.study-literary-unit-verses [data-pick-verse]');
+  await expect(unitVerses).toHaveCount(3);
+  await unitVerses.filter({ hasText: '٣' }).click();
+  await expect(unit.locator('.study-literary-unit-verses [data-pick-verse].active')).toHaveText('٣');
+  await expect(page.locator('.study-verse-detail h3')).toContainText('٣');
   await expect(page.locator('[data-study-verse-texts]')).toBeVisible();
   await expect(page.locator('[data-study-verse-texts]')).not.toContainText('تعذر تحميل');
   const dimensions = await page.evaluate(() => ({
