@@ -38,7 +38,7 @@ async function openReaderChapter(page, { translation, covenant, section, book, c
   await chooseReaderOption(page, 'all');
 
   await expect(page.locator('#readerPickerModal')).toBeHidden();
-  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit')).not.toHaveCount(0);
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
 }
 
