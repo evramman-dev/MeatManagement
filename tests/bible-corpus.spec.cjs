@@ -1443,8 +1443,8 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
     return { html: el.innerHTML, verseText: clone.textContent, displayText: el.textContent };
   });
   const normalizeArabic = value => value.normalize('NFD')
-    .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
-    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/\\s+/g, ' ').trim();
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
   const friendsVerseText = normalizeArabic(friendsMarkup.verseText);
   const friendsDisplayText = normalizeArabic(friendsMarkup.displayText);
   expect(friendsVerseText).toContain('شربت خمري مع لبني');
