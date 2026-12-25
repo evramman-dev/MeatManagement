@@ -2713,6 +2713,7 @@ test('word-level cross references retain their relation, evidence, source and re
   const chapter = fs.readFileSync(path.join(__dirname, '..', 'bible', 'study', 'content', 'chapters', 'genesis-1.js'), 'utf8');
   const index = fs.readFileSync(path.join(__dirname, '..', 'bible', 'index.html'), 'utf8');
   expect(study).toContain('wordCrossReferences:Array.isArray(term?.crossReferences)');
+  expect(study).toContain('normalizeLemma(w.text||w.surface)');
   expect(study).toContain('data-study-word-ref');
   expect(study).toContain('الشواهد المرتبطة بالمفردة');
   expect(study).toContain('نوع العلاقة غير محدد في المصدر');
