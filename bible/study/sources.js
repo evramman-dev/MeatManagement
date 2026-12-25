@@ -1139,6 +1139,16 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "مواضع مقدمة السفر والعناوين الداخلية داخل النص؛ فُحصت أمثلة من لوقا 1 والجامعة 1، مع اختلاف العناوين بحسب الترجمة. تستخدم لتحديد حقول المقدمة والبنية الأدبية، لا لنقل النصوص حرفيًا.",
     access: "open-web-reference",
     reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "godod-bible-treasures",
+    name: "جدد وعتقاء — كنوز الكتاب المقدس",
+    type: "bible-study-platform",
+    language: "ar",
+    url: "https://godod.app/Mat.html#/Mat/ch/1",
+    scope: "مرجع استكشافي لقارئ متّى ومكتبة دراسة كتابية. يذكر وصف الموقع المفهرس أكثر من 380 ألف شاهد من كنز معرفة الكتاب المقدس (TSK)، وربط فاندايك وكتاب الحياة وKJV بأرقام Strong، وقواميس Strong وBDB وAbbott-Smith بالعربية، وعرضًا بين السطور، وخرائط للأماكن، وقراءة زمنية، وخرائط ذهنية. لم تُتحقق هذه الخصائص بصريًا داخل التطبيق في جلسة المراجعة؛ يلزم فحص مباشر قبل اعتماد تفاصيل تنفيذية أو محتوى.",
+    access: "open-web-reference",
+    reuse: "feature-study-only-pending-live-audit"
   }
 
 ];
