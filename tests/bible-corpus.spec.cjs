@@ -2734,6 +2734,7 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await page.locator('[data-study-jump="integrated"]').click();
   await page.locator('[data-integrated-pane="text"]').click();
   await page.locator('[data-verse-study-chapter]').selectOption('1');
+  await page.locator('[data-verse-tab="language"]').click();
   const words = page.locator('[data-study-word-list]');
   await expect(words.locator('.study-word-chip').first()).toBeVisible();
   await words.locator('.study-word-chip').filter({ hasText: 'בְּרֵאשִׁית' }).click();
