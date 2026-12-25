@@ -1079,7 +1079,68 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Annotated overview and 118-name list with footnotes; bibliography includes Tadros Malaty, Stephen J. Davis, Gawdat Gabra and Mark N. Swanson. Use to trace claims to cited works.",
     access: "open-web-reference",
     reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "albishara-bible-encyclopedia",
+    name: "البشارة — الموسوعة المسيحية العربية الإلكترونية",
+    type: "bible-reference-portal",
+    language: "ar",
+    url: "https://albishara.net/",
+    scope: "بوابة مرجعية متعددة الأقسام: نصوص كتابية عربية، مقارنة الترجمات واللغات، العرض المتقدم، مقدمات الأسفار، المعاجم والفهارس، الخرائط، ودليل الكنائس. فُحصت بنية الموقع وروابطه في 2026-12-25.",
+    access: "open-web-reference",
+    reuse: "navigation-and-original-synthesis"
+  },
+  {
+    id: "albishara-parallel-bible-reader",
+    name: "البشارة — مقارنة الترجمات واللغات والعرض المتقدم",
+    type: "bible-text-interface-reference",
+    language: "ar-multilingual",
+    url: "https://albishara.net/bible/compare",
+    scope: "اختيار ترجمات عربية متعددة ونصوص سريانية ويونانية وعبرية وإنكليزية وفرنسية، مع عرض متقدم مستمر وعرض شاقولي للآيات وخيار التشكيل. مرجع لتصميم المقارنة والتنقل فقط؛ لا يُستخدم مصدرًا لنصوص رِحلة.",
+    access: "open-web-reference",
+    reuse: "interface-study-only"
+  },
+  {
+    id: "albishara-biblical-dictionary",
+    name: "البشارة — قاموس الكتاب المقدس",
+    type: "biblical-dictionary-reference",
+    language: "ar",
+    url: "https://albishara.net/dict/K/read/1559",
+    scope: "مداخل معجمية عربية تتضمن تعريفات لغوية وجغرافية وتاريخية وروابط إلى مواضع كتابية؛ أمثلة مدققة أثناء المراجعة: دهر، دمشق، بيت شان، ثياتيرا. تُفحص كل معلومة على حدة وتُقابل بمراجع أحدث.",
+    access: "open-web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "albishara-biblical-atlas",
+    name: "البشارة — أطلس وخرائط الكتاب المقدس",
+    type: "biblical-atlas-reference",
+    language: "ar",
+    url: "https://albishara.net/maps",
+    scope: "فهرس خرائط جغرافية وتاريخية من عصر الآباء إلى الكنيسة الأولى، بما فيها الخروج وعبور الأردن والممالك والإمبراطوريات ورحلات بولس والكنائس الأولى؛ تُراجع بيانات كل خريطة ومصدرها وتواريخها قبل أي اعتماد.",
+    access: "open-web-reference",
+    reuse: "geographic-cross-check"
+  },
+  {
+    id: "albishara-church-directory",
+    name: "البشارة — دليل الكنائس في الشرق الأوسط",
+    type: "church-directory-reference",
+    language: "ar",
+    url: "https://albishara.net/churches/sect/4/78",
+    scope: "فهرسة الكنائس بحسب الطائفة والإيبارشية والمنطقة؛ مثال: قوائم إيبارشيات قبطية في القاهرة ومناطق مصر والقدس. دليل استكشافي تاريخي/جغرافي لا يثبت الوضع الحالي أو العناوين وبيانات الاتصال دون تحقق مستقل.",
+    access: "open-web-reference",
+    reuse: "discovery-only"
+  },
+  {
+    id: "albishara-book-introductions",
+    name: "البشارة — مقدمات الأسفار ضمن قارئ الكتاب المقدس",
+    type: "bible-book-introduction-reference",
+    language: "ar",
+    url: "https://albishara.net/bible/chapter/M/42/1?mstmr=0&tshkeel=1",
+    scope: "مواضع مقدمة السفر والعناوين الداخلية داخل النص؛ فُحصت أمثلة من لوقا 1 والجامعة 1، مع اختلاف العناوين بحسب الترجمة. تستخدم لتحديد حقول المقدمة والبنية الأدبية، لا لنقل النصوص حرفيًا.",
+    access: "open-web-reference",
+    reuse: "citation-and-original-synthesis"
   }
+
 ];
 
 export function getRehlaSource(id) {
