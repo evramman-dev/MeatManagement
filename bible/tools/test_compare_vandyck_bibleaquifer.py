@@ -29,14 +29,14 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertFalse(removed)
 
     def test_heading_match_ignores_arabic_diacritics_tatweel_and_punctuation(self):
-        text, removed = remove_section_heading("متن الآية. ثمن التبعية، ثم تتمة النص", "ثَمَنُ التَّبَعِيَّة")
-        self.assertEqual(text, "متن الآية. ، ثم تتمة النص")
+        text, removed = remove_section_heading("متن الآية. ثمن التبعية", "ثَمَنُ، التَّبَعِيَّة")
+        self.assertEqual(text, "متن الآية.")
         self.assertTrue(removed)
         self.assertEqual(normalize_heading("ثَمَنُ التَّبَعِيَّة"), "ثمن التبعية")
 
     def test_heading_match_collapses_spacing_and_punctuation(self):
-        text, removed = remove_section_heading("نص العدد — دعوة   متى؛ متابعة النص", "دعوة مَتَّى")
-        self.assertEqual(text, "نص العدد — ؛ متابعة النص")
+        text, removed = remove_section_heading("نص العدد — دعوة   متى", "دعوة، مَتَّى")
+        self.assertEqual(text, "نص العدد —")
         self.assertTrue(removed)
 
     def test_ambiguous_repeated_heading_is_not_removed(self):
