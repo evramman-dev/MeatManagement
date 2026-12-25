@@ -1440,14 +1440,19 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   const friendsMarkup = await friends.evaluate(el => {
     const clone = el.cloneNode(true);
     clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
-    return { html: el.innerHTML, verseText: clone.textContent };
+    return { html: el.innerHTML, verseText: clone.textContent, displayText: el.textContent };
   });
-  expect(friendsMarkup.verseText).toContain('شربت خمري مع لبني');
-  expect(friendsMarkup.verseText).toContain('كلوا أيها الأصحاب');
-  expect(friendsMarkup.verseText).not.toContain('الأصدقاء');
-  expect((friendsMarkup.verseText.match(/العروس/g) || []).length).toBe(1);
-  expect(friendsMarkup.html.indexOf('شربت خمري مع لبني')).toBeLessThan(friendsMarkup.html.indexOf('reader-inline-section-title'));
-  expect(friendsMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(friendsMarkup.html.indexOf('كلوا أيها الأصحاب'));
+  const normalizeArabic = value => value.normalize('NFD')
+    .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/\\s+/g, ' ').trim();
+  const friendsVerseText = normalizeArabic(friendsMarkup.verseText);
+  const friendsDisplayText = normalizeArabic(friendsMarkup.displayText);
+  expect(friendsVerseText).toContain('شربت خمري مع لبني');
+  expect(friendsVerseText).toContain('كلوا ايها الاصحاب');
+  expect(friendsVerseText).not.toContain('الاصدقاء');
+  expect((friendsVerseText.match(/العروس/g) || []).length).toBe(1);
+  expect(friendsDisplayText.indexOf('شربت خمري مع لبني')).toBeLessThan(friendsDisplayText.indexOf('الاصدقاء'));
+  expect(friendsDisplayText.indexOf('الاصدقاء')).toBeLessThan(friendsDisplayText.indexOf('كلوا ايها الاصحاب'));
 
   await openReaderChapter(page, {
     translation: 'AR-SVD-1865',
@@ -1461,13 +1466,15 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   const bridegroomMarkup = await bridegroom.evaluate(el => {
     const clone = el.cloneNode(true);
     clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
-    return { html: el.innerHTML, verseText: clone.textContent };
+    return { verseText: clone.textContent, displayText: el.textContent };
   });
-  expect(bridegroomMarkup.verseText).toContain('فننظر إليك');
-  expect(bridegroomMarkup.verseText).toContain('ماذا ترون في شولميت');
-  expect(bridegroomMarkup.verseText).not.toContain('العريس');
-  expect(bridegroomMarkup.html.indexOf('فننظر إليك')).toBeLessThan(bridegroomMarkup.html.indexOf('reader-inline-section-title'));
-  expect(bridegroomMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(bridegroomMarkup.html.indexOf('ماذا ترون في شولميت'));
+  const bridegroomVerseText = normalizeArabic(bridegroomMarkup.verseText);
+  const bridegroomDisplayText = normalizeArabic(bridegroomMarkup.displayText);
+  expect(bridegroomVerseText).toContain('فننظر اليك');
+  expect(bridegroomVerseText).toContain('ماذا ترون في شولميت');
+  expect(bridegroomVerseText).not.toContain('العريس');
+  expect(bridegroomDisplayText.indexOf('فننظر اليك')).toBeLessThan(bridegroomDisplayText.indexOf('العريس'));
+  expect(bridegroomDisplayText.indexOf('العريس')).toBeLessThan(bridegroomDisplayText.indexOf('ماذا ترون في شولميت'));
 
   await page.locator('#readerOptionsButton').click();
   await page.locator('#readerModeVerses').click();
@@ -1483,7 +1490,7 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
     chapter: 11
   });
   const solomon = page.locator('#chapterContent [data-reader-verse*="|1KI|11|40"] .reader-verse-text');
-  const solomonText = await solomon.evaluate(el => el.textContent);
+  const solomonText = normalizeArabic(await solomon.evaluate(el => el.textContent));
   expect((solomonText.match(/وفاة سليمان/g) || []).length).toBe(1);
 });
 
