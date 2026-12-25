@@ -1,6 +1,11 @@
 name: Prepare Arabic Bible corpora
 
 on:
+  push:
+    branches:
+      - audit/refresh-vandyck-source-20261226
+    paths:
+      - ".github/workflows/prepare-arabic-bible-corpus.yml"
   workflow_dispatch:
     inputs:
       translation:
@@ -34,8 +39,9 @@ jobs:
       - name: Download and prepare source corpora
         run: |
           python bible/tools/prepare_ebible_usfm.py \
-            --translation "${{ inputs.translation }}" \
+            --translation "${{ inputs.translation || 'AR-SVD-1865' }}" \
             --output-dir bible-import-output
+          cp bible/data/ar-svd-1865.jsonl.gz bible-import-output/approved-local-ar-svd-1865.jsonl.gz
 
       - name: Publish prepared corpus and audit reports
         uses: actions/upload-artifact@v4
