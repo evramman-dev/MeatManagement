@@ -2737,7 +2737,7 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await page.locator('[data-verse-tab="language"]').click();
   const words = page.locator('[data-study-word-list]');
   await expect(words.locator('.study-word-chip').first()).toBeVisible();
-  await words.locator('.study-word-chip').filter({ hasText: 'בְּרֵאשִׁית' }).click();
+  await words.locator('.study-word-group').filter({ hasText: 'العبرية' }).locator('.study-word-chip').first().click();
   const linked = words.locator('.study-word-references');
   await expect(linked).toContainText('إشعياء 46:10');
   await expect(linked).toContainText('مقارنة في صيغة البدء');
