@@ -140,6 +140,12 @@ def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
     if len(spans) != 1:
         return text, False
     start, end = spans[0]
+    # A section heading may be detached only when it is a trailing suffix.
+    # This prevents a unique phrase inside the verse body from being removed.
+    trailing = text[end:]
+    if any(not char.isspace() and not unicodedata.category(char).startswith("P")
+           for char in trailing):
+        return text, False
     return normalize(text[:start] + " " + text[end:]), True
 
 
