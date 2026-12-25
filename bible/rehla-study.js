@@ -725,7 +725,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
  Promise.all([canonicalStudyModulePromise,studyMethodologyModulePromise]).then(([mod,methodology])=>{
   if(!host.isConnected||host.closest('#bookDetail')?.dataset.bookId!==id)return;
   const chapters=mod.listVerseChapterStudies(code);
-  let savedStudyLocation={};try{savedStudyLocation=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}')}catch{}
+  let savedStudyLocation=get('rehla.study.location.v1',{});if(!savedStudyLocation||typeof savedStudyLocation!=='object'||Array.isArray(savedStudyLocation))savedStudyLocation={};
   const savedForBook=savedStudyLocation.book===id;
   const requestedChapter=Number(preferredChapter)||(savedForBook?Number(savedStudyLocation.chapter)||0:0);
   const renderStudyAvailability=()=>{
@@ -752,7 +752,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   const savedReaderVerse=(typeof readerSelection!=='undefined'&&readerSelection.book===code&&Number(readerSelection.chapter)===activeChapter)?Number(readerSelection.verse)||1:1;
   let activeVerse=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter?Number(savedStudyLocation.verse)||savedReaderVerse:savedReaderVerse;
   let activeTab=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter&&typeof savedStudyLocation.tab==='string'?savedStudyLocation.tab:'meaning';
-  const saveStudyLocation=()=>{try{const current=JSON.parse(localStorage.getItem('rehla.study.location.v1')||'{}');localStorage.setItem('rehla.study.location.v1',JSON.stringify({...current,book:id,chapter:activeChapter,verse:activeVerse,tab:activeTab,updatedAt:Date.now()}))}catch{}};
+  const saveStudyLocation=()=>{const current=get('rehla.study.location.v1',{});const next=current&&typeof current==='object'&&!Array.isArray(current)?current:{};if(!safeStorageBatch([['rehla.study.location.v1',JSON.stringify({...next,book:id,chapter:activeChapter,verse:activeVerse,tab:activeTab,updatedAt:Date.now()})]]))announceStudyStorageError()};
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
   const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
@@ -937,7 +937,7 @@ window.openRehlaStudyCenter=function(btn){
 };
 window.openStudyAtReaderPosition=function(book,chapter,verse){
  if(!window.openRehlaStudyCenter())return false;
- try{localStorage.setItem('rehla.study.location.v1',JSON.stringify({book,chapter:Number(chapter)||1,verse:Number(verse)||1,tab:'meaning',updatedAt:Date.now()}))}catch(error){}
+ if(!safeStorageBatch([['rehla.study.location.v1',JSON.stringify({book,chapter:Number(chapter)||1,verse:Number(verse)||1,tab:'meaning',updatedAt:Date.now()})]]))announceStudyStorageError();
  bookDetail(book,Number(chapter)||1);
  return true;
 };
@@ -1750,8 +1750,8 @@ function showStudySearch(){const p=document.getElementById('studyPanel');p.inner
 function showBooks(){
  const p=document.getElementById('studyPanel');
  const storageKey='rehla.study.location.v1';
- const readSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{return {}}};
- const saveSaved=value=>{try{localStorage.setItem(storageKey,JSON.stringify(value))}catch{}};
+ const readSaved=()=>{const value=get(storageKey,{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{}};
+ const saveSaved=value=>{if(!safeStorageBatch([[storageKey,JSON.stringify(value)]]))announceStudyStorageError()};
  const validBook=id=>books.find(book=>book.id===id)||books[0];
  const saved=readSaved();
  const initial=validBook(saved.book||(typeof readerSelection!=='undefined'&&readerSelection.book)||'GEN');
@@ -1856,7 +1856,7 @@ function bookDetail(id,chapterNumber=1){
  }
  const noteKey='rehla.study.notebook.v1:'+id+':'+Math.max(1,Number(chapterNumber)||1);
  const progressKey='rehla.study.integrated-progress.v1:'+id+':'+Math.max(1,Number(chapterNumber)||1);
- const readProgress=()=>{try{const value=JSON.parse(localStorage.getItem(progressKey)||'[]');return Array.isArray(value)?value:[]}catch{return []}};
+ const readProgress=()=>{const raw=get(progressKey,[]),allowed=new Set(stages.map(stage=>stage.target)),clean=Array.isArray(raw)?[...new Set(raw.filter(key=>typeof key==='string'&&allowed.has(key)))]:[];if(JSON.stringify(raw)!==JSON.stringify(clean)&&!safeStorageBatch([[progressKey,JSON.stringify(clean)]]))announceStudyStorageError();return clean};
  let visited=new Set(readProgress()),availableTabs=new Set(),availableSections=new Set(),availableStageIds=new Set();
  const stageAliases={text:['text'],comparison:['comparison'],language:['language'],lexicon:['lexicon'],context:['context','background'],exegesis:['exegesis','meaning'],theology:['theology','meaning'],patristic:['patristic'],reflection:['reflection','application'],sources:['sources']};
  const syncStageAvailability=()=>{availableStageIds.clear();stages.forEach(stage=>{const keys=stageAliases[stage.id]||[stage.id];const available=stage.id==='text'?availableTabs.size>0:keys.some(key=>availableTabs.has(key)||availableSections.has(key));if(available)availableStageIds.add(stage.id)});p.querySelectorAll('[data-study-stage]').forEach(button=>{button.hidden=!availableStageIds.has(button.dataset.studyStage)});const count=p.querySelector('.study-stage-map-head .study-chip');if(count)count.textContent=availableStageIds.size+' محطات متاحة';const bar=p.querySelector('.study-integrated-progress i'),label=p.querySelector('.study-integrated-progress-label strong');if(bar)bar.style.width=Math.round(visited.size/Math.max(1,availableStageIds.size)*100)+'%';if(label)label.textContent=visited.size+' من '+availableStageIds.size;};
