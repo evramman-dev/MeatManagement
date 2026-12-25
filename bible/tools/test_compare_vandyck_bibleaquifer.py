@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare_vandyck_bibleaquifer import normalize, parse_usx
+from compare_vandyck_bibleaquifer import normalize, parse_usx, remove_section_heading
 
 
 class BibleAquiferUsxTests(unittest.TestCase):
@@ -19,6 +19,14 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertEqual(book, "MAT")
         self.assertEqual(verses[("MAT", 1, "1")], "كِتَابُ مِيلَادِ يَسُوعَ.")
         self.assertEqual(verses[("MAT", 1, "2")], "إِبْراهِيمُ وَلَدَ إِسْحاقَ.")
+
+    def test_separates_known_section_heading_from_verse_tail(self):
+        text, removed = remove_section_heading("متن الآية. عنوان الفقرة", "عنوان الفقرة")
+        self.assertEqual(text, "متن الآية.")
+        self.assertTrue(removed)
+        unchanged, removed = remove_section_heading("متن الآية.", "عنوان مختلف")
+        self.assertEqual(unchanged, "متن الآية.")
+        self.assertFalse(removed)
 
     def test_normalizes_spaces_but_not_punctuation_or_diacritics(self):
         self.assertEqual(normalize("كلمة\u00a0  ثانية"), "كلمة ثانية")
