@@ -30,6 +30,7 @@ export const GENESIS_1_VERSE_STUDY = {
     "keyWords": [
       {
         "hebrew": "בְּרֵאשִׁית",
+        "strongId": "H7225",
         "pronunciation": "بِريشيت",
         "meaning": "في البدء أو في بداية",
         "note": "افتتاح سفر التكوين، وتقارن بصيغ البدء في إشعياء 46:10.",
@@ -37,6 +38,7 @@ export const GENESIS_1_VERSE_STUDY = {
       },
       {
         "hebrew": "בָּרָא",
+        "strongId": "H1254",
         "pronunciation": "بارا",
         "meaning": "خلق",
         "note": "فعل يُستخدم في العهد القديم مع الله فاعلًا في مواضع بارزة مثل تكوين 1:1 وإشعياء 40:26.",
