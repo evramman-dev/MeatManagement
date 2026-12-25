@@ -99,17 +99,18 @@ def _heading_match_spans(text: str, title: str) -> list[tuple[int, int]]:
         return []
     normalized_text: list[str] = []
     source_offsets: list[int] = []
-    for index, char in enumerate(unicodedata.normalize("NFD", text)):
-        category = unicodedata.category(char)
-        if char == "\u0640" or category == "Mn" or category.startswith("P"):
-            continue
-        if char.isspace():
-            if normalized_text and normalized_text[-1] != " ":
-                normalized_text.append(" ")
-                source_offsets.append(index)
-            continue
-        normalized_text.append(char)
-        source_offsets.append(index)
+    for index, original_char in enumerate(text):
+        for char in unicodedata.normalize("NFD", original_char):
+            category = unicodedata.category(char)
+            if char == "\u0640" or category == "Mn" or category.startswith("P"):
+                continue
+            if char.isspace():
+                if normalized_text and normalized_text[-1] != " ":
+                    normalized_text.append(" ")
+                    source_offsets.append(index)
+                continue
+            normalized_text.append(char)
+            source_offsets.append(index)
     haystack = "".join(normalized_text).strip()
     # Keep offsets aligned after trimming leading/trailing normalized spaces.
     leading = len("".join(normalized_text)) - len("".join(normalized_text).lstrip())
