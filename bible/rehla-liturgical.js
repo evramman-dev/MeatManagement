@@ -644,7 +644,7 @@ async function renderCopticReadingsForDate(date){
   readings=await response.json();
   try{const cr=await fetch(COPTIC_CALENDAR_API+"/"+dateKey,{headers:{Accept:"application/json"}});if(cr.ok)calendar=await cr.json()}catch(e){}
   if(token!==copticReadingDateRequest)return;
-  try{localStorage.setItem(cacheKey,JSON.stringify(readings));if(calendar)localStorage.setItem(calendarKey,JSON.stringify(calendar))}catch(e){}
+  if(typeof window.rehlaSafeStorageCacheWrite==="function"){window.rehlaSafeStorageCacheWrite(cacheKey,JSON.stringify(readings));if(calendar)window.rehlaSafeStorageCacheWrite(calendarKey,JSON.stringify(calendar))}
   await paint();
   if(status)status.textContent="تم تحميل قراءات التاريخ المختار.";
   const c=calendar?.coptic||copticDateFallback(target);
