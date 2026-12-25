@@ -2197,7 +2197,7 @@ function bindReaderVerseActions(){
  root.querySelectorAll("[data-reader-highlight-clear]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();setReaderHighlight(b.dataset.readerHighlightClear,null)}));
  root.querySelectorAll("[data-reader-highlight-toggle]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const p=b.closest("[data-reader-verse]"),palette=p?.querySelector(".reader-highlight-palette");if(palette)palette.style.display=palette.style.display==="none"?"flex":"none"}));
  root.querySelectorAll(".reader-verse-unit[data-reader-verse]").forEach(v=>{
-  const verseText=v.querySelector(".reader-verse-text");const open=()=>openVerseActionModal(v.dataset.readerVerse,verseText?.dataset.copticUnicode||verseText?.textContent||"");
+  const verseText=v.querySelector(".reader-verse-text");const open=()=>{const clean=verseText?.cloneNode(true);clean?.querySelectorAll(".reader-inline-section-title").forEach(node=>node.remove());openVerseActionModal(v.dataset.readerVerse,verseText?.dataset.copticUnicode||clean?.textContent||"")};
   v.addEventListener("click",e=>{e.stopPropagation();open()});
   v.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();open()}});
  });
