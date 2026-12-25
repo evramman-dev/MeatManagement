@@ -2543,3 +2543,50 @@ test.describe('Rehla PWA offline recovery', () => {
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
   });
 });
+
+
+test('Rehla persistent storage failures preserve prior values and surface a save error', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    const singleKey = 'rehla.storage.failure.single';
+    const firstBatchKey = 'rehla.storage.failure.batch.first';
+    const secondBatchKey = 'rehla.storage.failure.batch.second';
+    localStorage.setItem(singleKey, 'previous-single');
+    localStorage.setItem(firstBatchKey, 'previous-first');
+    localStorage.setItem(secondBatchKey, 'previous-second');
+
+    Storage.prototype.setItem = function (key, value) {
+      if (key === singleKey) throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, value);
+    };
+    const singleSaved = window.rehlaSafeStorageWrite(singleKey, 'new-single');
+    Storage.prototype.setItem = originalSetItem;
+
+    Storage.prototype.setItem = function (key, value) {
+      if (key === secondBatchKey) throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, value);
+    };
+    const batchSaved = window.rehlaSafeStorageBatch([
+      [firstBatchKey, 'new-first'],
+      [secondBatchKey, 'new-second']
+    ]);
+    Storage.prototype.setItem = originalSetItem;
+
+    return {
+      singleSaved,
+      singleValue: localStorage.getItem(singleKey),
+      batchSaved,
+      firstBatchValue: localStorage.getItem(firstBatchKey),
+      secondBatchValue: localStorage.getItem(secondBatchKey),
+      status: document.getElementById('rehlaStorageStatus')?.textContent || ''
+    };
+  });
+
+  expect(result.singleSaved).toBe(false);
+  expect(result.singleValue).toBe('previous-single');
+  expect(result.batchSaved).toBe(false);
+  expect(result.firstBatchValue).toBe('previous-first');
+  expect(result.secondBatchValue).toBe('previous-second');
+  expect(result.status).toContain('تعذر الحفظ على هذا الجهاز');
+});
