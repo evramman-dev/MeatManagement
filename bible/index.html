@@ -2070,7 +2070,7 @@ window.rehlaGetStudyVerseTexts=async function(bookCode,chapter,verseNumber){
  return {arabic,hebrew,greek,coptic};
 };
 function readerVerseKey(v){return [readerSelection.translation,readerSelection.book,readerSelection.chapter,v.verse].join("|")}
-async async function refreshReaderSectionHeadings(bookCode,chapter){
+async function refreshReaderSectionHeadings(bookCode,chapter){
  if(readerSelection.translation!=="AR-SVD-1865"){currentReaderSectionHeadings=[];return}
  currentReaderSectionHeadings=normalizeReaderSectionHeadings(await loadReaderSectionHeadings(bookCode,chapter));
 }
