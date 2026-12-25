@@ -2615,3 +2615,35 @@ test('saving a verse keeps the user-entered reference and text when local storag
   const stored = await page.evaluate(() => localStorage.getItem('rh_saved_verses'));
   expect(stored).toBe(previous);
 });
+
+
+test('optional Rehla cache failures stay silent and guarded reads return fallbacks', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const originalGetItem = Storage.prototype.getItem;
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.getItem = function () {
+      throw new DOMException('storage unavailable', 'SecurityError');
+    };
+    const fallback = window.rehlaSafeStorageRead('rehla.test.unavailable.read', 'fallback-value');
+    Storage.prototype.getItem = originalGetItem;
+
+    const cacheKey = 'rehla.test.optional.cache';
+    Storage.prototype.setItem = function (key, value) {
+      if (key === cacheKey) throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, value);
+    };
+    const cacheSaved = window.rehlaSafeStorageCacheWrite(cacheKey, 'temporary-data');
+    Storage.prototype.setItem = originalSetItem;
+
+    return {
+      fallback,
+      cacheSaved,
+      errorMessage: document.getElementById('rehlaStorageStatus')?.textContent || ''
+    };
+  });
+
+  expect(result.fallback).toBe('fallback-value');
+  expect(result.cacheSaved).toBe(false);
+  expect(result.errorMessage).toBe('');
+});
