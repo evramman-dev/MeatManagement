@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 
 test.use({ serviceWorkers: 'block' });
 
@@ -60,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v429"');
+  expect(worker).toContain('const CACHE="rehla-v430"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -1297,6 +1299,19 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(detail).toContainText('معه');
   await expect(detail).toContainText('معنى الكلمة في هذه الآية');
   await expect(detail).toContainText('حرف الجر μετά');
+});
+
+test('word-study lexicon lookup uses local dictionaries only', async () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'bible', 'index.html'), 'utf8');
+  const start = html.indexOf('async function loadLexiconEntry(strongs){');
+  const end = html.indexOf('window.rehlaGetCanonicalStudyWords', start);
+  expect(start).toBeGreaterThanOrEqual(0);
+  expect(end).toBeGreaterThan(start);
+  const loader = html.slice(start, end);
+  expect(loader).toContain('loadLocalHebrewStrongEntry');
+  expect(loader).toContain('loadLocalGreekStrongEntry');
+  expect(loader).not.toContain('https://');
+  expect(loader).not.toContain('fetch(');
 });
 
 test('verse numbers follow each script direction and references preserve chapter-first reading order', async ({ page }) => {
