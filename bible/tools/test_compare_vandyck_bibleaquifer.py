@@ -1,0 +1,29 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compare_vandyck_bibleaquifer import normalize, parse_usx
+
+
+class BibleAquiferUsxTests(unittest.TestCase):
+    def test_parses_verse_text_and_keeps_diacritics(self):
+        raw = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <usx version="3.1">
+          <book code="MAT" style="id">Arabic Van Dyck</book>
+          <chapter number="1" style="c" sid="MAT 1"/>
+          <para style="p"><verse number="1" style="v" sid="MAT 1:1"/>كِتَابُ مِيلَادِ يَسُوعَ.<verse eid="MAT 1:1"/></para>
+          <para style="p"><verse number="2" style="v" sid="MAT 1:2"/>إِبْراهِيمُ وَلَدَ إِسْحاقَ.<verse eid="MAT 1:2"/></para>
+        </usx>"""
+        book, verses = parse_usx(raw)
+        self.assertEqual(book, "MAT")
+        self.assertEqual(verses[("MAT", 1, "1")], "كِتَابُ مِيلَادِ يَسُوعَ.")
+        self.assertEqual(verses[("MAT", 1, "2")], "إِبْراهِيمُ وَلَدَ إِسْحاقَ.")
+
+    def test_normalizes_spaces_but_not_punctuation_or_diacritics(self):
+        self.assertEqual(normalize("كلمة\u00a0  ثانية"), "كلمة ثانية")
+        self.assertNotEqual(normalize("كَلِمَة."), normalize("كلمة."))
+
+
+if __name__ == "__main__":
+    unittest.main()
