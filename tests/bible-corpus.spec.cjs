@@ -1469,6 +1469,12 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   expect(bridegroomMarkup.html.indexOf('فننظر إليك')).toBeLessThan(bridegroomMarkup.html.indexOf('reader-inline-section-title'));
   expect(bridegroomMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(bridegroomMarkup.html.indexOf('ماذا ترون في شولميت'));
 
+  await page.locator('#readerOptionsButton').click();
+  await page.locator('#readerModeVerses').click();
+  await page.locator('#readerOptionsClose').click();
+  const bridegroomVerseMode = page.locator('#chapterContent [data-reader-verse*="|SNG|6|13"] .reader-inline-section-title');
+  await expect(bridegroomVerseMode).toHaveText('العريس');
+
   await openReaderChapter(page, {
     translation: 'AR-SVD-1865',
     covenant: 'OT',
