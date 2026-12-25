@@ -50,6 +50,9 @@ class BibleAquiferUsxTests(unittest.TestCase):
         text, removed = remove_section_heading(original, "دعا متى")
         self.assertEqual(text, original)
         self.assertFalse(removed)
+        embedded, removed = remove_section_heading(original, "دعا متى", allow_embedded=True)
+        self.assertEqual(embedded, "ثم تلاميذه وتكلم معهم")
+        self.assertTrue(removed)
 
     def test_heading_inside_another_word_is_not_removed(self):
         original = "متن غيرعنوان ملتصق"
