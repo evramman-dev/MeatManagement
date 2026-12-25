@@ -8,13 +8,13 @@ from compare_vandyck_bibleaquifer import normalize, parse_usx
 
 class BibleAquiferUsxTests(unittest.TestCase):
     def test_parses_verse_text_and_keeps_diacritics(self):
-        raw = b"""<?xml version="1.0" encoding="UTF-8"?>
+        raw = """<?xml version="1.0" encoding="UTF-8"?>
         <usx version="3.1">
           <book code="MAT" style="id">Arabic Van Dyck</book>
           <chapter number="1" style="c" sid="MAT 1"/>
           <para style="p"><verse number="1" style="v" sid="MAT 1:1"/>كِتَابُ مِيلَادِ يَسُوعَ.<verse eid="MAT 1:1"/></para>
           <para style="p"><verse number="2" style="v" sid="MAT 1:2"/>إِبْراهِيمُ وَلَدَ إِسْحاقَ.<verse eid="MAT 1:2"/></para>
-        </usx>"""
+        </usx>""".encode("utf-8")
         book, verses = parse_usx(raw)
         self.assertEqual(book, "MAT")
         self.assertEqual(verses[("MAT", 1, "1")], "كِتَابُ مِيلَادِ يَسُوعَ.")
