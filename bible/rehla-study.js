@@ -776,12 +776,12 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const structureRows=Array.isArray(data.structure)?data.structure:[];
     const verseUnit=structureRows.find(item=>{
      const range=String(item?.range||'').trim();
-     const simple=range.match(/^(\\d+)\\s*[-–]\\s*(\\d+)$/);
+     const simple=range.match(/^(\d+)\s*[-–]\s*(\d+)$/);
      if(simple)return activeChapter>=Number(simple[1])&&activeChapter<=Number(simple[2]);
-     const detailed=range.match(/(?:\\d+\\s*[:：])?(\\d+)\\s*[-–—]\\s*(?:(\\d+)\\s*[:：])?(\\d+)/);
+     const detailed=range.match(/(?:\d+\s*[:：])?(\d+)\s*[-–—]\s*(?:(\d+)\s*[:：])?(\d+)/);
      if(!detailed)return false;
      const startVerse=Number(detailed[1]),endChapter=detailed[2]?Number(detailed[2]):activeChapter,endVerse=Number(detailed[3]);
-     const startChapter=range.match(/^(?:\\D*?)(\\d+)\\s*[:：]/);
+     const startChapter=range.match(/^(?:\D*?)(\d+)\s*[:：]/);
      const fromChapter=startChapter?Number(startChapter[1]):activeChapter;
      return (activeChapter>fromChapter||activeChapter===fromChapter&&verseNo>=startVerse)&&(activeChapter<endChapter||activeChapter===endChapter&&verseNo<=endVerse);
     })||null;
