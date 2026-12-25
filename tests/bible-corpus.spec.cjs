@@ -2714,11 +2714,13 @@ test('word-level cross references retain their relation, evidence, source and re
   const index = fs.readFileSync(path.join(__dirname, '..', 'bible', 'index.html'), 'utf8');
   expect(study).toContain('wordCrossReferences:Array.isArray(term?.crossReferences)');
   expect(study).toContain('normalizeLemma(w.text||w.surface)');
+  expect(study).toContain('candidate.split(/\\s+/).includes(surface)');
   expect(study).toContain('data-study-word-ref');
   expect(study).toContain('الشواهد المرتبطة بالمفردة');
   expect(study).toContain('نوع العلاقة غير محدد في المصدر');
   expect(chapter).toContain('"relationType": "مقارنة في صيغة البدء"');
   expect(chapter).toContain('"reference": "إشعياء 46:10"');
+  expect(chapter).toContain('"strongId": "H7225"');
   expect(chapter).toContain('"relationType": "استعمال الفعل في موضع آخر"');
   expect(chapter).toContain('"relationType": "مقابلة صياغية"');
   expect(chapter).toContain('"reviewStatus": "draft"');
