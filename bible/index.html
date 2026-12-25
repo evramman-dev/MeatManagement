@@ -2137,11 +2137,16 @@ function renderReaderInlineHeadingText(text,headings){
 }
 function cleanReaderSvdVerseText(v){
  let text=String(v.text||"");
- if(readerSelection.translation==="AR-SVD-1865"&&readerSelection.book==="1KI"&&Number(readerSelection.chapter)===11&&String(v.verse)==="40"){
-  const spans=readerFindHeadingSpans(text,"وفاة سليمان");
-  const last=spans[spans.length-1];
+ if(readerSelection.translation!=="AR-SVD-1865")return text;
+ const key=[readerSelection.book,Number(readerSelection.chapter),String(v.verse)].join("|");
+ const knownTrailingHeadings={
+  "1KI|11|40":["وفاة سليمان"],
+  "SNG|5|1":["العروس"]
+ };
+ (knownTrailingHeadings[key]||[]).forEach(title=>{
+  const spans=readerFindHeadingSpans(text,title),last=spans[spans.length-1];
   if(spans.length>1&&last&&text.slice(last.end).trim()==="")text=text.slice(0,last.start).trimEnd();
- }
+ });
  return text;
 }
 function renderVerseMarkup(verses,language,mode){
