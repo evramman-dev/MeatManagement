@@ -20,11 +20,11 @@ from xml.etree import ElementTree as ET
 SOURCE_REPOSITORY = "https://github.com/BibleAquifer/ArabicVanDyckBible"
 SOURCE_COMMIT = "a78f02395753d3baa64dab21fd08e254aafe8b00"
 SOURCE_ARCHIVE = f"https://github.com/BibleAquifer/ArabicVanDyckBible/archive/{SOURCE_COMMIT}.zip"
-WHITESPACE = re.compile(r"\\s+")
+WHITESPACE = re.compile(r"\s+")
 
 
 def normalize(value: str) -> str:
-    value = unicodedata.normalize("NFC", value).replace("\\u00a0", " ")
+    value = unicodedata.normalize("NFC", value).replace("\u00a0", " ")
     return WHITESPACE.sub(" ", value).strip()
 
 
@@ -53,7 +53,7 @@ def parse_usx(raw: bytes) -> tuple[str, dict[tuple[str, int, str], str]]:
             eid = element.attrib.get("eid")
             if sid:
                 finish()
-                match = re.fullmatch(r"([A-Z0-9]{3}) (\\d+):(\\d+[a-z]?)", sid)
+                match = re.fullmatch(r"([A-Z0-9]{3}) (\d+):(\d+[a-z]?)", sid)
                 if match:
                     active = (match.group(1), int(match.group(2)), match.group(3))
             elif eid:
@@ -183,7 +183,7 @@ def render_markdown(report: dict) -> str:
         "- تفاصيل المراجع والنصوص المختلفة محفوظة في ملف JSON المرافق.",
         "",
     ]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -196,7 +196,7 @@ def main() -> None:
     download_source(source_zip)
     report = compare(args.local, source_zip)
     (args.output_dir / "comparison.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (args.output_dir / "comparison.md").write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps({key: report[key] for key in (
