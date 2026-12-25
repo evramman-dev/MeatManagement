@@ -51,18 +51,18 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v180');
+  await expect(page.locator('.version')).toContainText('v181');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=425")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
+  expect(html).toContain('register("./sw.js?v=426")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-storage-v171');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v427"');
+  expect(worker).toContain('const CACHE="rehla-v428"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-storage-v171"');
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
@@ -2537,9 +2537,81 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v180', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v181', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
   });
+});
+
+
+test('Rehla persistent storage failures preserve prior values and surface a save error', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    const singleKey = 'rehla.storage.failure.single';
+    const firstBatchKey = 'rehla.storage.failure.batch.first';
+    const secondBatchKey = 'rehla.storage.failure.batch.second';
+    localStorage.setItem(singleKey, 'previous-single');
+    localStorage.setItem(firstBatchKey, 'previous-first');
+    localStorage.setItem(secondBatchKey, 'previous-second');
+
+    Storage.prototype.setItem = function (key, value) {
+      if (key === singleKey) throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, value);
+    };
+    const singleSaved = window.rehlaSafeStorageWrite(singleKey, 'new-single');
+    Storage.prototype.setItem = originalSetItem;
+
+    Storage.prototype.setItem = function (key, value) {
+      if (key === secondBatchKey) throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, value);
+    };
+    const batchSaved = window.rehlaSafeStorageBatch([
+      [firstBatchKey, 'new-first'],
+      [secondBatchKey, 'new-second']
+    ]);
+    Storage.prototype.setItem = originalSetItem;
+
+    return {
+      singleSaved,
+      singleValue: localStorage.getItem(singleKey),
+      batchSaved,
+      firstBatchValue: localStorage.getItem(firstBatchKey),
+      secondBatchValue: localStorage.getItem(secondBatchKey),
+      status: document.getElementById('rehlaStorageStatus')?.textContent || ''
+    };
+  });
+
+  expect(result.singleSaved).toBe(false);
+  expect(result.singleValue).toBe('previous-single');
+  expect(result.batchSaved).toBe(false);
+  expect(result.firstBatchValue).toBe('previous-first');
+  expect(result.secondBatchValue).toBe('previous-second');
+  expect(result.status).toContain('تعذر الحفظ على هذا الجهاز');
+});
+
+
+test('saving a verse keeps the user-entered reference and text when local storage is full', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="verses"]').click();
+  await page.locator('#verseReference').fill('مزمور 23:1');
+  await page.locator('#verseText').fill('الرب راعي فلا يعوزني شيء');
+  const previous = JSON.stringify([{ id: 'existing-verse', reference: 'مزمور 1:1', text: 'نص سابق' }]);
+  await page.evaluate(value => {
+    localStorage.setItem('rh_saved_verses', value);
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, nextValue) {
+      if (key === 'rh_saved_verses') throw new DOMException('quota exceeded', 'QuotaExceededError');
+      return originalSetItem.call(this, key, nextValue);
+    };
+  }, previous);
+
+  await page.locator('#saveVerseButton').click();
+  await expect(page.locator('#verseReference')).toHaveValue('مزمور 23:1');
+  await expect(page.locator('#verseText')).toHaveValue('الرب راعي فلا يعوزني شيء');
+  await expect(page.locator('#verseSaveStatus')).toContainText('تعذر الحفظ على هذا الجهاز');
+  await expect(page.locator('#verseSaveStatus')).not.toContainText('تم حفظ الآية');
+  const stored = await page.evaluate(() => localStorage.getItem('rh_saved_verses'));
+  expect(stored).toBe(previous);
 });
