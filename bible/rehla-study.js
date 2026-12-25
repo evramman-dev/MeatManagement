@@ -873,7 +873,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     const strong=normalizeStrongId(t.strongId||t.strongNumber||t.strong);
     if(strong&&strong===normalizeStrongId(w.strongs||w.strongId||w.strongNumber))return true;
     const candidates=[t.hebrew,t.greek,t.lemma,t.root].filter(Boolean).map(normalizeLemma);
-    return candidates.includes(normalizeLemma(w.lemma))||candidates.includes(normalizeLemma(w.text));
+    return candidates.includes(normalizeLemma(w.lemma))||candidates.includes(normalizeLemma(w.text||w.surface));
    })||null;
    const rows=[
     {label:'العربية',lang:'ar',items:tokenizeStudyText(texts.arabic).map((token,index)=>({text:token,index,lang:'ar',source:'نص فان دايك 1865'}))},
