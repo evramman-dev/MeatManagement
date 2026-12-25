@@ -1445,6 +1445,7 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   expect(friendsMarkup.verseText).toContain('شربت خمري مع لبني');
   expect(friendsMarkup.verseText).toContain('كلوا أيها الأصحاب');
   expect(friendsMarkup.verseText).not.toContain('الأصدقاء');
+  expect((friendsMarkup.verseText.match(/العروس/g) || []).length).toBe(1);
   expect(friendsMarkup.html.indexOf('شربت خمري مع لبني')).toBeLessThan(friendsMarkup.html.indexOf('reader-inline-section-title'));
   expect(friendsMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(friendsMarkup.html.indexOf('كلوا أيها الأصحاب'));
 
