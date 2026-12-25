@@ -2747,7 +2747,8 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await expect(linked).toContainText('ملاحظة الكلمة في دراسة رِحلة');
   await expect(linked).toContainText('مسودة تحتاج مراجعة');
   await expect(linked.locator('[data-study-word-ref]')).toHaveCount(1);
-  await expect(page.locator('.study-verse-detail')).toContainText('يوحنا 1:1-3');
+  await page.locator('[data-verse-tab="cross"]').click();
+  await expect(page.locator('.study-verse-tab-content')).toContainText('يوحنا 1:1-3');
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
