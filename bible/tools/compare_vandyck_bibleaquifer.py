@@ -155,7 +155,7 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
         mismatches.append(item)
     by_book = Counter(item["book_id"] for item in mismatches)
     return {
-        "status": "MATCH" if local_keys == source_keys and not mismatches else "DIFFERENCES_FOUND",
+        "status": ("DIFFERENCES_FOUND" if mismatches or local_keys != source_keys else ("MATCH_WITH_PSALM_SUPERSCRIPTION_VARIANTS" if psalm_superscriptions else "MATCH")),
         "local_source": "bible/data/ar-svd-1865.jsonl.gz",
         "external_source_repository": SOURCE_REPOSITORY,
         "external_source_commit": SOURCE_COMMIT,
@@ -200,9 +200,10 @@ def render_markdown(report: dict) -> str:
         f"- المفاتيح المشتركة: {report['common_record_count']}",
         f"- سجلات محلية فقط: {report['local_only_record_count']}",
         f"- سجلات خارجية فقط: {report['external_only_record_count']}",
-        f"- اختلافات النص: {report['text_mismatch_count']}",
+        f"- اختلافات متن الآيات: {report['text_mismatch_count']}",
+        f"- اختلافات مقدمات المزامير: {report['psalm_superscription_difference_count']}",
         "",
-        "## اختلافات النص حسب السفر",
+        "## اختلافات متن الآيات حسب السفر",
         "",
     ]
     if report["mismatches_by_book"]:
@@ -210,6 +211,10 @@ def render_markdown(report: dict) -> str:
     else:
         lines.append("لا توجد اختلافات نصية.")
     lines += [
+        "",
+        "## مقدمات المزامير المختلفة",
+        "",
+        "هذه فروق في نصوص العناوين السابقة للمزمور، وليست اختلافات في متن العدد. التفاصيل في JSON.",
         "",
         "## ضوابط المقارنة",
         "",
