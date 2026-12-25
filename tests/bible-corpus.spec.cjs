@@ -2454,6 +2454,33 @@ test('full-text Bible search finds a local Arabic verse and opens it in the read
 });
 
 
+test('study notebook keeps the draft and reports a storage failure', async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (String(key).startsWith('rehla.study.notebook.v1:')) {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="books"]').click();
+  await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
+  await page.locator('[data-study-jump="integrated"]').click();
+  await page.locator('[data-integrated-pane="research"]').click();
+  const draft = 'مسودة يجب أن تبقى عند فشل التخزين';
+  await page.locator('#studyNotebookText').fill(draft);
+  await page.locator('#studyNotebookSave').click();
+  await expect(page.locator('#studyNotebookStatus')).toContainText('تعذر الحفظ على هذا الجهاز');
+  await expect(page.locator('#studyNotebookText')).toHaveValue(draft);
+  const saved = await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('rehla.study.notebook.v1:')));
+  expect(saved).toBe(false);
+});
+
 test.describe('Rehla PWA offline recovery', () => {
   test.use({ serviceWorkers: 'allow' });
 
