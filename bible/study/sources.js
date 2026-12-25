@@ -1151,6 +1151,38 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "feature-study-only-pending-live-audit"
   }
 
+  ,
+  {
+    id: "bibleaquifer-arabic-van-dyck",
+    name: "BibleAquifer — Arabic Van Dyck Bible",
+    type: "bible-text-source",
+    language: "ar",
+    url: "https://github.com/BibleAquifer/ArabicVanDyckBible",
+    scope: "Arabic Van Dyck Bible resource distributed in USFM and USX. Repository README declares CC0 public-domain licensing. Use as a candidate source for local text provenance, structural comparison, and completeness/verse-boundary validation; verify book coverage and compare against the currently approved local corpus before any replacement.",
+    access: "public-domain-cc0",
+    reuse: "local-import-permitted-with-provenance-and-validation"
+  },
+  {
+    id: "katameros-api",
+    name: "Katameros — Coptic Orthodox Lectionary API",
+    type: "coptic-lectionary-reference",
+    language: "ar-multilingual",
+    url: "https://github.com/pierresaid/katameros-api",
+    scope: "Reference implementation for Gregorian/Coptic date lookup, daily readings, feasts, fasts, Bible edition selection, and Synaxarium. Repository code is MIT licensed. The README identifies an SQLite database containing lectionary tables, Bible texts, Synaxarium, feasts and fasts, but does not establish a separate content license for that database; do not import its database content without explicit rights and source verification.",
+    access: "open-source-api-reference",
+    reuse: "implementation-patterns-only-until-content-license-verified"
+  },
+  {
+    id: "etba3ny-app",
+    name: "اتبعني — تطبيق قبطي",
+    type: "coptic-spiritual-app-reference",
+    language: "ar-cop",
+    url: "https://etba3ny.online/get?s=app&m=share",
+    scope: "Feature-discovery reference based on the indexed public app description: cross-book search, word-occurrence highlighting in Agpeya, hymn library and search, Coptic/Gregorian feast calendar, patriarch archive, daily verse widget, local preferences, accessibility, reader display options, and backup of favorites/notes. The live app interface and each behavior have not been directly inspected in this review.",
+    access: "public-app-description",
+    reuse: "feature-study-only-no-content-or-visual-copy"
+  }
+
 ];
 
 export function getRehlaSource(id) {
