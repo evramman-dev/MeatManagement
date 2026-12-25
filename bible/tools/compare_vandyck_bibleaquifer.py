@@ -74,7 +74,7 @@ def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
     for book, chapters in raw.items():
         for chapter, entries in chapters.items():
             for entry in entries:
-                result[(book.upper(), int(chapter), str(entry["verse"]))] = str(entry["title"])
+                result[(book.upper(), int(chapter), str(int(entry["verse"]) - 1))] = str(entry["title"])
     return result
 
 
