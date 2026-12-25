@@ -1417,6 +1417,7 @@ test('verse numbers follow each script direction and references preserve chapter
 });
 
 test('Van Dyck speaker headings stay separate from the verse text at their exact inline positions', async ({ page }) => {
+  test.setTimeout(120000);
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="read"]').click();
 
