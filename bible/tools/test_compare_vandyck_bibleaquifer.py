@@ -82,6 +82,11 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertEqual(text, "وكان في مصر الى وفاة سليمان.")
         self.assertTrue(removed)
 
+        song_text = "قد دخلت جنتي يا أختي العروس. شربت خمري مع لبني. العروس"
+        clean_song, removed_song = remove_section_heading(song_text, "العروس", allow_embedded=False)
+        self.assertEqual(clean_song, "قد دخلت جنتي يا أختي العروس. شربت خمري مع لبني.")
+        self.assertTrue(removed_song)
+
     def test_inline_speaker_heading_is_removed_only_after_its_unique_anchor(self):
         original = "شربت خمري مع لبني. الأصدقاء كلوا أيها الأصحاب. اشربوا أيها الأحباء"
         heading = {"title": "الأصدقاء", "afterText": "شربت خمري مع لبني"}
