@@ -78,10 +78,68 @@ def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
     return result
 
 
+def normalize_heading(value: str) -> str:
+    """Normalize Arabic section headings for comparison only, never verse text."""
+    output: list[str] = []
+    for char in unicodedata.normalize("NFD", value):
+        category = unicodedata.category(char)
+        if char == "\u0640" or category == "Mn" or category.startswith("P"):
+            continue
+        if char.isspace():
+            if output and output[-1] != " ":
+                output.append(" ")
+            continue
+        output.append(char)
+    return "".join(output).strip()
+
+
+def _heading_match_spans(text: str, title: str) -> list[tuple[int, int]]:
+    normalized_title = normalize_heading(title)
+    if not normalized_title:
+        return []
+    normalized_text: list[str] = []
+    source_offsets: list[int] = []
+    for index, char in enumerate(unicodedata.normalize("NFD", text)):
+        category = unicodedata.category(char)
+        if char == "\u0640" or category == "Mn" or category.startswith("P"):
+            continue
+        if char.isspace():
+            if normalized_text and normalized_text[-1] != " ":
+                normalized_text.append(" ")
+                source_offsets.append(index)
+            continue
+        normalized_text.append(char)
+        source_offsets.append(index)
+    haystack = "".join(normalized_text).strip()
+    # Keep offsets aligned after trimming leading/trailing normalized spaces.
+    leading = len("".join(normalized_text)) - len("".join(normalized_text).lstrip())
+    source_offsets = source_offsets[leading:leading + len(haystack)]
+    spans: list[tuple[int, int]] = []
+    start = 0
+    while True:
+        found = haystack.find(normalized_title, start)
+        if found < 0:
+            break
+        end = found + len(normalized_title)
+        before = haystack[found - 1] if found else ""
+        after = haystack[end] if end < len(haystack) else ""
+        before_is_word = bool(before and unicodedata.category(before)[0] in ("L", "N"))
+        after_is_word = bool(after and unicodedata.category(after)[0] in ("L", "N"))
+        if not before_is_word and not after_is_word:
+            spans.append((source_offsets[found], source_offsets[end - 1] + 1))
+        start = found + 1
+    return spans
+
+
 def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
-    if title and title in text:
-        return normalize(text.replace(title, "", 1)), True
-    return text, False
+    if not title:
+        return text, False
+    spans = _heading_match_spans(text, title)
+    # Never guess when a normalized title occurs more than once.
+    if len(spans) != 1:
+        return text, False
+    start, end = spans[0]
+    return normalize(text[:start] + " " + text[end:]), True
 
 
 PSALM119_STANZA_LABELS = set("ابجدهوزحطيكلمنسعفصقرشت")
@@ -196,7 +254,7 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
             for b, c, v in sorted(source_keys - local_keys)
         ],
         "text_mismatches": mismatches,
-        "normalization": "Unicode NFC and whitespace collapse only; punctuation, diacritics, and verse labels remain significant.",
+        "normalization": "Verse comparison: Unicode NFC and whitespace collapse only. Section-heading matching alone strips Arabic diacritics, tatweel, and punctuation; it requires one unique whole-phrase match and leaves ambiguous matches untouched.",
         "approved_corpus_modified": False,
     }
 
