@@ -68,20 +68,95 @@ def parse_usx(raw: bytes) -> tuple[str, dict[tuple[str, int, str], str]]:
     return book_id, verses
 
 
-def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
+def load_section_headings(path: Path) -> dict[tuple[str, int, str], list[str]]:
     raw = json.loads(path.read_text(encoding="utf-8"))
-    result = {}
+    result: dict[tuple[str, int, str], list[str]] = {}
     for book, chapters in raw.items():
         for chapter, entries in chapters.items():
             for entry in entries:
-                result[(book.upper(), int(chapter), str(int(entry["verse"]) - 1))] = str(entry["title"])
+                key = (book.upper(), int(chapter), str(int(entry["verse"]) - 1))
+                result.setdefault(key, []).append(str(entry["title"]))
     return result
 
 
-def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
-    if title and title in text:
-        return normalize(text.replace(title, "", 1)), True
-    return text, False
+def normalize_heading(value: str) -> str:
+    """Normalize Arabic section headings for comparison only, never verse text."""
+    output: list[str] = []
+    for char in unicodedata.normalize("NFD", value):
+        category = unicodedata.category(char)
+        if char == "\u0640" or category == "Mn" or category.startswith("P"):
+            continue
+        if char.isspace():
+            if output and output[-1] != " ":
+                output.append(" ")
+            continue
+        output.append(char)
+    return "".join(output).strip()
+
+
+def _heading_match_spans(text: str, title: str) -> list[tuple[int, int]]:
+    normalized_title = normalize_heading(title)
+    if not normalized_title:
+        return []
+    normalized_text: list[str] = []
+    source_offsets: list[int] = []
+    for index, original_char in enumerate(text):
+        for char in unicodedata.normalize("NFD", original_char):
+            category = unicodedata.category(char)
+            if char == "\u0640" or category == "Mn" or category.startswith("P"):
+                continue
+            if char.isspace():
+                if normalized_text and normalized_text[-1] != " ":
+                    normalized_text.append(" ")
+                    source_offsets.append(index)
+                continue
+            normalized_text.append(char)
+            source_offsets.append(index)
+    haystack = "".join(normalized_text).strip()
+    # Keep offsets aligned after trimming leading/trailing normalized spaces.
+    leading = len("".join(normalized_text)) - len("".join(normalized_text).lstrip())
+    source_offsets = source_offsets[leading:leading + len(haystack)]
+    spans: list[tuple[int, int]] = []
+    start = 0
+    while True:
+        found = haystack.find(normalized_title, start)
+        if found < 0:
+            break
+        end = found + len(normalized_title)
+        before = haystack[found - 1] if found else ""
+        after = haystack[end] if end < len(haystack) else ""
+        before_is_word = bool(before and unicodedata.category(before)[0] in ("L", "N"))
+        after_is_word = bool(after and unicodedata.category(after)[0] in ("L", "N"))
+        if not before_is_word and not after_is_word:
+            spans.append((source_offsets[found], source_offsets[end - 1] + 1))
+        start = found + 1
+    return spans
+
+
+def remove_section_heading(
+    text: str, title: str | list[str] | None, *, allow_embedded: bool = False
+) -> tuple[str, bool]:
+    if not title:
+        return text, False
+    titles = [title] if isinstance(title, str) else title
+    spans = sorted({span for candidate in titles for span in _heading_match_spans(text, candidate)})
+    if not allow_embedded:
+        boundary_spans = []
+        for start, end in spans:
+            leading = text[:start]
+            trailing = text[end:]
+            at_prefix = all(char.isspace() or unicodedata.category(char).startswith("P")
+                            for char in leading)
+            at_suffix = all(char.isspace() or unicodedata.category(char).startswith("P")
+                            for char in trailing)
+            if at_prefix or at_suffix:
+                boundary_spans.append((start, end))
+        spans = boundary_spans
+    # Never guess when normalized title candidates produce multiple matches.
+    if len(spans) != 1:
+        return text, False
+    start, end = spans[0]
+    return normalize(text[:start] + " " + text[end:]), True
 
 
 PSALM119_STANZA_LABELS = set("ابجدهوزحطيكلمنسعفصقرشت")
@@ -96,7 +171,7 @@ def remove_psalm119_stanza_label(book: str, chapter: int, verse: str, text: str)
     return text, False
 
 
-def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int, int]:
+def read_local(path: Path, headings: dict[tuple[str, int, str], list[str]]) -> tuple[dict[tuple[str, int, str], str], int, int]:
     rows: dict[tuple[str, int, str], str] = {}
     removed_headings = 0
     removed_stanza_labels = 0
@@ -109,10 +184,13 @@ def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[d
             if key in rows:
                 raise ValueError(f"Duplicate local verse key at line {line_no}: {key}")
             text = normalize(str(row["text"]))
-            current_title = headings.get(key)
-            next_title = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
-            for title in (current_title, next_title):
-                text, removed = remove_section_heading(text, title)
+            current_titles = headings.get(key)
+            next_titles = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
+            # Song of Songs 5:1 allows only a unique boundary-position title;
+            # the embedded "الأصدقاء" phrase remains unresolved for source review.
+            allow_embedded = key != ("SNG", 5, "1")
+            for titles in (current_titles, next_titles):
+                text, removed = remove_section_heading(text, titles, allow_embedded=allow_embedded)
                 removed_headings += int(removed)
             text, removed_label = remove_psalm119_stanza_label(key[0], key[1], key[2], text)
             removed_stanza_labels += int(removed_label)
@@ -196,7 +274,7 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
             for b, c, v in sorted(source_keys - local_keys)
         ],
         "text_mismatches": mismatches,
-        "normalization": "Unicode NFC and whitespace collapse only; punctuation, diacritics, and verse labels remain significant.",
+        "normalization": "Verse comparison: Unicode NFC and whitespace collapse only. Section-heading matching alone strips Arabic diacritics, tatweel, and punctuation; it requires one unique whole-phrase match and leaves ambiguous matches untouched.",
         "approved_corpus_modified": False,
     }
 
