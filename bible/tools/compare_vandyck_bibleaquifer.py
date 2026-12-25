@@ -68,13 +68,14 @@ def parse_usx(raw: bytes) -> tuple[str, dict[tuple[str, int, str], str]]:
     return book_id, verses
 
 
-def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
+def load_section_headings(path: Path) -> dict[tuple[str, int, str], list[str]]:
     raw = json.loads(path.read_text(encoding="utf-8"))
-    result = {}
+    result: dict[tuple[str, int, str], list[str]] = {}
     for book, chapters in raw.items():
         for chapter, entries in chapters.items():
             for entry in entries:
-                result[(book.upper(), int(chapter), str(int(entry["verse"]) - 1))] = str(entry["title"])
+                key = (book.upper(), int(chapter), str(int(entry["verse"]) - 1))
+                result.setdefault(key, []).append(str(entry["title"]))
     return result
 
 
@@ -132,20 +133,26 @@ def _heading_match_spans(text: str, title: str) -> list[tuple[int, int]]:
     return spans
 
 
-def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
+def remove_section_heading(
+    text: str, title: str | list[str] | None, *, allow_embedded: bool = False
+) -> tuple[str, bool]:
     if not title:
         return text, False
-    spans = _heading_match_spans(text, title)
-    # Never guess when a normalized title occurs more than once.
+    titles = [title] if isinstance(title, str) else title
+    spans = sorted({span for candidate in titles for span in _heading_match_spans(text, candidate)})
+    # Never guess when normalized title candidates produce multiple matches.
     if len(spans) != 1:
         return text, False
     start, end = spans[0]
-    # A section heading may be detached only when it is a trailing suffix.
-    # This prevents a unique phrase inside the verse body from being removed.
-    trailing = text[end:]
-    if any(not char.isspace() and not unicodedata.category(char).startswith("P")
-           for char in trailing):
-        return text, False
+    if not allow_embedded:
+        leading = text[:start]
+        trailing = text[end:]
+        at_prefix = all(char.isspace() or unicodedata.category(char).startswith("P")
+                        for char in leading)
+        at_suffix = all(char.isspace() or unicodedata.category(char).startswith("P")
+                        for char in trailing)
+        if not at_prefix and not at_suffix:
+            return text, False
     return normalize(text[:start] + " " + text[end:]), True
 
 
@@ -161,7 +168,7 @@ def remove_psalm119_stanza_label(book: str, chapter: int, verse: str, text: str)
     return text, False
 
 
-def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int, int]:
+def read_local(path: Path, headings: dict[tuple[str, int, str], list[str]]) -> tuple[dict[tuple[str, int, str], str], int, int]:
     rows: dict[tuple[str, int, str], str] = {}
     removed_headings = 0
     removed_stanza_labels = 0
@@ -174,11 +181,13 @@ def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[d
             if key in rows:
                 raise ValueError(f"Duplicate local verse key at line {line_no}: {key}")
             text = normalize(str(row["text"]))
-            current_title = headings.get(key)
-            next_title = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
-            for title in (current_title, next_title):
-                text, removed = remove_section_heading(text, title)
-                removed_headings += int(removed)
+            # Song of Songs 5:1 remains unresolved pending source-level review.
+            if key != ("SNG", 5, "1"):
+                current_titles = headings.get(key)
+                next_titles = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
+                for titles in (current_titles, next_titles):
+                    text, removed = remove_section_heading(text, titles, allow_embedded=True)
+                    removed_headings += int(removed)
             text, removed_label = remove_psalm119_stanza_label(key[0], key[1], key[2], text)
             removed_stanza_labels += int(removed_label)
             rows[key] = text
