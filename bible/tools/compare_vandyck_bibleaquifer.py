@@ -100,6 +100,10 @@ def normalize_heading(value: str) -> str:
             if output and output[-1] != " ":
                 output.append(" ")
             continue
+        if char in "أإآٱ":
+            char = "ا"
+        elif char == "ى":
+            char = "ي"
         output.append(char)
     return "".join(output).strip()
 
@@ -120,6 +124,10 @@ def _heading_match_spans(text: str, title: str) -> list[tuple[int, int]]:
                     normalized_text.append(" ")
                     source_offsets.append(index)
                 continue
+            if char in "أإآٱ":
+                char = "ا"
+            elif char == "ى":
+                char = "ي"
             normalized_text.append(char)
             source_offsets.append(index)
     haystack = "".join(normalized_text).strip()
