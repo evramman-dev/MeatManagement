@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare_vandyck_bibleaquifer import normalize, parse_usx, remove_section_heading
+from compare_vandyck_bibleaquifer import normalize, parse_usx, remove_section_heading, remove_psalm119_stanza_label
 
 
 class BibleAquiferUsxTests(unittest.TestCase):
@@ -26,6 +26,14 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertTrue(removed)
         unchanged, removed = remove_section_heading("متن الآية.", "عنوان مختلف")
         self.assertEqual(unchanged, "متن الآية.")
+        self.assertFalse(removed)
+
+    def test_separates_psalm119_stanza_letters(self):
+        text, removed = remove_psalm119_stanza_label("PSA", 119, "8", "نص العدد. ب")
+        self.assertEqual(text, "نص العدد.")
+        self.assertTrue(removed)
+        unchanged, removed = remove_psalm119_stanza_label("PSA", 119, "7", "نص العدد. ب")
+        self.assertEqual(unchanged, "نص العدد. ب")
         self.assertFalse(removed)
 
     def test_normalizes_spaces_but_not_punctuation_or_diacritics(self):
