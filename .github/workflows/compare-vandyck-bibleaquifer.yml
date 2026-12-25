@@ -1,0 +1,30 @@
+name: Compare Arabic Van Dyck with BibleAquifer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout approved corpus
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Compare local Van Dyck with pinned BibleAquifer USX
+        run: |
+          python bible/tools/compare_vandyck_bibleaquifer.py \
+            --local bible/data/ar-svd-1865.jsonl.gz \
+            --output-dir bible-import-output/bibleaquifer-vandyck
+      - name: Upload comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bibleaquifer-vandyck-comparison
+          path: bible-import-output/bibleaquifer-vandyck/comparison.*
+          if-no-files-found: error
+          retention-days: 30
