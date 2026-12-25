@@ -1416,6 +1416,70 @@ test('verse numbers follow each script direction and references preserve chapter
   expect(copticLabel.copticDirection).toBe('ltr');
 });
 
+test('Van Dyck speaker headings stay separate from the verse text at their exact inline positions', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+
+  const openParagraphMode = async () => {
+    await page.locator('#readerOptionsButton').click();
+    await expect(page.locator('#readerOptionsModal')).toBeVisible();
+    await page.locator('#readerModeParagraphs').click();
+    await page.locator('#readerOptionsClose').click();
+  };
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'الشعرية والحكمية',
+    book: 'SNG',
+    chapter: 5
+  });
+  await openParagraphMode();
+  const friends = page.locator('#chapterContent [data-reader-verse*="|SNG|5|1"] .reader-verse-text');
+  await expect(friends.locator('.reader-inline-section-title')).toHaveText('الأصدقاء');
+  const friendsMarkup = await friends.evaluate(el => {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
+    return { html: el.innerHTML, verseText: clone.textContent };
+  });
+  expect(friendsMarkup.verseText).toContain('شربت خمري مع لبني');
+  expect(friendsMarkup.verseText).toContain('كلوا أيها الأصحاب');
+  expect(friendsMarkup.verseText).not.toContain('الأصدقاء');
+  expect(friendsMarkup.html.indexOf('شربت خمري مع لبني')).toBeLessThan(friendsMarkup.html.indexOf('reader-inline-section-title'));
+  expect(friendsMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(friendsMarkup.html.indexOf('كلوا أيها الأصحاب'));
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'الشعرية والحكمية',
+    book: 'SNG',
+    chapter: 6
+  });
+  const bridegroom = page.locator('#chapterContent [data-reader-verse*="|SNG|6|13"] .reader-verse-text');
+  await expect(bridegroom.locator('.reader-inline-section-title')).toHaveText('العريس');
+  const bridegroomMarkup = await bridegroom.evaluate(el => {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
+    return { html: el.innerHTML, verseText: clone.textContent };
+  });
+  expect(bridegroomMarkup.verseText).toContain('فننظر إليك');
+  expect(bridegroomMarkup.verseText).toContain('ماذا ترون في شولميت');
+  expect(bridegroomMarkup.verseText).not.toContain('العريس');
+  expect(bridegroomMarkup.html.indexOf('فننظر إليك')).toBeLessThan(bridegroomMarkup.html.indexOf('reader-inline-section-title'));
+  expect(bridegroomMarkup.html.indexOf('reader-inline-section-title')).toBeLessThan(bridegroomMarkup.html.indexOf('ماذا ترون في شولميت'));
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'التاريخية',
+    book: '1KI',
+    chapter: 11
+  });
+  const solomon = page.locator('#chapterContent [data-reader-verse*="|1KI|11|40"] .reader-verse-text');
+  const solomonText = await solomon.evaluate(el => el.textContent);
+  expect((solomonText.match(/وفاة سليمان/g) || []).length).toBe(1);
+});
+
 test('scriptural reference order follows each language reading direction', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const refs = await page.evaluate(() => ({
