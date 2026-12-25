@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v430"');
+  expect(worker).toContain('const CACHE="rehla-v431"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -2705,4 +2705,50 @@ test('word study exposes word position, field-level provenance, and editorial re
   expect(source).toContain('مصدر النص والتحليل:');
   expect(source).toContain('حالة المراجعة');
   expect(source).toContain('لا يوجد في سجل هذه المفردة اعتماد تحريري مستقل مثبت');
+});
+
+
+test('word-level cross references retain their relation, evidence, source and review status', async () => {
+  const study = fs.readFileSync(path.join(__dirname, '..', 'bible', 'rehla-study.js'), 'utf8');
+  const chapter = fs.readFileSync(path.join(__dirname, '..', 'bible', 'study', 'content', 'chapters', 'genesis-1.js'), 'utf8');
+  const index = fs.readFileSync(path.join(__dirname, '..', 'bible', 'index.html'), 'utf8');
+  expect(study).toContain('wordCrossReferences:Array.isArray(term?.crossReferences)');
+  expect(study).toContain('normalizeLemma(w.text||w.surface)');
+  expect(study).toContain('candidate.split(/\\s+/).includes(surface)');
+  expect(study).toContain('data-study-word-ref');
+  expect(study).toContain('الشواهد المرتبطة بالمفردة');
+  expect(study).toContain('نوع العلاقة غير محدد في المصدر');
+  expect(chapter).toContain('"relationType": "مقارنة في صيغة البدء"');
+  expect(chapter).toContain('"reference": "إشعياء 46:10"');
+  expect(chapter).toContain('"strongId": "H7225"');
+  expect(chapter).toContain('"relationType": "استعمال الفعل في موضع آخر"');
+  expect(chapter).toContain('"relationType": "مقابلة صياغية"');
+  expect(chapter).toContain('"reviewStatus": "draft"');
+  expect(index).toContain('.study-word-reference-list');
+});
+
+test('Genesis 1:1 word study separates word-linked references from verse-level references', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="books"]').click();
+  await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
+  await page.locator('[data-study-jump="integrated"]').click();
+  await page.locator('[data-integrated-pane="text"]').click();
+  await page.locator('[data-verse-study-chapter]').selectOption('1');
+  await page.locator('[data-verse-tab="language"]').click();
+  const words = page.locator('[data-study-word-list]');
+  await expect(words.locator('.study-word-chip').first()).toBeVisible();
+  await words.locator('.study-word-group').filter({ hasText: 'العبرية' }).locator('.study-word-chip').first().click();
+  const linked = words.locator('.study-word-references');
+  await expect(linked).toContainText('إشعياء 46:10');
+  await expect(linked).toContainText('مقارنة في صيغة البدء');
+  await expect(linked).toContainText('ملاحظة الكلمة في دراسة رِحلة');
+  await expect(linked).toContainText('مسودة تحتاج مراجعة');
+  await expect(linked.locator('[data-study-word-ref]')).toHaveCount(1);
+  await page.locator('[data-verse-tab="cross"]').click();
+  await expect(page.locator('.study-verse-tab-content')).toContainText('يوحنا 1:1-3');
+  const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
