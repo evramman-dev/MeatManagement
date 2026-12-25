@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Compare the committed Van Dyck verse corpus with BibleAquifer USX.
+
+The comparison is read-only: it never rewrites the approved local corpus.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import re
+import unicodedata
+import urllib.request
+import zipfile
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+SOURCE_REPOSITORY = "https://github.com/BibleAquifer/ArabicVanDyckBible"
+SOURCE_COMMIT = "a78f02395753d3baa64dab21fd08e254aafe8b00"
+SOURCE_ARCHIVE = f"https://github.com/BibleAquifer/ArabicVanDyckBible/archive/{SOURCE_COMMIT}.zip"
+WHITESPACE = re.compile(r"\s+")
+
+
+def normalize(value: str) -> str:
+    value = unicodedata.normalize("NFC", value).replace("\u00a0", " ")
+    return WHITESPACE.sub(" ", value).strip()
+
+
+def parse_usx(raw: bytes) -> tuple[str, dict[tuple[str, int, str], str]]:
+    root = ET.fromstring(raw)
+    book_id = ""
+    for element in root.iter():
+        if element.tag.rsplit("}", 1)[-1] == "book":
+            book_id = element.attrib.get("code", "").upper()
+            break
+    verses: dict[tuple[str, int, str], str] = {}
+    active: tuple[str, int, str] | None = None
+    pieces: list[str] = []
+
+    def finish() -> None:
+        nonlocal active, pieces
+        if active is not None:
+            verses[active] = normalize("".join(pieces))
+        active = None
+        pieces = []
+
+    for element in root.iter():
+        tag = element.tag.rsplit("}", 1)[-1]
+        if tag == "verse":
+            sid = element.attrib.get("sid")
+            eid = element.attrib.get("eid")
+            if sid:
+                finish()
+                match = re.fullmatch(r"([A-Z0-9]{3}) (\d+):(\d+[a-z]?)", sid)
+                if match:
+                    active = (match.group(1), int(match.group(2)), match.group(3))
+            elif eid:
+                finish()
+                continue
+        if active is not None:
+            if element.text:
+                pieces.append(element.text)
+            if element.tail:
+                pieces.append(element.tail)
+    finish()
+    return book_id, verses
+
+
+def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    result = {}
+    for book, chapters in raw.items():
+        for chapter, entries in chapters.items():
+            for entry in entries:
+                result[(book.upper(), int(chapter), str(int(entry["verse"]) - 1))] = str(entry["title"])
+    return result
+
+
+def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
+    if title and title in text:
+        return normalize(text.replace(title, "", 1)), True
+    return text, False
+
+
+PSALM119_STANZA_LABELS = set("ابجدهوزحطيكلمنسعفصقرشت")
+
+
+def remove_psalm119_stanza_label(book: str, chapter: int, verse: str, text: str) -> tuple[str, bool]:
+    if book != "PSA" or chapter != 119 or not verse.isdigit() or int(verse) % 8:
+        return text, False
+    parts = text.rsplit(" ", 1)
+    if len(parts) == 2 and parts[1] in PSALM119_STANZA_LABELS:
+        return parts[0].rstrip(), True
+    return text, False
+
+
+def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int, int]:
+    rows: dict[tuple[str, int, str], str] = {}
+    removed_headings = 0
+    removed_stanza_labels = 0
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            key = (str(row["book_id"]).upper(), int(row["chapter"]), str(row["verse"]))
+            if key in rows:
+                raise ValueError(f"Duplicate local verse key at line {line_no}: {key}")
+            text = normalize(str(row["text"]))
+            current_title = headings.get(key)
+            next_title = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
+            for title in (current_title, next_title):
+                text, removed = remove_section_heading(text, title)
+                removed_headings += int(removed)
+            text, removed_label = remove_psalm119_stanza_label(key[0], key[1], key[2], text)
+            removed_stanza_labels += int(removed_label)
+            rows[key] = text
+    return rows, removed_headings, removed_stanza_labels
+
+
+def download_source(destination: Path) -> str:
+    request = urllib.request.Request(SOURCE_ARCHIVE, headers={"User-Agent": "RehlaCorpusAudit/1.0"})
+    digest = hashlib.sha256()
+    with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as output:
+        while True:
+            block = response.read(1024 * 1024)
+            if not block:
+                break
+            digest.update(block)
+            output.write(block)
+    return digest.hexdigest()
+
+
+def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
+    headings = load_section_headings(headings_path)
+    local, removed_headings, removed_stanza_labels = read_local(local_path, headings)
+    source: dict[tuple[str, int, str], str] = {}
+    book_files = 0
+    with zipfile.ZipFile(source_zip) as archive:
+        names = [name for name in archive.namelist()
+                 if "/arb/usx/" in name and name.lower().endswith(".usx")]
+        for name in sorted(names):
+            book, verses = parse_usx(archive.read(name))
+            if not book:
+                continue
+            book_files += 1
+            for key, value in verses.items():
+                if key in source:
+                    raise ValueError(f"Duplicate source verse key: {key}")
+                source[key] = value
+
+    local_keys, source_keys = set(local), set(source)
+    common = local_keys & source_keys
+    raw_mismatches = [
+        {"book_id": key[0], "chapter": key[1], "verse": key[2],
+         "local_text": local[key], "source_text": source[key]}
+        for key in sorted(common) if local[key] != source[key]
+    ]
+    psalm_superscriptions = []
+    mismatches = []
+    for item in raw_mismatches:
+        local_text, source_text = item["local_text"], item["source_text"]
+        if item["book_id"] == "PSA" and source_text.endswith(local_text):
+            prefix = source_text[:-len(local_text)].rstrip(" ;")
+            if prefix:
+                psalm_superscriptions.append({**item, "source_superscription": prefix})
+                continue
+        mismatches.append(item)
+    by_book = Counter(item["book_id"] for item in mismatches)
+    return {
+        "status": ("DIFFERENCES_FOUND" if mismatches or local_keys != source_keys else ("MATCH_WITH_PSALM_SUPERSCRIPTION_VARIANTS" if psalm_superscriptions else "MATCH")),
+        "local_source": "bible/data/ar-svd-1865.jsonl.gz",
+        "external_source_repository": SOURCE_REPOSITORY,
+        "external_source_commit": SOURCE_COMMIT,
+        "external_source_archive_sha256": hashlib.sha256(source_zip.read_bytes()).hexdigest(),
+        "external_book_files": book_files,
+        "local_record_count": len(local),
+        "local_section_heading_suffixes_separated": removed_headings,
+        "psalm119_stanza_labels_separated": removed_stanza_labels,
+        "external_record_count": len(source),
+        "common_record_count": len(common),
+        "local_only_record_count": len(local_keys - source_keys),
+        "external_only_record_count": len(source_keys - local_keys),
+        "text_mismatch_count": len(mismatches),
+        "psalm_superscription_difference_count": len(psalm_superscriptions),
+        "psalm_superscription_differences": psalm_superscriptions,
+        "mismatches_by_book": dict(sorted(by_book.items())),
+        "local_only_references": [
+            {"book_id": b, "chapter": c, "verse": v}
+            for b, c, v in sorted(local_keys - source_keys)
+        ],
+        "external_only_references": [
+            {"book_id": b, "chapter": c, "verse": v}
+            for b, c, v in sorted(source_keys - local_keys)
+        ],
+        "text_mismatches": mismatches,
+        "normalization": "Unicode NFC and whitespace collapse only; punctuation, diacritics, and verse labels remain significant.",
+        "approved_corpus_modified": False,
+    }
+
+
+def render_markdown(report: dict) -> str:
+    lines = [
+        "# مقارنة فان دايك المحلي بمصدر BibleAquifer",
+        "",
+        f"الحالة: **{report['status']}**",
+        "",
+        f"- المستودع: {report['external_source_repository']}",
+        f"- commit المصدر: {report['external_source_commit']}",
+        f"- بصمة أرشيف المصدر SHA-256: {report['external_source_archive_sha256']}",
+        f"- ملفات USX: {report['external_book_files']}",
+        f"- سجلات النص المحلي: {report['local_record_count']}",
+        f"- سجلات المصدر الخارجي: {report['external_record_count']}",
+        f"- المفاتيح المشتركة: {report['common_record_count']}",
+        f"- سجلات محلية فقط: {report['local_only_record_count']}",
+        f"- سجلات خارجية فقط: {report['external_only_record_count']}",
+        f"- اختلافات متن الآيات: {report['text_mismatch_count']}",
+        f"- اختلافات مقدمات المزامير: {report['psalm_superscription_difference_count']}",
+        "",
+        "## اختلافات متن الآيات حسب السفر",
+        "",
+    ]
+    if report["mismatches_by_book"]:
+        lines.extend(f"- {book}: {count}" for book, count in report["mismatches_by_book"].items())
+    else:
+        lines.append("لا توجد اختلافات نصية.")
+    lines += [
+        "",
+        "## مقدمات المزامير المختلفة",
+        "",
+        "هذه فروق في نصوص العناوين السابقة للمزمور، وليست اختلافات في متن العدد. التفاصيل في JSON.",
+        "",
+        "## ضوابط المقارنة",
+        "",
+        "- المقارنة لا تعدل corpus المحلي ولا تستبدل أي آية.",
+        "- التطبيع يقتصر على Unicode NFC وتوحيد المسافات.",
+        "- علامات الترقيم والتشكيل وأرقام الآيات تظل ضمن المقارنة.",
+        "- أي اختلاف يحتاج مراجعة مصدرية قبل اقتراح التصحيح.",
+        "- تفاصيل المراجع والنصوص المختلفة محفوظة في ملف JSON المرافق.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local", type=Path, required=True)
+    parser.add_argument("--headings", type=Path, default=Path("bible/data/svd-section-headings.json"))
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    source_zip = args.output_dir / "bibleaquifer-source.zip"
+    download_source(source_zip)
+    report = compare(args.local, source_zip, args.headings)
+    (args.output_dir / "comparison.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (args.output_dir / "comparison.md").write_text(render_markdown(report), encoding="utf-8")
+    print(json.dumps({key: report[key] for key in (
+        "status", "external_source_commit", "external_book_files", "local_record_count",
+        "external_record_count", "local_only_record_count", "external_only_record_count",
+        "text_mismatch_count"
+    )}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

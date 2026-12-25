@@ -73,6 +73,24 @@ jobs:
         if: steps.corpus_scope.outputs.run_source_audit == 'true'
         run: python3 bible/tools/qa_corpus_samples.py
 
+      - name: Test BibleAquifer USX parser
+        run: python3 -m unittest discover -s bible/tools -p "test_compare_vandyck_bibleaquifer.py"
+
+      - name: Compare Van Dyck corpus with pinned BibleAquifer USX
+        run: |
+          python3 bible/tools/compare_vandyck_bibleaquifer.py \
+            --local bible/data/ar-svd-1865.jsonl.gz \
+            --output-dir bible-import-output/bibleaquifer-vandyck
+
+      - name: Upload BibleAquifer comparison report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: bibleaquifer-vandyck-comparison
+          path: bible-import-output/bibleaquifer-vandyck/comparison.*
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Report source-audit scope
         if: steps.corpus_scope.outputs.run_source_audit != 'true'
         run: echo "Arabic source corpus and parser are unchanged; exact external-archive comparison is not applicable to this app-only change."
