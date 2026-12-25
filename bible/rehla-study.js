@@ -785,7 +785,18 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
      const fromChapter=startChapter?Number(startChapter[1]):activeChapter;
      return (activeChapter>fromChapter||activeChapter===fromChapter&&verseNo>=startVerse)&&(activeChapter<endChapter||activeChapter===endChapter&&verseNo<=endVerse);
     })||null;
-    const verseUnitCard=verseUnit?'<section class="study-literary-unit"><span>موضع الآية في تقسيم الإصحاح</span><strong>'+esc(verseUnit.title||'وحدة أدبية')+'</strong><small>'+esc(verseUnit.range||'')+'</small></section>':'';
+    const unitVerseNumbers=(()=>{
+     if(!verseUnit)return [];
+     const match=String(verseUnit.range||'').trim().match(/^(\d+)\s*[:：]\s*(\d+)\s*[-–—]\s*(?:(\d+)\s*[:：])?(\d+)$/);
+     if(!match)return [];
+     const startChapter=Number(match[1]),startVerse=Number(match[2]),endChapter=match[3]?Number(match[3]):startChapter,endVerse=Number(match[4]);
+     if(activeChapter<startChapter||activeChapter>endChapter)return [];
+     const first=activeChapter===startChapter?startVerse:1;
+     const last=activeChapter===endChapter?endVerse:Math.max(0,...(data.verses||[]).map(item=>Number(item.verse)||0));
+     return (data.verses||[]).map(item=>Number(item.verse)||0).filter(number=>number>=first&&number<=last);
+    })();
+    const unitVerseNav=unitVerseNumbers.length>1?'<div class="study-literary-unit-verses"><span>انتقل إلى آية داخل الوحدة</span><div>'+unitVerseNumbers.map(number=>'<button type="button" data-pick-verse="'+number+'" class="'+(number===verseNo?'active':'')+'" aria-label="الآية '+new Intl.NumberFormat('ar-EG').format(number)+'">'+new Intl.NumberFormat('ar-EG').format(number)+'</button>').join('')+'</div></div>':'';
+    const verseUnitCard=verseUnit?'<section class="study-literary-unit"><span>موضع الآية في تقسيم الإصحاح</span><strong>'+esc(verseUnit.title||'وحدة أدبية')+'</strong><small>'+esc(verseUnit.range||'')+'</small>'+unitVerseNav+'</section>':'';
    const bookLabel=readerBookHeading((books.find(b=>b.id===code)?.name||data.title||''),code);
    const notes=(Array.isArray(verse.interpretiveNotes)?verse.interpretiveNotes:[]).filter(x=>typeof x==='string'&&x.trim());
    const translations=(Array.isArray(verse.translationNotes)?verse.translationNotes:[]).filter(x=>typeof x==='string'&&x.trim());
@@ -1412,6 +1423,11 @@ function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!n
  .study-literary-unit>span{grid-column:1/-1;color:#718075;font-size:10px}
  .study-literary-unit strong{color:#294a38;font-size:13px;line-height:1.6}
  .study-literary-unit small{color:#8a744c;font-size:10px;white-space:nowrap}
+ .study-literary-unit-verses{grid-column:1/-1;min-width:0;margin-top:6px}
+ .study-literary-unit-verses>span{display:block;margin-bottom:6px;color:#718075;font-size:10px}
+ .study-literary-unit-verses>div{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
+ .study-literary-unit-verses button{flex:0 0 30px;width:30px;height:30px;border:1px solid #dce5dd;border-radius:9px;background:#fff;color:#52675b;font-size:11px}
+ .study-literary-unit-verses button.active{border-color:#173c2c;background:#173c2c;color:#fff;font-weight:800}
 .study-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .study-word-card{min-width:0;padding:12px;border:1px solid #e1e8e2;border-radius:14px;background:#f9fbf8}
 .study-word-original{font-size:20px;color:#244b37;font-weight:700;overflow-wrap:anywhere}
