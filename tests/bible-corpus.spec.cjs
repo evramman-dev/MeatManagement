@@ -51,18 +51,18 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v180');
+  await expect(page.locator('.version')).toContainText('v181');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=425")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261220-reading-typography-all-v170');
+  expect(html).toContain('register("./sw.js?v=426")');
+  expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-storage-v171');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v427"');
+  expect(worker).toContain('const CACHE="rehla-v428"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261220-reading-typography-all-v170"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-storage-v171"');
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
@@ -2537,7 +2537,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v180', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v181', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
