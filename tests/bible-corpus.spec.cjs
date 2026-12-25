@@ -2472,7 +2472,7 @@ test('study library keeps navigation available and reports a failed location sav
   await page.locator('[data-library-tab="books"]').click();
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
   await page.locator('#studyLocationChange').click();
-  await page.locator('#studyPickTestament').selectOption('NT');
+  await page.locator('#studyPickTestament').selectOption('العهد الجديد');
   await page.locator('#studyPickGroup').selectOption({ label: 'الأناجيل' });
   await page.locator('#studyPickBook').selectOption('MAT');
   await page.locator('#studyLocationApply').click();
