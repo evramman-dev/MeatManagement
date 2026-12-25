@@ -96,8 +96,11 @@ def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[d
             if key in rows:
                 raise ValueError(f"Duplicate local verse key at line {line_no}: {key}")
             text = normalize(str(row["text"]))
-            text, removed = remove_section_heading(text, headings.get(key))
-            removed_headings += int(removed)
+            current_title = headings.get(key)
+            next_title = headings.get((key[0], key[1], str(int(key[2]) + 1))) if key[2].isdigit() else None
+            for title in (current_title, next_title):
+                text, removed = remove_section_heading(text, title)
+                removed_headings += int(removed)
             rows[key] = text
     return rows, removed_headings
 
@@ -135,11 +138,21 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
 
     local_keys, source_keys = set(local), set(source)
     common = local_keys & source_keys
-    mismatches = [
+    raw_mismatches = [
         {"book_id": key[0], "chapter": key[1], "verse": key[2],
          "local_text": local[key], "source_text": source[key]}
         for key in sorted(common) if local[key] != source[key]
     ]
+    psalm_superscriptions = []
+    mismatches = []
+    for item in raw_mismatches:
+        local_text, source_text = item["local_text"], item["source_text"]
+        if item["book_id"] == "PSA" and source_text.endswith(local_text):
+            prefix = source_text[:-len(local_text)].rstrip(" ;")
+            if prefix:
+                psalm_superscriptions.append({**item, "source_superscription": prefix})
+                continue
+        mismatches.append(item)
     by_book = Counter(item["book_id"] for item in mismatches)
     return {
         "status": "MATCH" if local_keys == source_keys and not mismatches else "DIFFERENCES_FOUND",
@@ -155,6 +168,8 @@ def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
         "local_only_record_count": len(local_keys - source_keys),
         "external_only_record_count": len(source_keys - local_keys),
         "text_mismatch_count": len(mismatches),
+        "psalm_superscription_difference_count": len(psalm_superscriptions),
+        "psalm_superscription_differences": psalm_superscriptions,
         "mismatches_by_book": dict(sorted(by_book.items())),
         "local_only_references": [
             {"book_id": b, "chapter": c, "verse": v}
