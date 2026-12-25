@@ -68,8 +68,25 @@ def parse_usx(raw: bytes) -> tuple[str, dict[tuple[str, int, str], str]]:
     return book_id, verses
 
 
-def read_local(path: Path) -> dict[tuple[str, int, str], str]:
+def load_section_headings(path: Path) -> dict[tuple[str, int, str], str]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    result = {}
+    for book, chapters in raw.items():
+        for chapter, entries in chapters.items():
+            for entry in entries:
+                result[(book.upper(), int(chapter), str(entry["verse"]))] = str(entry["title"])
+    return result
+
+
+def remove_section_heading(text: str, title: str | None) -> tuple[str, bool]:
+    if title and text.endswith(" " + title):
+        return text[:-(len(title) + 1)].rstrip(), True
+    return text, False
+
+
+def read_local(path: Path, headings: dict[tuple[str, int, str], str]) -> tuple[dict[tuple[str, int, str], str], int]:
     rows: dict[tuple[str, int, str], str] = {}
+    removed_headings = 0
     with gzip.open(path, "rt", encoding="utf-8") as stream:
         for line_no, line in enumerate(stream, 1):
             if not line.strip():
@@ -78,8 +95,11 @@ def read_local(path: Path) -> dict[tuple[str, int, str], str]:
             key = (str(row["book_id"]).upper(), int(row["chapter"]), str(row["verse"]))
             if key in rows:
                 raise ValueError(f"Duplicate local verse key at line {line_no}: {key}")
-            rows[key] = normalize(str(row["text"]))
-    return rows
+            text = normalize(str(row["text"]))
+            text, removed = remove_section_heading(text, headings.get(key))
+            removed_headings += int(removed)
+            rows[key] = text
+    return rows, removed_headings
 
 
 def download_source(destination: Path) -> str:
@@ -95,8 +115,9 @@ def download_source(destination: Path) -> str:
     return digest.hexdigest()
 
 
-def compare(local_path: Path, source_zip: Path) -> dict:
-    local = read_local(local_path)
+def compare(local_path: Path, source_zip: Path, headings_path: Path) -> dict:
+    headings = load_section_headings(headings_path)
+    local, removed_headings = read_local(local_path, headings)
     source: dict[tuple[str, int, str], str] = {}
     book_files = 0
     with zipfile.ZipFile(source_zip) as archive:
@@ -128,6 +149,7 @@ def compare(local_path: Path, source_zip: Path) -> dict:
         "external_source_archive_sha256": hashlib.sha256(source_zip.read_bytes()).hexdigest(),
         "external_book_files": book_files,
         "local_record_count": len(local),
+        "local_section_heading_suffixes_separated": removed_headings,
         "external_record_count": len(source),
         "common_record_count": len(common),
         "local_only_record_count": len(local_keys - source_keys),
@@ -189,12 +211,13 @@ def render_markdown(report: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, required=True)
+    parser.add_argument("--headings", type=Path, default=Path("bible/data/svd-section-headings.json"))
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     source_zip = args.output_dir / "bibleaquifer-source.zip"
     download_source(source_zip)
-    report = compare(args.local, source_zip)
+    report = compare(args.local, source_zip, args.headings)
     (args.output_dir / "comparison.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
