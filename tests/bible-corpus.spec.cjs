@@ -1436,7 +1436,7 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
     chapter: 5
   });
   await openParagraphMode();
-  const friends = page.locator('#chapterContent [data-reader-verse*="|SNG|5|1"] .reader-verse-text');
+  const friends = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|SNG|5|1"] .reader-verse-text');
   await expect(friends.locator('.reader-inline-section-title')).toHaveText('الأصدقاء');
   const friendsMarkup = await friends.evaluate(el => {
     const clone = el.cloneNode(true);
@@ -1462,7 +1462,7 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
     book: 'SNG',
     chapter: 6
   });
-  const bridegroom = page.locator('#chapterContent [data-reader-verse*="|SNG|6|13"] .reader-verse-text');
+  const bridegroom = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|SNG|6|13"] .reader-verse-text');
   await expect(bridegroom.locator('.reader-inline-section-title')).toHaveText('العريس');
   const bridegroomMarkup = await bridegroom.evaluate(el => {
     const clone = el.cloneNode(true);
@@ -1490,7 +1490,7 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
     book: '1KI',
     chapter: 11
   });
-  const solomon = page.locator('#chapterContent [data-reader-verse*="|1KI|11|40"] .reader-verse-text');
+  const solomon = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|1KI|11|40"] .reader-verse-text');
   const solomonText = normalizeArabic(await solomon.evaluate(el => el.textContent));
   expect((solomonText.match(/وفاة سليمان/g) || []).length).toBe(1);
 });
@@ -2631,7 +2631,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v182', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v183', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
