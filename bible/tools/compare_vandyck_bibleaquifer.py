@@ -174,6 +174,11 @@ def remove_section_heading(
     if len(spans) != 1:
         return text, False
     start, end = spans[0]
+    trailing = text[end:]
+    if all(char.isspace() or unicodedata.category(char).startswith("P") for char in trailing):
+        prefix = text[:start].rstrip()
+        if len(spans) > 1 or not prefix or unicodedata.category(prefix[-1]).startswith("P"):
+            end = len(text)
     return normalize(text[:start] + " " + text[end:]), True
 
 
