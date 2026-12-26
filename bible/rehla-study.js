@@ -2025,7 +2025,7 @@ function showDict(){
  document.getElementById('dictQ').oninput=render;
  render();
 }
-function showLanguageStudy(){
+function showLanguageStudy(initialQuery=''){
  const p=document.getElementById('studyPanel');
  p.innerHTML='<style>'+
  '.language-study-track{margin:18px 0 24px;padding:14px;border:1px solid var(--line,#dfe5df);border-radius:16px;background:var(--surface,#fff)}'+
@@ -2083,7 +2083,7 @@ function showLanguageStudy(){
   }).join('');
   document.getElementById('languageStudyRows').innerHTML=output||'<div class="study-empty">لا توجد مادة مطابقة للبحث في هذا القسم.</div>';
  };
- const load=async()=>{try{const r=await fetch('./data/LANGUAGE_STUDY_CARDS.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();groups=Array.isArray(data.languages)?data.languages:[];render()}catch(e){document.getElementById('languageStudyRows').innerHTML='<div class="study-empty">تعذر تحميل مواد دراسة اللغات. حاول تحديث الصفحة.</div>'}};
+ const load=async()=>{try{const r=await fetch('./data/LANGUAGE_STUDY_CARDS.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();groups=Array.isArray(data.languages)?data.languages:[];if(initialQuery){active='bohairic';document.getElementById('languageStudyQ').value=initialQuery}render()}catch(e){document.getElementById('languageStudyRows').innerHTML='<div class="study-empty">تعذر تحميل مواد دراسة اللغات. حاول تحديث الصفحة.</div>'}};
  document.getElementById('languageStudyGo').onclick=render;
  document.getElementById('languageStudyQ').oninput=render;
  p.querySelectorAll('[data-language-filter]').forEach(b=>b.onclick=()=>{active=b.dataset.languageFilter;render()});
@@ -2114,9 +2114,10 @@ async function showCollectedStudies(initialRecordId=null){
   const openRecord=id=>{
    const item=records.find(record=>record.id===id);
    if(!item)return;
-   p.innerHTML='<section class="study-card"><button type="button" class="study-back-button" id="collectedStudyBack">العودة إلى دفتر الدراسات</button><span class="study-section-kicker">'+esc(item.category)+' · '+esc(item.sourceLabel||('المادة '+item.sourceBlock+' من '+data.sourceSectionCount))+'</span><h2>'+esc(item.title)+'</h2><p>'+esc(item.summary)+'</p><div class="study-actions">'+item.refs.map(ref=>'<button type="button" class="secondary" data-note-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('')+'</div>'+item.sections.map(section=>'<section class="study-card"><h3>'+esc(section.title)+'</h3>'+section.paragraphs.map(paragraph=>'<p>'+esc(paragraph)+'</p>').join('')+'</section>').join('')+(Array.isArray(item.sources)&&item.sources.length?'<section class="study-card"><h3>المصادر والمراجع التاريخية</h3>'+item.sources.map(source=>'<p><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+'</a><br><span class="note">'+esc(source.note||'')+'</span></p>').join('')+'</section>':'')+'<section class="study-card"><h4>ملاحظة تحريرية</h4><p class="note">'+esc(item.editorialNote)+'</p></section><p class="note">المادة محررة من الملف الذي أرسلته، والمواضع الكتابية مرتبطة بالقارئ المحلي.</p></section>';
+   p.innerHTML='<section class="study-card"><button type="button" class="study-back-button" id="collectedStudyBack">العودة إلى دفتر الدراسات</button><span class="study-section-kicker">'+esc(item.category)+' · '+esc(item.sourceLabel||('المادة '+item.sourceBlock+' من '+data.sourceSectionCount))+'</span><h2>'+esc(item.title)+'</h2><p>'+esc(item.summary)+'</p>'+(Array.isArray(item.relatedLessons)&&item.relatedLessons.length?'<section class="study-card"><h3>مسار تعليمي مرتبط</h3><p class="note">يمكنك متابعة الجانب اللغوي في مركز اللغات دون مغادرة مسار الدراسة.</p>'+item.relatedLessons.map(lesson=>'<button type="button" class="secondary" data-note-lesson="'+esc(lesson.query)+'">'+esc(lesson.title)+'</button>').join(' ')+'</section>':'')+'<div class="study-actions">'+item.refs.map(ref=>'<button type="button" class="secondary" data-note-ref="'+esc(ref)+'">'+esc(ref)+'</button>').join('')+'</div>'+item.sections.map(section=>'<section class="study-card"><h3>'+esc(section.title)+'</h3>'+section.paragraphs.map(paragraph=>'<p>'+esc(paragraph)+'</p>').join('')+'</section>').join('')+(Array.isArray(item.sources)&&item.sources.length?'<section class="study-card"><h3>المصادر والمراجع التاريخية</h3>'+item.sources.map(source=>'<p><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+'</a><br><span class="note">'+esc(source.note||'')+'</span></p>').join('')+'</section>':'')+'<section class="study-card"><h4>ملاحظة تحريرية</h4><p class="note">'+esc(item.editorialNote)+'</p></section><p class="note">المادة محررة من الملف الذي أرسلته، والمواضع الكتابية مرتبطة بالقارئ المحلي.</p></section>';
    p.querySelector('#collectedStudyBack')?.addEventListener('click',render);
    p.querySelectorAll('[data-note-ref]').forEach(button=>button.addEventListener('click',()=>openRef(button.dataset.noteRef)));
+   p.querySelectorAll('[data-note-lesson]').forEach(button=>button.addEventListener('click',()=>openLibraryChildScreen('اللغات الأصلية','قواعد ومفردات اليونانية والقبطية',()=>showLanguageStudy(button.dataset.noteLesson))));
   };
   render();
   if(initialRecordId)openRecord(initialRecordId);
