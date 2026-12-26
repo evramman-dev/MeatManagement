@@ -1472,10 +1472,10 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   const bridegroomVerseText = normalizeArabic(bridegroomMarkup.verseText);
   const bridegroomDisplayText = normalizeArabic(bridegroomMarkup.displayText);
   expect(bridegroomVerseText).toContain('فننظر اليك');
-  expect(bridegroomVerseText).toContain('ماذا ترون في شولميت');
+  expect(bridegroomVerseText).toContain('ماذا ترون في شولميث');
   expect(bridegroomVerseText).not.toContain('العريس');
   expect(bridegroomDisplayText.indexOf('فننظر اليك')).toBeLessThan(bridegroomDisplayText.indexOf('العريس'));
-  expect(bridegroomDisplayText.indexOf('العريس')).toBeLessThan(bridegroomDisplayText.indexOf('ماذا ترون في شولميت'));
+  expect(bridegroomDisplayText.indexOf('العريس')).toBeLessThan(bridegroomDisplayText.indexOf('ماذا ترون في شولميث'));
 
   await page.locator('#readerOptionsButton').click();
   await page.locator('#readerModeVerses').click();
