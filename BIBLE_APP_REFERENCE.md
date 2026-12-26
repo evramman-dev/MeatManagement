@@ -6243,3 +6243,16 @@ https://archive.org/details/COP2-1/page/n305/mode/1up
 - إصدار القارئ المعدل v183، Service Worker query v428، cache v432.
 - فحوص Python وJavaScript وRehla browser QA نجحت على آخر نسخة. فحص Cloud browser جارٍ.
 - فُحص أحدث أرشيف eBible USFM: SHA-256 `28ae47444d5a4eba596c24f27b0898a768283331eb6da476f26ff4579483beff` مقابل الأرشيف المثبت `fd420ac7b224d42be23997fef298c2193d12788d95d2db7103904184cdda766a`. المفاتيح متطابقة، لكن 17 سجلًا نصيًا مختلفًا؛ لم نعتمد الأرشيف الجديد. التقرير `REHLA_VANDYCK_LATEST_USFM_ARCHIVE_REVIEW_20261226.md`.
+
+
+## 2026-12-26 — دمج إصدار v183 ونشره
+
+- دُمج PR #1146 في `main` بالـ commit `3a824efc932d9b16b6d90e7c125802de16b17367`.
+- الإصدار المنشور: v183 · تنسيق عناوين الفقرات.
+- Service Worker query v428 وcache v432.
+- نجح بناء ونشر GitHub Pages في run `51869158845`.
+- نجح Rehla Bible corpus browser QA في run `51869159696`.
+- نجحت اختبارات Cloud browser في run `51869159718`، وفحص JavaScript في run `51869159722`.
+- المقارنة مع BibleAquifer: 31,104/31,104 مفتاحًا، صفر سجلات ناقصة/زائدة، وصفر اختلافات في متن الآيات. بقيت 116 اختلافًا في مقدمات المزامير.
+- الأرشيف الأحدث من eBible USFM لم يُعتمد؛ به 17 اختلافًا نصيًا عن الأرشيف المثبت، موثقة في `REHLA_VANDYCK_LATEST_USFM_ARCHIVE_REVIEW_20261226.md`.
+- ما يراه المستخدم: عناوين المتكلمين والفقرات تظهر في مواضعها منفصلة عن متن الآيات، وتُزال بقايا العناوين من نهاية العدد السابق في وضعي الآيات والفقرات.
