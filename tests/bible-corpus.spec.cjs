@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v183');
+  await expect(page.locator('.version')).toContainText('v184');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=428")');
+  expect(html).toContain('register("./sw.js?v=429")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v432"');
+  expect(worker).toContain('const CACHE="rehla-v433"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -2506,6 +2506,9 @@ test('historical studies connect to church history, timeline and atlas destinati
   await page.locator('[data-patriarch-study="constantinople-fall-1453-source-review"]').click();
   await expect(page.locator('#studyPanel')).toContainText('سقوط القسطنطينية سنة 1453');
   await expect(page.locator('[data-note-destination="churchHistory"]')).toBeVisible();
+  await page.locator('[data-note-destination="churchHistory"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('بطاركة كرسي الإسكندرية');
+  await expect(page.locator('#studyPanel')).toContainText('محطات تاريخية مرتبطة');
 
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="study"]').click();
