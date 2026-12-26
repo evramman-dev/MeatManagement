@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v183');
+  await expect(page.locator('.version')).toContainText('v184');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=428")');
+  expect(html).toContain('register("./sw.js?v=429")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v432"');
+  expect(worker).toContain('const CACHE="rehla-v433"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -2479,6 +2479,46 @@ test('Rehla Constantinople 1453 study is linked from church history timeline', a
   await expect(page.locator('#studyPanel a[href*="cambridge.org"]')).toHaveCount(1);
   await expect(page.locator('#studyPanel a[href*="springer.com"]')).toHaveCount(1);
   await expect(page.locator('#studyPanel')).toContainText('النهضة الإيطالية لم تبدأ بسبب سقوط القسطنطينية وحده');
+});
+
+test('historical studies connect to church history, timeline and atlas destinations', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="collected"]').click();
+  await page.locator('#collectedStudyQ').fill('مصر بعد الفتح العربي');
+  await page.locator('[data-note-open="egypt-coptic-transition"]').click();
+  await expect(page.locator('[data-note-destination]')).toHaveCount(3);
+  await expect(page.locator('[data-note-destination="churchHistory"]')).toContainText('تاريخ الكنيسة');
+  await expect(page.locator('[data-note-destination="timeline"]')).toContainText('الخط الزمني الكتابي');
+  await expect(page.locator('[data-note-destination="atlas"]')).toContainText('الأطلس الكتابي');
+
+  await page.locator('[data-note-destination="timeline"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('الخط الزمني للكتاب المقدس');
+  await expect(page.locator('#studyPanel')).toContainText('فتح مصر والتحول الإداري واللغوي');
+
+  await page.locator('[data-library-back]').click();
+  await page.locator('[data-library-tab="patriarchs"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('محطات تاريخية مرتبطة');
+  await expect(page.locator('[data-patriarch-study="egypt-coptic-transition"]')).toBeVisible();
+  await expect(page.locator('[data-patriarch-study="constantinople-fall-1453-source-review"]')).toBeVisible();
+  await page.locator('[data-patriarch-study="constantinople-fall-1453-source-review"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('سقوط القسطنطينية سنة 1453');
+  await expect(page.locator('[data-note-destination="churchHistory"]')).toBeVisible();
+  await page.locator('[data-note-destination="churchHistory"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('بطاركة كرسي الإسكندرية');
+  await expect(page.locator('#studyPanel')).toContainText('محطات تاريخية مرتبطة');
+
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="collected"]').click();
+  await page.locator('#collectedStudyQ').fill('مصر بعد الفتح العربي');
+  await page.locator('[data-note-open="egypt-coptic-transition"]').click();
+  await page.locator('[data-note-destination="atlas"]').click();
+  await expect(page.locator('#studyPanel')).toContainText('الكتاب والجغرافيا');
+  await expect(page.locator('#studyPanel')).toContainText('رسوم تخطيطية تعليمية وليست خرائط بمقياس جغرافي');
 });
 
 test('study library links the biblical timeline and Coptic patriarch history', async ({ page }) => {
