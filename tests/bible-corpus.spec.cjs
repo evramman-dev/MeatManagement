@@ -1493,6 +1493,18 @@ test('Van Dyck speaker headings stay separate from the verse text at their exact
   const solomon = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|1KI|11|40"] .reader-verse-text');
   const solomonText = normalizeArabic(await solomon.evaluate(el => el.textContent));
   expect((solomonText.match(/وفاة سليمان/g) || []).length).toBe(1);
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'NT',
+    section: 'الأناجيل',
+    book: 'LUK',
+    chapter: 9
+  });
+  const luke45 = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|LUK|9|45"] .reader-verse-text');
+  const luke45Text = normalizeArabic(await luke45.evaluate(el => el.textContent));
+  expect(luke45Text).toContain('هذا القول');
+  expect(luke45Text).not.toContain('من هو الاعظم');
 });
 
 test('scriptural reference order follows each language reading direction', async ({ page }) => {
