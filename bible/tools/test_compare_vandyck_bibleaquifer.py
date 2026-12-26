@@ -87,6 +87,18 @@ class BibleAquiferUsxTests(unittest.TestCase):
         self.assertEqual(clean_song, "قد دخلت جنتي يا أختي العروس. شربت خمري مع لبني.")
         self.assertTrue(removed_song)
 
+    def test_heading_suffix_removal_consumes_only_heading_terminal_punctuation(self):
+        cases = [
+            ("هذا القول. من هو الأعظم؟", "من هو الأعظم؟", "هذا القول."),
+            ("في جميع مساكنكم. عيد الخمسين (الأسابيع)", "عيد الخمسين (الأسابيع)", "في جميع مساكنكم."),
+            ("مَنْ يَفْعَلُ هَذَا؟». من هو الأكبر؟", "من هو الأكبر؟", "مَنْ يَفْعَلُ هَذَا؟»."),
+        ]
+        for original, heading, expected in cases:
+            with self.subTest(heading=heading):
+                text, removed = remove_section_heading(original, heading)
+                self.assertEqual(text, expected)
+                self.assertTrue(removed)
+
     def test_inline_speaker_heading_is_removed_only_after_its_unique_anchor(self):
         original = "شربت خمري مع لبني. الأصدقاء كلوا أيها الأصحاب. اشربوا أيها الأحباء"
         heading = {"title": "الأصدقاء", "afterText": "شربت خمري مع لبني"}
