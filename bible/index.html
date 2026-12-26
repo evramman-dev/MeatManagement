@@ -2138,14 +2138,15 @@ function renderReaderInlineHeadingText(text,headings){
 function cleanReaderSvdVerseText(v){
  let text=String(v.text||"");
  if(readerSelection.translation!=="AR-SVD-1865")return text;
- const key=[readerSelection.book,Number(readerSelection.chapter),String(v.verse)].join("|");
- const knownTrailingHeadings={
-  "1KI|11|40":["وفاة سليمان"],
-  "SNG|5|1":["العروس"]
- };
- (knownTrailingHeadings[key]||[]).forEach(title=>{
-  const spans=readerFindHeadingSpans(text,title),last=spans[spans.length-1];
-  if(spans.length>1&&last&&text.slice(last.end).trim()==="")text=text.slice(0,last.start).trimEnd();
+ const nextVerse=Number(v.verse)+1;
+ const nextHeadings=(currentReaderSectionHeadings||[]).filter(h=>!h.afterText&&Number(h.verse)===nextVerse);
+ nextHeadings.forEach(heading=>{
+  const spans=readerFindHeadingSpans(text,heading.title);
+  const suffixes=spans.filter(span=>/^[\s¶\u200e\u200f،؛:!؟.,«»"'()[\]{}\-–—]*$/.test(text.slice(span.end)));
+  if(suffixes.length!==1)return;
+  const suffix=suffixes[0],prefix=text.slice(0,suffix.start).trimEnd();
+  if(spans.length===1&&!/[.!؟…»)]$/.test(prefix))return;
+  text=prefix;
  });
  return text;
 }
