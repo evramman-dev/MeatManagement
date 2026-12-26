@@ -38,7 +38,7 @@ async function openReaderChapter(page, { translation, covenant, section, book, c
   await chooseReaderOption(page, 'all');
 
   await expect(page.locator('#readerPickerModal')).toBeHidden();
-  await expect(page.locator('#chapterContent .reader-verse')).not.toHaveCount(0);
+  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit')).not.toHaveCount(0);
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible();
 }
 
@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v182');
+  await expect(page.locator('.version')).toContainText('v183');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=427")');
+  expect(html).toContain('register("./sw.js?v=428")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v431"');
+  expect(worker).toContain('const CACHE="rehla-v432"');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
 });
@@ -1416,6 +1416,97 @@ test('verse numbers follow each script direction and references preserve chapter
   expect(copticLabel.copticDirection).toBe('ltr');
 });
 
+test('Van Dyck speaker headings stay separate from the verse text at their exact inline positions', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="read"]').click();
+
+  const openParagraphMode = async () => {
+    await page.locator('#readerOptionsButton').click();
+    await expect(page.locator('#readerOptionsModal')).toBeVisible();
+    await page.locator('#readerModeParagraphs').click();
+    await page.locator('#readerOptionsClose').click();
+  };
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'الشعرية والحكمية',
+    book: 'SNG',
+    chapter: 5
+  });
+  await openParagraphMode();
+  const friends = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|SNG|5|1"] .reader-verse-text');
+  await expect(friends.locator('.reader-inline-section-title')).toHaveText('الأصدقاء');
+  const friendsMarkup = await friends.evaluate(el => {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
+    return { html: el.innerHTML, verseText: clone.textContent, displayText: el.textContent };
+  });
+  const normalizeArabic = value => value.normalize('NFD')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+  const friendsVerseText = normalizeArabic(friendsMarkup.verseText);
+  const friendsDisplayText = normalizeArabic(friendsMarkup.displayText);
+  expect(friendsVerseText).toContain('شربت خمري مع لبني');
+  expect(friendsVerseText).toContain('كلوا ايها الاصحاب');
+  expect(friendsVerseText).not.toContain('الاصدقاء');
+  expect((friendsVerseText.match(/العروس/g) || []).length).toBe(1);
+  expect(friendsDisplayText.indexOf('شربت خمري مع لبني')).toBeLessThan(friendsDisplayText.indexOf('الاصدقاء'));
+  expect(friendsDisplayText.indexOf('الاصدقاء')).toBeLessThan(friendsDisplayText.indexOf('كلوا ايها الاصحاب'));
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'الشعرية والحكمية',
+    book: 'SNG',
+    chapter: 6
+  });
+  const bridegroom = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|SNG|6|13"] .reader-verse-text');
+  await expect(bridegroom.locator('.reader-inline-section-title')).toHaveText('العريس');
+  const bridegroomMarkup = await bridegroom.evaluate(el => {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.reader-inline-section-title').forEach(node => node.remove());
+    return { verseText: clone.textContent, displayText: el.textContent };
+  });
+  const bridegroomVerseText = normalizeArabic(bridegroomMarkup.verseText);
+  const bridegroomDisplayText = normalizeArabic(bridegroomMarkup.displayText);
+  expect(bridegroomVerseText).toContain('فننظر اليك');
+  expect(bridegroomVerseText).toContain('ماذا ترون في شولميث');
+  expect(bridegroomVerseText).not.toContain('العريس');
+  expect(bridegroomDisplayText.indexOf('فننظر اليك')).toBeLessThan(bridegroomDisplayText.indexOf('العريس'));
+  expect(bridegroomDisplayText.indexOf('العريس')).toBeLessThan(bridegroomDisplayText.indexOf('ماذا ترون في شولميث'));
+
+  await page.locator('#readerOptionsButton').click();
+  await page.locator('#readerModeVerses').click();
+  await page.locator('#readerOptionsClose').click();
+  const bridegroomVerseMode = page.locator('#chapterContent [data-reader-verse*="|SNG|6|13"] .reader-inline-section-title');
+  await expect(bridegroomVerseMode).toHaveText('العريس');
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'OT',
+    section: 'التاريخية',
+    book: '1KI',
+    chapter: 11
+  });
+  const solomon = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|1KI|11|40"] .reader-verse-text');
+  const solomonText = normalizeArabic(await solomon.evaluate(el => el.textContent));
+  expect((solomonText.match(/وفاة سليمان/g) || []).length).toBe(1);
+
+  await openReaderChapter(page, {
+    translation: 'AR-SVD-1865',
+    covenant: 'NT',
+    section: 'الأناجيل',
+    book: 'LUK',
+    chapter: 9
+  });
+  const luke45 = page.locator('#chapterContent [data-reader-verse="AR-SVD-1865|LUK|9|45"] .reader-verse-text');
+  const luke45Text = normalizeArabic(await luke45.evaluate(el => el.textContent));
+  expect(luke45Text).toContain('هذا القول');
+  expect(luke45Text).not.toContain('من هو الاعظم');
+});
+
 test('scriptural reference order follows each language reading direction', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   const refs = await page.evaluate(() => ({
@@ -2552,7 +2643,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v182', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v183', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
