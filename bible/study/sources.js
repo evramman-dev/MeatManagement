@@ -64,6 +64,26 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "citation-and-original-synthesis"
   },
   {
+    id: "usccb-matthew-2-notes",
+    name: "USCCB — Matthew 2 notes",
+    type: "study-bible-notes",
+    language: "en",
+    url: "https://bible.usccb.org/bible/matthew/2",
+    scope: "Matthew 2:1-23; notes on the Magi, Herod, Bethlehem, Egypt, Hosea 11:1, Jeremiah 31:15, Archelaus and Nazareth",
+    access: "web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "oxford-matthew-infancy-narrative",
+    name: "Oxford research — Matthew's infancy narrative",
+    type: "academic-bible-study",
+    language: "en",
+    url: "https://ora.ox.ac.uk/objects/uuid:b1f5556f-a42f-4feb-98d0-a63d76aaf6d8/files/r1g05fc58b",
+    scope: "Matthew 1-2; literary structure, five fulfillment quotations, Jesus-Israel and Moses typology, and infancy narrative",
+    access: "open-academic-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
     id: "tadros-matthew-2-coptic-treasures",
     name: "تفسير تادرس يعقوب ملطي — متى 2",
     type: "commentary",
