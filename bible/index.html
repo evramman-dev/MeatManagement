@@ -72,7 +72,9 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .reading-text{line-height:2.05;font-size:18px}.reading-text .verse-card{padding:13px 0}
 .reading-text .verse-card strong{color:var(--gold)}
 .reading-meta{background:var(--soft);border-radius:15px;padding:10px 12px;margin:10px 0;font-size:12px;color:var(--muted)}
-.coptic-reading-page{padding-bottom:30px}.reader-page .coptic-script,.reader-page .coptic-script .reader-verse-text,.reader-page .coptic-script .reader-paragraph{font-weight:400!important;font-style:normal!important;font-feature-settings:"ccmp","mark","mkmk","liga"!important;font-variant-ligatures:normal!important;direction:ltr!important;unicode-bidi:plaintext;text-align:left;overflow-wrap:anywhere;word-break:normal;white-space:normal}.coptic-script .coptic-unicode-fallback{font-family:"Noto Sans Coptic",sans-serif!important}.coptic-reading-page .coptic-script{font-family:"CS Ava Veni","Noto Sans Coptic",serif;font-weight:400!important;direction:ltr!important;text-align:left}.coptic-script .reader-verse-number{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}.coptic-reading-page .coptic-script{font-size:20px;line-height:2.35;letter-spacing:0}
+.coptic-reading-page{padding-bottom:30px}.reader-page .coptic-script,.reader-page .coptic-script .reader-verse-text,.reader-page .coptic-script .reader-paragraph{font-weight:400!important;font-style:normal!important;font-feature-settings:"ccmp","mark","mkmk","liga"!important;font-variant-ligatures:normal!important;direction:ltr!important;unicode-bidi:plaintext;text-align:left;overflow-wrap:anywhere;word-break:normal;white-space:normal}.coptic-script .coptic-unicode-fallback{font-family:"Noto Sans Coptic",sans-serif!important}.coptic-reading-page .coptic-script{font-family:"CS Ava Veni","Noto Sans Coptic",serif;font-weight:400!important;direction:ltr!important;text-align:left}
+/* Match the Book reader: the liturgical Coptic flow and every inline glyph use Ava Veni explicitly. */
+#copticReadings .liturgical-reading .reading-verse-flow.coptic-script,#copticReadings .liturgical-reading .reading-verse-flow.coptic-script .reading-verse-inline,#copticReadings .liturgical-reading .reading-verse-flow.coptic-script .reader-verse-number{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;font-weight:400!important;font-style:normal!important;font-feature-settings:"ccmp","mark","mkmk","liga";font-variant-ligatures:normal}.coptic-script .reader-verse-number{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}.coptic-reading-page .coptic-script{font-size:20px;line-height:2.35;letter-spacing:0}
 .coptic-reading-page .reading-date-main{font-size:15px;font-weight:700;margin-top:8px}
 .coptic-reading-page .reading-date-sub{margin-top:4px}
 .coptic-reading-page .reading-heading{font-size:27px;font-weight:900;color:var(--accent);margin:22px 0 10px}
@@ -853,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v187 · ضبط الخط القبطي في كل الشاشات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v188 · مطابقة خط القبطي في القراءات والكتاب</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3191,7 +3193,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=437").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=438").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3280,7 +3282,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .reader-page [data-coptic-font="coptic-new-athanasius"]{font-family:"New Athanasius Legacy","Noto Sans Coptic",serif!important}
 .reader-page [data-coptic-font="coptic-athanasius-plain"]{font-family:"Athanasius Plain Legacy","Noto Sans Coptic",serif!important}
 </style>
-<script id="rehla-global-original-language-font-engine-v187">
+<script id="rehla-global-original-language-font-engine-v188">
 (function(){
   if(window.rehlaApplyOriginalLanguageTypography)return;
   const scriptRuns=/([\u0590-\u05FF]+|[\u0370-\u03FF\u1F00-\u1FFF]+|[\u2C80-\u2CFF]+)/g;
