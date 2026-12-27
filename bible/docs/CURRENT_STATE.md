@@ -69,3 +69,9 @@
 - محرك اللغة يصنف الحروف القبطية في U+03E2–U+03EF كقبطية قبل كشف اليونانية، ويطبق CS Ava Veni في الشاشات العامة. اليونانية الفعلية تظل SBL Greek.
 - نجحت فحوص `browser-tests` و`bible-browser` و`inline-js-syntax` و`publish-verified-books` و`pages build and deployment` بعد الدمج.
 - تدقيق فان دايك: الشواهد الرقمية توافق الأرشيف الأحدث في 16 من 17 موضعًا، و2 صموئيل 2:31 يحتاج حسم التشكيل. لا تغيير على Corpus أو اعتماد للأرشيف الأحدث. التقرير: `REHLA_VANDYCK_17_LATEST_ARCHIVE_REVIEW_20261227.md`.
+
+## Van Dyck 1872 scan audit
+- Preliminary OCR locators were identified for 1 Kings 7:15, 2 Samuel 2:31 and 8:10, and Ruth 3:15.
+- The scanned 1872 London item lacks a title page, copyright page, and contents pages according to its archive record. Internet Archive reports 1,714 pages while the Wikimedia PDF file index reports 1,712.
+- OCR is locator-only and cannot verify Arabic letterforms, diacritics, or conjunctions. No scanned-page reading has been accepted and no local Bible corpus data was changed.
+- Detailed report: `REHLA_VANDYCK_17_LATEST_ARCHIVE_REVIEW_20261227.md`.
