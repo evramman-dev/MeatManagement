@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v185');
+  await expect(page.locator('.version')).toContainText('v186');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=435")');
+  expect(html).toContain('register("./sw.js?v=436")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v435"');
+  expect(worker).toContain('const CACHE="rehla-v436"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,6 +73,50 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
+});
+
+
+test('original-language fonts are global defaults and apply to future content', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const sample = document.createElement('section');
+    sample.id = 'rehla-global-font-contract-qa';
+    sample.innerHTML = '<p>עברית מנוקדת</p><p>Ἑλληνικὴ γλῶσσα</p><p>ⲡⲓⲕⲟⲥⲙⲟⲥ</p>';
+    document.body.appendChild(sample);
+    await new Promise(resolve => setTimeout(resolve, 40));
+    const read = selector => {
+      const node = sample.querySelector(selector);
+      return node ? { font: getComputedStyle(node).fontFamily, lang: node.lang, wrapped: node.classList.contains('rehla-original-language-run') } : null;
+    };
+    const initial = {hebrew:read('[lang="he"]'),greek:read('[lang="grc"]'),coptic:read('[lang="cop"]')};
+    const future = document.createElement('p');
+    future.textContent = 'καινούργιο κείμενο ⲡⲓⲟⲩⲟⲉⲓⲛ';
+    sample.appendChild(future);
+    await new Promise(resolve => setTimeout(resolve, 50));
+    const futureRuns = [...future.querySelectorAll('.rehla-original-language-run')].map(node => ({lang:node.lang,font:getComputedStyle(node).fontFamily}));
+    const reading = document.createElement('div');
+    reading.className = 'coptic-reading-page';
+    reading.innerHTML = '<p class="coptic-script">ⲡⲓⲛⲟⲩϯ</p>';
+    document.body.appendChild(reading);
+    const readingFont = getComputedStyle(reading.querySelector('.coptic-script')).fontFamily;
+    const customReader = document.createElement('article');
+    customReader.className = 'reader-page reader-font-coptic-noto';
+    customReader.innerHTML = '<span class="reader-verse-text">ⲡⲓⲛⲟⲩϯ</span>';
+    document.body.appendChild(customReader);
+    const customReaderFont = getComputedStyle(customReader.querySelector('.reader-verse-text')).fontFamily;
+    sample.remove(); reading.remove(); customReader.remove();
+    return {initial,futureRuns,readingFont,customReaderFont};
+  });
+  expect(result.initial.hebrew.font).toContain('SBL Hebrew');
+  expect(result.initial.greek.font).toContain('SBL Greek');
+  expect(result.initial.coptic.font).toContain('CS Ava Veni');
+  expect(result.initial.hebrew.wrapped).toBe(true);
+  expect(result.initial.greek.wrapped).toBe(true);
+  expect(result.initial.coptic.wrapped).toBe(true);
+  expect(result.futureRuns.some(run => run.lang === 'grc' && run.font.includes('SBL Greek'))).toBe(true);
+  expect(result.futureRuns.some(run => run.lang === 'cop' && run.font.includes('CS Ava Veni'))).toBe(true);
+  expect(result.readingFont).toContain('CS Ava Veni');
+  expect(result.customReaderFont).toContain('Noto Sans Coptic');
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
