@@ -36,3 +36,9 @@
 - `python3 bible/tools/qa_coptic_catalog.py` — تحقق من كتالوج الأسفار القبطية.
 - `tests/bible-corpus.spec.cjs` — اختبارات Playwright الكاملة لتطبيق رِحلة.
 - GitHub Actions: `.github/workflows/bible-corpus-browser.yml` و`validate-index-syntax.yml`.
+## 6. خطوط النصوص الأصلية
+- ملف الخط القبطي المحلي: bible/fonts/CS-Ava-Veni.woff2، مع إبقاء FreeSerif.ttf كبديل.
+- الخطوط الافتراضية: SBL Hebrew للعبرية وSBL Greek لليونانية وCS Ava Veni للقبطية.
+- تعريفات SBL موجودة في bible/index.html، وتُضاف ملفاتها إلى قائمة تخزين الخطوط في bible/sw.js ضمن كاش البيانات.
+- اختيار الخط مرتبط باللغة (fontByScript) ويُستخدم في القارئ والنص الموازي، كما تُطبّق الخطوط ذاتها على تجربة مزمور 23 وجداول حروف مركز اللغات.
+- bible/study/psalm23-experience.js يحتفظ بنصوص الشواهد المستخرجة كما هي، ويضبط طبقة العرض فقط.
