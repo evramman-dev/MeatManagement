@@ -121,3 +121,10 @@
 - The original enlarged scan at Internet Archive leaf 426 (printed page 26) reads “الصاعد” with the definite article and “ويعطيه بنته” with no initial alif on “بنته”.
 - Reader URL: https://archive.org/details/bibleinarabic00lond/page/n426/mode/1up
 - Record this as a print witness for comparison with the 1865 text and the local digital text. No local text or corpus change is made at this stage.
+
+
+## 2026-12-27 — Van Dyck 1872: 2 Samuel 2:31 scan review
+- Original scan inspected at Internet Archive leaf 454: https://archive.org/details/bibleinarabic00lond/page/n454/mode/1up
+- The passage reads “فمات ثلاث مئة وستون رجلاً”. The word is graphically “مئة” with hamza on yāʾ and no alif after mīm; the lexical spelling agrees with the digital text.
+- Kasra beneath mīm is visible. The mark on tāʾ marbūṭa is not reliably resolved. Printed verse marker placement (31/32) and folio (450/451) also remain uncertain; the archive page map assigns leaf 454 to 450.
+- Classification: partial visual witness. No proven lexical or vocalization difference; no local text or corpus change.
