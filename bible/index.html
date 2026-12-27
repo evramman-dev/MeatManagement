@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v188 · مطابقة خط القبطي في القراءات والكتاب</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v189 · توحيد بنية عرض النص القبطي</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1560,7 +1560,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
     if(!translationHasBook(edition,part.bookCode)){verseHtml+="<p class='note'>السفر "+escapeHtml(part.book)+" غير متوفر في "+escapeHtml(editionInfo?editionInfo.name:edition)+".</p>";continue}
     try{
      const chapterBlocks=await loadReadingPartVerses(edition,part);
-     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><bdi class='reader-verse-number' dir='"+((edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>"+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+"</span>").join(" ")+"</div>").join("");
+     verseHtml+=chapterBlocks.map(block=>"<div class='reading-verse-flow"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?" coptic-script":"")+"' lang='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"cop":"ar")+"' dir='"+((edition==="COP-BOHAIRIC-UNIFIED"||edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+block.verses.map(v=>"<span class='reading-verse-inline'><bdi class='reader-verse-number' dir='"+((edition==="COP-BOHAIRIC-UNIFIED")?"ltr":"rtl")+"'>"+escapeHtml(readerVerseNumberText(v.verse))+"</bdi>"+(edition==="COP-BOHAIRIC-UNIFIED"?"<span class='reader-verse-text coptic-script' lang='cop' dir='ltr'>":"")+escapeHtml(v.text).replace(/؛/g,"،").replace(/¶/g," ")+(edition==="COP-BOHAIRIC-UNIFIED"?"</span>":"")+"</span>").join(" ")+"</div>").join("");
     }catch(e){verseHtml+="<p class='note'>تعذر تحميل هذا الجزء من القراءة.</p>"}
    }
    const firstPart=parts[0];
@@ -3275,6 +3275,19 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .rehla-original-language-run[lang="he"]{font-family:"SBL Hebrew","Noto Serif Hebrew",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="grc"]{font-family:"SBL Greek","Noto Serif",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="cop"]{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;direction:ltr;unicode-bidi:isolate}
+/* The reading renderer uses the same text span contract as the Book reader. Keep shaping and glyph selection identical. */
+#copticReadingTextSections .reading-verse-flow.coptic-script .reader-verse-text.coptic-script,
+#copticReadingTextSections .reading-verse-flow.coptic-script .reader-verse-text[lang="cop"]{
+  font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;
+  font-weight:400!important;
+  font-style:normal!important;
+  font-feature-settings:"ccmp","mark","mkmk","liga"!important;
+  font-variant-ligatures:normal!important;
+  font-kerning:normal;
+  direction:ltr!important;
+  unicode-bidi:plaintext;
+  text-align:left;
+}
 /* Keep Coptic verse markers and numerals in the same typeface as the Coptic text, not the UI/system fallback. */
 .coptic-script .reader-verse-number,.coptic-reading-text-display .reader-verse-number,[lang="cop"] .reader-verse-number{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;font-variant-numeric:normal;font-feature-settings:"lnum" 1}
 /* Legacy Coptic transliteration spans keep the explicitly selected legacy font inside a language-tagged reader. */
@@ -3282,7 +3295,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .reader-page [data-coptic-font="coptic-new-athanasius"]{font-family:"New Athanasius Legacy","Noto Sans Coptic",serif!important}
 .reader-page [data-coptic-font="coptic-athanasius-plain"]{font-family:"Athanasius Plain Legacy","Noto Sans Coptic",serif!important}
 </style>
-<script id="rehla-global-original-language-font-engine-v188">
+<script id="rehla-global-original-language-font-engine-v189">
 (function(){
   if(window.rehlaApplyOriginalLanguageTypography)return;
   const scriptRuns=/([\u0590-\u05FF]+|[\u0370-\u03FF\u1F00-\u1FFF]+|[\u2C80-\u2CFF]+)/g;
