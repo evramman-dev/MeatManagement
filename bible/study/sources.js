@@ -1181,9 +1181,7 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Feature-discovery reference based on the indexed public app description: cross-book search, word-occurrence highlighting in Agpeya, hymn library and search, Coptic/Gregorian feast calendar, patriarch archive, daily verse widget, local preferences, accessibility, reader display options, and backup of favorites/notes. The live app interface and each behavior have not been directly inspected in this review.",
     access: "public-app-description",
     reuse: "feature-study-only-no-content-or-visual-copy"
-  }
-
-
+  },
   {
     id: "yale-matthew-ancestry-birth",
     name: "Yale Divinity School — Matthew 1–3: The Ancestry and Birth of Jesus",
