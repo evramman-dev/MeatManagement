@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v189');
+  await expect(page.locator('.version')).toContainText('v190');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=439")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
@@ -2978,4 +2978,30 @@ test('Coptic liturgical readings use the same Book-reader text span and shaping 
   expect(result.sameFont).toBe(true);
   const source = await page.evaluate(async () => await (await fetch('./index.html')).text());
   expect(source).toContain("reader-verse-text coptic-script' lang='cop'");
+});
+
+ 
+test('Coptic letters in the Greek Unicode block use CS Ava Veni across dynamic app content', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const host = document.createElement('section');
+    host.id = 'coptic-greek-block-font-regression';
+    host.innerHTML = '<p>ϣϧϥϭϫϯϢϦϤϬϪϮ αβ</p>';
+    document.body.appendChild(host);
+    window.rehlaApplyOriginalLanguageTypography(host);
+    const coptic = host.querySelector('.rehla-original-language-run[lang="cop"]');
+    const greek = host.querySelector('.rehla-original-language-run[lang="grc"]');
+    return {
+      copticText: coptic?.textContent || '',
+      copticFont: coptic ? getComputedStyle(coptic).fontFamily : '',
+      greekText: greek?.textContent || '',
+      greekFont: greek ? getComputedStyle(greek).fontFamily : '',
+      classifier: document.getElementById('rehla-global-original-language-font-engine-v190')?.textContent || ''
+    };
+  });
+  expect(result.copticText).toBe('ϣϧϥϭϫϯϢϦϤϬϪϮ');
+  expect(result.copticFont).toContain('CS Ava Veni');
+  expect(result.greekText).toBe('αβ');
+  expect(result.greekFont).toContain('SBL Greek');
+  expect(result.classifier).toContain('\\u03E2-\\u03EF');
 });
