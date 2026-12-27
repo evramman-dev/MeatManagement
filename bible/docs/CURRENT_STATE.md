@@ -148,3 +148,9 @@
 - This supersedes the earlier preliminary unresolved assessment, which reflected conflicting intermediate zoom readings.
 - This establishes the 1872 print witness only. No local text or corpus change is made pending comparison with the other textual witnesses.
 - Current audit count: five visually resolved locations, one partial location, and eleven not yet inspected.
+
+
+## 2026-12-27 — Van Dyck 1872: Isaiah 11:5 location attempt, not resolved
+- Internet Archive's in-book search repeatedly failed, and the full OCR text download timed out. OCR was not used to decide the spelling.
+- Manual calibration places the beginning of Isaiah near leaf 950, but Isaiah 11:5 itself was not located or opened. Leaf 960 is only an unverified estimate, not a confirmed locator.
+- The disputed word “منطقه/منطقة” has not been inspected in the original scan. Status remains unresolved; no local text or corpus change.
