@@ -853,7 +853,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v186 · الخطوط الافتراضية الشاملة للغات الأصلية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v187 · ضبط الخط القبطي في كل الشاشات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3191,7 +3191,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=436").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=437").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3273,12 +3273,14 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .rehla-original-language-run[lang="he"]{font-family:"SBL Hebrew","Noto Serif Hebrew",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="grc"]{font-family:"SBL Greek","Noto Serif",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="cop"]{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;direction:ltr;unicode-bidi:isolate}
+/* Keep Coptic verse markers and numerals in the same typeface as the Coptic text, not the UI/system fallback. */
+.coptic-script .reader-verse-number,.coptic-reading-text-display .reader-verse-number,[lang="cop"] .reader-verse-number{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;font-variant-numeric:normal;font-feature-settings:"lnum" 1}
 /* Legacy Coptic transliteration spans keep the explicitly selected legacy font inside a language-tagged reader. */
 .reader-page [data-coptic-font="coptic-copt"]{font-family:"Copt Legacy","Noto Sans Coptic",serif!important}
 .reader-page [data-coptic-font="coptic-new-athanasius"]{font-family:"New Athanasius Legacy","Noto Sans Coptic",serif!important}
 .reader-page [data-coptic-font="coptic-athanasius-plain"]{font-family:"Athanasius Plain Legacy","Noto Sans Coptic",serif!important}
 </style>
-<script id="rehla-global-original-language-font-engine-v186">
+<script id="rehla-global-original-language-font-engine-v187">
 (function(){
   if(window.rehlaApplyOriginalLanguageTypography)return;
   const scriptRuns=/([\u0590-\u05FF]+|[\u0370-\u03FF\u1F00-\u1FFF]+|[\u2C80-\u2CFF]+)/g;
