@@ -53,3 +53,43 @@
 ## الخطوة التالية
 
 تحديد صفحات المواضع السبعة عشر داخل نسخة فان دايك المصورة لعام 1872، ثم فحص صور الصفحات نفسها. بعد ذلك يصدر قرار منفصل لكل موضع: اعتماد، إبقاء النص المحلي، أو تسجيل اختلاف طباعي غير محسوم. لا يُجرى أي تعديل جماعي أو آلي على النص.
+
+
+## روابط الشواهد الرقمية
+
+### STEP Bible — AraSVD
+- تعريف النص ومعلومات طبعة 1865 والرقمنة والترخيص: https://www.stepbible.org/version.jsp?version=AraSVD
+- راعوث 3: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Rut.3
+- 1 صموئيل 17: https://www.stepbible.org/?q=version=AraSVD_sb@reference=1Sa.17
+- إشعياء 11: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Isa.11
+- إرميا 38: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Jer.38
+- يشوع 15: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Jos.15
+- نحميا 7: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Neh.7
+- مزمور 36: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Psa.36
+- مزمور 40: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Psa.40
+- مزمور 89: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Psa.89
+- مزمور 119: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Psa.119
+- مزمور 132: https://www.stepbible.org/?q=version=AraSVD_sb@reference=Psa.132
+
+### BibleHub — Smith & Van Dyck
+- 1 ملوك 7: https://biblehub.com/arb/1_kings/7.htm
+- 1 صموئيل 17: https://biblehub.com/arb/1_samuel/17.htm
+- 2 أخبار 8: https://biblehub.com/arb/2_chronicles/8.htm
+- 2 صموئيل 2: https://biblehub.com/arb/2_samuel/2.htm
+- 2 صموئيل 8: https://biblehub.com/arb/2_samuel/8.htm
+- إشعياء 11: https://biblehub.com/arb/isaiah/11.htm
+- إرميا 38: https://biblehub.com/arb/jeremiah/38.htm
+- يشوع 15: https://biblehub.com/arb/joshua/15.htm
+- لوقا 19: https://biblehub.com/arb/luke/19.htm
+- متى 18: https://biblehub.com/arb/matthew/18.htm
+- نحميا 7: https://biblehub.com/arb/nehemiah/7.htm
+- مزمور 36: https://biblehub.com/arb/psalms/36.htm
+- مزمور 40: https://biblehub.com/arb/psalms/40.htm
+- مزمور 89: https://biblehub.com/arb/psalms/89.htm
+- مزمور 119: https://biblehub.com/arb/psalms/119.htm
+- مزمور 132: https://biblehub.com/arb/psalms/132.htm
+- راعوث 3: https://biblehub.com/arb/ruth/3.htm
+
+### صورة الطبعة المطبوعة المرشحة
+- نسخة Bible in Arabic المفهرسة لعام 1872، موصوفة بأنها طبعة أخرى من طبعة 1865/1864: https://archive.org/details/bibleinarabic00lond
+- ملفها المصور في Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Bible_in_Arabic_(IA_bibleinarabic00lond).pdf
