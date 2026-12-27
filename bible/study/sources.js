@@ -1181,8 +1181,27 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Feature-discovery reference based on the indexed public app description: cross-book search, word-occurrence highlighting in Agpeya, hymn library and search, Coptic/Gregorian feast calendar, patriarch archive, daily verse widget, local preferences, accessibility, reader display options, and backup of favorites/notes. The live app interface and each behavior have not been directly inspected in this review.",
     access: "public-app-description",
     reuse: "feature-study-only-no-content-or-visual-copy"
-  }
-
+  },
+  {
+    id: "yale-matthew-ancestry-birth",
+    name: "Yale Divinity School — Matthew 1–3: The Ancestry and Birth of Jesus",
+    type: "academic-study-guide",
+    language: "en",
+    url: "https://yalebiblestudy.org/wp-content/uploads/2019/09/Matthew-The-Ancestry-and-Birth-of-Jesus-Study-Guide.pdf",
+    scope: "Matthew 1:1-25; genealogy structure, Abrahamic and Davidic identity, women in the genealogy, Joseph's narrative perspective and fulfillment citation",
+    access: "open-academic-study-guide",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "usccb-matthew-1-notes",
+    name: "United States Conference of Catholic Bishops — Matthew 1 notes",
+    type: "study-bible-notes",
+    language: "en",
+    url: "https://bible.usccb.org/bible/matthew/1",
+    scope: "Matthew 1:1-25; Davidic and Abrahamic titles, genealogy names and fourteen generations, betrothal, Joseph, Emmanuel and Isaiah 7:14",
+    access: "open-study-notes",
+    reuse: "citation-and-original-synthesis"
+  },
 ];
 
 export function getRehlaSource(id) {
