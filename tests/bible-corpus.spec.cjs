@@ -55,16 +55,20 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v184');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=429")');
+  expect(html).toContain('register("./sw.js?v=434")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v433"');
+  expect(worker).toContain('const CACHE="rehla-v434"');
+  expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
+  expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
+  expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
+  expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
