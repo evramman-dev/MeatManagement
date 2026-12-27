@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v186');
+  await expect(page.locator('.version')).toContainText('v187');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=436")');
+  expect(html).toContain('register("./sw.js?v=437")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v436"');
+  expect(worker).toContain('const CACHE="rehla-v437"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -99,13 +99,18 @@ test('original-language fonts are global defaults and apply to future content', 
     reading.innerHTML = '<p class="coptic-script">ⲡⲓⲛⲟⲩϯ</p>';
     document.body.appendChild(reading);
     const readingFont = getComputedStyle(reading.querySelector('.coptic-script')).fontFamily;
+    const copticVerse = document.createElement('section');
+    copticVerse.className = 'coptic-script';
+    copticVerse.innerHTML = '<span class="reader-verse-number">ⲁ</span><span class="reader-verse-text">ⲡⲓⲛⲟⲩϯ</span>';
+    document.body.appendChild(copticVerse);
+    const copticVerseNumberFont = getComputedStyle(copticVerse.querySelector('.reader-verse-number')).fontFamily;
     const customReader = document.createElement('article');
     customReader.className = 'reader-page reader-font-coptic-noto';
     customReader.innerHTML = '<span class="reader-verse-text">ⲡⲓⲛⲟⲩϯ</span>';
     document.body.appendChild(customReader);
     const customReaderFont = getComputedStyle(customReader.querySelector('.reader-verse-text')).fontFamily;
-    sample.remove(); reading.remove(); customReader.remove();
-    return {initial,futureRuns,readingFont,customReaderFont};
+    sample.remove(); reading.remove(); copticVerse.remove(); customReader.remove();
+    return {initial,futureRuns,readingFont,copticVerseNumberFont,customReaderFont};
   });
   expect(result.initial.hebrew.font).toContain('SBL Hebrew');
   expect(result.initial.greek.font).toContain('SBL Greek');
@@ -116,6 +121,7 @@ test('original-language fonts are global defaults and apply to future content', 
   expect(result.futureRuns.some(run => run.lang === 'grc' && run.font.includes('SBL Greek'))).toBe(true);
   expect(result.futureRuns.some(run => run.lang === 'cop' && run.font.includes('CS Ava Veni'))).toBe(true);
   expect(result.readingFont).toContain('CS Ava Veni');
+  expect(result.copticVerseNumberFont).toContain('CS Ava Veni');
   expect(result.customReaderFont).toContain('Noto Sans Coptic');
 });
 
@@ -2742,7 +2748,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v186', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v187', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
