@@ -69,6 +69,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
   expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
+  expect(worker).toContain('"./rehla-study.js?v=602"');
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
@@ -658,6 +659,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'he');
   await expect(page.locator('#chapterContent')).toContainText('בְּרֵאשִׁ֖ית');
+  expect(await page.locator('#chapterContent .reader-verse-text').first().evaluate(el => getComputedStyle(el).fontFamily)).toContain('SBL Hebrew');
 
   await openReaderChapter(page, {
     translation: 'HE-WLC-2017',
@@ -680,6 +682,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'grc');
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('dir', 'ltr');
+  expect(await page.locator('#chapterContent .reader-verse-text').first().evaluate(el => getComputedStyle(el).fontFamily)).toContain('SBL Greek');
 
   await openReaderChapter(page, {
     translation: 'GRC-LXX-BRENTON-1851',
@@ -2131,6 +2134,10 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 
   const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
   expect(verseOne.greek).toBe(chapter[0].greek);
+  const experienceSource = await page.evaluate(async () => await (await fetch('./study/psalm23-experience.js?v=1')).text());
+  expect(experienceSource).toContain('.p23x-heb{font-family:"SBL Hebrew"');
+  expect(experienceSource).toContain('.p23x-grc{font-family:"SBL Greek"');
+  expect(experienceSource).toContain('.p23x-cop{font-family:"CS Ava Veni"');
 });
 
 
