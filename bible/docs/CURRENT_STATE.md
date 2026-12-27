@@ -128,3 +128,9 @@
 - The passage reads “فمات ثلاث مئة وستون رجلاً”. The word is graphically “مئة” with hamza on yāʾ and no alif after mīm; the lexical spelling agrees with the digital text.
 - Kasra beneath mīm is visible. The mark on tāʾ marbūṭa is not reliably resolved. Printed verse marker placement (31/32) and folio (450/451) also remain uncertain; the archive page map assigns leaf 454 to 450.
 - Classification: partial visual witness. No proven lexical or vocalization difference; no local text or corpus change.
+
+
+## 2026-12-27 — Van Dyck 1872: 2 Samuel 8:10 preliminary review
+- Internet Archive BookReader reached leaf 463 (printed page 460 in the displayed spread): https://archive.org/details/bibleinarabic00lond/page/n463/mode/2up
+- The phrase under review appears as “… لأن هدد عزر كانت له حروب مع توعي”. Two visual readings suggested “كانت” without a preceding wāw, but an intermediate zoom reading suggested a wāw.
+- A reliable standalone high-resolution scan could not be retrieved; the image-server URL returned unrelated leaves. Treat the reading as unresolved, not as proof of omission. No OCR-only decision and no local text/corpus change.
