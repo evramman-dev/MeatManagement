@@ -134,3 +134,9 @@
 - Internet Archive BookReader reached leaf 463 (printed page 460 in the displayed spread): https://archive.org/details/bibleinarabic00lond/page/n463/mode/2up
 - The phrase under review appears as “… لأن هدد عزر كانت له حروب مع توعي”. Two visual readings suggested “كانت” without a preceding wāw, but an intermediate zoom reading suggested a wāw.
 - A reliable standalone high-resolution scan could not be retrieved; the image-server URL returned unrelated leaves. Treat the reading as unresolved, not as proof of omission. No OCR-only decision and no local text/corpus change.
+
+
+## 2026-12-27 — Van Dyck 1872: 2 Chronicles 8:8 visually confirmed
+- Original scan at Internet Archive leaf 650, headed 2 Chronicles, chapter 8: https://archive.org/details/bibleinarabic00lond/page/n650/mode/1up
+- The printed reading is “من بينهم الذين بقوا بعدهم في الأرض الذين لم يفنهم بنو إسرائيل فجعل سليمان عليهم سخرة إلى هذا اليوم”. The disputed word is “بينهم”, not “بنيهم”.
+- This confirms the reading in the 1872 witness only. No local text or corpus change is made pending comparison with other witnesses.
