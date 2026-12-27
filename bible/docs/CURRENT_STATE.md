@@ -154,3 +154,11 @@
 - Internet Archive's in-book search repeatedly failed, and the full OCR text download timed out. OCR was not used to decide the spelling.
 - Manual calibration places the beginning of Isaiah near leaf 950, but Isaiah 11:5 itself was not located or opened. Leaf 960 is only an unverified estimate, not a confirmed locator.
 - The disputed word “منطقه/منطقة” has not been inspected in the original scan. Status remains unresolved; no local text or corpus change.
+
+## 2026-12-27 — تحسين مسار مصادر مراجعة فان دايك 1872
+- تم اعتماد مصدر ببليوغرافي محدد للطبعة: Open Library / OCLC 219472511، London, Gilbert and Rivington, 1872، مرتبط بمعرّف Internet Archive `bibleinarabic00lond`.
+- تم تحديد نسخة المسح الكاملة على Wikimedia Commons (1,712 صفحة)، وبياناتها تنسب الرقمنة إلى Robarts / University of Toronto.
+- Source Library يوفر فهرس الأسفار والصفحات المطبوعة، ويعلن عن بحث نصي يربط نتائج المطابقة بصفحات وصور المسح. سيُستخدم لتحديد الموضع بدل المعايرة اليدوية الطويلة.
+- معيار الإثبات لم يتغير: الصورة الأصلية وحدها تحسم القراءة الطباعية؛ OCR والفهارس أدوات وصول.
+- إشعياء 11:5 لا يزال غير محسوم حتى الوصول إلى صورة موضع الكلمة. لا تغيير على النص المحلي أو corpus أو ترقيم الآيات.
+
