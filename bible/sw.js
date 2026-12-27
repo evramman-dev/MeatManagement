@@ -1,12 +1,15 @@
-// Rehla Service Worker v434: separates lightweight core shell cache from heavy data cache
-const CACHE="rehla-v434";
+// Rehla Service Worker v435: caches language defaults with the split core/data strategy
+const CACHE="rehla-v435";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
+const SBL_GREEK_FONT_URL="https://www.sbl-site.org/wp-content/themes/basket/fonts/bib-fonts/SBL_grk.ttf";
+const SBL_HEBREW_FONT_URL="https://www.sbl-site.org/wp-content/themes/basket/fonts/bib-fonts/SBL_Hbrw.ttf";
+const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK_FONT_URL,SBL_HEBREW_FONT_URL];
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=601",
+  "./rehla-study.js?v=602",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -85,8 +88,7 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
       if(!existing)await dataCache.add(asset);
     }catch(e){}
   }));
-  try{await dataCache.add(COPTIC_FONT_URL)}catch(e){}
-  try{await dataCache.add(NEW_ATHENA_FONT_URL)}catch(e){}
+  await Promise.allSettled(ORIGINAL_LANGUAGE_FONT_URLS.map(async fontUrl=>{try{if(!await dataCache.match(fontUrl))await dataCache.add(fontUrl)}catch(e){}}));
   await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
@@ -97,7 +99,7 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
 self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET")return;
   const url=new URL(event.request.url);
-  if(url.href===COPTIC_FONT_URL||url.href===NEW_ATHENA_FONT_URL){
+  if(ORIGINAL_LANGUAGE_FONT_URLS.includes(url.href)){
     const fontUrl=url.href;
     event.respondWith(caches.match(fontUrl).then(cached=>cached||fetch(event.request).then(response=>{if(response.ok&&response.type!=="opaque")caches.open(DATA_CACHE).then(cache=>cache.put(fontUrl,response.clone()));return response})));
     return;

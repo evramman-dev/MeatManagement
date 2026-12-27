@@ -6,3 +6,8 @@
 - **للحالة الحالية:** [`CURRENT_STATE.md`](CURRENT_STATE.md)
 - **للجرد الآلي للأسفار الـ73:** [`REHLA_BOOK_AUDIT_LIVE.md`](REHLA_BOOK_AUDIT_LIVE.md)
 - **للأرشيف التاريخي الكامل:** [`archive/REHLA_PROJECT_PROGRESS_2026-12-27.md`](archive/REHLA_PROJECT_PROGRESS_2026-12-27.md)
+## 2026-12-27 — توحيد الخطوط الافتراضية
+- بدأ تنفيذ توحيد الخطوط الافتراضية: SBL Hebrew وSBL Greek وCS Ava Veni · Unicode.
+- يشمل التغيير القارئ، النص الموازي، مركز اللغات، وتجربة مزمور 23.
+- جرى تحديث كاش الخطوط وإضافة اختبار افتراضية CS Ava Veni. ينتظر التغيير فحوص PR قبل الدمج والنشر.
+- الحالة التشغيلية الحالية موثقة في CURRENT_STATE.md.

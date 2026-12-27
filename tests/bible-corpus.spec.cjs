@@ -53,22 +53,26 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v184');
+  await expect(page.locator('.version')).toContainText('v185');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=434")');
+  expect(html).toContain('register("./sw.js?v=435")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v434"');
+  expect(worker).toContain('const CACHE="rehla-v435"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
   expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
+  expect(worker).toContain('"./rehla-study.js?v=602"');
+  expect(worker).toContain("SBL_grk.ttf");
+  expect(worker).toContain("SBL_Hbrw.ttf");
+  expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
 });
 
 test('all liturgical headings and preambles follow the selected reading font and size', async ({ page }) => {
@@ -655,6 +659,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'he');
   await expect(page.locator('#chapterContent')).toContainText('בְּרֵאשִׁ֖ית');
+  expect(await page.locator('#chapterContent .reader-verse-text').first().evaluate(el => getComputedStyle(el).fontFamily)).toContain('SBL Hebrew');
 
   await openReaderChapter(page, {
     translation: 'HE-WLC-2017',
@@ -677,6 +682,7 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   });
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('lang', 'grc');
   await expect(page.locator('#chapterContent .reader-verse-text').first()).toHaveAttribute('dir', 'ltr');
+  expect(await page.locator('#chapterContent .reader-verse-text').first().evaluate(el => getComputedStyle(el).fontFamily)).toContain('SBL Greek');
 
   await openReaderChapter(page, {
     translation: 'GRC-LXX-BRENTON-1851',
@@ -748,16 +754,17 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
   await page.locator('#readerOptionsButton').click();
   await expect(page.locator('#readerOptionsModal')).toBeVisible();
   await expect(page.locator('#readerFontCopticGroup')).toBeVisible();
-  await expect(page.locator('#readerFontCopticNoto')).toBeVisible();
-  await expect(page.locator('#readerFontCopticAntinoou')).toBeVisible();
+  await expect(page.locator('#readerFontCopticAvaVeni')).toBeVisible();
   const advancedCopticFonts = page.locator('#readerFontCopticGroup details.advanced-fonts');
   await expect(advancedCopticFonts).toBeVisible();
   await advancedCopticFonts.locator('summary').click();
+  await expect(page.locator('#readerFontCopticNoto')).toBeVisible();
+  await expect(page.locator('#readerFontCopticAntinoou')).toBeVisible();
   await expect(page.locator('#readerFontCopticNewAthena')).toBeVisible();
   await expect(page.locator('#readerFontCopticCopt')).toBeVisible();
   await expect(page.locator('#readerFontCopticNewAthanasius')).toBeVisible();
   await expect(page.locator('#readerFontCopticAthanasiusPlain')).toBeVisible();
-  await expect(page.locator('#readerFontCopticNoto')).toHaveClass(/filter-active/);
+  await expect(page.locator('#readerFontCopticAvaVeni')).toHaveClass(/filter-active/);
   const unicodeSample = '̀ⲙ̀ Ⲙⲙ ⲉ︤ⲛ︦ⲧ︥ ⲡ̅ⲛ̅ⲁ̅';
   const originalVerseText = await copticVerse.textContent();
   await copticVerse.evaluate((el, value) => { el.textContent = value; }, unicodeSample);
@@ -766,18 +773,18 @@ test('Bible reader loads local editions and keeps unavailable books and chapters
     family: getComputedStyle(el).fontFamily,
     features: getComputedStyle(el).fontFeatureSettings
   }));
-  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('Noto Sans Coptic');
-  expect(await page.locator('#readerFontCopticNoto').textContent()).toContain('الافتراضي');
+  expect(await page.locator('#readerFontCopticAvaVeni').textContent()).toContain('CS Ava Veni');
+  expect(await page.locator('#readerFontCopticAvaVeni').textContent()).toContain('الافتراضي');
   expect(unicodeRender.text).toBe(unicodeSample);
-  expect(unicodeRender.family).toContain('Noto Sans Coptic');
+  expect(unicodeRender.family).toContain('CS Ava Veni');
   expect(unicodeRender.features).toContain('mark');
   expect(unicodeRender.features).toContain('mkmk');
   const unicodeFontLoaded = await page.evaluate(async () => {
-    await document.fonts.load('20px "Noto Sans Coptic"');
-    return document.fonts.check('20px "Noto Sans Coptic"');
+    await document.fonts.load('20px "CS Ava Veni"');
+    return document.fonts.check('20px "CS Ava Veni"');
   });
   expect(unicodeFontLoaded).toBe(true);
-  await copticVerse.screenshot({ path: 'test-results/coptic-font-noto-unicode-marks.png' });
+  await copticVerse.screenshot({ path: 'test-results/coptic-font-ava-veni-unicode-marks.png' });
   await copticVerse.evaluate((el, value) => { el.textContent = value; }, originalVerseText);
   const sourceText = await copticVerse.textContent();
   expect(sourceText).toMatch(/[Ⲁ-⳿]/);
@@ -2127,6 +2134,10 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
 
   const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
   expect(verseOne.greek).toBe(chapter[0].greek);
+  const experienceSource = await page.evaluate(async () => await (await fetch('./study/psalm23-experience.js?v=1')).text());
+  expect(experienceSource).toContain('.p23-heb{font-family:"SBL Hebrew"');
+  expect(experienceSource).toContain('.p23-grc{font-family:"SBL Greek"');
+  expect(experienceSource).toContain('.p23-cop{font-family:"CS Ava Veni"');
 });
 
 
@@ -2687,7 +2698,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v184', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v185', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');

@@ -13,7 +13,7 @@ const VERSE_META = [
     diffNote: "العبري تركيب اسمي «يهوه راعيّ، لا أفتقر»، بينما السبعينية تصوغها فعلًا «الرب يرعاني».",
     pulse: "تبدأ الرحلة بإعلان هوية الراعي قبل أي تفاصيل أخرى: الاكتفاء هنا ليس وفرة ممتلكات، بل كفاية العلاقة بالراعي نفسه.",
     prompt: "في أي أمر من يومك تشعر بنقص، ويمكنك أن تسمّي الله «راعيّ» فيه؟",
-    wordIds: ["hesed"]
+    wordIds: []
   },
   {
     n: 2, act: 1, voice: "ضمير الغائب (هو)", voiceType: "third",
@@ -230,9 +230,9 @@ function ensureStyles() {
     @media(min-width:700px){.p23x-witness-grid.is-side{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .p23x-wcard{background:#f4f0e7;border:1px solid #ded8cc;border-radius:12px;padding:11px}
     .p23x-whead{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid #ded8cc;font-size:11px}
-    .p23x-heb{font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}
-    .p23x-grc{font-family:"Gentium Plus","Palatino Linotype",Georgia,serif;direction:ltr;unicode-bidi:isolate}
-    .p23x-cop{font-family:"New Athena Unicode","Antinoou","Segoe UI Historic","Noto Sans Coptic",serif;direction:ltr;unicode-bidi:isolate}
+    .p23-heb{font-family:"SBL Hebrew","Noto Serif Hebrew",serif;direction:rtl;unicode-bidi:isolate}
+    .p23-grc{font-family:"SBL Greek","Noto Serif",serif;direction:ltr;unicode-bidi:isolate}
+    .p23-cop{font-family:"CS Ava Veni","Noto Sans Coptic",serif;direction:ltr;unicode-bidi:isolate}
     .p23x-wtext{margin:0;font-size:16px;line-height:1.9;color:#24332e}
     .p23x-wnote{margin:7px 0 0;padding-top:6px;border-top:1px solid #ded8cc;font-size:11px;color:#5f6f67;line-height:1.7}
     .p23x-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
