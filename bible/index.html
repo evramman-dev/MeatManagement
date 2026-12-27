@@ -1671,7 +1671,7 @@ function updateReaderOptionState(){
  Object.keys(toggles).forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("filter-active",toggles[id])});
 }
 let readerSelection=loadReaderSelection();
-readerSelection.fontByScript=Object.assign({},readerSelectionDefaults.fontByScript,readerSelection.fontByScript||{});try{if(safeLocalStorageGet("rehla.fontDefaults.v2")!=="1"){if(readerSelection.fontByScript.cop==="coptic-noto")readerSelection.fontByScript.cop="coptic-ava-veni";if(readerSelection.font==="coptic-noto")readerSelection.font="coptic-ava-veni";safeLocalStorageSet("rehla.fontDefaults.v2","1");saveReaderSelection()}}catch(e){}
+readerSelection.fontByScript=Object.assign({},readerSelectionDefaults.fontByScript,readerSelection.fontByScript||{});try{if(safeLocalStorageGet("rehla.fontDefaults.v2")!=="1"){if(readerSelection.fontByScript.cop==="coptic-noto")readerSelection.fontByScript.cop="coptic-ava-veni";if(readerSelection.font==="coptic-noto")readerSelection.font="coptic-ava-veni";safeLocalStorageSet("rehla.fontDefaults.v2","1");safeLocalStorageSet(readerStateKey,JSON.stringify(readerSelection))}}catch(e){}
 const COPTIC_UNICODE_FONTS=new Set(["coptic-noto","coptic-antinoou","coptic-freeserif","coptic-new-athena","coptic-ava-veni"]);
 const COPTIC_LEGACY_FONTS=new Set(["coptic-copt","coptic-new-athanasius","coptic-athanasius-plain"]);
 const COPTIC_FONT_IDS=new Set([...COPTIC_UNICODE_FONTS,...COPTIC_LEGACY_FONTS]);
