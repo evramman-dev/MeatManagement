@@ -115,3 +115,9 @@
 - Reader URL: https://archive.org/details/bibleinarabic00lond/page/n509/mode/1up
 - The reading is visually resolved. A printed folio is not clearly legible in the scan; `page_numbers.json` maps this leaf to 505, while automated readings disagreed (506/507). Record 505 only as an index locator, not a visually confirmed printed page number.
 - The scan supports retaining “ثمانية عشر” in the local text and does not support the newer archive candidate “ثماني عشر”. No corpus or local text change.
+
+
+## 2026-12-27 — Van Dyck 1872: 1 Samuel 17:25 visually checked
+- The original enlarged scan at Internet Archive leaf 426 (printed page 26) reads “الصاعد” with the definite article and “ويعطيه بنته” with no initial alif on “بنته”.
+- Reader URL: https://archive.org/details/bibleinarabic00lond/page/n426/mode/1up
+- Record this as a print witness for comparison with the 1865 text and the local digital text. No local text or corpus change is made at this stage.
