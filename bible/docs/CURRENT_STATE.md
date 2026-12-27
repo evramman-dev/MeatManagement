@@ -87,3 +87,9 @@
 - Visually inspected PDF page 1 (the volume cover) and page 2 (a British and Foreign Bible Society presentation/ownership leaf to the University of Toronto Library, referring to the February 1890 fire).
 - The PDF sequence begins with binding and provenance material, so PDF page indices must not be treated as printed page numbers.
 - No internal variant page has yet been visually inspected; no Van Dyck corpus text, verse numbering, or local data changed.
+
+## تحديث تدقيق مسح فان دايك 1872 — 2026-12-27
+- تصحيح توثيقي: توجد معاينة بصرية موثقة للصفحتين الافتتاحيتين، وليست المعاينة غائبة؛ الصفحة الأولى غلاف، والثانية ورقة إهداء/تملك. العبارة الأقدم التي تقول «لا توجد معاينة بصرية» تخص مرحلة سابقة فقط.
+- اختُبر Open Library، لكن رابط القراءة يحوّل إلى واجهة استعارة Internet Archive غير المتاحة في بيئة الفحص. كما نجح الانتقال المتتابع في Commons للصفحات القريبة، بينما فشل الوصول المباشر إلى صفحة داخلية بعيدة.
+- لا تزال صفحات الفروق السبعة عشر غير مفحوصة بصريًا. لا تغيير على النص المحلي أو corpus أو ترقيم الآيات.
+- سجل التفاصيل في REHLA_VANDYCK_17_LATEST_ARCHIVE_REVIEW_20261227.md.
