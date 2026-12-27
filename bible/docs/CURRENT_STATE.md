@@ -108,3 +108,10 @@
 - This contradicts the earlier OCR candidate “دخل المدينة”; OCR is rejected for this reading. No local Van Dyck text, corpus, or verse numbering was changed.
 - A pagination discrepancy remains: the scan visibly prints 392, while `bibleinarabic00lond_page_numbers.json` maps this leaf to 373 and Source Library's Ruth index range begins at 393. Keep these as separate locators until the mapping is independently reconciled.
 - The other sixteen candidate variants remain unverified from print images.
+
+
+## 2026-12-27 — Van Dyck 1872: 1 Kings 7:15 visually verified
+- The enlarged original scan at Internet Archive leaf 509 reads: “وطول العمود الواحد ثمانية عشر ذراعا”. The printed form is “ثمانية عشر”, not “ثماني عشر”.
+- Reader URL: https://archive.org/details/bibleinarabic00lond/page/n509/mode/1up
+- The reading is visually resolved. A printed folio is not clearly legible in the scan; `page_numbers.json` maps this leaf to 505, while automated readings disagreed (506/507). Record 505 only as an index locator, not a visually confirmed printed page number.
+- The scan supports retaining “ثمانية عشر” in the local text and does not support the newer archive candidate “ثماني عشر”. No corpus or local text change.
