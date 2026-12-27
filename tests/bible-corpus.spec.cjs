@@ -2420,7 +2420,7 @@ test('Rehla collected study notebook exposes only curated articles and links the
   await expect(page.locator('[data-library-tab="collected"]')).toBeVisible();
   await page.locator('[data-library-tab="collected"]').click();
   await expect(page.locator('#studyPanel')).toContainText('دفتر الدراسات والتأملات');
-  await expect(page.locator('#studyPanel')).toContainText('26 مادة محررة من أصل 64');
+  await expect(page.locator('#studyPanel')).toContainText('28 مادة محررة من أصل 64');
   await expect(page.locator('#studyPanel')).not.toContainText('نذر يفتاح: هل تعني الواو «أو»؟');
   await page.locator('#collectedStudyQ').fill('ملكي صادق');
   await expect(page.locator('#collectedStudyQ')).toBeFocused();
