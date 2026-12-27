@@ -3273,6 +3273,10 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .rehla-original-language-run[lang="he"]{font-family:"SBL Hebrew","Noto Serif Hebrew",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="grc"]{font-family:"SBL Greek","Noto Serif",serif!important;direction:ltr;unicode-bidi:isolate}
 .rehla-original-language-run[lang="cop"]{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;direction:ltr;unicode-bidi:isolate}
+/* Legacy Coptic transliteration spans keep the explicitly selected legacy font inside a language-tagged reader. */
+.reader-page [data-coptic-font="coptic-copt"]{font-family:"Copt Legacy","Noto Sans Coptic",serif!important}
+.reader-page [data-coptic-font="coptic-new-athanasius"]{font-family:"New Athanasius Legacy","Noto Sans Coptic",serif!important}
+.reader-page [data-coptic-font="coptic-athanasius-plain"]{font-family:"Athanasius Plain Legacy","Noto Sans Coptic",serif!important}
 </style>
 <script id="rehla-global-original-language-font-engine-v186">
 (function(){
