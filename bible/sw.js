@@ -1,4 +1,4 @@
-// Rehla Service Worker v440: caches language defaults with the split core/data strategy
+// Rehla Service Worker v441: caches language defaults with the split core/data strategy
 const CACHE="rehla-v441";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
