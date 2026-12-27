@@ -2135,9 +2135,9 @@ test('Psalm 23 study maps the Greek Septuagint to Psalm 22 and keeps the six-ver
   const verseOne = await page.evaluate(() => window.rehlaGetStudyVerseTexts('PSA', 23, 1));
   expect(verseOne.greek).toBe(chapter[0].greek);
   const experienceSource = await page.evaluate(async () => await (await fetch('./study/psalm23-experience.js?v=1')).text());
-  expect(experienceSource).toContain('.p23x-heb{font-family:"SBL Hebrew"');
-  expect(experienceSource).toContain('.p23x-grc{font-family:"SBL Greek"');
-  expect(experienceSource).toContain('.p23x-cop{font-family:"CS Ava Veni"');
+  expect(experienceSource).toContain('.p23-heb{font-family:"SBL Hebrew"');
+  expect(experienceSource).toContain('.p23-grc{font-family:"SBL Greek"');
+  expect(experienceSource).toContain('.p23-cop{font-family:"CS Ava Veni"');
 });
 
 
