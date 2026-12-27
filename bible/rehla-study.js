@@ -1788,6 +1788,11 @@ function panel(t){if(t==='books')showBooks();if(t==='search')showStudySearch();i
 function showStudySearch(){const p=document.getElementById('studyPanel');p.innerHTML='<div class="card"><div class="eyebrow">بحث محلي</div><h2>ابحث داخل مركز الدراسة</h2><p class="note">البحث يعمل داخل فهرس الأسفار والقاموس والموضوعات ومسيرتك. لا يعتمد على مصدر خارجي.</p><div class="study-search"><input id="studySearchQ" type="search" placeholder="اسم سفر أو كلمة أو موضوع أو مرجع"><button id="studySearchGo" class="primary">بحث</button></div><div id="studySearchRows" class="study-list" style="margin-top:12px"></div></div>';const input=document.getElementById('studySearchQ');const run=()=>{const rawQ=input.value.trim(),q=searchKey(rawQ);const rows=[];if(q){books.filter(b=>searchKey(b.name+' '+b.group).includes(q)).slice(0,12).forEach(b=>rows.push({kind:'سفر',title:b.name,body:b.group,action:()=>{showBooks();const s=document.getElementById('bookSelect');if(s){s.value=b.id;bookDetail(b.id)}}}));dict.filter(x=>searchKey(x[0]+' '+x[1]+' '+x[2]).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'قاموس',title:x[0],body:x[1]+' · '+x[2],action:()=>openRef(x[2])}));topics.filter(x=>searchKey(x[0]+' '+x[1].join(' ')).includes(q)).slice(0,12).forEach(x=>rows.push({kind:'موضوع',title:x[0],body:x[1].join(' · '),action:()=>openRef(x[1][0])}));history().filter(x=>searchKey(x.topic||'').includes(q)||searchKey(x.book||'').includes(q)||String(x.chapter||'').includes(q)).slice(0,8).forEach(x=>{const b=books.find(z=>z.id===x.book);rows.push({kind:'مسيرتي',title:x.topic||b?.name||'قراءة',body:x.book?'الإصحاح '+x.chapter:((x.refs||[]).join(' · ')),action:()=>x.book?openBook(x.book,Number(x.chapter)||1):x.refs?.[0]&&openRef(x.refs[0])})});const compactRef=rawQ.replace(/^([12])\s+(?=[أ-ي])/,'$1');const refMatch=compactRef.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);const parsedRef=refMatch&&refs[refMatch[1]]?{bookCode:refs[refMatch[1]],chapter:Number(refMatch[2])}:typeof parseChapterReference==='function'?parseChapterReference(rawQ):null;if(parsedRef?.bookCode&&Number.isInteger(Number(parsedRef.chapter))&&Number(parsedRef.chapter)>0)rows.unshift({kind:'مرجع',title:rawQ,body:'فتح المرجع في شاشة القراءة',action:()=>openRef(rawQ)});}document.getElementById('studySearchRows').innerHTML=rows.slice(0,30).map((x,i)=>'<div class="study-card"><span class="study-chip">'+esc(x.kind)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><button class="secondary" data-study-search="'+i+'">فتح</button></div>').join('')||'<div class="study-empty">'+(q?'لا توجد نتيجة محلية.':'اكتب اسم سفر أو كلمة أو موضوع أو مرجع للبحث.')+'</div>';document.querySelectorAll('[data-study-search]').forEach(b=>b.onclick=()=>rows[Number(b.dataset.studySearch)]?.action())};document.getElementById('studySearchGo').onclick=run;input.oninput=run;input.onkeydown=e=>{if(e.key==='Enter')run();};run()}
 function showBooks(){
  const p=document.getElementById('studyPanel');
+ if(!document.getElementById('verse-study-discovery-style')){
+  const style=document.createElement('style');style.id='verse-study-discovery-style';
+  style.textContent='.verse-study-discovery{display:grid;gap:8px;margin:0 0 14px;padding:13px 14px;border:1px solid #dce5dd;border-radius:17px;background:linear-gradient(135deg,#f7faf6,#fffefa)}.verse-study-discovery>p,.verse-study-discovery-head p{margin:3px 0 0;color:#718079;font-size:11px;line-height:1.6}.verse-study-discovery>strong,.verse-study-discovery-head strong{display:block;color:#294b3c;font-size:13px}.verse-study-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.verse-study-count{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:11px;background:#e8f0ea;color:#315748;font-size:13px;font-weight:800}.verse-study-discovery-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}.verse-study-discovery-actions button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 11px;border:1px solid #cddbd0;border-radius:11px;background:#fff;color:#294b3c;font-size:11px;font-weight:800}.verse-study-discovery-actions button span{color:#8a9a8e}.verse-study-discovery.has-studies{border-color:#cbdccf;background:linear-gradient(135deg,#f0f6f0,#fffefa)}';
+  document.head.appendChild(style);
+ }
  const storageKey='rehla.study.location.v1';
  const readSaved=()=>{const value=get(storageKey,{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{}};
  const saveSaved=value=>{if(!safeStorageBatch([[storageKey,JSON.stringify(value)]]))announceStudyStorageError()};
@@ -1802,6 +1807,7 @@ function showBooks(){
    '<div class="study-location-current"><div class="study-location-copy"><span>موقعك الحالي</span><strong id="studyLocationLabel">'+esc(selectedBook.name)+' · الإصحاح '+selectedChapter+'</strong><small id="studyLocationMeta">'+esc(selectedBook.testament)+' / '+esc(selectedBook.group)+'</small></div><button type="button" class="study-location-change" id="studyLocationChange"><span>تغيير المكان</span><b>⌄</b></button></div>'+
    '<div class="study-location-tip"><span class="study-location-tip-mark">✦</span><span>اختر العهد والقسم والسفر والإصحاح. القوائم تتغير مع كل اختيار.</span></div>'+
   '</section>'+
+  '<section id="verseStudyDiscovery" class="verse-study-discovery" aria-live="polite"><span class="study-section-kicker">دراسات الآيات</span><p>جاري فحص الإصحاحات التي لها دراسة موثقة…</p></section>'+
   '<div id="bookDetail" class="study-library-detail"></div>'+
   '<dialog class="study-location-dialog" id="studyLocationDialog" aria-labelledby="studyLocationDialogTitle">'+
    '<form method="dialog" class="study-location-dialog-card">'+
@@ -1864,10 +1870,56 @@ function showBooks(){
   document.getElementById('studyLocationMeta').textContent=selectedBook.testament+' / '+selectedBook.group;
   closeDialog();
   bookDetail(selectedBook.id,selectedChapter);
+  renderVerseStudyDiscovery();
   detail.scrollIntoView({behavior:'smooth',block:'start'});
  });
  window.rehlaOpenStudyLocationPicker=openDialog;
+ const discovery=document.getElementById('verseStudyDiscovery');
+ const renderVerseStudyDiscovery=()=>{
+  if(!discovery)return;
+  discovery.dataset.bookId=selectedBook.id;
+  discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><p>جاري فحص الإصحاحات التي لها دراسة موثقة…</p>';
+  import('./study/content/index.js').then(mod=>{
+   if(!discovery.isConnected||discovery.dataset.bookId!==selectedBook.id)return;
+   const code=canonicalStudyAliases[selectedBook.id]||selectedBook.id;
+   const available=mod.listVerseChapterStudies(code);
+   if(!available.length){
+    discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><strong>لا توجد دراسة آية بآية منشورة لهذا السفر بعد</strong><p>ستظهر هنا الإصحاحات فور إضافة محتوى موثق إليها.</p>';
+    discovery.classList.remove('has-studies');
+    return;
+   }
+   discovery.classList.add('has-studies');
+   discovery.innerHTML='<div class="verse-study-discovery-head"><div><span class="study-section-kicker">دراسات الآيات</span><strong>دراسة تفصيلية متاحة لهذا السفر</strong><p>'+new Intl.NumberFormat('ar-EG').format(available.length)+' إصحاحات · اختر الإصحاح لفتح الدراسة مباشرة</p></div><span class="verse-study-count">'+new Intl.NumberFormat('ar-EG').format(available.length)+'</span></div><div class="verse-study-discovery-actions">'+available.map(ch=>'<button type="button" data-discovery-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+' <span>←</span></button>').join('')+'</div>';
+   discovery.querySelectorAll('[data-discovery-chapter]').forEach(button=>button.addEventListener('click',()=>{
+    const targetChapter=Number(button.dataset.discoveryChapter)||1;
+    selectedChapter=targetChapter;
+    saveSaved({book:selectedBook.id,chapter:selectedChapter,tab:'text',updatedAt:Date.now()});
+    document.getElementById('studyLocationLabel').textContent=selectedBook.name+' · الإصحاح '+selectedChapter;
+    bookDetail(selectedBook.id,selectedChapter);
+    setTimeout(()=>{
+     const integrated=document.querySelector('#bookDetail [data-book-main="integrated"]');
+     if(integrated)integrated.click();
+     const textPane=document.querySelector('#bookDetail [data-integrated-pane="text"]');
+     if(textPane)textPane.click();
+     const availability=document.getElementById('canonicalVerseAvailability');
+     if(availability)availability.scrollIntoView({behavior:'smooth',block:'start'});
+    },100);
+   }));
+  }).catch(error=>{
+   console.error('Rehla verse study discovery failed',error);
+   if(discovery.isConnected)discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><p>تعذر فحص فهرس الدراسات الآن. يمكنك إعادة فتح مكتبة رِحلة للمحاولة.</p>';
+  });
+ };
+ window.rehlaOpenVerseChapterStudy=(bookId,chapterNo)=>{
+  const chosen=validBook(bookId);
+  if(!chosen)return false;
+  selectedBook=chosen;selectedChapter=Math.max(1,Number(chapterNo)||1);
+  saveSaved({book:selectedBook.id,chapter:selectedChapter,tab:'text',updatedAt:Date.now()});
+  bookDetail(selectedBook.id,selectedChapter);
+  return true;
+ };
  bookDetail(selectedBook.id,selectedChapter);
+ renderVerseStudyDiscovery();
 }
 
 function bookDetail(id,chapterNumber=1){
