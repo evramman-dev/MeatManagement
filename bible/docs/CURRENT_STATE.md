@@ -140,3 +140,11 @@
 - Original scan at Internet Archive leaf 650, headed 2 Chronicles, chapter 8: https://archive.org/details/bibleinarabic00lond/page/n650/mode/1up
 - The printed reading is “من بينهم الذين بقوا بعدهم في الأرض الذين لم يفنهم بنو إسرائيل فجعل سليمان عليهم سخرة إلى هذا اليوم”. The disputed word is “بينهم”, not “بنيهم”.
 - This confirms the reading in the 1872 witness only. No local text or corpus change is made pending comparison with other witnesses.
+
+
+## 2026-12-27 — Van Dyck 1872: 2 Samuel 8:10 visually resolved
+- A renewed enlarged inspection of the original scan at Internet Archive leaf 463 clearly shows a wāw before “كانت”: the printed reading is “وكانت له حروب مع توعي”.
+- The visible printed page number is 460; 463 is the BookReader leaf locator. Reader URL: https://archive.org/details/bibleinarabic00lond/page/n463/mode/1up
+- This supersedes the earlier preliminary unresolved assessment, which reflected conflicting intermediate zoom readings.
+- This establishes the 1872 print witness only. No local text or corpus change is made pending comparison with the other textual witnesses.
+- Current audit count: five visually resolved locations, one partial location, and eleven not yet inspected.
