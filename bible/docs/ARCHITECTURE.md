@@ -1,0 +1,38 @@
+# خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
+
+> **آخر تحديث:** 2026-12-27  
+> **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
+
+## 1. موقع التطبيق في المستودع
+يعيش تطبيق **«رِحلة»** حاليًا داخل مجلد `bible/` في مستودع `evramman-dev/MeatManagement` (بجانب نظام إدارة اللحوم في الجذر).
+
+## 2. الملفات الأساسية للواجهة
+| المسار | الدور | ملاحظة |
+|---|---|---|
+| `bible/index.html` | الصفحة الرئيسية والقارئ والأنماط الأساسية | ~567 KB (يُخطط لتفكيكه تدريجيًا) |
+| `bible/rehla-study.js` | منطق مركز الدراسة والبحث والقاموس والأسفار | ~331 KB |
+| `bible/rehla-liturgical.js` | القراءات والسنكسار والأجبية | ~75 KB |
+| `bible/sw.js` | Service Worker للتشغيل بدون إنترنت | يفصل بين كاش الواجهة وكاش البيانات الضخمة |
+| `bible/study/psalm23-experience.js` | *(جديد)* واجهة مزمور 23/22 التفاعلية | ES Module مستقل يُحمّل داخل صفحة المزمور |
+
+## 3. بنية بيانات الدراسة (`bible/study/`)
+- `bible/study/books.js` — كتالوج الأسفار الـ**73** وفق القانون القبطي الأرثوذكسي.
+- `bible/study/content/` — **73** ملف مقدمة/دراسة سفر + `index.js`.
+- `bible/study/content/chapters/` — **8** ملفات دراسة إصحاحات (`genesis-1.js` .. `genesis-8.js`).
+- `bible/study/pilots/` — النموذجان التجريبيان (`index.js`، `psalm23-research.js`، `validate.mjs`).
+- `bible/study/sources.js` — سجل المراجع المركزي (**122** مرجعًا).
+
+## 4. النصوص والمعاجم المحلية (`bible/data/`)
+- العربية: `ar-svd-1865.jsonl.gz`، `ar-keh-2012.jsonl.gz`، `ar-deutero-1877/`
+- الأصلية: `he-wlc-2017.jsonl.gz`، `grc-koine-rp-2018.jsonl.gz`، `grc-lxx-brenton-1851.jsonl.gz`، `grc-lxx-swete-1907-ecclesiastes.jsonl.gz`
+- القبطية البحيرية: `cop-bohairic-deir-anba-bishoi-nt.jsonl.gz`، `cop-bohairic-horner-nt.jsonl.gz`، `cop-bohairic-psalms-151.json`، `cop-bohairic-ot/`
+- الإنجليزية: 9 ترجمات محلية (`asv, bsb, dby, dra, gnv, kjvd, msb, webbe, ylt`).
+- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**451** يوناني + **40** عبري)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
+- البحوث: `bible/data/research/` (ومنها `PSALM_23_FOUR_WITNESS_EXTRACT.json`، `user-misc-studies-curated-20261222.json`، وملفات البطاركة 1–118).
+
+## 5. أدوات الفحص والاختبارات
+- `node bible/study/pilots/validate.mjs` — بوابة التحقق من النماذج والروابط في CI.
+- `node bible/tools/audit-books.mjs` — الجرد الآلي الكامل للـ73 سفرًا (يكتب `bible/docs/REHLA_BOOK_AUDIT_LIVE.md` و`bible/data/audits/book-study-audit.json`).
+- `python3 bible/tools/qa_coptic_catalog.py` — تحقق من كتالوج الأسفار القبطية.
+- `tests/bible-corpus.spec.cjs` — اختبارات Playwright الكاملة لتطبيق رِحلة.
+- GitHub Actions: `.github/workflows/bible-corpus-browser.yml` و`validate-index-syntax.yml`.
