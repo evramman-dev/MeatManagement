@@ -100,3 +100,11 @@
 - هذا تقدم في تحديد المكان، وليس تحققًا بصريًا للقراءات. روابط الصفحات المفردة وواجهة quote API لم تُفتح بعد في بيئة التصفح.
 - علامة OCR «302» قرب راعوث 3:15 غير متوافقة مع نطاق راعوث المطبوع 393–398، فلا تعتمد كرقم صفحة. علامة 460 في 2 صموئيل تقع داخل نطاق السفر فقط وتظل غير مؤكدة.
 - لا تغيير على نص فان دايك المحلي أو corpus أو ترقيم الآيات. التقرير التفصيلي في REHLA_VANDYCK_17_LATEST_ARCHIVE_REVIEW_20261227.md.
+
+
+## 2026-12-27 — Van Dyck 1872: first internal page visually verified
+- Internet Archive BookReader successfully opened the original scan at leaf 396. The enlarged printed line at Ruth 3:15 reads “فحملته ودخلت المدينة”; the final ت is visibly present.
+- The printed folio number visible at the bottom of the scan is 392. Reader URL: https://archive.org/details/bibleinarabic00lond/page/n396/mode/1up
+- This contradicts the earlier OCR candidate “دخل المدينة”; OCR is rejected for this reading. No local Van Dyck text, corpus, or verse numbering was changed.
+- A pagination discrepancy remains: the scan visibly prints 392, while `bibleinarabic00lond_page_numbers.json` maps this leaf to 373 and Source Library's Ruth index range begins at 393. Keep these as separate locators until the mapping is independently reconciled.
+- The other sixteen candidate variants remain unverified from print images.
