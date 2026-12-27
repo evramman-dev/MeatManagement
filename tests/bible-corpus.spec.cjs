@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v188');
+  await expect(page.locator('.version')).toContainText('v189');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=438")');
+  expect(html).toContain('register("./sw.js?v=439")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v438"');
+  expect(worker).toContain('const CACHE="rehla-v439"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -2748,7 +2748,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v188', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v189', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -2947,4 +2947,35 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await expect(page.locator('.study-verse-tab-content')).toContainText('يوحنا 1:1-3');
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
+
+test('Coptic liturgical readings use the same Book-reader text span and shaping rules', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const host = document.getElementById('copticReadingTextSections');
+    host.innerHTML = "<article class='liturgical-reading'><div class='reading-verse-flow coptic-script' lang='cop' dir='ltr'><span class='reading-verse-inline'><bdi class='reader-verse-number' dir='ltr'>ⲁ</bdi><span class='reader-verse-text coptic-script' lang='cop' dir='ltr'>ⲡⲓⲛⲟⲩϯ ⲛ̀ⲧⲉ ⲡ̀ⲛⲟⲩϯ</span></span></div></article>";
+    const readingText = host.querySelector('.reader-verse-text');
+    const bookText = document.createElement('article');
+    bookText.className = 'reader-page reader-font-coptic-ava-veni';
+    bookText.innerHTML = "<span class='reader-verse-text coptic-script' lang='cop' dir='ltr'>ⲡⲓⲛⲟⲩϯ ⲛ̀ⲧⲉ ⲡ̀ⲛⲟⲩϯ</span>";
+    document.body.appendChild(bookText);
+    const readStyle = getComputedStyle(readingText);
+    const bookStyle = getComputedStyle(bookText.firstElementChild);
+    return {
+      readingClass: readingText.className,
+      readingFont: readStyle.fontFamily,
+      bookFont: bookStyle.fontFamily,
+      readingFeatures: readStyle.fontFeatureSettings,
+      bookFeatures: bookStyle.fontFeatureSettings,
+      sameFont: readStyle.fontFamily === bookStyle.fontFamily,
+      source: document.documentElement.innerHTML.includes("reader-verse-text coptic-script")
+    };
+  });
+  expect(result.readingClass).toContain('reader-verse-text');
+  expect(result.readingFont).toContain('CS Ava Veni');
+  expect(result.bookFont).toContain('CS Ava Veni');
+  expect(result.readingFeatures).toContain('ccmp');
+  expect(result.sameFont).toBe(true);
+  const source = await page.evaluate(async () => await (await fetch('./index.html')).text());
+  expect(source).toContain("reader-verse-text coptic-script' lang='cop'");
 });
