@@ -212,3 +212,17 @@ https://www.almutadaber.com/books/book1_521.pdf#page=195
 - PDF وعدد صفحاته وبيانات النسخة: https://commons.wikimedia.org/wiki/File:Bible_in_Arabic_(IA_bibleinarabic00lond).pdf
 - بيانات التجليد والصفحات الببليوغرافية: https://openlibrary.org/books/OL25604682M/Bible_in_Arabic
 - نص OCR: https://archive.org/stream/bibleinarabic00lond/bibleinarabic00lond_djvu.txt#L16035
+
+
+## معاينة افتتاح ملف PDF المصور — 2026-12-27
+
+تم فتح معاينة صفحات ملف PDF الأصلي المنشور على Wikimedia Commons وفحص أول صفحتين بصريًا:
+- الصفحة 1: غلاف المجلد الخارجي.
+- الصفحة 2: ورقة إهداء/تملك من جمعية الكتاب المقدس البريطانية والأجنبية إلى مكتبة جامعة تورونتو، وتشير إلى التعويض عن خسائر حريق فبراير 1890.
+
+تؤكد المعاينة أن تسلسل PDF يبدأ بمواد التجليد والإهداء، وليس بمتن الكتاب المقدس. لذلك لا يجوز مساواة رقم صفحة PDF بالرقم المطبوع داخل المجلد أو استخدام OCR وحده لتحديد موضع العدد. صفحة Commons تتيح معاينة متتابعة، لكن محاولات فتح صفحات داخلية مباشرة بأرقام PDF لم تنجح في بيئة الفحص الحالية. لم تُعاين بعد صفحات المراجع السبعة عشر، ولم تُثبت أي قراءة نصية من صورة داخلية.
+
+مصدر الصور: https://commons.wikimedia.org/wiki/File:Bible_in_Arabic_(IA_bibleinarabic00lond).pdf
+روابط المعاينتين: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf/page1-500px-Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf.jpg وhttps://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf/page2-500px-Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf.jpg
+
+النتيجة: تقدم الفحص من OCR فقط إلى معاينة بصرية فعلية للصفحتين الافتتاحيتين، لكن ربط صفحات المواضع النصية ما زال غير منجز. لا تعديل على نص فان دايك المحلي أو corpus أو ترقيم الآيات.

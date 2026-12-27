@@ -81,3 +81,9 @@
 - توضيح فهرسة الصفحات: Commons يصف PDF بأنه 1,712 صفحة، وسجل Internet Archive يذكر 1,714 صفحة للعنصر، بينما Open Library يسجل التجليد «1276, 426 p.» لمجلدين. هذه مقاييس مختلفة، ولم يثبت بعد ربط صفحات PDF بالأوراق المطبوعة.
 - علامات OCR المرشحة: راعوث 3:15 قرب الرقم 302؛ 2 صموئيل 8:10 قرب انتقال تظهر بعده علامة 460؛ 2 صموئيل 2:31 قرب انتقال لاحق تظهر بعده علامة 452. كلها إرشادات وصول لا أرقام نهائية.
 - لا توجد معاينة بصرية موثقة حتى الآن، ولم يتغير corpus أو نص فان دايك المحلي أو ترقيم الآيات.
+
+
+## Van Dyck 1872 scan — visual opening-page check
+- Visually inspected PDF page 1 (the volume cover) and page 2 (a British and Foreign Bible Society presentation/ownership leaf to the University of Toronto Library, referring to the February 1890 fire).
+- The PDF sequence begins with binding and provenance material, so PDF page indices must not be treated as printed page numbers.
+- No internal variant page has yet been visually inspected; no Van Dyck corpus text, verse numbering, or local data changed.
