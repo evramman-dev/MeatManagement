@@ -1,5 +1,5 @@
-// Rehla Service Worker v440: caches language defaults with the split core/data strategy
-const CACHE="rehla-v440";
+// Rehla Service Worker v441: caches language defaults with the split core/data strategy
+const CACHE="rehla-v441";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=602",
+  "./rehla-study.js?v=603",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -24,6 +24,8 @@ const CORE_ASSETS=[
   "./study/content/chapters/genesis-6.js",
   "./study/content/chapters/genesis-7.js",
   "./study/content/chapters/genesis-8.js",
+  "./study/content/chapters/matthew-1.js",
+  "./study/content/chapters/matthew-2.js",
   "./study/pilots/index.js",
   "./study/pilots/psalm23-research.js",
   "./study/psalm23-experience.js?v=1"
