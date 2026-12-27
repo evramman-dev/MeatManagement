@@ -80,6 +80,20 @@ https://translation.bible/wp-content/uploads/2024/05/thompson-1955-the-origin-an
 المصدر: A. G. Ellis, *Catalogue of Arabic Books in the British Museum*, Vol. I (first published 1894; photolithographic reprint 1967), entry “BIBLE,” pp. 365–366.
 https://www.almutadaber.com/books/book1_521.pdf#page=195
 
+## تاريخ تحديث أرشيف eBible
+
+يجب الفصل بين تاريخ الترجمة وتاريخ الملف الرقمي:
+
+- صفحة eBible الحالية تسجل معرّف النص `ARZVDV / arb-vd` والاختصار `AVD`، وتذكر أن آخر تحديث للنسخة المنشورة كان 2026-12-22.
+- صفحة تعريف وحدة eBible الأقدم تسجل أن الوحدة وُلّدت في 2026-06-11 من ملفات مصدر مؤرخة 2025-12-12.
+- هذا يثبت وجود تحديث رقمي حديث لملفات المصدر في ديسمبر 2026 مقارنة بالنسخة السابقة، لكنه لا يحدد اسم الطبعة المطبوعة التي اعتمدها محرر الأرشيف، ولا يثبت أن التغييرات السبعة عشر مراجعات مؤلفية لفان دايك.
+- وصف eBible للنص بأنه ترجمة فان دايك 1865 هو وصف لهوية الترجمة، وليس توثيقًا كافيًا لطبعة النسخة النصية الحالية.
+
+روابط التوثيق:
+- صفحة eBible الحالية وتاريخ تحديث 2026-12-22: https://ebible.org/bible/details.php?id=arb-vd
+- صفحة الوحدة السابقة وتاريخ ملفات المصدر 2025-12-12: https://ebible.org/study/content/texts/arb-vd/about.html
+- صفحة تفاصيل التنزيلات بما فيها USFM: https://ebible.org/find/details.php?id=arb-vd
+
 ## القرار النصي
 
 - لا نستبدل الأرشيف المحلي بالأرشيف الأحدث.
