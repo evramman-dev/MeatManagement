@@ -226,3 +226,26 @@ https://www.almutadaber.com/books/book1_521.pdf#page=195
 روابط المعاينتين: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf/page1-500px-Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf.jpg وhttps://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf/page2-500px-Bible_in_Arabic_%28IA_bibleinarabic00lond%29.pdf.jpg
 
 النتيجة: تقدم الفحص من OCR فقط إلى معاينة بصرية فعلية للصفحتين الافتتاحيتين، لكن ربط صفحات المواضع النصية ما زال غير منجز. لا تعديل على نص فان دايك المحلي أو corpus أو ترقيم الآيات.
+
+## تدقيق مسارات الوصول إلى صفحات المسح الداخلية — 2026-12-27
+
+### مسار Open Library
+- فُتحت صفحة طبعة 1872 في Open Library، وتأكد وجود معاينة عربية وخيار القراءة.
+- رابط «Read» يحوّل إلى واجهة استعارة Internet Archive: /borrow/ia/bibleinarabic00lond. محاولة فتح واجهة القراءة من أداة التصفح لم تُتح، لذلك لم نحصل منها على صور صفحات داخلية أو أرقام صفحات قابلة للتحقق.
+- سجل Open Library يصف الكائن المادي بترقيم «1276, 426 p.»، لكنه لا يقدم في الصفحة المفتوحة خريطة تربط هذا الترقيم بفهرس صور PDF.
+
+### مسار Wikimedia Commons
+- تأكد أن معاينة Commons تدعم الانتقال المتتابع: الانتقال من صفحة PDF الأولى إلى الثانية يعمل عبر رابط «next page»، وتظهر صفحة المعاينة الثانية بوضوح.
+- الانتقال المتتابع لا يحل مشكلة الوصول العشوائي إلى صفحات المراجع؛ محاولة فتح صفحة بعيدة مباشرة عبر معامل page=450، وكذلك طلب صورة المصغّر المقابلة مباشرة، لم تنجح في أداة التصفح.
+- لذلك لا يمكن اعتبار رقم OCR المطبوع المرشح (مثل 302 أو 452 أو 460) رقمًا لفهرس PDF، ولا يمكن بدء سلسلة انتقالات طويلة بالتخمين.
+
+### النتيجة التشغيلية
+- أُضيف مسار Open Library إلى سجل المحاولات، لكن واجهة القراءة محجوبة في بيئة الفحص الحالية.
+- معاينة Commons المتتابعة تعمل للصفحات القريبة فقط؛ الوصول المباشر إلى صفحة داخلية محددة ما زال غير متاح.
+- لم تُفحص أي صفحة من مواضع الفروق السبعة عشر في هذه الجولة، ولم تُثبت أي قراءة نصية جديدة.
+- لا تعديل على نص فان دايك المحلي أو الأرشيف الأحدث أو Corpus أو ترقيم الآيات.
+
+روابط المسارات التي جرى اختبارها:
+- Open Library: https://openlibrary.org/books/OL25604682M/Bible_in_Arabic
+- Commons PDF viewer: https://commons.wikimedia.org/wiki/File:Bible_in_Arabic_(IA_bibleinarabic00lond).pdf
+- IA item: https://archive.org/details/bibleinarabic00lond
