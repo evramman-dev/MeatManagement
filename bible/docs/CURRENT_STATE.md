@@ -75,3 +75,9 @@
 - The scanned 1872 London item lacks a title page, copyright page, and contents pages according to its archive record. Internet Archive reports 1,714 pages while the Wikimedia PDF file index reports 1,712.
 - OCR is locator-only and cannot verify Arabic letterforms, diacritics, or conjunctions. No scanned-page reading has been accepted and no local Bible corpus data was changed.
 - Detailed report: `REHLA_VANDYCK_17_LATEST_ARCHIVE_REVIEW_20261227.md`.
+
+
+## تحديث تدقيق نسخة فان دايك 1872 — 2026-12-27
+- توضيح فهرسة الصفحات: Commons يصف PDF بأنه 1,712 صفحة، وسجل Internet Archive يذكر 1,714 صفحة للعنصر، بينما Open Library يسجل التجليد «1276, 426 p.» لمجلدين. هذه مقاييس مختلفة، ولم يثبت بعد ربط صفحات PDF بالأوراق المطبوعة.
+- علامات OCR المرشحة: راعوث 3:15 قرب الرقم 302؛ 2 صموئيل 8:10 قرب انتقال تظهر بعده علامة 460؛ 2 صموئيل 2:31 قرب انتقال لاحق تظهر بعده علامة 452. كلها إرشادات وصول لا أرقام نهائية.
+- لا توجد معاينة بصرية موثقة حتى الآن، ولم يتغير corpus أو نص فان دايك المحلي أو ترقيم الآيات.
