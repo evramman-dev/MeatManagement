@@ -72,7 +72,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .reading-text{line-height:2.05;font-size:18px}.reading-text .verse-card{padding:13px 0}
 .reading-text .verse-card strong{color:var(--gold)}
 .reading-meta{background:var(--soft);border-radius:15px;padding:10px 12px;margin:10px 0;font-size:12px;color:var(--muted)}
-.coptic-reading-page{padding-bottom:30px}.reader-page .coptic-script,.reader-page .coptic-script .reader-verse-text,.reader-page .coptic-script .reader-paragraph{font-weight:400!important;font-style:normal!important;font-feature-settings:"ccmp","mark","mkmk","liga"!important;font-variant-ligatures:normal!important;direction:ltr!important;unicode-bidi:plaintext;text-align:left;overflow-wrap:anywhere;word-break:normal;white-space:normal}.coptic-script .coptic-unicode-fallback{font-family:"Noto Sans Coptic",sans-serif!important}.coptic-reading-page .coptic-script{font-family:"Noto Sans Coptic",sans-serif!important;font-weight:400!important;direction:ltr!important;text-align:left}.coptic-script .reader-verse-number{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}.coptic-reading-page .coptic-script{font-size:20px;line-height:2.35;letter-spacing:0}
+.coptic-reading-page{padding-bottom:30px}.reader-page .coptic-script,.reader-page .coptic-script .reader-verse-text,.reader-page .coptic-script .reader-paragraph{font-weight:400!important;font-style:normal!important;font-feature-settings:"ccmp","mark","mkmk","liga"!important;font-variant-ligatures:normal!important;direction:ltr!important;unicode-bidi:plaintext;text-align:left;overflow-wrap:anywhere;word-break:normal;white-space:normal}.coptic-script .coptic-unicode-fallback{font-family:"Noto Sans Coptic",sans-serif!important}.coptic-reading-page .coptic-script{font-family:"CS Ava Veni","Noto Sans Coptic",serif;font-weight:400!important;direction:ltr!important;text-align:left}.coptic-script .reader-verse-number{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}.coptic-reading-page .coptic-script{font-size:20px;line-height:2.35;letter-spacing:0}
 .coptic-reading-page .reading-date-main{font-size:15px;font-weight:700;margin-top:8px}
 .coptic-reading-page .reading-date-sub{margin-top:4px}
 .coptic-reading-page .reading-heading{font-size:27px;font-weight:900;color:var(--accent);margin:22px 0 10px}
@@ -853,7 +853,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v185 · الخطوط الافتراضية للغات الأصلية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v186 · الخطوط الافتراضية الشاملة للغات الأصلية</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -3191,7 +3191,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=435").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=436").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3264,5 +3264,76 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  word-spacing:var(--reading-word,0px)!important;
 }
 </style>
+
+<style id="rehla-global-original-language-font-contract-v186">
+/* Original-language typography is global. Explicit reader/parallel font classes remain authoritative. */
+:lang(he), [lang="he"]{font-family:"SBL Hebrew","Noto Serif Hebrew",serif}
+:lang(grc), :lang(el), [lang="grc"], [lang="el"]{font-family:"SBL Greek","Noto Serif",serif}
+:lang(cop), [lang="cop"]{font-family:"CS Ava Veni","Noto Sans Coptic",serif}
+.rehla-original-language-run[lang="he"]{font-family:"SBL Hebrew","Noto Serif Hebrew",serif!important;direction:ltr;unicode-bidi:isolate}
+.rehla-original-language-run[lang="grc"]{font-family:"SBL Greek","Noto Serif",serif!important;direction:ltr;unicode-bidi:isolate}
+.rehla-original-language-run[lang="cop"]{font-family:"CS Ava Veni","Noto Sans Coptic",serif!important;direction:ltr;unicode-bidi:isolate}
+/* Legacy Coptic transliteration spans keep the explicitly selected legacy font inside a language-tagged reader. */
+.reader-page [data-coptic-font="coptic-copt"]{font-family:"Copt Legacy","Noto Sans Coptic",serif!important}
+.reader-page [data-coptic-font="coptic-new-athanasius"]{font-family:"New Athanasius Legacy","Noto Sans Coptic",serif!important}
+.reader-page [data-coptic-font="coptic-athanasius-plain"]{font-family:"Athanasius Plain Legacy","Noto Sans Coptic",serif!important}
+</style>
+<script id="rehla-global-original-language-font-engine-v186">
+(function(){
+  if(window.rehlaApplyOriginalLanguageTypography)return;
+  const scriptRuns=/([\u0590-\u05FF]+|[\u0370-\u03FF\u1F00-\u1FFF]+|[\u2C80-\u2CFF]+)/g;
+  const languageFor=value=>/[\u0590-\u05FF]/.test(value)?"he":/[\u2C80-\u2CFF]/.test(value)?"cop":/[\u0370-\u03FF\u1F00-\u1FFF]/.test(value)?"grc":null;
+  function excluded(parent){
+    if(!parent||parent.closest("script,style,textarea,input,select,option,button,svg,code,pre,[contenteditable='true'],.reader-page,.parallel-language-text,[data-rehla-script-font]"))return true;
+    return false;
+  }
+  function processText(node){
+    const parent=node&&node.parentElement;
+    if(!parent||!node.isConnected||excluded(parent))return;
+    const value=node.nodeValue||"";
+    if(!scriptRuns.test(value)){scriptRuns.lastIndex=0;return}
+    scriptRuns.lastIndex=0;
+    const fragment=document.createDocumentFragment();
+    let cursor=0,match,changed=false;
+    while((match=scriptRuns.exec(value))){
+      if(match.index>cursor)fragment.appendChild(document.createTextNode(value.slice(cursor,match.index)));
+      const language=languageFor(match[0]);
+      const inherited=parent.closest("[lang]");
+      const inheritedLanguage=inherited?String(inherited.getAttribute("lang")||"").toLowerCase():"";
+      if(language&&inheritedLanguage!==language){
+        const span=document.createElement("span");
+        span.className="rehla-original-language-run";
+        span.dataset.rehlaScriptFont=language;
+        span.lang=language;
+        span.dir="ltr";
+        span.textContent=match[0];
+        fragment.appendChild(span);
+        changed=true;
+      }else fragment.appendChild(document.createTextNode(match[0]));
+      cursor=match.index+match[0].length;
+    }
+    if(!changed){scriptRuns.lastIndex=0;return}
+    if(cursor<value.length)fragment.appendChild(document.createTextNode(value.slice(cursor)));
+    node.parentNode.replaceChild(fragment,node);
+    scriptRuns.lastIndex=0;
+  }
+  function scan(root){
+    if(!root)return;
+    if(root.nodeType===Node.TEXT_NODE){processText(root);return}
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(processText);
+  }
+  window.rehlaApplyOriginalLanguageTypography=scan;
+  scan(document.body);
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==="characterData")processText(record.target);
+      for(const node of record.addedNodes)scan(node);
+    }
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
+</script>
 </body>
 </html>
