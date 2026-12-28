@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v195 · توسيع المعجم العربي الموثق</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v196 · مراجعة دفعة جديدة من معجم Strong</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -2734,7 +2734,7 @@ async function loadArabicLexiconGloss(strongs){
  if(READER_WORD_STUDY_CACHE[key])return READER_WORD_STUDY_CACHE[key];
  try{
   if(!READER_LOCAL_STRONGS_AR){
-   const response=await fetch("./data/strongs-ar.json?v=28",{cache:"force-cache"});
+   const response=await fetch("./data/strongs-ar.json?v=29",{cache:"force-cache"});
    if(!response.ok)return null;
    READER_LOCAL_STRONGS_AR=await response.json();
   }
@@ -3210,7 +3210,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=448").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=449").catch(()=>{}));}
 </script>
 <script>
 (function(){

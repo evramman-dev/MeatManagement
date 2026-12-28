@@ -240,3 +240,11 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - Dictionary search now includes original-language lemma, transliteration and source gloss, and displays those source fields beside the Arabic editorial meaning.
 - Updated lexicon cache key to strongs-ar.json?v=28; CI now runs a source-alignment test against all eight Greek and ten Hebrew local source dictionaries.
 - No Bible text, translation, or verse numbering changed.
+
+
+## 2026-12-28 — Strong Arabic legacy review, batch 01
+
+- تمت مراجعة 20 مدخلًا يونانيًا كانت محفوظة كسلاسل عربية مختصرة بلا بيانات مصدرية، وربط كل منها برقم Strong واللمّة والنقل اللاتيني والمقابل المعجمي في ملفات STEPBible المحلية.
+- ارتفع عدد المداخل العربية المهيكلة والمراجعة إلى 559 (512 يونانيًا و47 عبريًا)، وتبقى 581 صيغة قديمة غير مهيكلة.
+- لا نطق عربي مُختلق ولا ترجمة آلية للتعريفات. التقرير: `bible/docs/REHLA_STRONGS_LEGACY_REVIEW_20261228.md`.
+- قاموس Strong v29، واجهة التطبيق v196، Service Worker v449. لا تغيير في نص الكتاب أو الترجمات أو ترقيم الآيات.
