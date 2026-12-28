@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { REHLA_STUDY_PILOTS, validateRehlaPilot } from "./index.js";
+import { REHLA_PILOT_METHOD, REHLA_STUDY_PILOTS, validateRehlaPilot } from "./index.js";
 import { REHLA_BIBLE_BOOKS } from "../books.js";
 import { REHLA_BOOK_STUDIES } from "../content/index.js";
 import { REHLA_SOURCE_REGISTRY } from "../sources.js";
