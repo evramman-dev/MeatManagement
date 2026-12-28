@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v196');
+  await expect(page.locator('.version')).toContainText('v197');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=449")');
+  expect(html).toContain('register("./sw.js?v=450")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v449"');
+  expect(worker).toContain('const CACHE="rehla-v450"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -2914,7 +2914,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v196', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v197', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
