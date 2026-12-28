@@ -2081,8 +2081,6 @@ function bookDetail(id,chapterNumber=1){
   }
   setPane('research');saveVisited(target);
   const openTarget=()=>{
-   const report=p.querySelector('[data-research-section="'+target+'"]');
-   if(report){report.open=true;report.scrollIntoView({behavior:'smooth',block:'start'});return}
    const reportSection=p.querySelector('[data-research-section="'+target+'"]');
    if(reportSection){const panel=reportSection.closest('[data-research-stage-panel]');const stage=panel?.dataset.researchStagePanel;if(stage)p.querySelector('[data-research-stage="'+stage+'"]').click();reportSection.open=true;reportSection.scrollIntoView({behavior:'smooth',block:'start'});return}
    const pilotKey=target==='reflection'?'application':target;
