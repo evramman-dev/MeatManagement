@@ -2543,7 +2543,7 @@ async function loadLocalOriginalLanguageVerse(language,bookCode,chapter,verse){
    parsing:morph,
    morphology:morph,
    partOfSpeech:String(sourceWord.pos||""),
-   source:String(sourceWord.source||(language==="wlc"?"Open Scriptures Hebrew Bible (OSHB), CC BY 4.0":"OpenScriptorium LXX Morphology, CC BY 4.0")),
+   source:(language==="wlc"?"Open Scriptures Hebrew Bible (OSHB), CC BY 4.0":"OpenScriptorium LXX Morphology, CC BY 4.0")+(sourceWord.source?" · "+String(sourceWord.source):""),
    confidence:String(sourceWord.confidence||"")
   });
  }));
