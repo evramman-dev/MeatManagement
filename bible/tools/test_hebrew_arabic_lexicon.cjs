@@ -68,7 +68,7 @@ assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 456, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(cacheVersion >= 457, "Rehla service worker cache must be refreshed after lexicon changes");
 assert.ok(sw.includes('"./data/strongs-ar.json?v=32"'), "updated Arabic lexicon must use a fresh cache key");
 assert.ok(html.includes('fetch("./data/strongs-ar.json?v=32"'), "reader dictionary must request the new lexicon version");
 
