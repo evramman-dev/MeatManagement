@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v203');
+  await expect(page.locator('.version')).toContainText('v204');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=456")');
+  expect(html).toContain('register("./sw.js?v=457")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v456"');
+  expect(worker).toContain('const CACHE="rehla-v457"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=613"');
+  expect(worker).toContain('"./rehla-study.js?v=614"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -1371,6 +1371,10 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
   await page.locator('[data-study-jump="integrated"]').click();
   await page.locator('[data-integrated-pane="study"]').click();
+  const integratedNav = page.locator('.study-integrated-nav');
+  await expect(integratedNav.locator('[data-integrated-pane]')).toHaveCount(3);
+  await expect(integratedNav).toContainText('دراسة النص والآيات');
+  await expect(integratedNav).toContainText('البحث المتكامل');
   const chapter = page.locator('[data-verse-study-chapter]');
   await expect(chapter).toBeVisible();
   await chapter.selectOption('8');
@@ -2132,6 +2136,12 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="books"]').click();
 
+  const expectThreeTabs = async () => {
+    const nav = page.locator('.study-integrated-nav');
+    await expect(nav.locator('[data-integrated-pane]')).toHaveCount(3);
+    for (const label of ['خريطة الدراسة', 'دراسة النص والآيات', 'البحث المتكامل', 'المراحل والتنقل', 'النص والمقارنة واللغة والكلمات', 'الوحدات والمراجع']) await expect(nav).toContainText(label);
+  };
+
   const chooseBook = async (testament, groupName, bookId) => {
     await page.locator('#studyLocationChange').click();
     await page.locator('#studyPickTestament').selectOption(testament);
@@ -2153,8 +2163,8 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
     expect(bounds.right).toBeLessThanOrEqual(391);
     expect(bounds.width).toBeGreaterThan(0);
   }
-  await page.locator('[data-integrated-pane="study"]').click();
-  await expect(page.locator('[data-integrated-content="study"]')).toBeVisible();
+  await expectThreeTabs();
+  await page.locator('[data-integrated-pane="map"]').click();
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
@@ -2165,7 +2175,8 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
   await page.locator('[data-study-stage="reflection"]').click();
   await expect(page.locator('.pilot-study-book [data-pilot-stage="application"].active')).toBeVisible();
-  await page.locator('[data-integrated-pane="study"]').click();
+  await page.locator('[data-integrated-pane="research"]').click();
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
   await expect(page.locator('.pilot-study-unit').first()).toContainText('الملاحظة النصية');
@@ -2205,9 +2216,9 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(page.locator('#verseStudyDiscovery')).toContainText('14 أقسام بحثية');
   await expect(page.locator('#verseStudyDiscovery [data-discovery-research]')).toBeVisible();
   await page.locator('#verseStudyDiscovery [data-discovery-research]').click();
-  await expect(page.locator('[data-integrated-content="study"]')).toBeVisible();
-  await expect(page.locator('.pilot-study-book')).toHaveCount(1);
-  await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
+  await expectThreeTabs();
+  await page.locator('[data-integrated-pane="study"]').click();
   const textAvailability = page.locator('#canonicalVerseAvailability .study-text-availability');
   const textReport = page.locator('#canonicalVerseResearch .pilot-research-report');
   await expect(textAvailability).toHaveCount(1);
@@ -2215,6 +2226,9 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(textAvailability.locator('[data-study-text-verse]')).toHaveCount(6);
   await expect(textAvailability.locator('[data-study-text-verse="2"]')).toContainText('العربية');
   await expect(textAvailability).toContainText('لم تُضف بعد دراسة آيات موثقة لهذا السفر');
+  await page.locator('[data-integrated-pane="research"]').click();
+  await expect(page.locator('.pilot-study-book')).toHaveCount(1);
+  await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
   const research = page.locator('#canonicalPilotStudy .pilot-research-report');
   await expect(textReport).toHaveCount(1);
   await expect(research).toHaveCount(1);
@@ -2234,15 +2248,14 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const comparison = textReport.locator('[data-research-section="comparison"]');
   await expect(comparison).toHaveAttribute('open', '');
   await expect(comparison.locator('.pilot-research-table tbody tr')).toHaveCount(6);
-  await page.locator('[data-integrated-pane="study"]').click();
+  await page.locator('[data-integrated-pane="research"]').click();
   await page.locator('#studyResearchFilter').fill('التفسير الآبائي');
   await expect(research.locator('[data-research-section="patristic"]')).toBeVisible();
   await expect(research.locator('[data-research-section="theology"]')).toBeHidden();
   await page.locator('#studyResearchClear').click();
   await page.locator('[data-research-stage="theology"]').click();
   await expect(research.locator('[data-research-section="theology"]')).toBeVisible();
-  await page.locator('[data-integrated-pane="map"]').click();
-  await page.locator('[data-integrated-pane="study"]').click();
+  await page.locator('[data-integrated-pane="research"]').click();
   await page.locator('#studyNotebookText').fill('ملاحظة اختبار مركز الدراسة المتكاملة');
   await page.locator('#studyNotebookSave').click();
   await expect(page.locator('#studyNotebookStatus')).toContainText('تم حفظ الملاحظة');
@@ -2861,7 +2874,7 @@ test('study notebook keeps the draft and reports a storage failure', async ({ pa
   await page.locator('[data-library-tab="books"]').click();
   await expect(page.locator('#bookDetail')).toHaveAttribute('data-book-id', 'GEN');
   await page.locator('[data-study-jump="integrated"]').click();
-  await page.locator('[data-integrated-pane="study"]').click();
+  await page.locator('[data-integrated-pane="research"]').click();
   const draft = 'مسودة يجب أن تبقى عند فشل التخزين';
   await page.locator('#studyNotebookText').fill(draft);
   await page.locator('#studyNotebookSave').click();
@@ -2918,7 +2931,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v203', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v204', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
