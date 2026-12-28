@@ -257,3 +257,14 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - Coverage: 579 structured reviewed entries (532 Greek, 47 Hebrew); 561 legacy strings remain outside the approved count.
 - Target release: app v197, Strong dictionary v30, Service Worker rehla-v450. No Bible text, translation or verse numbering changed.
 - Detailed audit: `bible/docs/REHLA_STRONGS_LEGACY_REVIEW_20261228_BATCH_02.md`.
+
+
+## 2026-12-28 — Rehla dictionary search and Strong review batch 03
+
+- Fixed the dictionary search cache mismatch: the screen requested `strongs-ar.json?v=28` while the deployed lexicon had advanced to v30. The dictionary now requests v31.
+- Redesigned Library → Dictionaries and Indexes → Rehla Dictionary with direct Strong shortcuts, search filters, live coverage counts, source-aware entry cards and copy-Strong action.
+- Kept Coptic research-seed records explicitly marked as unapproved research data.
+- Reviewed the next 20 frequency-ranked Greek Strong entries against the local BSB/STEPBible lexicon and RP2018 corpus: G3498, G2398, G0129, G2087, G5087, G1799, G5315, G5117, G4228, G2089, G3367, G2033, G1538, G2419, G3123, G3699, G0305, G2597, G3475, G3992.
+- Curated Arabic coverage: 599 structured entries (552 Greek, 47 Hebrew); 541 legacy strings remain unreviewed.
+- Release targets: app v198, study script v608, Strong dictionary v31, service worker rehla-v451.
+- No Bible text, translation or verse numbering changed.
