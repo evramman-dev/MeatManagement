@@ -2867,6 +2867,26 @@ test('study notebook keeps the draft and reports a storage failure', async ({ pa
   expect(saved).toBe(false);
 });
 
+test('Arabic Strong dictionary exposes source-checked Greek and Hebrew entries', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  await expect(page.locator('#dictQ')).toBeVisible();
+  await page.locator('#dictQ').fill('G0018');
+  const greek = page.locator('#dictRows');
+  await expect(greek).toContainText('جيد');
+  await expect(greek).toContainText('ἀγαθός');
+  await expect(greek).toContainText('good');
+  await expect(greek).toContainText('BSB-publishing');
+  await page.locator('#dictQ').fill('H2617');
+  const hebrew = page.locator('#dictRows');
+  await expect(hebrew).toContainText('رحمة');
+  await expect(hebrew).toContainText('חֶ֫סֶד');
+  await expect(hebrew).toContainText('kindness');
+  await expect(hebrew).toContainText('STEPBible');
+});
+
 test.describe('Rehla PWA offline recovery', () => {
   test.use({ serviceWorkers: 'allow' });
 
