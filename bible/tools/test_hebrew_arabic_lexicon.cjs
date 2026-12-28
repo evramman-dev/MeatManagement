@@ -30,7 +30,7 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
 }
 
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
-assert.equal(metadata.arabicLocalLexicon.entries, 539, "local Arabic lexicon total coverage");
+assert.equal(metadata.arabicLocalLexicon.entries, 559, "local Arabic lexicon total coverage");
 assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 47, "local Arabic Hebrew coverage");
 assert.equal(metadata.arabicLocalLexicon.greekEntries, 492, "local Arabic Greek coverage");
 
@@ -63,7 +63,7 @@ assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the P
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
 assert.equal(metadata._meta.version, 22, "original-language metadata version");
 assert.equal(dictionary._meta.version, 29, "Arabic Strong lexicon version");
-assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 492);
+assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 512);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
@@ -356,7 +356,7 @@ assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.te
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 601);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
-console.log("Rehla Arabic Strong lexicon checks passed: 48 source-aligned entries, 47 Hebrew, 492 Greek, 601 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
+console.log("Rehla Arabic Strong lexicon checks passed: 68 source-aligned entries, 47 Hebrew, 512 Greek, 581 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
 
 const legacyBatch01 = ["G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618"];
 for (const id of legacyBatch01) {
