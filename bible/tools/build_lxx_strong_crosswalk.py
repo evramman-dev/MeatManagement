@@ -69,6 +69,7 @@ def build() -> dict:
     matched_by_id: Counter[str] = Counter()
     ambiguous_lemmas: Counter[str] = Counter()
     ambiguous_candidates: dict[str, set[str]] = {}
+    ambiguous_by_strong: Counter[str] = Counter()
 
     lxx_books = manifest.get("lxx") or {}
     total_verses = 0
@@ -97,6 +98,8 @@ def build() -> dict:
                         ambiguous_occurrences += 1
                         ambiguous_lemmas[key] += 1
                         ambiguous_candidates[key] = set(options)
+                        for candidate_id in options:
+                            ambiguous_by_strong[candidate_id] += 1
                         continue
                     if status == "unmatched":
                         unmatched_occurrences += 1
@@ -136,7 +139,7 @@ def build() -> dict:
         "unmatchedWordOccurrences": unmatched_occurrences,
         "note": "This is a lemma-based crosswalk, not an explicit Strong number in the LXX source. No verse-level alignment or contextual guess is used."
     }
-    payload = {"_meta": meta, "index": compact, "wordOccurrencesByStrong": dict(sorted(matched_by_id.items()))}
+    payload = {"_meta": meta, "index": compact, "wordOccurrencesByStrong": dict(sorted(matched_by_id.items())), "ambiguousWordOccurrencesByStrong": dict(sorted(ambiguous_by_strong.items()))}
     OUT_GZIP.parent.mkdir(parents=True, exist_ok=True)
     with OUT_GZIP.open("wb") as raw:
         with gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0, compresslevel=9) as gz:

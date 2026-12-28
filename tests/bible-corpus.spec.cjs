@@ -55,7 +55,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v202');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=455")');
+  expect(html).toContain('register("./sw.js?v=456")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=612"');
+  expect(worker).toContain('"./rehla-study.js?v=613"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
