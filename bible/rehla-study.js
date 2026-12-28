@@ -1794,23 +1794,22 @@ function renderPilotBookStudy(bookId,host,textHost){
    const stages=methodology.getAvailableVerseStudyStages(owner).filter(stage=>stage.id!=='text');
    const application=typeof owner.application==='string'?{action:owner.application}:owner.application||{};
    const contentFor=stageId=>{
-    if(stageId==='comparison')return section('المقارنة النصية والترجمات',owner.textualVariants||owner.textualComparison)+section('ملاحظات الترجمات',owner.translationNotes);
-    if(stageId==='language')return section('التحليل اللغوي والصرفي',owner.languageAnalysis)+section('الكلمات الأصلية',owner.keyWords||owner.keyTerms);
-    if(stageId==='lexicon')return section('المداخل المعجمية',owner.lexiconEntries||owner.lexicalEntries||owner.wordStudies);
-    if(stageId==='context')return section('الملاحظة النصية',owner.information)+section('السياق والبناء الأدبي',owner.context||owner.literaryContext)+section('الخلفية',owner.background)+section('تقسيم الوحدة',owner.structure);
-    if(stageId==='exegesis')return section('خلاصة الوحدة',owner.summary)+section('المعنى والتفسير',owner.meaning||owner.explanation)+section('ملاحظات تفسيرية',owner.interpretiveNotes);
-    if(stageId==='theology')return section('الدلالة اللاهوتية',owner.theology||owner.theologicalMeaning)+section('الشواهد والروابط الكتابية',owner.crossReferences);
-    if(stageId==='patristic')return section('التفسير الآبائي والكنسي',owner.patristicInterpretation||owner.patristicSources||owner.patristic||owner.churchTradition);
-    if(stageId==='application')return section('التأمل',owner.reflection)+section('سؤال للتأمل',application.prompt)+section('خطوة عملية',application.action)+section('الصلاة',owner.prayer);
+    const payload=methodology.getStudyStageContent(owner,{},stageId);
+    if(stageId==='comparison')return section('المقارنة النصية والترجمات',payload.variants)+section('ملاحظات الترجمات',payload.translations);
+    if(stageId==='language')return section('التحليل اللغوي والصرفي',payload.analysis)+section('الكلمات الأصلية',payload.terms);
+    if(stageId==='lexicon')return section('المداخل المعجمية',payload.entries);
+    if(stageId==='context')return section('الملاحظة النصية',payload.observation)+section('السياق والبناء الأدبي',payload.literary)+section('الخلفية',payload.background)+section('تقسيم الوحدة',payload.structure);
+    if(stageId==='exegesis')return section('خلاصة الوحدة',payload.summary)+section('المعنى والتفسير',payload.meaning)+section('ملاحظات تفسيرية',payload.interpretiveNotes);
+    if(stageId==='theology')return section('الدلالة اللاهوتية',payload.theology)+section('الشواهد والروابط الكتابية',payload.crossReferences);
+    if(stageId==='patristic')return section('التفسير الآبائي والكنسي',payload.interpretation);
+    if(stageId==='application')return section('التأمل',payload.reflection)+section('سؤال للتأمل',payload.prompt)+section('خطوة عملية',payload.action)+section('الصلاة',payload.prayer);
     if(stageId==='sources'){
-     const rows=[...(Array.isArray(owner.sourceRefs)?owner.sourceRefs:[]),...(Array.isArray(owner.sourceRecords)?owner.sourceRecords:[])];
-     const unique=[...new Map(rows.map((source,index)=>[(source.sourceId||source.name||'source')+'-'+(source.locator||source.scope||index),source])).values()];
-     const cards=unique.map(source=>{
+     const cards=(payload.records||[]).map(source=>{
       const registered=sourceRegistry.get(source.sourceId||source.id);
       const name=source.name||registered?.name||source.sourceId||'مرجع';
       return '<article class="study-source-card"><strong>'+esc(name)+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'<p>الموضع التفصيلي غير مسجل في هذه الإحالة.</p>')+(source.status?'<p>'+esc(statusLabel(source.status))+'</p>':'')+'<p>'+sourceLink(source)+'</p></article>';
      }).join('');
-     return (cards?'<section class="study-detail-section"><h4>المراجع ومواضعها</h4><div class="study-source-list pilot-study-sources">'+cards+'</div></section>':'')+section('حالة المراجعة',owner.review);
+     return (cards?'<section class="study-detail-section"><h4>المراجع ومواضعها</h4><div class="study-source-list pilot-study-sources">'+cards+'</div></section>':'')+section('حالة المراجعة',payload.review);
     }
     return '';
    };
