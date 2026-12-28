@@ -2549,10 +2549,14 @@ async function loadLocalOriginalLanguageVerse(language,bookCode,chapter,verse){
  }));
  return [{verse:Number(verse),words}];
 }
+const READER_RP2018_SOURCE_CODES={
+ MRK:"MAR",JHN:"JOH",JAS:"JAM","1JN":"1JO","2JN":"2JO","3JN":"3JO"
+};
 async function loadLocalRp2018VerseWordStudy(bookCode,chapter,verse){
  const code=String(bookCode||"").toUpperCase();
+ const sourceCode=READER_RP2018_SOURCE_CODES[code]||code;
  const manifest=await loadLocalWordStudyManifest();
- const item=manifest?.rp2018?.[code];
+ const item=manifest?.rp2018?.[sourceCode];
  if(!item?.path)throw new Error("RP2018_LOCAL_BOOK_MISSING");
  const path=item.path;
  const response=await fetch(path,{cache:"force-cache"});
@@ -2689,7 +2693,7 @@ async function loadLexiconEntry(strongs){
 window.rehlaGetCanonicalStudyWords=async function(bookCode,chapter,verse){
  const code=String(bookCode||"").toUpperCase(),ch=Number(chapter),vn=Number(verse);
  if(!code||!ch||!vn)return {hebrew:[],greek:[]};
- const nt=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"].includes(code);
+ const nt=["MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV","MAR","JOH","JAM","1JO","2JO","3JO"].includes(code);
  const requests=[];
  if(!nt)requests.push(loadVerseWordStudy(["HE-WLC-2017",code,ch,vn].join("|")).then(words=>({language:"hebrew",words})).catch(error=>({language:"hebrew",words:[],error:String(error?.message||error)})));
  const greekEdition=nt?"GRC-KOINE-RP-2018":"GRC-LXX-BRENTON-1851";
