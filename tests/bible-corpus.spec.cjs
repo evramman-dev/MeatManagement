@@ -1461,8 +1461,8 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
   });
   expect(result.wlcBooks).toBe(39);
   expect(result.lxxBooks).toBe(59);
-  expect(result.declaredVerses.wlc).toBe(23213);
-  expect(result.declaredVerses.lxx).toBe(30603);
+  expect(result.declaredVerses.wlc.verses).toBe(23213);
+  expect(result.declaredVerses.lxx.verses).toBe(30603);
   expect(result.missingAssets).toEqual([]);
   expect(result.notCached).toEqual([]);
   for (const sample of result.samples) {
