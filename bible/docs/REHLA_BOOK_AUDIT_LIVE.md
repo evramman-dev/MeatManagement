@@ -1,6 +1,6 @@
 # جرد آلي حي لملفات الأسفار الـ73 في «رِحلة»
 
-> آخر توليد آلي: `2026-12-27` عبر `node bible/tools/audit-books.mjs`
+> آخر توليد آلي: `2026-12-28` عبر `node bible/tools/audit-books.mjs`
 > **تنبيه:** هذا جرد بنيوي للوجود واكتمال الحقول والمصادر، ولا يعني اعتماد المحتوى علميًا أو لاهوتيًا.
 
 ## ملخص تنفيذي
@@ -9,12 +9,12 @@
 |---|---:|
 | إجمالي الأسفار في الكتالوج القانوني | 73 |
 | سجلات مقدمة/دراسة موجودة | 73 |
-| ملفات دراسة الإصحاحات المستقلة | 8 (genesis-1.js, genesis-2.js, genesis-3.js, genesis-4.js, genesis-5.js, genesis-6.js, genesis-7.js, genesis-8.js) |
+| ملفات دراسة الإصحاحات المستقلة | 11 (genesis-1.js, genesis-2.js, genesis-3.js, genesis-4.js, genesis-5.js, genesis-6.js, genesis-7.js, genesis-8.js, matthew-1.js, matthew-2.js, matthew-3.js) |
 | إجمالي كلمات المتن التعريفي (متوسط/سفر) | 7,855 (~108 كلمة/سفر) |
 | إجمالي إحالات المصادر في الأسفار | 91 |
 | إحالات مصادر بموضع `locator` محدد | 4 |
 | إحالات مصادر غير مسجلة في `sources.js` | 0 |
-| عدد المراجع في `sources.js` | 122 |
+| عدد المراجع في `sources.js` | 134 |
 
 ### توزيع حالات المراجعة
 
@@ -26,12 +26,12 @@
 
 | الحقل | عدد الأسفار الناقصة |
 |---|---:|
-| `date` | 73 |
-| `setting` | 73 |
-| `keyEvents` | 73 |
-| `relationToBible` | 73 |
-| `chapterSummaries` | 73 |
-| `review` | 73 |
+| `date` | 72 |
+| `setting` | 72 |
+| `keyEvents` | 72 |
+| `relationToBible` | 72 |
+| `chapterSummaries` | 72 |
+| `review` | 72 |
 
 ## جدول تفصيلي لكل سفر
 
@@ -83,7 +83,7 @@
 | `HAG` | حجي | `synthesis-draft` | 128 | 4 | 5 | 1 (0) | الكل (6) |
 | `ZEC` | زكريا | `synthesis-draft` | 126 | 3 | 6 | 1 (0) | الكل (6) |
 | `MAL` | ملاخي | `synthesis-draft` | 138 | 6 | 6 | 1 (0) | الكل (6) |
-| `MAT` | متى | `synthesis-draft` | 95 | 5 | 5 | 6 (3) | الكل (6) |
+| `MAT` | متى | `synthesis-draft` | 95 | 5 | 5 | 6 (3) | لا توجد |
 | `MRK` | مرقس | `synthesis-draft` | 118 | 4 | 6 | 1 (0) | الكل (6) |
 | `LUK` | لوقا | `synthesis-draft` | 122 | 5 | 6 | 1 (0) | الكل (6) |
 | `JHN` | يوحنا | `synthesis-draft` | 89 | 4 | 5 | 2 (0) | الكل (6) |
