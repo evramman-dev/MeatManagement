@@ -812,18 +812,23 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     return esc(String(value));
    };
    const section=(heading,value)=>{const rendered=displayValue(value);return rendered?'<section class="study-detail-section"><h4>'+heading+'</h4>'+rendered+'</section>':''};
-   const sourceRows=[...(Array.isArray(verse.sourceRefs)?verse.sourceRefs:[]),...(Array.isArray(verse.sourceRecords)?verse.sourceRecords:[]),...(Array.isArray(data.sourceRecords)?data.sourceRecords:[])];
-   const uniqueSources=[...new Map(sourceRows.map((source,index)=>[(source.sourceId||source.name||"source")+"-"+(source.locator||source.scope||index),source])).values()];
-   const sourceCards=uniqueSources.map(source=>{const registered=sourceRegistry.get(source.sourceId||source.id);const name=source.name||registered?.name||source.sourceId||"مرجع";const url=source.url||registered?.url;return '<article class="study-source-card"><strong>'+esc(name)+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'<p>الموضع التفصيلي غير مسجل في هذه الإحالة.</p>')+(source.status?'<p>'+esc(source.status)+'</p>':'')+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">فتح المصدر</a></p>':'')+'</article>'}).join("");
-   const review=verse.review||data.review||null;
-   if(activeTab==='exegesis')body=(verse.summary?'<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary)+'</p></div>':'')+section('المعنى والتفسير',verse.meaning)+section('ملاحظات تفسيرية',notes);
-   if(activeTab==='language')body='<div class="study-word-intro">يعرض هذا القسم مفردات النص بلغاتها الأصلية، ويفصل الصيغة الواردة عن المدخل المعجمي والمعنى في السياق.</div><div class="study-word-grid" data-study-word-list>'+words+'</div>';
-   if(activeTab==='comparison')body=section('الفروق بين الشواهد النصية',verse.textualVariants||verse.textualComparison)+section('ملاحظات الترجمات',verse.translationNotes);
-   if(activeTab==='lexicon')body=section('المداخل المعجمية المرتبطة',verse.lexiconEntries||verse.lexicalEntries||verse.wordStudies);
-   if(activeTab==='context')body=section('الملاحظة النصية',verse.information)+section('السياق والبناء الأدبي',verse.context||verse.literaryContext)+section('الخلفية التاريخية والثقافية',verse.background)+section('تقسيم الوحدة الأدبية',verse.structure);
-   if(activeTab==='theology')body=section('الدلالة اللاهوتية',verse.theologicalMeaning||theology)+section('الشواهد والروابط الكتابية',crossReferences)+ (cross?'<div class="study-cross-reference-actions">'+cross+'</div>':'');
-   if(activeTab==='patristic')body=section('التفسير الآبائي والكنسي',verse.patristicInterpretation||verse.patristicSources||verse.patristic||verse.churchTradition);
-   if(activeTab==='application')body=section('التأمل',verse.reflection)+section('التطبيق العملي',verse.application)+section('الصلاة',verse.prayer)+(topics.length?section('موضوعات مرتبطة',topics):'');
+   const sourceContent=methodology.getStudyStageContent(verse,data,'sources');
+   const sourceCards=(sourceContent.records||[]).map(source=>{
+    const registered=sourceRegistry.get(source.sourceId||source.id);
+    const name=source.name||registered?.name||source.sourceId||"مرجع";
+    const url=source.url||registered?.url;
+    return '<article class="study-source-card"><strong>'+esc(name)+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'<p>الموضع التفصيلي غير مسجل في هذه الإحالة.</p>')+(source.status?'<p>'+esc(source.status)+'</p>':'')+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">فتح المصدر</a></p>':'')+'</article>';
+   }).join("");
+   const review=sourceContent.review;
+   const stageContent=methodology.getStudyStageContent(verse,data,activeTab);
+   if(activeTab==='exegesis')body=(stageContent.summary?'<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(stageContent.summary)+'</p></div>':'')+section('المعنى والتفسير',stageContent.meaning)+section('ملاحظات تفسيرية',stageContent.interpretiveNotes);
+   if(activeTab==='language')body=section('التحليل اللغوي والصرفي',stageContent.analysis)+section('الكلمات الأصلية',stageContent.terms)+'<div class="study-word-intro">يعرض هذا القسم مفردات النص بلغاتها الأصلية، ويفصل الصيغة الواردة عن المدخل المعجمي والمعنى في السياق.</div><div class="study-word-grid" data-study-word-list>'+words+'</div>';
+   if(activeTab==='comparison')body=section('الفروق بين الشواهد النصية',stageContent.variants)+section('ملاحظات الترجمات',stageContent.translations);
+   if(activeTab==='lexicon')body=section('المداخل المعجمية المرتبطة',stageContent.entries);
+   if(activeTab==='context')body=section('الملاحظة النصية',stageContent.observation)+section('السياق والبناء الأدبي',stageContent.literary)+section('الخلفية التاريخية والثقافية',stageContent.background)+section('تقسيم الوحدة الأدبية',stageContent.structure);
+   if(activeTab==='theology')body=section('الدلالة اللاهوتية',stageContent.theology)+section('الشواهد والروابط الكتابية',stageContent.crossReferences)+ (cross?'<div class="study-cross-reference-actions">'+cross+'</div>':'');
+   if(activeTab==='patristic')body=section('التفسير الآبائي والكنسي',stageContent.interpretation);
+   if(activeTab==='application')body=section('التأمل',stageContent.reflection)+section('سؤال للتأمل',stageContent.prompt)+section('التطبيق العملي',stageContent.action)+section('الصلاة',stageContent.prayer)+(topics.length?section('موضوعات مرتبطة',topics):'');
    if(activeTab==='sources')body=(sourceCards?'<section class="study-detail-section"><h4>المراجع ومواضعها</h4><div class="study-source-list">'+sourceCards+'</div></section>':'')+section('حالة المراجعة',review);
    results.innerHTML=
     '<details class="study-chapter-overview"><summary><span>ملخص الإصحاح وتقسيمه</span><span class="study-overview-hint">عرض</span></summary><div class="study-overview-content"><div><span class="study-focus-label">ملخص الإصحاح</span><p>'+esc(data.summary||'')+'</p></div><div class="study-chapter-structure">'+(data.structure||[]).map(x=>'<div><strong>'+esc(x.range||'')+'</strong><span>'+esc(x.title||'')+'</span></div>').join('')+'</div></div></details>'+
