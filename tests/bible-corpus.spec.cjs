@@ -2278,7 +2278,7 @@ test('verse study shows evidence-backed stages and hides unavailable layers', as
   await expect(page.locator('#studyChapterOverview')).toContainText('يعرض الإصحاح الله خالقًا');
   await expect(page.locator('#studyChapterOverview')).toContainText('النور واليوم الأول');
   await expect(page.locator('#studyChapterOverview')).toContainText('1:24-31');
-  await expect(page.locator('[data-integrated-pane="study"]')).toContainText('دراسة النص والتفسير');
+  await expect(page.locator('[data-integrated-pane="study"]')).toContainText('دراسة النص والآيات');
   await page.locator('[data-integrated-pane="study"]').click();
   await expect(page.locator('[data-verse-tab="comparison"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="language"]')).toBeVisible();
