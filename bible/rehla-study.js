@@ -729,7 +729,7 @@ function renderChapterStudyOverview(id,host,chapterNumber=1){
   const structure=Array.isArray(data.structure)?data.structure:[];
   host.innerHTML='<section class="study-chapter-overview"><header><span class="study-section-kicker">ملخص الإصحاح وتقسيمه</span><h3>ملخص الإصحاح '+new Intl.NumberFormat('ar-EG').format(chapter)+'</h3><p>'+(data.summary?esc(data.summary):'لم يُسجل ملخص مستقل لهذا الإصحاح بعد.')+'</p></header>'+(structure.length?'<div class="study-chapter-structure">'+structure.map(item=>'<button type="button" data-study-structure-range="'+esc(item.range||'')+'"><span>'+esc(item.range||'')+'</span><strong>'+esc(item.title||'وحدة من الإصحاح')+'</strong></button>').join('')+'</div>':'<p>لم يُسجل تقسيم أدبي لهذا الإصحاح بعد.</p>')+'</section>';
   host.querySelectorAll('[data-study-structure-range]').forEach(button=>button.addEventListener('click',()=>{
-   const match=String(button.dataset.studyStructureRange||'').match(/^\\s*\\d+\\s*[:：]\\s*(\\d+)/);
+   const match=String(button.dataset.studyStructureRange||'').match(/^\s*\d+\s*[:：]\s*(\d+)/);
    const firstVerse=match?Number(match[1]):1;
    pSafeStudyPane(id);
    setTimeout(()=>{
@@ -2029,7 +2029,7 @@ function showBooks(){
     setTimeout(()=>{
      const integrated=document.querySelector('#bookDetail [data-book-main="integrated"]');
      if(integrated)integrated.click();
-     const textPane=document.querySelector('#bookDetail [data-integrated-pane="text"]');
+     const textPane=document.querySelector('#bookDetail [data-integrated-pane="study"]');
      if(textPane)textPane.click();
      const availability=document.getElementById('canonicalVerseAvailability');
      if(availability)availability.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2039,7 +2039,7 @@ function showBooks(){
     bookDetail(selectedBook.id,selectedChapter);
     setTimeout(()=>{
      document.querySelector('#bookDetail [data-book-main="integrated"]')?.click();
-     document.querySelector('#bookDetail [data-integrated-pane="research"]')?.click();
+     document.querySelector('#bookDetail [data-integrated-pane="study"]')?.click();
      document.getElementById('canonicalPilotStudy')?.scrollIntoView({behavior:'smooth',block:'start'});
     },160);
    });
@@ -2143,9 +2143,9 @@ function bookDetail(id,chapterNumber=1){
    if(reportSection){const panel=reportSection.closest('[data-research-stage-panel]');const stage=panel?.dataset.researchStagePanel;if(stage)p.querySelector('[data-research-stage="'+stage+'"]').click();reportSection.open=true;reportSection.scrollIntoView({behavior:'smooth',block:'start'});return}
    const pilotKey=target==='reflection'?'application':target;
    const pilotTab=p.querySelector('[data-pilot-stage="'+pilotKey+'"]');
-   if(pilotTab){const unit=pilotTab.closest('.pilot-study-unit,.pilot-study-intro');if(unit?.tagName==='DETAILS')unit.open=true;setPane('research');pilotTab.click();unit?.scrollIntoView({behavior:'smooth',block:'start'});return}
+   if(pilotTab){const unit=pilotTab.closest('.pilot-study-unit,.pilot-study-intro');if(unit?.tagName==='DETAILS')unit.open=true;setPane('study');pilotTab.click();unit?.scrollIntoView({behavior:'smooth',block:'start'});return}
    const verseTab=p.querySelector('[data-verse-tab="'+target+'"]');
-   if(verseTab){setPane('text');verseTab.click()}
+   if(verseTab){setPane('study');verseTab.click()}
   };
   setTimeout(openTarget,100);
  }));
