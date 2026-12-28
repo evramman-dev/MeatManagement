@@ -2601,7 +2601,7 @@ async function loadVerseWordStudy(key){
   return rows.find(v=>Number(v.verse)===verse)?.words||[];
  }
  const useLxx=["TOB","JDT","WIS","SIR","BAR","LJE","1MA","2MA","3MA","4MA","SUS","BEL","DAG","1ES"].includes(bookCode)||
-  ["GEN","EXO","LEV","NUM","DEU","JOS","JDG","RUT","1SA","2SA","1KI","2KI","1CH","2CH","EZR","NEH","EST","JOB","PSA","PRO","ECC","SNG","ISA","JER","LAM","EZK","HOS","JOL","AMO","OBA","JON","MIC","NAM","HAB","ZEP","HAG","ZEC","MAL"].includes(bookCode);
+  ["GEN","EXO","LEV","NUM","DEU","JOS","JDG","RUT","1SA","2SA","1KI","2KI","1CH","2CH","EZR","NEH","EST","JOB","DAN","PSA","PRO","ECC","SNG","ISA","JER","LAM","EZK","HOS","JOL","AMO","OBA","JON","MIC","NAM","HAB","ZEP","HAG","ZEC","MAL"].includes(bookCode);
  READER_WORD_STUDY_PENDING[pendingKey]=(async()=>{
   if(translation==="HE-WLC-2017")return await loadLocalOriginalLanguageVerse("wlc",bookCode,chapter,verse);
   if(useLxx)return await loadLocalOriginalLanguageVerse("lxx",bookCode,chapter,verse);
