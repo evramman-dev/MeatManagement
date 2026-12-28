@@ -1962,18 +1962,30 @@ function showBooks(){
  const renderVerseStudyDiscovery=()=>{
   if(!discovery)return;
   discovery.dataset.bookId=selectedBook.id;
-  discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><p>جاري فحص الإصحاحات التي لها دراسة موثقة…</p>';
-  import('./study/content/index.js').then(mod=>{
+  discovery.innerHTML='<span class="study-section-kicker">الدراسات المتاحة</span><p>جاري فحص الدراسات المسجلة لهذا السفر...</p>';
+  Promise.all([
+   import('./study/content/index.js'),
+   import('./study/pilots/index.js'),
+   selectedBook.id==='PSA'?import('./study/pilots/psalm23-research.js'):Promise.resolve(null)
+  ]).then(([mod,pilotModule,psalmModule])=>{
    if(!discovery.isConnected||discovery.dataset.bookId!==selectedBook.id)return;
    const code=canonicalStudyAliases[selectedBook.id]||selectedBook.id;
    const available=mod.listVerseChapterStudies(code);
-   if(!available.length){
-    discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><strong>لا توجد دراسة آية بآية منشورة لهذا السفر بعد</strong><p>ستظهر هنا الإصحاحات فور إضافة محتوى موثق إليها.</p>';
-    discovery.classList.remove('has-studies');
+   const pilots=Object.values(pilotModule.REHLA_STUDY_PILOTS||{}).filter(pilot=>(canonicalStudyAliases[pilot.bookCode]||pilot.bookCode)===code);
+   const unitCount=pilots.reduce((total,pilot)=>total+(pilot.units||[]).length,0);
+   const researchSections=psalmModule?.PSALM_23_RESEARCH_REPORT?.sections?.length||0;
+   const hasResearch=Boolean(researchSections||pilots.some(pilot=>pilot.introduction||(pilot.units||[]).length));
+   const researchCount=researchSections||unitCount;
+   const hasAny=available.length>0||hasResearch;
+   discovery.classList.toggle('has-studies',hasAny);
+   if(!hasAny){
+    discovery.innerHTML='<span class="study-section-kicker">الدراسات المتاحة</span><strong>لم تُسجل دراسة تفصيلية لهذا السفر بعد</strong><p>ستظهر هنا دراسات الآيات والوحدات البحثية بمجرد إضافتها ومراجعتها.</p>';
     return;
    }
-   discovery.classList.add('has-studies');
-   discovery.innerHTML='<div class="verse-study-discovery-head"><div><span class="study-section-kicker">دراسات الآيات</span><strong>دراسة تفصيلية متاحة لهذا السفر</strong><p>'+new Intl.NumberFormat('ar-EG').format(available.length)+' إصحاحات · اختر الإصحاح لفتح الدراسة مباشرة</p></div><span class="verse-study-count">'+new Intl.NumberFormat('ar-EG').format(available.length)+'</span></div><div class="verse-study-discovery-actions">'+available.map(ch=>'<button type="button" data-discovery-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+' <span>←</span></button>').join('')+'</div>';
+   const countLabel=available.length+' إصحاحات بدراسة الآيات'+(hasResearch?' · '+researchCount+(researchSections?' أقسام بحثية':' وحدات تفسيرية'):'');
+   discovery.innerHTML='<div class="verse-study-discovery-head"><div><span class="study-section-kicker">مكتبة الدراسات</span><strong>كل الدراسات المتاحة لهذا السفر</strong><p>'+new Intl.NumberFormat('ar-EG').format(available.length)+' إصحاحات · '+(hasResearch?new Intl.NumberFormat('ar-EG').format(researchCount)+(researchSections?' أقسام بحثية':' وحدات تفسيرية'):'لا توجد وحدات بحثية إضافية')+'</p></div><span class="verse-study-count">'+new Intl.NumberFormat('ar-EG').format(available.length+ (hasResearch?1:0))+'</span></div>'+
+    (available.length?'<div class="verse-study-discovery-actions">'+available.map(ch=>'<button type="button" data-discovery-chapter="'+ch+'">الإصحاح '+new Intl.NumberFormat('ar-EG').format(ch)+' <span>←</span></button>').join('')+'</div>':'')+
+    (hasResearch?'<div class="verse-study-discovery-research"><span>الدراسة البحثية والوحدات التفسيرية</span><small>'+esc(countLabel)+'</small><button type="button" data-discovery-research>افتح الدراسة الموحدة <span>←</span></button></div>':'');
    discovery.querySelectorAll('[data-discovery-chapter]').forEach(button=>button.addEventListener('click',()=>{
     const targetChapter=Number(button.dataset.discoveryChapter)||1;
     selectedChapter=targetChapter;
@@ -1987,11 +1999,19 @@ function showBooks(){
      if(textPane)textPane.click();
      const availability=document.getElementById('canonicalVerseAvailability');
      if(availability)availability.scrollIntoView({behavior:'smooth',block:'start'});
-    },100);
+    },120);
    }));
+   discovery.querySelector('[data-discovery-research]')?.addEventListener('click',()=>{
+    bookDetail(selectedBook.id,selectedChapter);
+    setTimeout(()=>{
+     document.querySelector('#bookDetail [data-book-main="integrated"]')?.click();
+     document.querySelector('#bookDetail [data-integrated-pane="research"]')?.click();
+     document.getElementById('canonicalPilotStudy')?.scrollIntoView({behavior:'smooth',block:'start'});
+    },160);
+   });
   }).catch(error=>{
-   console.error('Rehla verse study discovery failed',error);
-   if(discovery.isConnected)discovery.innerHTML='<span class="study-section-kicker">دراسات الآيات</span><p>تعذر فحص فهرس الدراسات الآن. يمكنك إعادة فتح مكتبة رِحلة للمحاولة.</p>';
+   console.error('Rehla study discovery failed',error);
+   if(discovery.isConnected)discovery.innerHTML='<span class="study-section-kicker">الدراسات المتاحة</span><p>تعذر فحص فهرس الدراسات الآن. يمكنك إعادة فتح مكتبة رِحلة للمحاولة.</p>';
   });
  };
  window.rehlaOpenVerseChapterStudy=(bookId,chapterNo)=>{
