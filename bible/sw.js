@@ -1,5 +1,5 @@
 // Rehla Service Worker v444: caches language defaults with the split core/data strategy
-const CACHE="rehla-v444";
+const CACHE="rehla-v445";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -48,6 +48,12 @@ const HEAVY_DATA_ASSETS=[
   "./data/LANGUAGE_STUDY_CARDS.json",
   "./data/original-language-sources.json",
   "./data/word-study/manifest.json",
+  "./data/word-study/wlc/GEN.jsonl.gz",
+  "./data/word-study/wlc/PSA.jsonl.gz",
+  "./data/word-study/lxx/genesis.jsonl.gz",
+  "./data/word-study/lxx/psalms-lxx.jsonl.gz",
+  "./data/word-study/greek-lemma-index.json.gz",
+  "./data/word-study/rp2018/MAT.csv",
   "./lib/page-flip.browser.js",
   "./data/hebrew-strongs-1.json",
   "./data/hebrew-strongs-2.json",
