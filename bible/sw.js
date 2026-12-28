@@ -86,7 +86,7 @@ const HEAVY_DATA_ASSETS=[
   "./data/research/coptic-patriarch-synaxarium-crosswalk-20261222.json",
   "./data/research/user-misc-studies-curated-20261222.json"
 ];
-const isHeavyDataRequest=pathname=>/\\/data\\/|\\/fonts\\/|\\/lib\\//.test(pathname);
+const isHeavyDataRequest=pathname=>/\/data\/|\/fonts\/|\/lib\//.test(pathname);
 async function precacheWordStudyDatasets(dataCache){
   try{
     let manifestResponse=await dataCache.match("./data/word-study/manifest.json");
