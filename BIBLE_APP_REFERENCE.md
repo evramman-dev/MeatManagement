@@ -176,3 +176,7 @@
 
 ## استكمال فحص PR #1187 — 2026-12-28
 كشف اختبار Corpus عن توقع قديم لإصدار Service Worker v441 بعد رفعه إلى v442. لم يكن الخلل في محتوى الدراسة؛ نجحت 86 حالة واكتمل فحص JavaScript والفحص الأساسي للمتصفح. تم تحديث اختبار PWA ليتوقع v442 ويتحقق أيضًا من وجود ملف دراسة متى 3 ضمن الأصول المخزنة مسبقًا. يعاد تشغيل الاختبارات قبل الدمج. لا تغيير على نصوص الكتاب أو corpus.
+
+
+### Matthew 3 release verification correction (2026-12-28)
+The first browser/corpus run exposed a stale service-worker registration in `bible/index.html`: the app still registered `sw.js?v=441` while `bible/sw.js` and the release assertions were already at v442. Updated the registration to `sw.js?v=442`. This is a cache-version alignment fix only; it does not change Bible text, verse numbering, or study content.
