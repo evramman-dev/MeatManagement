@@ -1418,17 +1418,21 @@ test('pilot original-language datasets resolve Genesis, Psalm 23/22 and Matthew 
 });
 
 test('full local Hebrew and LXX word-study corpora resolve across canonical books', async ({ page }) => {
+  test.setTimeout(120000);
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
     const manifest = await (await fetch('./data/word-study/manifest.json')).json();
     const assets = [
       ...Object.values(manifest.wlc || {}),
       ...Object.values(manifest.lxx || {}),
       manifest.greek_lemma_index
     ].filter(Boolean);
+    const cache = await caches.open('rehla-data-v1');
     const checks = await Promise.all(assets.map(async item => ({
       path: item.path,
-      ok: (await fetch(item.path, { method: 'HEAD' })).ok
+      ok: (await fetch(item.path, { method: 'HEAD' })).ok,
+      cached: Boolean(await cache.match(item.path))
     })));
     const samples = await Promise.all([
       window.rehlaGetCanonicalStudyWords('EXO', 1, 1),
@@ -1444,6 +1448,7 @@ test('full local Hebrew and LXX word-study corpora resolve across canonical book
       lxxBooks: Object.keys(manifest.lxx || {}).length,
       declaredVerses: manifest.totals,
       missingAssets: checks.filter(item => !item.ok).map(item => item.path),
+      notCached: checks.filter(item => !item.cached).map(item => item.path),
       samples: samples.map((item, index) => ({
         book: ['EXO', 'DAN', 'TOB', 'BAR', 'SIR', '1MA', '1ES'][index],
         hebrew: item.hebrew.length,
@@ -1457,6 +1462,7 @@ test('full local Hebrew and LXX word-study corpora resolve across canonical book
   expect(result.declaredVerses.wlc).toBe(23213);
   expect(result.declaredVerses.lxx).toBe(30603);
   expect(result.missingAssets).toEqual([]);
+  expect(result.notCached).toEqual([]);
   for (const sample of result.samples) {
     expect(sample.greek, sample.book + ' local LXX words').toBeGreaterThan(0);
     expect(sample.greekSource).toContain('OpenScriptorium');
