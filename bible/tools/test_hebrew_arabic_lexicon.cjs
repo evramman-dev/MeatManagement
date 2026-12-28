@@ -352,7 +352,7 @@ for (const id of reviewedIds) {
 assert.equal(reviewedIds.length, 128, "the reviewed entries must contain 68 entries");
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 572);
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
-assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 541);
+assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 521);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
@@ -377,7 +377,7 @@ for (const id of legacyBatch02) {
   assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
   assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " preserved Arabic editorial sense");
 }
-assert.equal(metadata.arabicLocalLexicon.entries, 599);
+assert.equal(metadata.arabicLocalLexicon.entries, 619);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(Object.values(dictionary).filter(v => typeof v === "string").length, 521, "remaining legacy glosses");
 
