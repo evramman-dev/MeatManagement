@@ -1448,7 +1448,7 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
       window.rehlaGetCanonicalStudyWords('1MA', 1, 1),
       window.rehlaGetCanonicalStudyWords('1ES', 1, 1)
     ]);
-    const rp2018Samples = await Promise.all(['MAT', 'MAR', 'ACT', 'ROM', 'HEB', 'REV'].map(book =>
+    const rp2018Samples = await Promise.all(['MAT', 'MRK', 'JHN', 'JAS', '1JN', 'REV'].map(book =>
       window.rehlaGetCanonicalStudyWords(book, 1, 1)
     ));
     return {
@@ -1457,7 +1457,7 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
       rp2018Books: Object.keys(manifest.rp2018 || {}).length,
       declaredVerses: manifest.totals,
       rp2018Samples: rp2018Samples.map((item, index) => ({
-        book: ['MAT', 'MAR', 'ACT', 'ROM', 'HEB', 'REV'][index],
+        book: ['MAT', 'MRK', 'JHN', 'JAS', '1JN', 'REV'][index],
         words: item.greek.length,
         morphology: item.greek[0]?.morphology || '',
         source: item.greek[0]?.source || ''
