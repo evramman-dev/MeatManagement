@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const root = __dirname + "/..";
 const dictionary = JSON.parse(fs.readFileSync(root + "/data/strongs-ar.json", "utf8"));
 const metadata = JSON.parse(fs.readFileSync(root + "/data/original-language-sources.json", "utf8"));
+const hebrewSourceBridge = JSON.parse(fs.readFileSync(root + "/data/hebrew-strongs-card-index.json", "utf8"));
 const html = fs.readFileSync(root + "/index.html", "utf8");
 const sw = fs.readFileSync(root + "/sw.js", "utf8");
 
@@ -67,7 +68,7 @@ assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 452, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(cacheVersion >= 455, "Rehla service worker cache must be refreshed after lexicon changes");
 assert.ok(sw.includes('"./data/strongs-ar.json?v=32"'), "updated Arabic lexicon must use a fresh cache key");
 assert.ok(html.includes('fetch("./data/strongs-ar.json?v=32"'), "reader dictionary must request the new lexicon version");
 
@@ -415,3 +416,24 @@ for (const id of ["G5037","G3551","G1125"]) {
   const entry = dictionary[id];
   assert.ok(entry && entry.reviewStatus === "source-reviewed", id + " must be searchable as a structured reviewed entry");
 }
+
+
+assert.equal(hebrewSourceBridge._meta.linkedEntries, 47, "all curated Hebrew Strong entries must have exact-ID source metadata");
+assert.equal(hebrewSourceBridge._meta.license, "CC BY-SA");
+assert.deepEqual(hebrewSourceBridge.entries.H0430, {
+  sourceLemma: "אֱלֹהִים",
+  sourceTransliteration: "e.lo.him",
+  sourceGloss: "God",
+  sourceDefinition: "This name means  gods (plural intensive-singular meaning), God\\nAnother name of ye.ho.vah (יהוה LORD H3068G)",
+  sourceMorphology: "H:N-M",
+  sourceDisambiguation: "H0430G = a Name of",
+  sourceName: "OpenScriptures Strong's",
+  sourceRepository: "openscriptures/strongs",
+  sourceLicense: "CC BY-SA",
+  sourceReviewStatus: "exact-strong-id-linked",
+  sourceLinkedAt: "2026-12-29"
+});
+assert.ok(dictionary.G5037.sourceLemma && dictionary.G5037.sourceTransliteration && dictionary.G5037.sourceGloss);
+assert.equal(dictionary.G5037.reviewStatus, "source-reviewed");
+assert.match((await fs.promises.readFile(root + "/rehla-study.js", "utf8")), /hebrew-strongs-card-index\\.json\\?v=1/);
+assert.match((await fs.promises.readFile(root + "/rehla-study.js", "utf8")), /exact-strong-id-linked/);
