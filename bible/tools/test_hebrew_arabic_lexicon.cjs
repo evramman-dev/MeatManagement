@@ -29,10 +29,10 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
   assert.equal(entry.language, "hebrew", id + " language");
 }
 
-assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 40);
-assert.equal(metadata.arabicLocalLexicon.entries, 491, "local Arabic lexicon total coverage");
-assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 40, "local Arabic Hebrew coverage");
-assert.equal(metadata.arabicLocalLexicon.greekEntries, 451, "local Arabic Greek coverage");
+assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
+assert.equal(metadata.arabicLocalLexicon.entries, 539, "local Arabic lexicon total coverage");
+assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 47, "local Arabic Hebrew coverage");
+assert.equal(metadata.arabicLocalLexicon.greekEntries, 492, "local Arabic Greek coverage");
 
 
 assert.ok(dictionary.G3996, "G3996 must exist in the Arabic Greek dictionary");
@@ -54,17 +54,22 @@ for (const [id, pronunciation] of Object.entries(pronunciationCorrections)) {
 }
 assert.equal(
   Object.values(dictionary).filter(entry => entry.language === "hebrew").length,
-  40,
-  "the local Hebrew Arabic lexicon must contain 40 explicitly tagged entries"
+  47,
+  "the local Hebrew Arabic lexicon must contain 47 explicitly tagged entries"
 );
 assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebrew");
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 20, "original-language metadata version");
+assert.equal(metadata._meta.version, 21, "original-language metadata version");
+assert.equal(dictionary._meta.version, 28, "Arabic Strong lexicon version");
+assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 492);
+assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 124, "Rehla service worker cache must be refreshed after reader changes");
+assert.ok(cacheVersion >= 448, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(sw.includes('"./data/strongs-ar.json?v=28"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(html.includes('fetch("./data/strongs-ar.json?v=28"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
 const end = html.indexOf("\nlet READER_LOCAL_STRONGS_AR", start);
@@ -80,3 +85,246 @@ assert.equal(sandbox.convert("av", "H0001"), "أَڤ");
 assert.ok(!sandbox.convert("ya.shar", "H3477").includes("."), "syllable separators must not appear in Arabic output");
 
 console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, 451 Greek entries, G3996 and G3191, transliteration rules, metadata, and cache version.");
+
+assert.ok(dictionary.H3068, "H3068 must exist");
+assert.equal(dictionary.H3068.language, "hebrew");
+assert.ok(dictionary.H3068.arabic.includes("الرب"));
+assert.equal(dictionary.H3068.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H2617, "H2617 must exist");
+assert.equal(dictionary.H2617.language, "hebrew");
+assert.ok(dictionary.H2617.arabic.includes("رحمة"));
+assert.equal(dictionary.H2617.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H3820, "H3820 must exist");
+assert.equal(dictionary.H3820.language, "hebrew");
+assert.ok(dictionary.H3820.arabic.includes("قلب"));
+assert.equal(dictionary.H3820.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H0935, "H0935 must exist");
+assert.equal(dictionary.H0935.language, "hebrew");
+assert.ok(dictionary.H0935.arabic.includes("يأتي"));
+assert.equal(dictionary.H0935.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H3318, "H3318 must exist");
+assert.equal(dictionary.H3318.language, "hebrew");
+assert.ok(dictionary.H3318.arabic.includes("يخرج"));
+assert.equal(dictionary.H3318.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H0398, "H0398 must exist");
+assert.equal(dictionary.H0398.language, "hebrew");
+assert.ok(dictionary.H0398.arabic.includes("يأكل"));
+assert.equal(dictionary.H0398.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.H4480, "H4480 must exist");
+assert.equal(dictionary.H4480.language, "hebrew");
+assert.ok(dictionary.H4480.arabic.includes("من"));
+assert.equal(dictionary.H4480.reviewStatus, "source-reviewed");
+
+assert.ok(dictionary.G5100, "G5100 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5100.language, "greek");
+assert.equal(dictionary.G5100.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5100.sourceLemma && dictionary.G5100.sourceGloss && dictionary.G5100.sourceTransliteration);
+
+assert.ok(dictionary.G1492, "G1492 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G1492.language, "greek");
+assert.equal(dictionary.G1492.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G1492.sourceLemma && dictionary.G1492.sourceGloss && dictionary.G1492.sourceTransliteration);
+
+assert.ok(dictionary.G1097, "G1097 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G1097.language, "greek");
+assert.equal(dictionary.G1097.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G1097.sourceLemma && dictionary.G1097.sourceGloss && dictionary.G1097.sourceTransliteration);
+
+assert.ok(dictionary.G2476, "G2476 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2476.language, "greek");
+assert.equal(dictionary.G2476.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2476.sourceLemma && dictionary.G2476.sourceGloss && dictionary.G2476.sourceTransliteration);
+
+assert.ok(dictionary.G5495, "G5495 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5495.language, "greek");
+assert.equal(dictionary.G5495.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5495.sourceLemma && dictionary.G5495.sourceGloss && dictionary.G5495.sourceTransliteration);
+
+assert.ok(dictionary.G4074, "G4074 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G4074.language, "greek");
+assert.equal(dictionary.G4074.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G4074.sourceLemma && dictionary.G4074.sourceGloss && dictionary.G4074.sourceTransliteration);
+
+assert.ok(dictionary.G1122, "G1122 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G1122.language, "greek");
+assert.equal(dictionary.G1122.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G1122.sourceLemma && dictionary.G1122.sourceGloss && dictionary.G1122.sourceTransliteration);
+
+assert.ok(dictionary.G2570, "G2570 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2570.language, "greek");
+assert.equal(dictionary.G2570.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2570.sourceLemma && dictionary.G2570.sourceGloss && dictionary.G2570.sourceTransliteration);
+
+assert.ok(dictionary.G0740, "G0740 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0740.language, "greek");
+assert.equal(dictionary.G0740.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0740.sourceLemma && dictionary.G0740.sourceGloss && dictionary.G0740.sourceTransliteration);
+
+assert.ok(dictionary.G0649, "G0649 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0649.language, "greek");
+assert.equal(dictionary.G0649.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0649.sourceLemma && dictionary.G0649.sourceGloss && dictionary.G0649.sourceTransliteration);
+
+assert.ok(dictionary.G0142, "G0142 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0142.language, "greek");
+assert.equal(dictionary.G0142.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0142.sourceLemma && dictionary.G0142.sourceGloss && dictionary.G0142.sourceTransliteration);
+
+assert.ok(dictionary.G0991, "G0991 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0991.language, "greek");
+assert.equal(dictionary.G0991.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0991.sourceLemma && dictionary.G0991.sourceGloss && dictionary.G0991.sourceTransliteration);
+
+assert.ok(dictionary.G3844, "G3844 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3844.language, "greek");
+assert.equal(dictionary.G3844.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3844.sourceLemma && dictionary.G3844.sourceGloss && dictionary.G3844.sourceTransliteration);
+
+assert.ok(dictionary.G4098, "G4098 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G4098.language, "greek");
+assert.equal(dictionary.G4098.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G4098.sourceLemma && dictionary.G4098.sourceGloss && dictionary.G4098.sourceTransliteration);
+
+assert.ok(dictionary.G2590, "G2590 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2590.language, "greek");
+assert.equal(dictionary.G2590.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2590.sourceLemma && dictionary.G2590.sourceGloss && dictionary.G2590.sourceTransliteration);
+
+assert.ok(dictionary.G5217, "G5217 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5217.language, "greek");
+assert.equal(dictionary.G5217.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5217.sourceLemma && dictionary.G5217.sourceGloss && dictionary.G5217.sourceTransliteration);
+
+assert.ok(dictionary.G3752, "G3752 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3752.language, "greek");
+assert.equal(dictionary.G3752.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3752.sourceLemma && dictionary.G3752.sourceGloss && dictionary.G3752.sourceTransliteration);
+
+assert.ok(dictionary.G3704, "G3704 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3704.language, "greek");
+assert.equal(dictionary.G3704.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3704.sourceLemma && dictionary.G3704.sourceGloss && dictionary.G3704.sourceTransliteration);
+
+assert.ok(dictionary.G2112, "G2112 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2112.language, "greek");
+assert.equal(dictionary.G2112.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2112.sourceLemma && dictionary.G2112.sourceGloss && dictionary.G2112.sourceTransliteration);
+
+assert.ok(dictionary.G2521, "G2521 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2521.language, "greek");
+assert.equal(dictionary.G2521.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2521.sourceLemma && dictionary.G2521.sourceGloss && dictionary.G2521.sourceTransliteration);
+
+assert.ok(dictionary.G3762, "G3762 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3762.language, "greek");
+assert.equal(dictionary.G3762.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3762.sourceLemma && dictionary.G3762.sourceGloss && dictionary.G3762.sourceTransliteration);
+
+assert.ok(dictionary.G1715, "G1715 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G1715.language, "greek");
+assert.equal(dictionary.G1715.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G1715.sourceLemma && dictionary.G1715.sourceGloss && dictionary.G1715.sourceTransliteration);
+
+assert.ok(dictionary.G0591, "G0591 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0591.language, "greek");
+assert.equal(dictionary.G0591.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0591.sourceLemma && dictionary.G0591.sourceGloss && dictionary.G0591.sourceTransliteration);
+
+assert.ok(dictionary.G4687, "G4687 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G4687.language, "greek");
+assert.equal(dictionary.G4687.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G4687.sourceLemma && dictionary.G4687.sourceGloss && dictionary.G4687.sourceTransliteration);
+
+assert.ok(dictionary.G5602, "G5602 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5602.language, "greek");
+assert.equal(dictionary.G5602.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5602.sourceLemma && dictionary.G5602.sourceGloss && dictionary.G5602.sourceTransliteration);
+
+assert.ok(dictionary.G5185, "G5185 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5185.language, "greek");
+assert.equal(dictionary.G5185.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5185.sourceLemma && dictionary.G5185.sourceGloss && dictionary.G5185.sourceTransliteration);
+
+assert.ok(dictionary.G5399, "G5399 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5399.language, "greek");
+assert.equal(dictionary.G5399.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5399.sourceLemma && dictionary.G5399.sourceGloss && dictionary.G5399.sourceTransliteration);
+
+assert.ok(dictionary.G1056, "G1056 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G1056.language, "greek");
+assert.equal(dictionary.G1056.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G1056.sourceLemma && dictionary.G1056.sourceGloss && dictionary.G1056.sourceTransliteration);
+
+assert.ok(dictionary.G3825, "G3825 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3825.language, "greek");
+assert.equal(dictionary.G3825.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3825.sourceLemma && dictionary.G3825.sourceGloss && dictionary.G3825.sourceTransliteration);
+
+assert.ok(dictionary.G2281, "G2281 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2281.language, "greek");
+assert.equal(dictionary.G2281.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2281.sourceLemma && dictionary.G2281.sourceGloss && dictionary.G2281.sourceTransliteration);
+
+assert.ok(dictionary.G0018, "G0018 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0018.language, "greek");
+assert.equal(dictionary.G0018.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0018.sourceLemma && dictionary.G0018.sourceGloss && dictionary.G0018.sourceTransliteration);
+
+assert.ok(dictionary.G0068, "G0068 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0068.language, "greek");
+assert.equal(dictionary.G0068.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0068.sourceLemma && dictionary.G0068.sourceGloss && dictionary.G0068.sourceTransliteration);
+
+assert.ok(dictionary.G3850, "G3850 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3850.language, "greek");
+assert.equal(dictionary.G3850.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3850.sourceLemma && dictionary.G3850.sourceGloss && dictionary.G3850.sourceTransliteration);
+
+assert.ok(dictionary.G4137, "G4137 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G4137.language, "greek");
+assert.equal(dictionary.G4137.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G4137.sourceLemma && dictionary.G4137.sourceGloss && dictionary.G4137.sourceTransliteration);
+
+assert.ok(dictionary.G5590, "G5590 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5590.language, "greek");
+assert.equal(dictionary.G5590.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5590.sourceLemma && dictionary.G5590.sourceGloss && dictionary.G5590.sourceTransliteration);
+
+assert.ok(dictionary.G5346, "G5346 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5346.language, "greek");
+assert.equal(dictionary.G5346.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5346.sourceLemma && dictionary.G5346.sourceGloss && dictionary.G5346.sourceTransliteration);
+
+assert.ok(dictionary.G0032, "G0032 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0032.language, "greek");
+assert.equal(dictionary.G0032.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0032.sourceLemma && dictionary.G0032.sourceGloss && dictionary.G0032.sourceTransliteration);
+
+assert.ok(dictionary.G0190, "G0190 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G0190.language, "greek");
+assert.equal(dictionary.G0190.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G0190.sourceLemma && dictionary.G0190.sourceGloss && dictionary.G0190.sourceTransliteration);
+
+assert.ok(dictionary.G4863, "G4863 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G4863.language, "greek");
+assert.equal(dictionary.G4863.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G4863.sourceLemma && dictionary.G4863.sourceGloss && dictionary.G4863.sourceTransliteration);
+
+assert.ok(dictionary.G3650, "G3650 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3650.language, "greek");
+assert.equal(dictionary.G3650.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3650.sourceLemma && dictionary.G3650.sourceGloss && dictionary.G3650.sourceTransliteration);
+
+assert.ok(dictionary.G3598, "G3598 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G3598.language, "greek");
+assert.equal(dictionary.G3598.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G3598.sourceLemma && dictionary.G3598.sourceGloss && dictionary.G3598.sourceTransliteration);
+
+assert.ok(dictionary.G0018.arabic.includes("جيد"), "G0018 must match ἀγαθός / good");
+assert.ok(dictionary.G0068.arabic.includes("حقل"), "G0068 must match ἀγρός / field");
