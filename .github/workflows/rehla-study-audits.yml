@@ -1,0 +1,57 @@
+name: Rehla study and LXX lexical audits
+
+on:
+  pull_request:
+    paths:
+      - "bible/study/**"
+      - "bible/tools/audit-books.mjs"
+      - "bible/tools/build_lxx_strong_crosswalk.py"
+      - "bible/tools/test_lxx_strong_crosswalk.py"
+      - "bible/data/word-study/**"
+      - "bible/data/greek-strongs-*.json"
+      - "bible/data/strongs-ar.json"
+      - ".github/workflows/rehla-study-audits.yml"
+  push:
+    branches: [main]
+    paths:
+      - "bible/study/**"
+      - "bible/tools/audit-books.mjs"
+      - "bible/tools/build_lxx_strong_crosswalk.py"
+      - "bible/tools/test_lxx_strong_crosswalk.py"
+      - "bible/data/word-study/**"
+      - "bible/data/greek-strongs-*.json"
+      - "bible/data/strongs-ar.json"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate the live 73-book study audit
+        run: node bible/tools/audit-books.mjs
+      - name: Print machine-readable book audit summary
+        run: node -e "const s=require('./bible/data/audits/book-study-audit.json').summary; console.log('REHLA_BOOK_AUDIT_SUMMARY='+JSON.stringify(s))"
+      - name: Test exact-lemma matching policy
+        run: python -m unittest bible.tools.test_lxx_strong_crosswalk -v
+      - name: Build LXX word-level Strong crosswalk
+        run: python bible/tools/build_lxx_strong_crosswalk.py
+      - name: Upload generated audits and crosswalk
+        uses: actions/upload-artifact@v4
+        with:
+          name: rehla-study-audit-and-lxx-crosswalk
+          path: |
+            bible/docs/REHLA_BOOK_AUDIT_LIVE.md
+            bible/data/audits/book-study-audit.json
+            bible/docs/REHLA_LXX_STRONG_LEMMA_CROSSWALK_20261229.md
+            bible/data/audits/lxx-strong-lemma-crosswalk.json
+            bible/data/strongs-verse-index-lxx.json.gz
+          retention-days: 30
