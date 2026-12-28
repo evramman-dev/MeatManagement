@@ -1,5 +1,5 @@
-// Rehla Service Worker v454: caches the complete local original-language word-study corpus
-const CACHE="rehla-v454";
+// Rehla Service Worker v456: caches the complete local original-language word-study corpus
+const CACHE="rehla-v456";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=611",
+  "./rehla-study.js?v=613",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -44,6 +44,8 @@ const HEAVY_DATA_ASSETS=[
   "./fonts/CS-Ava-Veni.woff2",
   "./data/svd-section-headings.json",
   "./data/strongs-ar.json?v=32",
+  "./data/hebrew-strongs-card-index.json?v=1",
+  "./data/strongs-verse-index-lxx.json.gz?v=1",
   "./data/strongs-verse-index-manifest.json?v=1",
   "./data/strongs-verse-index-rp2018-1.json",
   "./data/strongs-verse-index-rp2018-2.json",

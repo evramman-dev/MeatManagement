@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v201');
+  await expect(page.locator('.version')).toContainText('v203');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=454")');
+  expect(html).toContain('register("./sw.js?v=456")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v454"');
+  expect(worker).toContain('const CACHE="rehla-v456"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=611"');
+  expect(worker).toContain('"./rehla-study.js?v=613"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2918,7 +2918,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v201', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v203', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3236,7 +3236,7 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   await search.fill('G5037');
   const card = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
   await expect(card).toBeVisible();
-  const witnesses = card.locator('.dict-witnesses');
+  const witnesses = card.locator('[data-dict-witnesses]');
   await expect(witnesses.locator('summary')).toContainText(/١٨٨|188/);
   await witnesses.locator('summary').click();
   const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
@@ -3263,4 +3263,53 @@ test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', a
   await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
   await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
+});
+
+
+test('Rehla Hebrew and Greek Strong cards show a consistent source and review structure', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('H0430');
+  const hebrew = page.locator('.dict-entry-card').filter({ hasText: 'H0430' }).first();
+  await expect(hebrew).toBeVisible();
+  await expect(hebrew).toContainText('אֱלֹהִים');
+  await expect(hebrew).toContainText('e.lo.him');
+  await expect(hebrew).toContainText('God');
+  await expect(hebrew).toContainText('مطابقة آلية لمعرّف Strong');
+  await expect(hebrew).toContainText('CC BY 4.0');
+  await expect(hebrew.locator('details.dict-source-definition')).toBeVisible();
+  await search.fill('G5037');
+  const greek = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
+  await expect(greek).toBeVisible();
+  await expect(greek).toContainText('τε');
+  await expect(greek).toContainText('te');
+  await expect(greek).toContainText('and/both');
+  await expect(greek).toContainText('تمت مراجعة بيانات المصدر');
+});
+
+
+test('Rehla displays only unique exact-lemma LXX Strong witnesses', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('G5037');
+  const unique = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
+  await expect(unique).toBeVisible();
+  const lxx = unique.locator('[data-dict-lxx-witnesses]');
+  await expect(lxx.locator('summary')).toContainText('شواهد السبعينية');
+  await expect(lxx.locator('summary')).toContainText('مطابقة كلمة');
+  await lxx.locator('summary').click();
+  await expect(lxx.locator('.dict-witness-group').first()).toBeVisible();
+  await search.fill('G3551');
+  const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
+  await expect(ambiguous).toBeVisible();
+  await expect(ambiguous).toContainText('استُبعدت هذه الحالات الملتبسة');
+  await expect(ambiguous.locator('[data-dict-lxx-witnesses]')).toHaveCount(0);
 });

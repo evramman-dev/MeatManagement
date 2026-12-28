@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const root = __dirname + "/..";
 const dictionary = JSON.parse(fs.readFileSync(root + "/data/strongs-ar.json", "utf8"));
 const metadata = JSON.parse(fs.readFileSync(root + "/data/original-language-sources.json", "utf8"));
+const hebrewSourceBridge = JSON.parse(fs.readFileSync(root + "/data/hebrew-strongs-card-index.json", "utf8"));
 const html = fs.readFileSync(root + "/index.html", "utf8");
 const sw = fs.readFileSync(root + "/sw.js", "utf8");
 
@@ -61,13 +62,13 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 25, "original-language metadata version");
+assert.equal(metadata._meta.version, 26, "original-language metadata version");
 assert.equal(dictionary._meta.version, 32, "Arabic Strong lexicon version");
 assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 452, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(cacheVersion >= 456, "Rehla service worker cache must be refreshed after lexicon changes");
 assert.ok(sw.includes('"./data/strongs-ar.json?v=32"'), "updated Arabic lexicon must use a fresh cache key");
 assert.ok(html.includes('fetch("./data/strongs-ar.json?v=32"'), "reader dictionary must request the new lexicon version");
 
@@ -415,3 +416,38 @@ for (const id of ["G5037","G3551","G1125"]) {
   const entry = dictionary[id];
   assert.ok(entry && entry.reviewStatus === "source-reviewed", id + " must be searchable as a structured reviewed entry");
 }
+
+
+assert.equal(hebrewSourceBridge._meta.linkedEntries, 47, "all curated Hebrew Strong entries must have exact-ID source metadata");
+assert.equal(hebrewSourceBridge._meta.license, "CC BY 4.0");
+assert.deepEqual(hebrewSourceBridge.entries.H0430, {
+  sourceLemma: "אֱלֹהִים",
+  sourceTransliteration: "e.lo.him",
+  sourceGloss: "God",
+  sourceDefinition: "This name means  gods (plural intensive-singular meaning), God\nAnother name of ye.ho.vah (יהוה LORD H3068G)",
+  sourceMorphology: "H:N-M",
+  sourceDisambiguation: "H0430G = a Name of",
+  sourceName: "STEPBible TBESH",
+  sourceRepository: "BSB-publishing/bsb-data-output",
+  sourceAttribution: "STEPBible TBESH, Tyndale House Cambridge; BSB-publishing/bsb-data-output",
+  sourceLicense: "CC BY 4.0",
+  sourceReviewStatus: "exact-strong-id-linked",
+  sourceLinkedAt: "2026-12-29"
+});
+assert.ok(dictionary.G5037.sourceLemma && dictionary.G5037.sourceTransliteration && dictionary.G5037.sourceGloss);
+assert.equal(dictionary.G5037.reviewStatus, "source-reviewed");
+
+assert.ok(studyScript.includes("hebrew-strongs-card-index.json?v=1"), "dictionary must load the exact-ID Hebrew source bridge");
+assert.ok(studyScript.includes("exact-strong-id-linked"), "dictionary must distinguish source linkage from editorial review");
+for (const [id, fields] of Object.entries(hebrewSourceBridge.entries)) {
+  assert.ok(dictionary[id] && dictionary[id].language === "hebrew", id + " must exist in the curated Hebrew dictionary");
+  assert.ok(fields.sourceLemma && fields.sourceTransliteration && fields.sourceGloss, id + " must have original source fields");
+  assert.equal(fields.sourceReviewStatus, "exact-strong-id-linked", id + " must not be mislabeled as editorially reviewed");
+}
+
+assert.ok(studyScript.includes("loadLxxStrongVerseIndex"), "dictionary must load the verified LXX lemma crosswalk");
+assert.ok(studyScript.includes("data-dict-lxx-witnesses"), "Greek cards must expose unique LXX lemma witnesses");
+assert.ok(studyScript.includes("unique-exact-lemma"), "LXX card witnesses must require a unique exact lemma match");
+
+assert.equal(hebrewSourceBridge.entries.H0430.sourceReviewStatus, "exact-strong-id-linked");
+assert.equal(dictionary.H0430.reviewStatus, undefined, "source linkage must not be presented as completed editorial review");

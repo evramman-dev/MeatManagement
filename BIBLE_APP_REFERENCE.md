@@ -307,5 +307,17 @@ Added `bible/tools/audit_original_language_strong_sources.py` and wired it into 
 - The index uses only explicit source values in words[].strongs and preserves each source book ID, chapter and verse. It does not convert WLC numbering to Van Dyck, Brenton LXX or RP2018.
 - The index is generated locally on first Hebrew Strong search and cached in Cache Storage under a key tied to the pinned MorphHB source commit.
 - Hebrew dictionary cards now display WLC witnesses and open the selected source-native location in the reader. Greek cards continue to use the RP2018 New Testament index.
-- LXX Strong witnesses remain unavailable because the audited local LXX corpus contains no explicit H/G Strong IDs. No inferred word-level links are added.
+- لا توجد أرقام Strong صريحة في كلمات LXX. أضيفت بدلًا منها طبقة crosswalk معجمية مستقلة: لا تقبل إلا المطابقة الدقيقة للّمة التي تقود إلى رقم Strong واحد، وتستبعد الحالات الملتبسة ولا تستخدم محاذاة الآيات.
 - Release: app v201, rehla-study.js v611, Service Worker v454. No Bible text or verse numbering changed.
+
+
+## 2026-12-29 — توحيد بطاقات Strong وربط لمم السبعينية
+
+- الإصدار المستهدف: التطبيق v203، ملف الدراسة `rehla-study.js?v=613`، Service Worker `rehla-v456`، وقاموس Strong العربي `v32`.
+- أضيف جسر بيانات محلي لـ47 مدخلًا عبريًا من STEPBible TBESH، مربوطًا برقم Strong الدقيق. تظهر اللمّة العبرية والنقل اللاتيني والمقابل المعجمي والتعريف والتحليل الصرفي والمصدر والترخيص.
+- أصبحت بطاقة H0430 تعرض `אֱלֹהִים` وبيانات المصدر الأصلية، مع فصل حالة «ربط المصدر آليًا» عن حالة «مراجعة تحريرية مكتملة». لا تُمنح حالة المراجعة دون سجل وتاريخ مراجعة مستقلين.
+- توحّدت بنية عرض المصدر والمعنى العربي وشواهد النص بين البطاقات العبرية واليونانية. البحث يقبل النقل اللاتيني بعد تجاهل نقاط تقسيم المقاطع.
+- أُنشئ فهرس LXX على مستوى الكلمة واللمّة من 59 مجموعة محلية: 30,603 سجل آية و623,440 كلمة. قُبلت فقط اللمّة اليونانية المطابقة التي تقود إلى رقم Strong واحد عبر ملفات المعجم كاملة.
+- نتيجة المطابقة: 352,939 موضع كلمة فريد اللمّة، 513 رقم Strong ضمن القاموس العربي الحالي، و259,552 مرجع آية. استُبعدت 117,565 حالة ملتبسة عبر 60 لمّة، كما استُبعدت المطابقات الفريدة لأرقام لا يضمها القاموس العربي الحالي. لم تُستخدم محاذاة آيات أو استنتاجات سياقية.
+- أعيد تشغيل تدقيق الأسفار: 73/73 سجل دراسة، و11 ملف دراسة إصحاحات (التكوين 1–8 ومتى 1–3)، و91 إحالة مصدر، منها 4 ذات محدد موضع. جميع الإحالات مسجلة في سجل المصادر. ما زالت حالات الأسفار 73/73 مسودات تركيبية، و72 سفرًا تفتقد الحقول الستة الإضافية؛ متى هو السفر الوحيد المكتمل لهذه الحقول.
+- لا تغيير في نصوص الكتاب أو الترجمات أو ترقيم الآيات. ملفات التقرير والفهرس الناتج تُحفظ مع مصدرها وقاعدة القبول.

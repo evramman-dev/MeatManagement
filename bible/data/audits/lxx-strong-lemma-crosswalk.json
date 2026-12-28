@@ -1,0 +1,514 @@
+{
+  "summary": {
+    "source": "OpenScriptorium LXX Morphology / Rahlfs Septuagint 1935",
+    "sourceCommit": "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2",
+    "greekLexicon": "Local STEPBible TBESG / BSB-publishing source dictionaries",
+    "greekLexiconLicense": "CC BY 4.0",
+    "lxxTextLicense": "Public Domain",
+    "matchingMethod": "Exact normalized lemma match against all local Greek Strong source entries",
+    "acceptanceRule": "Include only lemmas resolving to exactly one Strong ID; exclude all ambiguous candidates",
+    "confidence": "unique-exact-lemma",
+    "books": 59,
+    "verseRecords": 30603,
+    "wordRecords": 623440,
+    "matchedWordOccurrences": 352939,
+    "matchedStrongIds": 513,
+    "matchedVerseReferences": 259552,
+    "ambiguousWordOccurrences": 117565,
+    "ambiguousLemmaForms": 60,
+    "wordOccurrencesWithUniqueMatchOutsideRehlaArabicDictionary": 128542,
+    "unmatchedWordOccurrences": 24394,
+    "note": "This is a lemma-based crosswalk, not an explicit Strong number in the LXX source. No verse-level alignment or contextual guess is used."
+  },
+  "ambiguousLemmas": [
+    {
+      "normalizedLemma": "ο",
+      "occurrences": 88400,
+      "candidateStrongIds": [
+        "G21482",
+        "G3588"
+      ]
+    },
+    {
+      "normalizedLemma": "εις",
+      "occurrences": 8500,
+      "candidateStrongIds": [
+        "G1519",
+        "G1520"
+      ]
+    },
+    {
+      "normalizedLemma": "ειμι",
+      "occurrences": 6841,
+      "candidateStrongIds": [
+        "G1510",
+        "G7063"
+      ]
+    },
+    {
+      "normalizedLemma": "ου",
+      "occurrences": 6496,
+      "candidateStrongIds": [
+        "G3756",
+        "G3757"
+      ]
+    },
+    {
+      "normalizedLemma": "τις",
+      "occurrences": 1853,
+      "candidateStrongIds": [
+        "G5100",
+        "G5101"
+      ]
+    },
+    {
+      "normalizedLemma": "η",
+      "occurrences": 1004,
+      "candidateStrongIds": [
+        "G21481",
+        "G21484",
+        "G2228",
+        "G2229"
+      ]
+    },
+    {
+      "normalizedLemma": "ει",
+      "occurrences": 804,
+      "candidateStrongIds": [
+        "G1487",
+        "G1488",
+        "G20285"
+      ]
+    },
+    {
+      "normalizedLemma": "ορος",
+      "occurrences": 686,
+      "candidateStrongIds": [
+        "G3735",
+        "G8554",
+        "G9989"
+      ]
+    },
+    {
+      "normalizedLemma": "νομος",
+      "occurrences": 434,
+      "candidateStrongIds": [
+        "G3551",
+        "G8405"
+      ]
+    },
+    {
+      "normalizedLemma": "μην",
+      "occurrences": 346,
+      "candidateStrongIds": [
+        "G3375",
+        "G3376"
+      ]
+    },
+    {
+      "normalizedLemma": "τοτε",
+      "occurrences": 295,
+      "candidateStrongIds": [
+        "G21243",
+        "G5119"
+      ]
+    },
+    {
+      "normalizedLemma": "καλος",
+      "occurrences": 233,
+      "candidateStrongIds": [
+        "G2570",
+        "G7785"
+      ]
+    },
+    {
+      "normalizedLemma": "πως",
+      "occurrences": 135,
+      "candidateStrongIds": [
+        "G4458",
+        "G4459"
+      ]
+    },
+    {
+      "normalizedLemma": "καρπος",
+      "occurrences": 128,
+      "candidateStrongIds": [
+        "G2590",
+        "G2591",
+        "G7804"
+      ]
+    },
+    {
+      "normalizedLemma": "που",
+      "occurrences": 125,
+      "candidateStrongIds": [
+        "G4225",
+        "G4226"
+      ]
+    },
+    {
+      "normalizedLemma": "απτω",
+      "occurrences": 123,
+      "candidateStrongIds": [
+        "G0680",
+        "G0681"
+      ]
+    },
+    {
+      "normalizedLemma": "ω",
+      "occurrences": 92,
+      "candidateStrongIds": [
+        "G5598",
+        "G5599",
+        "G5600"
+      ]
+    },
+    {
+      "normalizedLemma": "αρα",
+      "occurrences": 77,
+      "candidateStrongIds": [
+        "G0685",
+        "G0686",
+        "G0687"
+      ]
+    },
+    {
+      "normalizedLemma": "γενημα",
+      "occurrences": 77,
+      "candidateStrongIds": [
+        "G20194",
+        "G6013"
+      ]
+    },
+    {
+      "normalizedLemma": "ενθεν",
+      "occurrences": 74,
+      "candidateStrongIds": [
+        "G1782",
+        "G6033"
+      ]
+    },
+    {
+      "normalizedLemma": "ποτε",
+      "occurrences": 71,
+      "candidateStrongIds": [
+        "G4218",
+        "G4219"
+      ]
+    },
+    {
+      "normalizedLemma": "εκτος",
+      "occurrences": 64,
+      "candidateStrongIds": [
+        "G1622",
+        "G1623"
+      ]
+    },
+    {
+      "normalizedLemma": "αρσην",
+      "occurrences": 57,
+      "candidateStrongIds": [
+        "G0730",
+        "G20146"
+      ]
+    },
+    {
+      "normalizedLemma": "ωμος",
+      "occurrences": 55,
+      "candidateStrongIds": [
+        "G5606",
+        "G9811"
+      ]
+    },
+    {
+      "normalizedLemma": "χους",
+      "occurrences": 52,
+      "candidateStrongIds": [
+        "G21346",
+        "G9753"
+      ]
+    },
+    {
+      "normalizedLemma": "στεφανος",
+      "occurrences": 51,
+      "candidateStrongIds": [
+        "G4735",
+        "G4736"
+      ]
+    },
+    {
+      "normalizedLemma": "φοινιξ",
+      "occurrences": 43,
+      "candidateStrongIds": [
+        "G5404",
+        "G5405"
+      ]
+    },
+    {
+      "normalizedLemma": "τυρος",
+      "occurrences": 42,
+      "candidateStrongIds": [
+        "G5184",
+        "G9845"
+      ]
+    },
+    {
+      "normalizedLemma": "ποτος",
+      "occurrences": 38,
+      "candidateStrongIds": [
+        "G4224",
+        "G8874"
+      ]
+    },
+    {
+      "normalizedLemma": "ηλι",
+      "occurrences": 36,
+      "candidateStrongIds": [
+        "G2241",
+        "G2242"
+      ]
+    },
+    {
+      "normalizedLemma": "γαζα",
+      "occurrences": 34,
+      "candidateStrongIds": [
+        "G1047",
+        "G1048"
+      ]
+    },
+    {
+      "normalizedLemma": "χραω",
+      "occurrences": 32,
+      "candidateStrongIds": [
+        "G5530",
+        "G5531"
+      ]
+    },
+    {
+      "normalizedLemma": "φαρες",
+      "occurrences": 22,
+      "candidateStrongIds": [
+        "G5329",
+        "G9837"
+      ]
+    },
+    {
+      "normalizedLemma": "σταχυς",
+      "occurrences": 20,
+      "candidateStrongIds": [
+        "G4719",
+        "G4720"
+      ]
+    },
+    {
+      "normalizedLemma": "ρυσις",
+      "occurrences": 19,
+      "candidateStrongIds": [
+        "G21080",
+        "G4511"
+      ]
+    },
+    {
+      "normalizedLemma": "δις",
+      "occurrences": 17,
+      "candidateStrongIds": [
+        "G1364",
+        "G2203"
+      ]
+    },
+    {
+      "normalizedLemma": "μαλακια",
+      "occurrences": 15,
+      "candidateStrongIds": [
+        "G20662",
+        "G3119"
+      ]
+    },
+    {
+      "normalizedLemma": "μιτρα",
+      "occurrences": 14,
+      "candidateStrongIds": [
+        "G20746",
+        "G8333"
+      ]
+    },
+    {
+      "normalizedLemma": "αγνος",
+      "occurrences": 13,
+      "candidateStrongIds": [
+        "G0053",
+        "G6121"
+      ]
+    },
+    {
+      "normalizedLemma": "βλαστος",
+      "occurrences": 12,
+      "candidateStrongIds": [
+        "G0986",
+        "G9844"
+      ]
+    },
+    {
+      "normalizedLemma": "αριηλ",
+      "occurrences": 11,
+      "candidateStrongIds": [
+        "G6529",
+        "G6530"
+      ]
+    },
+    {
+      "normalizedLemma": "απειμι",
+      "occurrences": 11,
+      "candidateStrongIds": [
+        "G0548",
+        "G0549"
+      ]
+    },
+    {
+      "normalizedLemma": "επειμι",
+      "occurrences": 10,
+      "candidateStrongIds": [
+        "G7376",
+        "G7377"
+      ]
+    },
+    {
+      "normalizedLemma": "καταδεω",
+      "occurrences": 10,
+      "candidateStrongIds": [
+        "G20566",
+        "G2611"
+      ]
+    },
+    {
+      "normalizedLemma": "σμυρνα",
+      "occurrences": 10,
+      "candidateStrongIds": [
+        "G4666",
+        "G4667",
+        "G4668"
+      ]
+    },
+    {
+      "normalizedLemma": "κυρια",
+      "occurrences": 8,
+      "candidateStrongIds": [
+        "G20625",
+        "G2959"
+      ]
+    },
+    {
+      "normalizedLemma": "πυρρος",
+      "occurrences": 8,
+      "candidateStrongIds": [
+        "G4450",
+        "G6077"
+      ]
+    },
+    {
+      "normalizedLemma": "παροδος",
+      "occurrences": 8,
+      "candidateStrongIds": [
+        "G20916",
+        "G3938"
+      ]
+    },
+    {
+      "normalizedLemma": "ζηλωτης",
+      "occurrences": 8,
+      "candidateStrongIds": [
+        "G2207",
+        "G2208"
+      ]
+    },
+    {
+      "normalizedLemma": "γνωριμος",
+      "occurrences": 7,
+      "candidateStrongIds": [
+        "G1110",
+        "G6755"
+      ]
+    },
+    {
+      "normalizedLemma": "αυτου",
+      "occurrences": 7,
+      "candidateStrongIds": [
+        "G0847",
+        "G0848"
+      ]
+    },
+    {
+      "normalizedLemma": "βατος",
+      "occurrences": 7,
+      "candidateStrongIds": [
+        "G0942",
+        "G0943"
+      ]
+    },
+    {
+      "normalizedLemma": "συνειμι",
+      "occurrences": 6,
+      "candidateStrongIds": [
+        "G4895",
+        "G4896"
+      ]
+    },
+    {
+      "normalizedLemma": "α",
+      "occurrences": 6,
+      "candidateStrongIds": [
+        "G0001",
+        "G21477",
+        "G21492"
+      ]
+    },
+    {
+      "normalizedLemma": "κυπρος",
+      "occurrences": 4,
+      "candidateStrongIds": [
+        "G20624",
+        "G2954"
+      ]
+    },
+    {
+      "normalizedLemma": "μεμψις",
+      "occurrences": 4,
+      "candidateStrongIds": [
+        "G3437",
+        "G8285"
+      ]
+    },
+    {
+      "normalizedLemma": "ηνια",
+      "occurrences": 3,
+      "candidateStrongIds": [
+        "G21502",
+        "G7632"
+      ]
+    },
+    {
+      "normalizedLemma": "καταβαρυνω",
+      "occurrences": 3,
+      "candidateStrongIds": [
+        "G20559",
+        "G6046"
+      ]
+    },
+    {
+      "normalizedLemma": "τομος",
+      "occurrences": 2,
+      "candidateStrongIds": [
+        "G21238",
+        "G9462"
+      ]
+    },
+    {
+      "normalizedLemma": "εικω",
+      "occurrences": 2,
+      "candidateStrongIds": [
+        "G1502",
+        "G1503"
+      ]
+    }
+  ]
+}
