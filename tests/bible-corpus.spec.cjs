@@ -2024,6 +2024,8 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('3 إصحاحات');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('22 وحدات تفسيرية');
   await page.locator('[data-integrated-pane="map"]').click();
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
@@ -2066,6 +2068,10 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   expect(noHorizontalOverflow).toBe(true);
 
   await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('14 أقسام بحثية');
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-research]')).toBeVisible();
+  await page.locator('#verseStudyDiscovery [data-discovery-research]').click();
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
   const textAvailability = page.locator('#canonicalVerseAvailability .study-text-availability');
