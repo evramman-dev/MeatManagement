@@ -29,7 +29,7 @@ def walk(value, path="$"):
 
 
 def inspect_source(source_id, meta, root):
-    path = root / meta["path"].removeprefix("./")
+    path = root / "bible" / meta["path"].removeprefix("./")
     if not path.is_file():
         raise RuntimeError(f"{source_id}: source file missing: {path}")
     root_keys = Counter()
