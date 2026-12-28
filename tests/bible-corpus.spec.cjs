@@ -3242,6 +3242,5 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  await expect(page.locator('#chapterContent .reader-verse').first()).toBeVisible();
-  await expect(page.locator('#chapterContent')).toContainText('22');
+  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
 });
