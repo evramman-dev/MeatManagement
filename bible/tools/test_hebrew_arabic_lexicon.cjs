@@ -61,15 +61,15 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 21, "original-language metadata version");
-assert.equal(dictionary._meta.version, 28, "Arabic Strong lexicon version");
+assert.equal(metadata._meta.version, 22, "original-language metadata version");
+assert.equal(dictionary._meta.version, 29, "Arabic Strong lexicon version");
 assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 492);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 448, "Rehla service worker cache must be refreshed after lexicon changes");
-assert.ok(sw.includes('"./data/strongs-ar.json?v=28"'), "updated Arabic lexicon must use a fresh cache key");
-assert.ok(html.includes('fetch("./data/strongs-ar.json?v=28"'), "reader dictionary must request the new lexicon version");
+assert.ok(cacheVersion >= 449, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(sw.includes('"./data/strongs-ar.json?v=29"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(html.includes('fetch("./data/strongs-ar.json?v=29"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
 const end = html.indexOf("\nlet READER_LOCAL_STRONGS_AR", start);
@@ -357,3 +357,16 @@ assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 601);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
 console.log("Rehla Arabic Strong lexicon checks passed: 48 source-aligned entries, 47 Hebrew, 492 Greek, 601 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
+
+const legacyBatch01 = ["G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618"];
+for (const id of legacyBatch01) {
+  const entry = dictionary[id];
+  assert.ok(entry, id + " must be present after legacy review");
+  assert.equal(entry.language, "greek", id + " language");
+  assert.equal(entry.reviewStatus, "source-reviewed", id + " review status");
+  assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
+  assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " Arabic editorial senses");
+}
+assert.equal(metadata.arabicLocalLexicon.entries, 559);
+assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 581);
+assert.equal(Object.values(dictionary).filter(v => typeof v === "string").length, 581, "remaining legacy glosses");
