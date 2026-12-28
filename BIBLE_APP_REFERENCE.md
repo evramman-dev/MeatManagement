@@ -286,3 +286,8 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - الفهرس يحتفظ بمراجع الآيات فقط، ولا يكرر نصوص الكتاب. لا تغيير في الترجمات أو الترقيم.
 - تغطية هذا التحديث: RP2018 اليوناني للعهد الجديد. ربط WLC والسبعينية للعهد القديم لم يكتمل بعد.
 - الإصدار: التطبيق v200، ملف الدراسة v610، Service Worker rehla-v453.
+
+
+## 2026-12-29 — Original-language Strong source audit gate
+
+Added `bible/tools/audit_original_language_strong_sources.py` and wired it into the Bible corpus CI. The audit reads the compressed WLC and LXX word-study files listed in the local manifest, verifies per-file record counts, and records the actual JSONL field layout plus explicit Strong-ID occurrences in lemma/Strong fields. Its report is uploaded as a 30-day CI artifact. This is a source-inspection gate only: it does not create cross-edition verse alignments, infer Strong IDs for LXX tokens, or change any Bible text or numbering.

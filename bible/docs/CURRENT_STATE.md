@@ -304,3 +304,10 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - بطاقة المدخل اليوناني في مكتبة رِحلة تعرض عدد الشواهد والأسفار. عند فتحها تظهر المراجع مجمعة حسب السفر، والضغط على المرجع يفتح الآية في القارئ.
 - المداخل العبرية تعرض نطاق التغطية بوضوح؛ لم نعرض غياب الشواهد كأنه نتيجة بحث سلبية لأن فهرس WLC لم يُبنَ بعد.
 - الإصدار المستهدف: التطبيق v200، ملف الدراسة v610، Service Worker rehla-v453. لا تغيير في نصوص الكتاب أو الترجمات أو ترقيم الآيات.
+
+
+## Original-language Strong source audit — 2026-12-29
+- Added CI audit for the actual WLC/LXX JSONL source schema and manifest record counts.
+- Artifact: `rehla-original-language-strong-source-audit` (30-day retention).
+- No app, text, translation, verse-numbering, or Service Worker version change in this audit-only stage.
+- Next gate: use the audit output to implement a WLC-only reverse index from explicit Hebrew Strong fields, then evaluate LXX separately without inferred word alignments.

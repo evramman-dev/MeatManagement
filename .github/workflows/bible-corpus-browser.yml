@@ -43,6 +43,18 @@ jobs:
       - name: Validate Strong verse witness index
         run: node bible/tools/test_strongs_verse_index.cjs
 
+      - name: Audit original-language WLC and LXX Strong source schema
+        run: python3 bible/tools/audit_original_language_strong_sources.py --output bible-import-output/original-language-strong-source-audit.json
+
+      - name: Upload original-language Strong source audit
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: rehla-original-language-strong-source-audit
+          path: bible-import-output/original-language-strong-source-audit.json
+          if-no-files-found: warn
+          retention-days: 30
+
 
       - name: Validate Rehla pilot study data and publication gates
         run: node bible/study/pilots/validate.mjs
