@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v190');
+  await expect(page.locator('.version')).toContainText('v191');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=442")');
+  expect(html).toContain('register("./sw.js?v=443")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v442"');
+  expect(worker).toContain('const CACHE="rehla-v443"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -72,7 +72,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=603"');
+  expect(worker).toContain('"./rehla-study.js?v=605"');
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
@@ -2028,7 +2028,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
   await page.locator('[data-study-stage="reflection"]').click();
-  await expect(page.locator('.pilot-study-book [data-pilot-stage="reflection"].active')).toBeVisible();
+  await expect(page.locator('.pilot-study-book [data-pilot-stage="application"].active')).toBeVisible();
   await page.locator('[data-integrated-pane="research"]').click();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
@@ -2099,6 +2099,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(research.locator('[data-research-section="patristic"]')).toBeVisible();
   await expect(research.locator('[data-research-section="theology"]')).toBeHidden();
   await page.locator('#studyResearchClear').click();
+  await page.locator('[data-research-stage="theology"]').click();
   await expect(research.locator('[data-research-section="theology"]')).toBeVisible();
   await page.locator('[data-integrated-pane="map"]').click();
   await page.locator('[data-integrated-pane="research"]').click();
@@ -2122,9 +2123,9 @@ test('verse study shows evidence-backed stages and hides unavailable layers', as
   await page.locator('[data-integrated-pane="text"]').click();
   await expect(page.locator('[data-verse-tab="comparison"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="language"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="background"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="meaning"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="cross"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="context"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="exegesis"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="theology"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="application"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="sources"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="patristic"]')).toHaveCount(0);
@@ -2751,7 +2752,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v190', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v191', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -2946,7 +2947,7 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await expect(linked).toContainText('ملاحظة الكلمة في دراسة رِحلة');
   await expect(linked).toContainText('مسودة تحتاج مراجعة');
   await expect(linked.locator('[data-study-word-ref]')).toHaveCount(1);
-  await page.locator('[data-verse-tab="cross"]').click();
+  await page.locator('[data-verse-tab="theology"]').click();
   await expect(page.locator('.study-verse-tab-content')).toContainText('يوحنا 1:1-3');
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
@@ -2999,7 +3000,7 @@ test('Coptic letters in the Greek Unicode block use CS Ava Veni across dynamic a
       copticFont: coptic ? getComputedStyle(coptic).fontFamily : '',
       greekText: greek?.textContent || '',
       greekFont: greek ? getComputedStyle(greek).fontFamily : '',
-      classifier: document.getElementById('rehla-global-original-language-font-engine-v190')?.textContent || ''
+      classifier: document.getElementById('rehla-global-original-language-font-engine-v191')?.textContent || ''
     };
   });
   expect(result.copticText).toBe('ϣϧϥϭϫϯϢϦϤϬϪϮ');
