@@ -352,7 +352,7 @@ for (const id of reviewedIds) {
 assert.equal(reviewedIds.length, 48, "the reviewed batch must contain 48 entries");
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 492);
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
-assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\\d{4}$/.test(id) && typeof entry === "string").length, 601);
+assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 601);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 601);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
