@@ -751,7 +751,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   let activeChapter=chapters.includes(requestedChapter)?requestedChapter:chapters[0];
   const savedReaderVerse=(typeof readerSelection!=='undefined'&&readerSelection.book===code&&Number(readerSelection.chapter)===activeChapter)?Number(readerSelection.verse)||1:1;
   let activeVerse=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter?Number(savedStudyLocation.verse)||savedReaderVerse:savedReaderVerse;
-  let activeTab=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter&&typeof savedStudyLocation.tab==='string'?savedStudyLocation.tab:'meaning';
+  let activeTab=savedForBook&&Number(savedStudyLocation.chapter)===activeChapter&&typeof savedStudyLocation.tab==='string'?savedStudyLocation.tab:'exegesis';
   const saveStudyLocation=()=>{const current=get('rehla.study.location.v1',{});const next=current&&typeof current==='object'&&!Array.isArray(current)?current:{};if(!safeStorageBatch([['rehla.study.location.v1',JSON.stringify({...next,book:id,chapter:activeChapter,verse:activeVerse,tab:activeTab,updatedAt:Date.now()})]]))announceStudyStorageError()};
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
@@ -768,7 +768,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    if(!verse){results.innerHTML='<div class="study-empty">لا توجد آيات مسجلة لهذا الإصحاح بعد.</div>';return;}
    const tabLabels=methodology.getAvailableVerseStudyStages(verse,data).filter(stage=>stage.id!=="text").map(stage=>[stage.id,stage.label]);
    window.rehlaSyncIntegratedStudyAvailability?.('tabs',tabLabels.map(item=>item[0]));
-   if(!tabLabels.some(([key])=>key===activeTab))activeTab=tabLabels[0]?.[0]||"meaning";
+   if(!tabLabels.some(([key])=>key===activeTab))activeTab=tabLabels[0]?.[0]||"exegesis";
    const verseNo=Number(verse.verse)||1,total=(data.verses||[]).length;
    const words='<div class="study-word-loading">جاري تحميل كلمات نص الآية بلغاتها الأصلية...</div>';
     const crossReferences=[...new Set((Array.isArray(verse.crossReferences)?verse.crossReferences:[]).map(ref=>String(ref||'').trim()).filter(Boolean))];
@@ -807,7 +807,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const displayValue=value=>{
     if(value===null||value===undefined||value==="")return "";
     if(Array.isArray(value)){const rows=value.map(displayValue).filter(Boolean);return rows.length?"<ul>"+rows.map(row=>"<li>"+row+"</li>").join("")+"</ul>":"";}
-    if(typeof value==="object"){const labels={before:"السياق السابق",after:"السياق اللاحق",whyHere:"وظيفة الموضع",historical:"السياق التاريخي",cultural:"السياق الثقافي",geographical:"السياق الجغرافي",social:"السياق الاجتماعي",religious:"السياق الديني",political:"السياق السياسي",prompt:"سؤال للتأمل",action:"خطوة عملية",notes:"ملاحظات",status:"حالة المراجعة",reviewedAt:"تاريخ المراجعة"};return Object.entries(value).map(([key,val])=>{const rendered=displayValue(val);return rendered?'<div class="study-detail-subsection"><strong>'+esc(labels[key]||key)+'</strong>'+rendered+'</div>':''}).join("");}
+    if(typeof value==="object"){const labels={before:"السياق السابق",after:"السياق اللاحق",whyHere:"وظيفة الموضع",historical:"السياق التاريخي",cultural:"السياق الثقافي",geographical:"السياق الجغرافي",social:"السياق الاجتماعي",religious:"السياق الديني",political:"السياق السياسي",observation:"الملاحظة النصية",literary:"السياق الأدبي",analysis:"التحليل اللغوي",terms:"الكلمات الأصلية",entries:"المداخل المعجمية",variants:"الفروق النصية",translations:"ملاحظات الترجمات",interpretation:"التفسير",theology:"الدلالة اللاهوتية",crossReferences:"الشواهد الكتابية",reflection:"التأمل",prompt:"سؤال للتأمل",action:"خطوة عملية",prayer:"الصلاة",notes:"ملاحظات",status:"حالة المراجعة",reviewedAt:"تاريخ المراجعة"};return Object.entries(value).map(([key,val])=>{const rendered=displayValue(val);return rendered?'<div class="study-detail-subsection"><strong>'+esc(labels[key]||key)+'</strong>'+rendered+'</div>':''}).join("");}
     return esc(String(value));
    };
    const section=(heading,value)=>{const rendered=displayValue(value);return rendered?'<section class="study-detail-section"><h4>'+heading+'</h4>'+rendered+'</section>':''};
@@ -815,12 +815,12 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    const uniqueSources=[...new Map(sourceRows.map((source,index)=>[(source.sourceId||source.name||"source")+"-"+(source.locator||source.scope||index),source])).values()];
    const sourceCards=uniqueSources.map(source=>'<article class="study-source-card"><strong>'+esc(source.name||source.sourceId||"مرجع")+'</strong>'+(source.scope?'<p>'+esc(source.scope)+'</p>':'')+(source.locator?'<p>'+esc(source.locator)+'</p>':'')+(source.url?'<p><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">فتح المصدر</a></p>':'')+'</article>').join("");
    const review=verse.review||data.review||null;
-   if(activeTab==='meaning')body=(verse.summary?'<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary)+'</p></div>':'')+section('المعنى والتفسير',verse.meaning)+section('الدلالة اللاهوتية',theology)+section('ملاحظات تفسيرية',notes)+section('ملاحظات الترجمة',translations);
+   if(activeTab==='exegesis')body=(verse.summary?'<div class="study-focus-card"><span class="study-focus-label">خلاصة الآية</span><p>'+esc(verse.summary)+'</p></div>':'')+section('المعنى والتفسير',verse.meaning)+section('ملاحظات تفسيرية',notes);
    if(activeTab==='language')body='<div class="study-word-intro">يعرض هذا القسم مفردات النص بلغاتها الأصلية، ويفصل الصيغة الواردة عن المدخل المعجمي والمعنى في السياق.</div><div class="study-word-grid" data-study-word-list>'+words+'</div>';
    if(activeTab==='comparison')body=section('الفروق بين الشواهد النصية',verse.textualVariants||verse.textualComparison)+section('ملاحظات الترجمات',verse.translationNotes);
    if(activeTab==='lexicon')body=section('المداخل المعجمية المرتبطة',verse.lexiconEntries||verse.lexicalEntries);
-   if(activeTab==='background')body=section('السياق والبناء الأدبي',verse.context||verse.literaryContext)+section('الخلفية التاريخية والثقافية',verse.background);
-   if(activeTab==='cross')body=section('الشواهد والروابط الكتابية',verse.crossReferences);
+   if(activeTab==='context')body=section('السياق والبناء الأدبي',verse.context||verse.literaryContext)+section('الخلفية التاريخية والثقافية',verse.background);
+   if(activeTab==='theology')body=section('الدلالة اللاهوتية',theology)+section('الشواهد والروابط الكتابية',crossReferences)+ (cross?'<div class="study-cross-reference-actions">'+cross+'</div>':'');
    if(activeTab==='patristic')body=section('التفسير الآبائي والكنسي',verse.patristicInterpretation||verse.patristicSources||verse.patristic||verse.churchTradition);
    if(activeTab==='application')body=section('التأمل',verse.reflection)+section('التطبيق العملي',verse.application)+section('الصلاة',verse.prayer)+(topics.length?section('موضوعات مرتبطة',topics):'');
    if(activeTab==='sources')body=(sourceCards?'<section class="study-detail-section"><h4>المراجع ومواضعها</h4><div class="study-source-list">'+sourceCards+'</div></section>':'')+section('حالة المراجعة',review);
@@ -829,7 +829,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     '<div class="study-verse-picker-head"><div><span class="study-section-kicker">تصفح الآيات</span><strong>الآية '+verseNo+' من '+total+'</strong></div><span class="study-chip">'+esc(verse.review?.status||data.review?.status||'draft')+'</span></div>'+
     (verseUnitCard||'')+
     '<div class="study-verse-picker">'+(data.verses||[]).map(v=>'<button type="button" class="'+(Number(v.verse)===verseNo?'active':'')+'" data-pick-verse="'+v.verse+'">'+v.verse+'</button>').join('')+'</div>'+
-    '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">سفر التكوين · الإصحاح '+new Intl.NumberFormat('ar-EG').format(activeChapter)+'</span><h3>الآية '+new Intl.NumberFormat('ar-EG').format(verseNo)+'</h3></div><button type="button" class="study-open-reader" data-open-reader>افتح في الكتاب</button></div>'+
+    '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">'+esc(bookLabel)+' · الإصحاح '+new Intl.NumberFormat('ar-EG').format(activeChapter)+'</span><h3>الآية '+new Intl.NumberFormat('ar-EG').format(verseNo)+'</h3></div><button type="button" class="study-open-reader" data-open-reader>افتح في الكتاب</button></div>'+
     '<div class="study-stage-text-label">01 · النص الكتابي والترجمات</div><div class="study-verse-texts" data-study-verse-texts><div class="study-text-line"><b>العربية</b><p>جاري تحميل نص الآية...</p></div></div>'+
     '<nav class="study-verse-tabs" aria-label="أقسام دراسة الآية">'+tabLabels.map(([key,label])=>'<button type="button" data-verse-tab="'+key+'" class="'+(activeTab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>'+
     '<div class="study-verse-tab-content">'+body+'</div>'+
