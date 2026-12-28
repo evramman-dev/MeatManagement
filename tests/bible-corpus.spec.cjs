@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v199');
+  await expect(page.locator('.version')).toContainText('v200');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=452")');
+  expect(html).toContain('register("./sw.js?v=453")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v452"');
+  expect(worker).toContain('const CACHE="rehla-v453"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,14 +73,18 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=609"');
+  expect(worker).toContain('"./rehla-study.js?v=610"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
     '"./data/word-study/lxx/genesis.jsonl.gz"',
     '"./data/word-study/lxx/psalms-lxx.jsonl.gz"',
     '"./data/word-study/greek-lemma-index.json.gz"',
-    '"./data/word-study/rp2018/MAT.csv"'
+    '"./data/word-study/rp2018/MAT.csv"',
+    '"./data/strongs-verse-index-manifest.json?v=1"',
+    '"./data/strongs-verse-index-rp2018-1.json"',
+    '"./data/strongs-verse-index-rp2018-2.json"',
+    '"./data/strongs-verse-index-rp2018-3.json"'
   ]) expect(worker).toContain(asset);
 
   expect(worker).toContain('async function precacheWordStudyDatasets(dataCache)');
@@ -3220,4 +3224,24 @@ test('Rehla dictionary finds reviewed Strong numbers and displays source-aligned
     client: document.documentElement.clientWidth
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
+
+test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('G5037');
+  const card = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
+  await expect(card).toBeVisible();
+  const witnesses = card.locator('.dict-witnesses');
+  await expect(witnesses.locator('summary')).toContainText('188');
+  await witnesses.locator('summary').click();
+  const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
+  await expect(verse).toBeVisible();
+  await verse.click();
+  await expect(page.locator('#chapterContent .reader-verse').first()).toBeVisible();
+  await expect(page.locator('#chapterContent')).toContainText('22');
 });
