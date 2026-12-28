@@ -2292,12 +2292,11 @@ function showDict(){
  const render=async()=>{
   const input=p.querySelector('#dictQ'),q=queryKey(input?.value||''),lex=await loadLexicon(),coptic=await loadCopticLexicon();
   const validStrong=Object.entries(lex||{}).filter(([id,e])=>/^([GH])\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning);
-  const strong=activeFilter==='concept'||activeFilter==='coptic'?[]:strongMatches(lex,q).slice(0,36);
-  const concepts=activeFilter==='strong'||activeFilter==='coptic'?[]:dict.filter(x=>!q||queryKey([x[0],x[1],x[2]].join(' ')).includes(q)).slice(0,24);
-  const copticEntries=activeFilter==='strong'||activeFilter==='concept'?[]:(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||queryKey([e.lemma,e.arabic_gloss,e.english_gloss,String(e.id),...forms].join(' ')).includes(q)}).slice(0,18);
   const popularIds=['G0026','G2316','G2962','G2424','G5547','G4151'];
-  const featured=!q&&activeFilter!=='concept'&&activeFilter!=='coptic'?popularIds.map(id=>[id,lex?.[id]]).filter(([,e])=>e&&typeof e==='object'): [];
-  const visibleStrong=q?strong:featured;
+  const strong=activeFilter==='concept'||activeFilter==='coptic'?[]:(q?strongMatches(lex,q).slice(0,36):activeFilter==='strong'?popularIds.map(id=>[id,lex?.[id]]).filter(([,e])=>e&&typeof e==='object'):[]);
+  const concepts=activeFilter==='strong'||activeFilter==='coptic'||(!q&&activeFilter==='all')?[]:dict.filter(x=>!q||queryKey([x[0],x[1],x[2]].join(' ')).includes(q)).slice(0,24);
+  const copticEntries=activeFilter==='strong'||activeFilter==='concept'||(!q&&activeFilter==='all')?[]:(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||queryKey([e.lemma,e.arabic_gloss,e.english_gloss,String(e.id),...forms].join(' ')).includes(q)}).slice(0,18);
+  const visibleStrong=strong;
   p.querySelector('#dictOverview').innerHTML='<div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('G')).length+'</b><span>مداخل يونانية</span></div><div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('H')).length+'</b><span>مداخل عبرية</span></div><div class="dict-stat"><b>'+((coptic?.entries||[]).length)+'</b><span>سجلات قبطية بحثية</span></div>';
   let html='';
   if(visibleStrong.length){html+='<div class="dict-result-head"><strong>'+(q?'نتائج Strong واللغات الأصلية':'مداخل مقترحة')+'</strong><small>'+visibleStrong.length+' نتيجة</small></div><div class="dict-result-grid">'+visibleStrong.map(([id,e])=>strongCard(id,e)).join('')+'</div>'}
