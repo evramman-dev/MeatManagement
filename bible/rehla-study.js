@@ -2019,9 +2019,9 @@ function bookDetail(id,chapterNumber=1){
   {id:'lexicon',number:'04',title:'المعجم والمعنى',hint:'من اللفظ إلى دلالته',target:'lexicon'},
   {id:'context',number:'05',title:'السياق والبناء',hint:'اقرأ الوحدة داخل السفر',target:'context'},
   {id:'exegesis',number:'06',title:'التفسير',hint:'تابع المعنى خطوة خطوة',target:'exegesis'},
-  {id:'theology',number:'07',title:'الربط اللاهوتي',hint:'اربط الفكرة ببنية الإيمان',target:'theology'},
+  {id:'theology',number:'07',title:'الشواهد والربط اللاهوتي',hint:'اربط الشواهد بالنص ومعناه',target:'theology'},
   {id:'patristic',number:'08',title:'الآباء والكنيسة',hint:'اقرأ تاريخ التلقي',target:'patristic'},
-  {id:'reflection',number:'09',title:'التأمل والتطبيق',hint:'انتقل من الفهم إلى الحياة',target:'reflection'},
+  {id:'reflection',number:'09',title:'التأمل والتطبيق والصلاة',hint:'اربط الفهم بخطوة عملية',target:'reflection'},
   {id:'sources',number:'10',title:'المراجع والمراجعة',hint:'تتبع الأدلة وحالة البحث',target:'sources'}
  ];
  if(!document.getElementById('rehla-integrated-study-style')){
@@ -2033,7 +2033,7 @@ function bookDetail(id,chapterNumber=1){
  const progressKey='rehla.study.integrated-progress.v1:'+id+':'+Math.max(1,Number(chapterNumber)||1);
  const readProgress=()=>{const raw=get(progressKey,[]),allowed=new Set(stages.map(stage=>stage.target)),clean=Array.isArray(raw)?[...new Set(raw.filter(key=>typeof key==='string'&&allowed.has(key)))]:[];if(JSON.stringify(raw)!==JSON.stringify(clean)&&!safeStorageBatch([[progressKey,JSON.stringify(clean)]]))announceStudyStorageError();return clean};
  let visited=new Set(readProgress()),availableTabs=new Set(),availableSections=new Set(),availableStageIds=new Set();
- const stageAliases={text:['text'],comparison:['comparison'],language:['language'],lexicon:['lexicon'],context:['context','background'],exegesis:['exegesis','meaning'],theology:['theology','meaning'],patristic:['patristic'],reflection:['reflection','application'],sources:['sources']};
+ const stageAliases={text:['text'],comparison:['comparison'],language:['language'],lexicon:['lexicon'],context:['context'],exegesis:['exegesis'],theology:['theology'],patristic:['patristic'],reflection:['application'],sources:['sources']};
  const syncStageAvailability=()=>{availableStageIds.clear();stages.forEach(stage=>{const keys=stageAliases[stage.id]||[stage.id];const available=stage.id==='text'?availableTabs.size>0:keys.some(key=>availableTabs.has(key)||availableSections.has(key));if(available)availableStageIds.add(stage.id)});p.querySelectorAll('[data-study-stage]').forEach(button=>{button.hidden=!availableStageIds.has(button.dataset.studyStage)});const count=p.querySelector('.study-stage-map-head .study-chip');if(count)count.textContent=availableStageIds.size+' محطات متاحة';const bar=p.querySelector('.study-integrated-progress i'),label=p.querySelector('.study-integrated-progress-label strong');if(bar)bar.style.width=Math.round(visited.size/Math.max(1,availableStageIds.size)*100)+'%';if(label)label.textContent=visited.size+' من '+availableStageIds.size;};
  window.rehlaSyncIntegratedStudyAvailability=(kind,values)=>{if(p.dataset.bookId!==id)return;const target=kind==='tabs'?availableTabs:availableSections;target.clear();(values||[]).forEach(value=>target.add(String(value)));syncStageAvailability()};
  const progressMarkup=()=>'<div class="study-integrated-progress"><i style="width:'+Math.round(visited.size/Math.max(1,availableStageIds.size||stages.length)*100)+'%"></i></div><div class="study-integrated-progress-label"><span>تقدم هذه الجلسة</span><strong>'+visited.size+' من '+(availableStageIds.size||stages.length)+'</strong></div>';
@@ -2083,11 +2083,12 @@ function bookDetail(id,chapterNumber=1){
   const openTarget=()=>{
    const report=p.querySelector('[data-research-section="'+target+'"]');
    if(report){report.open=true;report.scrollIntoView({behavior:'smooth',block:'start'});return}
-   const pilotKey=target==='exegesis'?'meaning':target==='context'?'background':target==='reflection'?'reflection':target;
+   const reportSection=p.querySelector('[data-research-section="'+target+'"]');
+   if(reportSection){const panel=reportSection.closest('[data-research-stage-panel]');const stage=panel?.dataset.researchStagePanel;if(stage)p.querySelector('[data-research-stage="'+stage+'"]').click();reportSection.open=true;reportSection.scrollIntoView({behavior:'smooth',block:'start'});return}
+   const pilotKey=target==='reflection'?'application':target;
    const pilotTab=p.querySelector('[data-pilot-stage="'+pilotKey+'"]');
-   if(pilotTab){const unit=pilotTab.closest('.pilot-study-unit,.pilot-study-intro');if(unit?.tagName==='DETAILS')unit.open=true;pilotTab.click();unit?.scrollIntoView({behavior:'smooth',block:'start'});return}
-   const tabKey=target==='exegesis'||target==='theology'?'meaning':target==='patristic'?'patristic':target==='reflection'?'application':'sources';
-   const verseTab=p.querySelector('[data-verse-tab="'+tabKey+'"]');
+   if(pilotTab){const unit=pilotTab.closest('.pilot-study-unit,.pilot-study-intro');if(unit?.tagName==='DETAILS')unit.open=true;setPane('research');pilotTab.click();unit?.scrollIntoView({behavior:'smooth',block:'start'});return}
+   const verseTab=p.querySelector('[data-verse-tab="'+target+'"]');
    if(verseTab){setPane('text');verseTab.click()}
   };
   setTimeout(openTarget,100);
