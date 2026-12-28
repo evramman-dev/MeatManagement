@@ -52,5 +52,8 @@ for (const [strong, expected] of Object.entries({
 const studyJs = fs.readFileSync(path.join(root, "rehla-study.js"), "utf8");
 assert.match(studyJs, /strongs-verse-index-manifest\.json/);
 assert.match(studyJs, /data-dict-witness/);
+assert.match(studyJs, /loadWlcStrongVerseIndex/);
+assert.match(studyJs, /DecompressionStream/);
+assert.match(studyJs, /source-native WLC reference/);
 assert.match(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)/);
 console.log(`Strong witness index OK: ${Object.keys(index).length} Strong IDs across ${books.size} RP2018 books, ${verses} verses and ${tokens} tokens.`);

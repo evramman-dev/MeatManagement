@@ -299,3 +299,13 @@ Added `bible/tools/audit_original_language_strong_sources.py` and wired it into 
 - All source record counts matched the pinned manifest; no malformed JSONL records were found.
 - Conclusion: WLC is ready for a source-native H-index. The current LXX dataset is not a Strong-number source and must not be force-aligned.
 - CI artifact: rehla-original-language-strong-source-audit, run 52399807808. No app or Bible text change in this stage.
+
+
+## 2026-12-29 — WLC Hebrew Strong verse witnesses
+
+- Added an on-demand reverse index for Hebrew Strong IDs from the 39 local WLC word-study files.
+- The index uses only explicit source values in words[].strongs and preserves each source book ID, chapter and verse. It does not convert WLC numbering to Van Dyck, Brenton LXX or RP2018.
+- The index is generated locally on first Hebrew Strong search and cached in Cache Storage under a key tied to the pinned MorphHB source commit.
+- Hebrew dictionary cards now display WLC witnesses and open the selected source-native location in the reader. Greek cards continue to use the RP2018 New Testament index.
+- LXX Strong witnesses remain unavailable because the audited local LXX corpus contains no explicit H/G Strong IDs. No inferred word-level links are added.
+- Release: app v201, rehla-study.js v611, Service Worker v454. No Bible text or verse numbering changed.

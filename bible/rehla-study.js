@@ -2289,8 +2289,75 @@ function showDict(){
   'روح':[{id:'H7307',ref:'تك 1:2'}],'سلام':[{id:'H7965',ref:'مز 29:11'}]
  };
  let localLexicon=null,localCopticLexicon=null,activeFilter='all';
- let localStrongVerseIndex=null,localStrongVerseIndexPromise=null,dictRenderSequence=0;
+ let localStrongVerseIndex=null,localStrongVerseIndexPromise=null,localWlcStrongVerseIndex=null,localWlcStrongVerseIndexPromise=null,dictRenderSequence=0;
  const loadStrongVerseIndex=async()=>{if(localStrongVerseIndex)return localStrongVerseIndex;if(!localStrongVerseIndexPromise){localStrongVerseIndexPromise=(async()=>{const manifestResponse=await fetch('./data/strongs-verse-index-manifest.json?v=1',{cache:'force-cache'});if(!manifestResponse.ok)throw new Error('Strong verse index manifest unavailable');const manifest=await manifestResponse.json();const chunks=await Promise.all((manifest.indexed_files||[]).map(async file=>{const response=await fetch(file.path,{cache:'force-cache'});if(!response.ok)throw new Error('Strong verse index chunk unavailable: '+file.path);return await response.json()}));const index=Object.create(null);for(const chunk of chunks){for(const [id,byBook] of Object.entries(chunk)){if(id==='_meta')continue;index[id]=Object.assign(index[id]||{},byBook)}}index._meta=manifest;localStrongVerseIndex=index;return index})().catch(error=>{console.warn('Rehla Strong verse index unavailable',error);localStrongVerseIndexPromise=null;return null})}return await localStrongVerseIndexPromise};
+ const loadWlcStrongVerseIndex=async()=>{
+  if(localWlcStrongVerseIndex)return localWlcStrongVerseIndex;
+  if(!localWlcStrongVerseIndexPromise){
+   localWlcStrongVerseIndexPromise=(async()=>{
+    const manifestResponse=await fetch('./data/word-study/manifest.json',{cache:'force-cache'});
+    if(!manifestResponse.ok)throw new Error('WLC word-study manifest unavailable');
+    const manifest=await manifestResponse.json();
+    const sourceCommit=manifest.sources?.wlc?.commit||'unversioned';
+    const cacheKey=new Request(new URL('./data/strongs-verse-index-wlc-runtime-v1.json?source='+encodeURIComponent(sourceCommit),location.href).href);
+    let dataCache=null;
+    try{
+     dataCache=await caches.open('rehla-data-v1');
+     const cached=await dataCache.match(cacheKey);
+     if(cached){
+      const cachedIndex=await cached.json();
+      if(cachedIndex?._meta?.sourceCommit===sourceCommit){localWlcStrongVerseIndex=cachedIndex;return cachedIndex}
+     }
+    }catch(error){console.warn('WLC Strong index cache unavailable; rebuilding locally',error)}
+    if(typeof DecompressionStream!=='function')throw new Error('This browser cannot decompress the local WLC corpus');
+    const index=Object.create(null);
+    let verseRecords=0,wordRecords=0,strongOccurrences=0;
+    const sourceBooks=Object.entries(manifest.wlc||{});
+    for(let offset=0;offset<sourceBooks.length;offset+=4){
+     const batch=sourceBooks.slice(offset,offset+4);
+     await Promise.all(batch.map(async([book,file])=>{
+      const response=await fetch(file.path,{cache:'force-cache'});
+      if(!response.ok)throw new Error('WLC source unavailable: '+file.path);
+      const compressedBytes=await response.arrayBuffer();
+      const byteView=new Uint8Array(compressedBytes);
+      const isGzip=byteView.length>2&&byteView[0]===31&&byteView[1]===139;
+      const sourceText=isGzip
+       ?await new Response(new Blob([compressedBytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+       :new TextDecoder('utf-8').decode(compressedBytes);
+      let bookVerses=0,bookWords=0;
+      for(const line of sourceText.split(/\r?\n/)){
+       if(!line.trim())continue;
+       const record=JSON.parse(line);
+       bookVerses++;
+       const chapter=Number(record.chapter),verse=Number(record.verse);
+       if(!Number.isInteger(chapter)||!Number.isInteger(verse))throw new Error('Invalid source-native WLC reference in '+book);
+       const reference=chapter+':'+verse;
+       for(const word of record.words||[]){
+        bookWords++;
+        const raw=Array.isArray(word.strongs)?word.strongs.join(' '):String(word.strongs||'');
+        const matches=raw.match(/\bH0*(\d{1,4})\b/gi)||[];
+        for(const match of matches){
+         const digits=match.replace(/\D/g,'');
+         const id='H'+digits.padStart(4,'0');
+         const byBook=index[id]||(index[id]=Object.create(null));
+         const refs=byBook[book]||(byBook[book]=[]);
+         if(refs[refs.length-1]!==reference)refs.push(reference);
+         strongOccurrences++;
+        }
+       }
+      }
+      if(bookVerses!==Number(file.verses)||bookWords!==Number(file.words))throw new Error('WLC manifest coverage mismatch for '+book+': '+bookVerses+'/'+bookWords);
+      verseRecords+=bookVerses;wordRecords+=bookWords;
+     }));
+    }
+    index._meta={source:'Westminster Leningrad Codex / MorphHB',sourceCommit,books:sourceBooks.length,verseRecords,wordRecords,strongOccurrences,strongIds:Object.keys(index).length,numbering:'Source-native WLC chapter and verse fields'};
+    localWlcStrongVerseIndex=index;
+    if(dataCache){try{await dataCache.put(cacheKey,new Response(JSON.stringify(index),{headers:{'Content-Type':'application/json'}}))}catch(error){console.warn('WLC Strong index could not be persisted; it remains available for this session',error)}}
+    return index;
+   })().catch(error=>{console.warn('Rehla WLC Strong verse index unavailable',error);localWlcStrongVerseIndexPromise=null;return null});
+  }
+  return await localWlcStrongVerseIndexPromise;
+ };
  const loadLexicon=async()=>{if(localLexicon)return localLexicon;try{const r=await fetch('./data/strongs-ar.json?v=32',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);localLexicon=await r.json();return localLexicon}catch(e){console.error('Rehla dictionary load failed',e);return null}};
  const loadCopticLexicon=async()=>{if(localCopticLexicon)return localCopticLexicon;try{const r=await fetch('./data/BOHAIRIC_LEXICON_SEED.json',{cache:'force-cache'});if(!r.ok)return null;localCopticLexicon=await r.json();return localCopticLexicon}catch(e){return null}};
  const digits=s=>String(s||'').replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)));
@@ -2298,12 +2365,13 @@ function showDict(){
  const entrySearchText=(id,e)=>[id,e.meaning,(e.arabic||[]).join(' '),e.pronunciation,e.sourceLemma,e.sourceTransliteration,e.sourceGloss,e.source].join(' ');
  const strongMatches=(lex,q)=>Object.entries(lex||{}).filter(([id,e])=>/^([GH])\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning&&(!q||queryKey(entrySearchText(id,e)).includes(q)));
  const strongCard=(id,e)=>{
-  const byBook=localStrongVerseIndex?.[id]||{};
+  const sourceIndex=e.language==='greek'?localStrongVerseIndex:localWlcStrongVerseIndex;
+  const byBook=sourceIndex?.[id]||{};
   const groups=Object.entries(byBook).filter(([,refs])=>Array.isArray(refs)&&refs.length);
   const witnessCount=groups.reduce((sum,[,refs])=>sum+refs.length,0);
   const witnessMarkup=e.language==='greek'
-   ?(!localStrongVerseIndex?'<p class="dict-witness-note">تعذر تحميل فهرس الشواهد المحلي. أعد فتح القاموس للمحاولة مرة أخرى.</p>':(witnessCount?'<details class="dict-witnesses" data-dict-witnesses="'+esc(id)+'"><summary>شواهد العهد الجديد · '+witnessCount.toLocaleString('ar-EG')+' موضعًا في '+groups.length.toLocaleString('ar-EG')+' أسفار</summary><div class="dict-witness-body"><p class="dict-witness-note">اضغط لعرض مواضع الكلمة في نص Robinson–Pierpont 2018 المحلي.</p></div></details>':'<p class="dict-witness-note">لم يُعثر على موضع لهذا الرقم في فهرس Robinson–Pierpont 2018 المحلي للأسفار الـ27.</p>'))
-   :'<p class="dict-witness-note">فهرس الشواهد الحالي يغطي اليونانية في العهد الجديد من RP2018. ربط الشواهد العبرية من WLC واليونانية من السبعينية بالعهد القديم لم يكتمل بعد.</p>';
+   ?(!localStrongVerseIndex?'<p class="dict-witness-note">تعذر تحميل فهرس RP2018 المحلي. أعد فتح القاموس للمحاولة مرة أخرى.</p>':(witnessCount?'<details class="dict-witnesses" data-dict-witnesses="'+esc(id)+'"><summary>شواهد العهد الجديد · '+witnessCount.toLocaleString('ar-EG')+' موضعًا في '+groups.length.toLocaleString('ar-EG')+' أسفار</summary><div class="dict-witness-body"><p class="dict-witness-note">مواضع الرقم في نص Robinson–Pierpont 2018 المحلي.</p></div></details>':'<p class="dict-witness-note">لم يُعثر على موضع لهذا الرقم في فهرس Robinson–Pierpont 2018 المحلي للأسفار الـ27.</p>'))
+   :(!localWlcStrongVerseIndex?'<p class="dict-witness-note">تعذر تحميل فهرس WLC العبري المحلي. أعد فتح القاموس للمحاولة مرة أخرى.</p>':(witnessCount?'<details class="dict-witnesses" data-dict-witnesses="'+esc(id)+'"><summary>شواهد العهد القديم · WLC · '+witnessCount.toLocaleString('ar-EG')+' موضعًا في '+groups.length.toLocaleString('ar-EG')+' أسفار</summary><div class="dict-witness-body"><p class="dict-witness-note">المراجع من النص العبري WLC بترقيم السفر والإصحاح والآية في المصدر نفسه.</p></div></details>':'<p class="dict-witness-note">لم يُعثر على موضع لهذا الرقم في ملفات WLC العبرية الـ39 المحلية.</p>'));
   return '<article class="dict-entry-card"><div class="dict-entry-top"><h3>'+esc(id)+'</h3><span class="dict-entry-kind">'+(e.language==='greek'?'يوناني':'عبري')+'</span></div>'+(e.sourceLemma?'<div class="dict-entry-original"><b>المدخل في اللغة الأصلية</b><span class="dict-lemma" dir="ltr" lang="'+(e.language==='greek'?'grc':'he')+'">'+esc(e.sourceLemma)+'</span>'+(e.sourceTransliteration?'<span class="dict-translit">'+esc(e.sourceTransliteration)+'</span>':'')+(e.sourceGloss?'<span class="dict-entry-gloss">المقابل المعجمي: '+esc(e.sourceGloss)+'</span>':'')+'</div>':'')+(e.pronunciation?'<p class="dict-entry-arabic"><b>النطق بالعربية:</b> '+esc(e.pronunciation)+'</p>':'')+'<p class="dict-entry-meaning">'+esc(e.meaning)+'</p>'+(e.arabic?.length?'<p class="dict-entry-arabic"><b>المعاني العربية:</b> '+esc(e.arabic.join('، '))+'</p>':'')+witnessMarkup+(e.reviewStatus==='source-reviewed'?'<div class="dict-entry-source">حالة المدخل: تمت مراجعته أمام المعجم الأصلي.</div>':'')+'<div class="dict-entry-source">المصدر: '+esc(e.source||'قاموس رِحلة المحلي')+'</div><div class="dict-entry-actions"><button type="button" data-dict-copy="'+esc(id)+'">نسخ رقم Strong</button></div></article>';
  };
  const conceptCard=x=>{const links=(originalLinks[x[0]]||[]).filter(link=>{const e=localLexicon?.[link.id];return e&&typeof e==='object'&&e.language&&e.meaning});return'<article class="dict-entry-card"><div class="dict-entry-top"><h3>'+esc(x[0])+'</h3><span class="dict-entry-kind">مفهوم عربي</span></div><p class="dict-entry-meaning">'+esc(x[1])+'</p><div class="dict-entry-actions"><button type="button" class="secondary study-ref" data-ref="'+esc(x[2])+'">افتح الشاهد: '+esc(x[2])+'</button></div>'+(links.length?'<div class="dict-entry-original"><b>مدخل مرتبط باللغة الأصلية</b>'+links.map(link=>'<div><span dir="ltr">'+esc(link.id)+'</span> · '+esc(localLexicon[link.id].meaning)+' <button type="button" class="secondary study-original-ref" data-original-ref="'+esc(link.ref)+'">افتح الشاهد</button></div>').join('')+'</div>':'')+'</article>'};
@@ -2317,7 +2385,8 @@ function showDict(){
   const concepts=activeFilter==='strong'||activeFilter==='coptic'||(!q&&activeFilter==='all')?[]:dict.filter(x=>!q||queryKey([x[0],x[1],x[2]].join(' ')).includes(q)).slice(0,24);
   const copticEntries=activeFilter==='strong'||activeFilter==='concept'||(!q&&activeFilter==='all')?[]:(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||queryKey([e.lemma,e.arabic_gloss,e.english_gloss,String(e.id),...forms].join(' ')).includes(q)}).slice(0,18);
   const visibleStrong=strong;
-  if(visibleStrong.length)await loadStrongVerseIndex();
+  if(visibleStrong.some(([,entry])=>entry.language==='greek'))await loadStrongVerseIndex();
+  if(visibleStrong.some(([,entry])=>entry.language==='hebrew'))await loadWlcStrongVerseIndex();
   if(sequence!==dictRenderSequence||!p.isConnected)return;
   p.querySelector('#dictOverview').innerHTML='<div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('G')).length+'</b><span>مداخل يونانية</span></div><div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('H')).length+'</b><span>مداخل عبرية</span></div><div class="dict-stat"><b>'+((coptic?.entries||[]).length)+'</b><span>سجلات قبطية بحثية</span></div>';
   let html='';
@@ -2330,7 +2399,7 @@ function showDict(){
   p.querySelector('#dictRows').innerHTML=html||'<div class="dict-empty">لا توجد نتائج في هذا التصنيف.</div>';
   p.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.ref));
   p.querySelectorAll('[data-original-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.originalRef));
- p.querySelectorAll('[data-dict-witnesses]').forEach(details=>details.addEventListener('toggle',()=>{if(!details.open||details.dataset.loaded==='true')return;const id=details.dataset.dictWitnesses,byBook=localStrongVerseIndex?.[id]||{},body=details.querySelector('.dict-witness-body');if(!body)return;body.innerHTML=Object.entries(byBook).filter(([,refs])=>Array.isArray(refs)&&refs.length).map(([code,refs])=>{const bookName=books.find(book=>book.id===code)?.name||code;return '<section class="dict-witness-group"><strong>'+esc(bookName)+' · '+refs.length.toLocaleString('ar-EG')+' موضعًا</strong><div class="dict-witness-refs">'+refs.map(ref=>'<button type="button" data-dict-witness="'+esc(code)+'|'+esc(ref)+'">'+esc(ref)+'</button>').join('')+'</div></section>'}).join('')||'<p class="dict-witness-note">لا توجد شواهد مسجلة لهذا المدخل.</p>';body.querySelectorAll('[data-dict-witness]').forEach(button=>button.addEventListener('click',()=>{const [code,ref]=button.dataset.dictWitness.split('|'),[chapter,verse]=ref.split(':');openBook(code,Number(chapter),String(verse))}));details.dataset.loaded='true'}));
+ p.querySelectorAll('[data-dict-witnesses]').forEach(details=>details.addEventListener('toggle',()=>{if(!details.open||details.dataset.loaded==='true')return;const id=details.dataset.dictWitnesses,index=id.startsWith('H')?localWlcStrongVerseIndex:localStrongVerseIndex,byBook=index?.[id]||{},body=details.querySelector('.dict-witness-body');if(!body)return;body.innerHTML=Object.entries(byBook).filter(([,refs])=>Array.isArray(refs)&&refs.length).map(([code,refs])=>{const bookName=books.find(book=>book.id===code)?.name||code;return '<section class="dict-witness-group"><strong>'+esc(bookName)+' · '+refs.length.toLocaleString('ar-EG')+' موضعًا</strong><div class="dict-witness-refs">'+refs.map(ref=>'<button type="button" data-dict-witness="'+esc(code)+'|'+esc(ref)+'">'+esc(ref)+'</button>').join('')+'</div></section>'}).join('')||'<p class="dict-witness-note">لا توجد شواهد مسجلة لهذا المدخل.</p>';body.querySelectorAll('[data-dict-witness]').forEach(button=>button.addEventListener('click',()=>{const [code,ref]=button.dataset.dictWitness.split('|'),[chapter,verse]=ref.split(':');openBook(code,Number(chapter),String(verse))}));details.dataset.loaded='true'}));
   p.querySelectorAll('[data-dict-copy]').forEach(b=>b.onclick=async()=>{const value=b.dataset.dictCopy;try{await navigator.clipboard.writeText(value);b.textContent='تم النسخ'}catch{const temp=document.createElement('textarea');temp.value=value;p.appendChild(temp);temp.select();document.execCommand('copy');temp.remove();b.textContent='تم النسخ'}});
   lastQuery=q;
  };
