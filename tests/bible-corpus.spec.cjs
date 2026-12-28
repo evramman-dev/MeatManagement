@@ -3000,7 +3000,7 @@ test('Coptic letters in the Greek Unicode block use CS Ava Veni across dynamic a
       copticFont: coptic ? getComputedStyle(coptic).fontFamily : '',
       greekText: greek?.textContent || '',
       greekFont: greek ? getComputedStyle(greek).fontFamily : '',
-      classifier: document.getElementById('rehla-global-original-language-font-engine-v191')?.textContent || ''
+      classifier: document.getElementById('rehla-global-original-language-font-engine-v190')?.textContent || ''
     };
   });
   expect(result.copticText).toBe('ϣϧϥϭϫϯϢϦϤϬϪϮ');
