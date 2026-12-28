@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v197');
+  await expect(page.locator('.version')).toContainText('v198');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=450")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v450"');
+  expect(worker).toContain('const CACHE="rehla-v451"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=607"');
+  expect(worker).toContain('"./rehla-study.js?v=608"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2914,7 +2914,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v197', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v198', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3170,4 +3170,41 @@ test('Coptic letters in the Greek Unicode block use CS Ava Veni across dynamic a
   expect(result.greekText).toBe('αβ');
   expect(result.greekFont).toContain('SBL Greek');
   expect(result.classifier).toContain('\\u03E2-\\u03EF');
+});
+
+
+test('Rehla dictionary finds reviewed Strong numbers and displays source-aligned entries', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  await expect(page.locator('#dictQ')).toBeVisible();
+
+  for (const [id, lemma, gloss] of [
+    ['G5037', 'τε', 'and/both'],
+    ['G3551', 'νόμος', 'law'],
+    ['G1125', 'γράφω', 'to write']
+  ]) {
+    await page.locator('#dictQ').fill(id);
+    await expect(page.locator('#dictRows')).toContainText(id);
+    await expect(page.locator('#dictRows')).toContainText(lemma);
+    await expect(page.locator('#dictRows')).toContainText(gloss);
+  }
+
+  await page.locator('#dictQ').fill('G5037');
+  await page.locator('[data-dict-filter="strong"]').click();
+  await expect(page.locator('#dictRows')).toContainText('G5037');
+  await page.locator('#dictClear').click();
+  await page.locator('[data-dict-filter="concept"]').click();
+  await page.locator('#dictQ').fill('نعمة');
+  await expect(page.locator('#dictRows')).toContainText('نعمة');
+  await expect(page.locator('#dictRows')).toContainText('أف 2:8');
+
+  await page.setViewportSize({ width: 360, height: 820 });
+  const dimensions = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
