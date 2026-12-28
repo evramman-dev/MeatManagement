@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v455"');
+  expect(worker).toContain('const CACHE="rehla-v456"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -3236,7 +3236,7 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   await search.fill('G5037');
   const card = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
   await expect(card).toBeVisible();
-  const witnesses = card.locator('.dict-witnesses');
+  const witnesses = card.locator('[data-dict-witnesses]');
   await expect(witnesses.locator('summary')).toContainText(/١٨٨|188/);
   await witnesses.locator('summary').click();
   const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');

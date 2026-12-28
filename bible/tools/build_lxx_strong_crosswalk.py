@@ -135,7 +135,7 @@ def build() -> dict:
         "matchedVerseReferences": sum(len(refs) for by_book in compact.values() for refs in by_book.values()),
         "ambiguousWordOccurrences": ambiguous_occurrences,
         "ambiguousLemmaForms": len(ambiguous_lemmas),
-        "uniqueMatchesOutsideRehlaArabicDictionary": unique_not_in_rehla,
+        "wordOccurrencesWithUniqueMatchOutsideRehlaArabicDictionary": unique_not_in_rehla,
         "unmatchedWordOccurrences": unmatched_occurrences,
         "note": "This is a lemma-based crosswalk, not an explicit Strong number in the LXX source. No verse-level alignment or contextual guess is used."
     }
@@ -174,9 +174,9 @@ def build() -> dict:
         f"- الكلمات: {meta['wordRecords']:,}.",
         f"- مطابقات كلمات بلمّة فريدة: {meta['matchedWordOccurrences']:,}.",
         f"- أرقام Strong المتاحة في قاموس رِحلة: {meta['matchedStrongIds']:,}.",
-        f"- مراجع الآيات الفريدة: {meta['matchedVerseReferences']:,}.",
+        f"- إجمالي مراجع الآيات المفهرسة عبر أرقام Strong: {meta['matchedVerseReferences']:,}.",
         f"- كلمات بلمّة ملتبسة: {meta['ambiguousWordOccurrences']:,} عبر {meta['ambiguousLemmaForms']:,} لمّة.",
-        f"- مطابقات فريدة لرقم غير موجود في القاموس العربي الحالي: {meta['uniqueMatchesOutsideRehlaArabicDictionary']:,}.",
+        f"- كلمات ذات مطابقة لمّة فريدة لرقم غير موجود في القاموس العربي الحالي: {meta['wordOccurrencesWithUniqueMatchOutsideRehlaArabicDictionary']:,}.",
         f"- كلمات بلا مطابقة: {meta['unmatchedWordOccurrences']:,}.",
         "",
         "## أكثر اللمم الملتبسة",
