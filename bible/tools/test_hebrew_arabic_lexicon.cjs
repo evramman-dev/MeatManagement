@@ -349,11 +349,11 @@ for (const id of reviewedIds) {
   assert.equal(entry.sourceGloss, sourceEntry.gloss, id + " source gloss alignment");
   assert.ok(entry.source.includes("Tyndale House") && entry.source.includes("CC BY 4.0"), id + " source attribution and licence");
 }
-assert.equal(reviewedIds.length, 48, "the reviewed batch must contain 48 entries");
-assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 492);
+assert.equal(reviewedIds.length, 68, "the reviewed entries must contain 68 entries");
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 512);
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
-assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 601);
-assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 601);
+assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 581);
+assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 581);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
 console.log("Rehla Arabic Strong lexicon checks passed: 68 source-aligned entries, 47 Hebrew, 512 Greek, 581 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
