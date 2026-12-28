@@ -461,3 +461,7 @@ https://archive.org/details/bibleinarabic00lond/page/n650/mode/1up
 
 ### Matthew 3 release verification correction (2026-12-28)
 The first browser/corpus run exposed a stale service-worker registration in `bible/index.html`: the app still registered `sw.js?v=441` while `bible/sw.js` and the release assertions were already at v442. Updated the registration to `sw.js?v=442`. This is a cache-version alignment fix only; it does not change Bible text, verse numbering, or study content.
+
+## 2026-12-28 — فصل تدقيق النص عن توحيد الدراسات
+
+تغيير مركز الدراسات في هذه الدفعة اقتصر على منهج تنظيم التفسير، وربط المصادر، واكتمال سجلات الآيات. لم تُعدّل ملفات فان دايك أو صور طبعة 1872 أو النصوص أو ترقيم الآيات. تظل جميع نتائج مراجعة المواضع السبعة عشر كما هي، ولا تنتقل أي حالة غير محسومة بسبب هذا التحديث.
