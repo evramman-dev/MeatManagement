@@ -2099,7 +2099,12 @@ function bookDetail(id,chapterNumber=1){
    const tabKey=textTargets[target];
    if(tabKey)setTimeout(()=>{
     const reportSection=p.querySelector('#canonicalVerseStudy [data-research-section="'+target+'"]');
-    if(reportSection){reportSection.open=true;reportSection.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(reportSection){
+     const panel=reportSection.closest('[data-research-stage-panel]');
+     const stage=panel?.dataset.researchStagePanel;
+     if(stage)p.querySelector('#canonicalVerseResearch [data-research-stage="'+stage+'"]')?.click();
+     reportSection.open=true;reportSection.scrollIntoView({behavior:'smooth',block:'start'});return;
+    }
     p.querySelector('[data-verse-tab="'+tabKey+'"]')?.click();
    },100);
    return;
