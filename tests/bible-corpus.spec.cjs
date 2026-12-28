@@ -71,6 +71,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-1.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
+  expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
   expect(worker).toContain('"./rehla-study.js?v=605"');
   expect(worker).toContain("SBL_grk.ttf");
