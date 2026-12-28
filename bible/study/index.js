@@ -12,6 +12,17 @@ import {
   REHLA_SOURCE_REGISTRY,
   getRehlaSource
 } from "./sources.js";
+import {
+  REHLA_STUDY_STAGES,
+  getAvailableStudyStages,
+  getStudyStageContent
+} from "./methodology.js";
+import {
+  REHLA_STUDY_RECORD_SCHEMA_VERSION,
+  REHLA_STUDY_RECORD_STAGES,
+  normalizeLegacyVerseStudy,
+  validateStudyRecord
+} from "./record-schema.js";
 
 export const REHLA_STUDY = {
   schemaVersion: REHLA_STUDY_SCHEMA_VERSION,
@@ -24,7 +35,14 @@ export const REHLA_STUDY = {
     studyBundleShape
   },
   sources: REHLA_SOURCE_REGISTRY,
-  getSource: getRehlaSource
+  getSource: getRehlaSource,
+  stages: REHLA_STUDY_STAGES,
+  recordSchemaVersion: REHLA_STUDY_RECORD_SCHEMA_VERSION,
+  recordStages: REHLA_STUDY_RECORD_STAGES,
+  getAvailableStages: getAvailableStudyStages,
+  getStageContent: getStudyStageContent,
+  normalizeLegacyVerseStudy,
+  validateStudyRecord
 };
 
 export function createStudyBundle(overrides = {}) {
