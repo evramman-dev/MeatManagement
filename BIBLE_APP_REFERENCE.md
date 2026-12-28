@@ -268,3 +268,13 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - Curated Arabic coverage: 599 structured entries (552 Greek, 47 Hebrew); 541 legacy strings remain unreviewed.
 - Release targets: app v198, study script v608, Strong dictionary v31, service worker rehla-v451.
 - No Bible text, translation or verse numbering changed.
+
+
+## 2026-12-28 — مراجعة قاموس Strong، الدفعة الرابعة
+- تمت مراجعة 20 مدخلًا يونانيًا من الصيغ العربية القديمة بعد فحص تكرار أرقام Strong في ملفات RP2018 المحلية للأسفار الـ27.
+- طوبقت اللمّة والنقل اللاتيني والمقابل المعجمي مع القواميس اليونانية المحلية من STEPBible/BSB، وحُفظ المعنى العربي السابق دون إنشاء نطق أو ترجمة آلية.
+- المداخل: G0756، G4750، G1699، G4383، G4592، G3140، G0071، G0615، G4613، G2776، G4442، G5457، G2474، G4487، G4245، G4143، G1535، G1427، G2362، G1140.
+- أصبحت التغطية 619 مدخلًا مهيكلًا ومراجعًا: 572 يونانيًا و47 عبريًا، مع 521 صيغة قديمة متبقية خارج التغطية.
+- الإصدارات: التطبيق v199، ملف الدراسة v609، قاموس Strong v32، بيانات المصادر v25، وService Worker rehla-v452.
+- تقرير الدفعة: `bible/docs/REHLA_STRONGS_LEGACY_REVIEW_20261228_BATCH_04.md`.
+- لا تغيير في نصوص الكتاب أو الترجمات أو ترقيم الآيات.

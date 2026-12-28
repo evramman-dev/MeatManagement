@@ -1,5 +1,5 @@
-// Rehla Service Worker v451: caches the complete local original-language word-study corpus
-const CACHE="rehla-v451";
+// Rehla Service Worker v452: caches the complete local original-language word-study corpus
+const CACHE="rehla-v452";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=608",
+  "./rehla-study.js?v=609",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -43,7 +43,7 @@ const HEAVY_DATA_ASSETS=[
   "./fonts/FreeSerif.ttf",
   "./fonts/CS-Ava-Veni.woff2",
   "./data/svd-section-headings.json",
-  "./data/strongs-ar.json?v=31",
+  "./data/strongs-ar.json?v=32",
   "./data/BOHAIRIC_LEXICON_SEED.json",
   "./data/LANGUAGE_STUDY_CARDS.json",
   "./data/original-language-sources.json",

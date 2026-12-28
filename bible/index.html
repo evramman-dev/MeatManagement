@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v198 · تطوير قاموس رِحلة</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v199 · تطوير قاموس رِحلة</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -2734,7 +2734,7 @@ async function loadArabicLexiconGloss(strongs){
  if(READER_WORD_STUDY_CACHE[key])return READER_WORD_STUDY_CACHE[key];
  try{
   if(!READER_LOCAL_STRONGS_AR){
-   const response=await fetch("./data/strongs-ar.json?v=31",{cache:"force-cache"});
+   const response=await fetch("./data/strongs-ar.json?v=32",{cache:"force-cache"});
    if(!response.ok)return null;
    READER_LOCAL_STRONGS_AR=await response.json();
   }
@@ -3210,7 +3210,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=451").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=452").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3251,7 +3251,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=608"></script><script src="./rehla-liturgical.js?v=20261225-safe-cache-v172"></script>
+<script src="./rehla-study.js?v=609"></script><script src="./rehla-liturgical.js?v=20261225-safe-cache-v172"></script>
 
 <style id="rehla-reading-options-typography-v170">
 /* Every reading text element follows the font and spacing selected in Reading Options. */

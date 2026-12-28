@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v198');
+  await expect(page.locator('.version')).toContainText('v199');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=451")');
+  expect(html).toContain('register("./sw.js?v=452")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v451"');
+  expect(worker).toContain('const CACHE="rehla-v452"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=608"');
+  expect(worker).toContain('"./rehla-study.js?v=609"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2914,7 +2914,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v198', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v199', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3185,6 +3185,19 @@ test('Rehla dictionary finds reviewed Strong numbers and displays source-aligned
     ['G5037', 'τε', 'and/both'],
     ['G3551', 'νόμος', 'law'],
     ['G1125', 'γράφω', 'to write']
+  ]) {
+    await page.locator('#dictQ').fill(id);
+    await expect(page.locator('#dictRows')).toContainText(id);
+    await expect(page.locator('#dictRows')).toContainText(lemma);
+    await expect(page.locator('#dictRows')).toContainText(gloss);
+  }
+
+
+
+  for (const [id, lemma, gloss] of [
+    ['G0756', 'ἄρχομαι', 'to rule/begin'],
+    ['G4750', 'στόμα', 'mouth'],
+    ['G4383', 'πρόσωπον', 'face']
   ]) {
     await page.locator('#dictQ').fill(id);
     await expect(page.locator('#dictRows')).toContainText(id);
