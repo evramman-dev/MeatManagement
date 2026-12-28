@@ -2358,7 +2358,8 @@ function showDict(){
   }
   return await localWlcStrongVerseIndexPromise;
  };
- // LXX crosswalk accepts unique exact-lemma matches only; ambiguous Strong candidates never become visible witnesses.\n const loadLxxStrongVerseIndex=async()=>{
+ // LXX crosswalk accepts unique exact-lemma matches only; ambiguous Strong candidates never become visible witnesses.
+ const loadLxxStrongVerseIndex=async()=>{
   if(localLxxStrongVerseIndex)return localLxxStrongVerseIndex;
   if(!localLxxStrongVerseIndexPromise){
    localLxxStrongVerseIndexPromise=(async()=>{
