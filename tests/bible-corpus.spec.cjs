@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v200');
+  await expect(page.locator('.version')).toContainText('v201');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=453")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v453"');
+  expect(worker).toContain('const CACHE="rehla-v454"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=610"');
+  expect(worker).toContain('"./rehla-study.js?v=611"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2918,7 +2918,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v200', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v201', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3241,6 +3241,26 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   await witnesses.locator('summary').click();
   const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
   await expect(verse).toBeVisible();
+  await verse.click();
+  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
+});
+
+
+test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('H7225');
+  const card = page.locator('.dict-entry-card').filter({ hasText: 'H7225' }).first();
+  await expect(card).toBeVisible({ timeout: 60000 });
+  const witnesses = card.locator('.dict-witnesses');
+  await expect(witnesses.locator('summary')).toContainText('WLC');
+  await witnesses.locator('summary').click();
+  const verse = witnesses.locator('[data-dict-witness="GEN|1:1"]');
+  await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
   await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
 });
