@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v194');
+  await expect(page.locator('.version')).toContainText('v195');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=447")');
+  expect(html).toContain('register("./sw.js?v=448")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v447"');
+  expect(worker).toContain('const CACHE="rehla-v448"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=606"');
+  expect(worker).toContain('"./rehla-study.js?v=607"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2867,6 +2867,26 @@ test('study notebook keeps the draft and reports a storage failure', async ({ pa
   expect(saved).toBe(false);
 });
 
+test('Arabic Strong dictionary exposes source-checked Greek and Hebrew entries', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  await expect(page.locator('#dictQ')).toBeVisible();
+  await page.locator('#dictQ').fill('G0018');
+  const greek = page.locator('#dictRows');
+  await expect(greek).toContainText('جيد');
+  await expect(greek).toContainText('ἀγαθός');
+  await expect(greek).toContainText('good');
+  await expect(greek).toContainText('BSB-publishing');
+  await page.locator('#dictQ').fill('H2617');
+  const hebrew = page.locator('#dictRows');
+  await expect(hebrew).toContainText('رحمة');
+  await expect(hebrew).toContainText('חֶ֫סֶד');
+  await expect(hebrew).toContainText('kindness');
+  await expect(hebrew).toContainText('STEPBible');
+});
+
 test.describe('Rehla PWA offline recovery', () => {
   test.use({ serviceWorkers: 'allow' });
 
@@ -2894,7 +2914,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v194', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v195', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');

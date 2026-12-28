@@ -37,6 +37,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Validate Arabic Strong lexicon against source dictionaries
+        run: node bible/tools/test_hebrew_arabic_lexicon.cjs
+
 
       - name: Validate Rehla pilot study data and publication gates
         run: node bible/study/pilots/validate.mjs
