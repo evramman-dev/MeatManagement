@@ -3,7 +3,7 @@
  * Bible text remains outside this model.
  */
 
-export const REHLA_STUDY_SCHEMA_VERSION = 1;
+export const REHLA_STUDY_SCHEMA_VERSION = 2;
 
 export const bookIntroductionShape = {
   id: "",
