@@ -6,17 +6,17 @@
 export const REHLA_PILOT_VERSION = "0.3.0";
 
 export const REHLA_PILOT_METHOD = {
-  sequence: ["information", "explanation", "theologicalMeaning", "languageAnalysis", "background", "crossReferences", "reflection", "application", "sourceRefs"],
+  sequence: ["comparison", "language", "lexicon", "context", "exegesis", "theology", "patristic", "application", "sources"],
   layers: {
-    information: "ملاحظة ما يقوله النص دون إدخال تفسير غير مميز",
-    explanation: "شرح المعنى في السياق الأدبي والكتابي",
-    theologicalMeaning: "الدلالة اللاهوتية عند وجود معالجة موثقة",
-    languageAnalysis: "تحليل الكلمات الأصلية عند توافر بيانات لغوية ومراجع",
-    background: "الخلفية التاريخية والثقافية والجغرافية عند ثبوتها",
-    crossReferences: "الشواهد والروابط الكتابية مع بيان العلاقة",
-    reflection: "تأمل نابع من حركة الوحدة الأدبية",
-    application: "خطوة عملية مرتبطة بالنص",
-    sourceRefs: "المصادر ومواضعها وحالة مراجعتها"
+    comparison: "مقارنة الشواهد والترجمات مع تحديد نوع الاختلاف",
+    language: "تحليل الصيغ والكلمات الأصلية",
+    lexicon: "المعنى المعجمي والمعنى السياقي",
+    context: "الملاحظة النصية والسياق والبناء الأدبي والخلفية",
+    exegesis: "شرح المعنى في سياق الوحدة والسفر",
+    theology: "الشواهد الكتابية والربط اللاهوتي",
+    patristic: "التفسير الآبائي والكنسي",
+    application: "التأمل والتطبيق والصلاة",
+    sources: "المراجع ومواضعها وحالة المراجعة"
   },
   principles: [
     "Keep textual observations separate from interpretation.",
