@@ -424,7 +424,7 @@ assert.deepEqual(hebrewSourceBridge.entries.H0430, {
   sourceLemma: "אֱלֹהִים",
   sourceTransliteration: "e.lo.him",
   sourceGloss: "God",
-  sourceDefinition: "This name means  gods (plural intensive-singular meaning), God\\nAnother name of ye.ho.vah (יהוה LORD H3068G)",
+  sourceDefinition: "This name means  gods (plural intensive-singular meaning), God\nAnother name of ye.ho.vah (יהוה LORD H3068G)",
   sourceMorphology: "H:N-M",
   sourceDisambiguation: "H0430G = a Name of",
   sourceName: "OpenScriptures Strong's",
@@ -435,5 +435,11 @@ assert.deepEqual(hebrewSourceBridge.entries.H0430, {
 });
 assert.ok(dictionary.G5037.sourceLemma && dictionary.G5037.sourceTransliteration && dictionary.G5037.sourceGloss);
 assert.equal(dictionary.G5037.reviewStatus, "source-reviewed");
-assert.match((await fs.promises.readFile(root + "/rehla-study.js", "utf8")), /hebrew-strongs-card-index\\.json\\?v=1/);
-assert.match((await fs.promises.readFile(root + "/rehla-study.js", "utf8")), /exact-strong-id-linked/);
+
+assert.ok(studyScript.includes("hebrew-strongs-card-index.json?v=1"), "dictionary must load the exact-ID Hebrew source bridge");
+assert.ok(studyScript.includes("exact-strong-id-linked"), "dictionary must distinguish source linkage from editorial review");
+for (const [id, fields] of Object.entries(hebrewSourceBridge.entries)) {
+  assert.ok(dictionary[id] && dictionary[id].language === "hebrew", id + " must exist in the curated Hebrew dictionary");
+  assert.ok(fields.sourceLemma && fields.sourceTransliteration && fields.sourceGloss, id + " must have original source fields");
+  assert.equal(fields.sourceReviewStatus, "exact-strong-id-linked", id + " must not be mislabeled as editorially reviewed");
+}

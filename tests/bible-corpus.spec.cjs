@@ -55,7 +55,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v202');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=454")');
+  expect(html).toContain('register("./sw.js?v=455")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=611"');
+  expect(worker).toContain('"./rehla-study.js?v=612"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -3263,4 +3263,30 @@ test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', a
   await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
   await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
+});
+
+
+test('Rehla Hebrew and Greek Strong cards show a consistent source and review structure', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('H0430');
+  const hebrew = page.locator('.dict-entry-card').filter({ hasText: 'H0430' }).first();
+  await expect(hebrew).toBeVisible();
+  await expect(hebrew).toContainText('אֱלֹהִים');
+  await expect(hebrew).toContainText('e.lo.him');
+  await expect(hebrew).toContainText('God');
+  await expect(hebrew).toContainText('مطابقة آلية لمعرّف Strong');
+  await expect(hebrew).toContainText('CC BY-SA');
+  await expect(hebrew.locator('details.dict-source-definition')).toBeVisible();
+  await search.fill('G5037');
+  const greek = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
+  await expect(greek).toBeVisible();
+  await expect(greek).toContainText('τε');
+  await expect(greek).toContainText('te');
+  await expect(greek).toContainText('and/both');
+  await expect(greek).toContainText('تمت مراجعة بيانات المصدر');
 });
