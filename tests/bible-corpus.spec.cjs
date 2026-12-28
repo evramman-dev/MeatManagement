@@ -3237,7 +3237,7 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   const card = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
   await expect(card).toBeVisible();
   const witnesses = card.locator('.dict-witnesses');
-  await expect(witnesses.locator('summary')).toContainText('188');
+  await expect(witnesses.locator('summary')).toContainText(/١٨٨|188/);
   await witnesses.locator('summary').click();
   const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
   await expect(verse).toBeVisible();
