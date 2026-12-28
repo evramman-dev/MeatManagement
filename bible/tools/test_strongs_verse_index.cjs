@@ -10,6 +10,7 @@ assert.equal(manifest.source.commit, "27a45ff1b7be6c17ccbfeac414f3f55732ae8e28")
 assert.equal(manifest.scope.books, 27);
 assert.equal(manifest.scope.verses, 7957);
 assert.equal(manifest.scope.tokens, 140149);
+assert.equal(manifest.scope.strong_ids, 1085);
 assert.equal(manifest.indexed_files.length, 3);
 const index = Object.create(null);
 let verses = 0, tokens = 0;
@@ -37,6 +38,7 @@ for (const file of manifest.indexed_files) {
 assert.equal(verses, manifest.scope.verses);
 assert.equal(tokens, manifest.scope.tokens);
 assert.equal(books.size, 27);
+assert.equal(Object.keys(index).length, manifest.scope.strong_ids);
 for (const [strong, expected] of Object.entries({
   G5037: { MAT: ["22:10"], ACT: ["1:1"] },
   G3551: { MAT: ["5:17"], GAL: ["3:10"] },
