@@ -419,7 +419,7 @@ for (const id of ["G5037","G3551","G1125"]) {
 
 
 assert.equal(hebrewSourceBridge._meta.linkedEntries, 47, "all curated Hebrew Strong entries must have exact-ID source metadata");
-assert.equal(hebrewSourceBridge._meta.license, "CC BY-SA");
+assert.equal(hebrewSourceBridge._meta.license, "CC BY 4.0");
 assert.deepEqual(hebrewSourceBridge.entries.H0430, {
   sourceLemma: "אֱלֹהִים",
   sourceTransliteration: "e.lo.him",
@@ -427,9 +427,10 @@ assert.deepEqual(hebrewSourceBridge.entries.H0430, {
   sourceDefinition: "This name means  gods (plural intensive-singular meaning), God\nAnother name of ye.ho.vah (יהוה LORD H3068G)",
   sourceMorphology: "H:N-M",
   sourceDisambiguation: "H0430G = a Name of",
-  sourceName: "OpenScriptures Strong's",
-  sourceRepository: "openscriptures/strongs",
-  sourceLicense: "CC BY-SA",
+  sourceName: "STEPBible TBESH",
+  sourceRepository: "BSB-publishing/bsb-data-output",
+  sourceAttribution: "STEPBible TBESH, Tyndale House Cambridge; BSB-publishing/bsb-data-output",
+  sourceLicense: "CC BY 4.0",
   sourceReviewStatus: "exact-strong-id-linked",
   sourceLinkedAt: "2026-12-29"
 });
@@ -447,3 +448,6 @@ for (const [id, fields] of Object.entries(hebrewSourceBridge.entries)) {
 assert.ok(studyScript.includes("loadLxxStrongVerseIndex"), "dictionary must load the verified LXX lemma crosswalk");
 assert.ok(studyScript.includes("data-dict-lxx-witnesses"), "Greek cards must expose unique LXX lemma witnesses");
 assert.ok(studyScript.includes("unique-exact-lemma"), "LXX card witnesses must require a unique exact lemma match");
+
+assert.equal(hebrewSourceBridge.entries.H0430.sourceReviewStatus, "exact-strong-id-linked");
+assert.equal(dictionary.H0430.reviewStatus, undefined, "source linkage must not be presented as completed editorial review");
