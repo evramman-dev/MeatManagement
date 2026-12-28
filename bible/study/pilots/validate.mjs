@@ -225,6 +225,10 @@ assert.deepEqual(canonicalStages, ["text", ...REHLA_STUDY_RECORD_STAGES],
 assert.deepEqual(REHLA_PILOT_METHOD.sequence, REHLA_STUDY_RECORD_STAGES,
   "pilot literary units must use the same stage sequence as verse records");
 
+const expectedChapterVerseCounts = {
+  GEN: { 1: 31, 2: 25, 3: 24, 4: 26, 5: 32, 6: 22, 7: 24, 8: 22 },
+  MAT: { 1: 25, 2: 23, 3: 17 }
+};
 const chapterInventory = [];
 const unresolvedChapterSources = new Set();
 let normalizedVerseCount = 0;
@@ -234,6 +238,13 @@ for (const [bookCode, chapters] of Object.entries(REHLA_VERSE_CHAPTER_STUDIES)) 
     assert.equal(study.bookCode, bookCode, `${bookCode} ${chapterNo}: bookCode mismatch`);
     assert.equal(Number(study.chapter), chapterNo, `${bookCode} ${chapterNo}: chapter number mismatch`);
     assert.ok(Array.isArray(study.verses) && study.verses.length > 0, `${bookCode} ${chapterNo}: verse records required`);
+    const expectedCount = expectedChapterVerseCounts[bookCode]?.[chapterNo];
+    assert.ok(Number.isInteger(expectedCount), `${bookCode} ${chapterNo}: expected verse count must be declared`);
+    assert.equal(study.verses.length, expectedCount,
+      `${bookCode} ${chapterNo}: every canonical verse must have exactly one study record`);
+    const orderedVerseNumbers = study.verses.map(verse => Number(verse.verse)).sort((a,b)=>a-b);
+    assert.deepEqual(orderedVerseNumbers, Array.from({length:expectedCount},(_,index)=>index+1),
+      `${bookCode} ${chapterNo}: study records must cover every verse exactly once`);
     const verseIds = study.verses.map(verse => verse.id);
     assert.equal(new Set(verseIds).size, verseIds.length, `${bookCode} ${chapterNo}: duplicate verse record IDs`);
     for (const verse of study.verses) {
