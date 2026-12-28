@@ -291,3 +291,11 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 ## 2026-12-29 — Original-language Strong source audit gate
 
 Added `bible/tools/audit_original_language_strong_sources.py` and wired it into the Bible corpus CI. The audit reads the compressed WLC and LXX word-study files listed in the local manifest, verifies per-file record counts, and records the actual JSONL field layout plus explicit Strong-ID occurrences in lemma/Strong fields. Its report is uploaded as a 30-day CI artifact. This is a source-inspection gate only: it does not create cross-edition verse alignments, infer Strong IDs for LXX tokens, or change any Bible text or numbering.
+
+
+### WLC/LXX Strong source audit result — 2026-12-29
+- WLC audit: all 39/39 files passed; 23,213 verse records; 305,507 word items; 299,556 explicit Strong-ID occurrences in words[].strongs.
+- LXX audit: all 59/59 groups passed; 30,603 verse records; 623,440 word items; zero explicit H/G Strong IDs in words[].strongs.
+- All source record counts matched the pinned manifest; no malformed JSONL records were found.
+- Conclusion: WLC is ready for a source-native H-index. The current LXX dataset is not a Strong-number source and must not be force-aligned.
+- CI artifact: rehla-original-language-strong-source-audit, run 52399807808. No app or Bible text change in this stage.
