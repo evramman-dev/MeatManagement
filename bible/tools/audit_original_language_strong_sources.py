@@ -24,8 +24,8 @@ def walk(value, path="$"):
             yield child_path, key, child
             yield from walk(child, child_path)
     elif isinstance(value, list):
-        for index, child in enumerate(value[:8]):
-            yield from walk(child, f"{path}[{index}]")
+        for child in value:
+            yield from walk(child, f"{path}[]")
 
 
 def inspect_source(source_id, meta, root):
