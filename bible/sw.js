@@ -1,5 +1,5 @@
 // Rehla Service Worker v448: caches the complete local original-language word-study corpus
-const CACHE="rehla-v449";
+const CACHE="rehla-v450";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -43,7 +43,7 @@ const HEAVY_DATA_ASSETS=[
   "./fonts/FreeSerif.ttf",
   "./fonts/CS-Ava-Veni.woff2",
   "./data/svd-section-headings.json",
-  "./data/strongs-ar.json?v=29",
+  "./data/strongs-ar.json?v=30",
   "./data/BOHAIRIC_LEXICON_SEED.json",
   "./data/LANGUAGE_STUDY_CARDS.json",
   "./data/original-language-sources.json",
