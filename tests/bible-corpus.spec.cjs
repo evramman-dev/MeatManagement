@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v193');
+  await expect(page.locator('.version')).toContainText('v194');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=446")');
+  expect(html).toContain('register("./sw.js?v=447")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v446"');
+  expect(worker).toContain('const CACHE="rehla-v447"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -86,6 +86,8 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('async function precacheWordStudyDatasets(dataCache)');
   expect(worker).toContain('Object.values(manifest.wlc||{})');
   expect(worker).toContain('Object.values(manifest.lxx||{})');
+  expect(worker).toContain('Object.values(manifest.rp2018||{})');
+  expect(worker).toContain('fetch("./data/word-study/manifest.json",{cache:"no-cache"})');
   expect(worker).toContain('const batchSize=4');
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
@@ -1428,6 +1430,7 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
     const assets = [
       ...Object.values(manifest.wlc || {}),
       ...Object.values(manifest.lxx || {}),
+      ...Object.values(manifest.rp2018 || {}),
       manifest.greek_lemma_index
     ].filter(Boolean);
     const cache = await caches.open('rehla-data-v1');
@@ -1445,10 +1448,20 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
       window.rehlaGetCanonicalStudyWords('1MA', 1, 1),
       window.rehlaGetCanonicalStudyWords('1ES', 1, 1)
     ]);
+    const rp2018Samples = await Promise.all(['MAT', 'MAR', 'ACT', 'ROM', 'HEB', 'REV'].map(book =>
+      window.rehlaGetCanonicalStudyWords(book, 1, 1)
+    ));
     return {
       wlcBooks: Object.keys(manifest.wlc || {}).length,
       lxxBooks: Object.keys(manifest.lxx || {}).length,
+      rp2018Books: Object.keys(manifest.rp2018 || {}).length,
       declaredVerses: manifest.totals,
+      rp2018Samples: rp2018Samples.map((item, index) => ({
+        book: ['MAT', 'MAR', 'ACT', 'ROM', 'HEB', 'REV'][index],
+        words: item.greek.length,
+        morphology: item.greek[0]?.morphology || '',
+        source: item.greek[0]?.source || ''
+      })),
       missingAssets: checks.filter(item => !item.ok).map(item => item.path),
       notCached: checks.filter(item => !item.cached).map(item => item.path),
       samples: samples.map((item, index) => ({
@@ -1461,6 +1474,8 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
   });
   expect(result.wlcBooks).toBe(39);
   expect(result.lxxBooks).toBe(59);
+  expect(result.rp2018Books).toBe(27);
+  expect(result.declaredVerses.rp2018).toEqual({ books: 27, verses: 7957, words: 140149, bytes: 3421544 });
   expect(result.declaredVerses.wlc.verses).toBe(23213);
   expect(result.declaredVerses.lxx.verses).toBe(30603);
   expect(result.missingAssets).toEqual([]);
@@ -1471,7 +1486,13 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
   }
   expect(result.samples.find(item => item.book === 'DAN').hebrew).toBeGreaterThan(0);
   expect(result.samples.find(item => item.book === 'EXO').hebrew).toBeGreaterThan(0);
+  for (const sample of result.rp2018Samples) {
+    expect(sample.words, sample.book + ' RP2018 words').toBeGreaterThan(0);
+    expect(sample.morphology).toMatch(/[A-Z]/);
+    expect(sample.source).toContain('Robinson-Pierpont 2018');
+  }
   });
+
 });
 
 test('word-study lexicon lookup uses local dictionaries only', async () => {
