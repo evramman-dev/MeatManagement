@@ -1,5 +1,5 @@
 // Rehla Service Worker v442: caches language defaults with the split core/data strategy
-const CACHE="rehla-v442";
+const CACHE="rehla-v443";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,13 +9,14 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=603",
+  "./rehla-study.js?v=605",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
   "./coptic-legacy-fonts.js?v=1",
   "./study/content/index.js",
   "./study/methodology.js",
+  "./study/sources.js",
   "./study/content/chapters/genesis-1.js",
   "./study/content/chapters/genesis-2.js",
   "./study/content/chapters/genesis-3.js",
