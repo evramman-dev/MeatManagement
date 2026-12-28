@@ -18,9 +18,9 @@
 ## 3. بنية بيانات الدراسة (`bible/study/`)
 - `bible/study/books.js` — كتالوج الأسفار الـ**73** وفق القانون القبطي الأرثوذكسي.
 - `bible/study/content/` — **73** ملف مقدمة/دراسة سفر + `index.js`.
-- `bible/study/content/chapters/` — **8** ملفات دراسة إصحاحات (`genesis-1.js` .. `genesis-8.js`).
+- `bible/study/content/chapters/` — **11** ملف دراسة إصحاحات (`genesis-1.js` .. `genesis-8.js`، `matthew-1.js` .. `matthew-3.js`).
 - `bible/study/pilots/` — النموذجان التجريبيان (`index.js`، `psalm23-research.js`، `validate.mjs`).
-- `bible/study/sources.js` — سجل المراجع المركزي (**122** مرجعًا).
+- `bible/study/sources.js` — سجل المراجع المركزي (**134** مرجعًا).
 
 ## 4. النصوص والمعاجم المحلية (`bible/data/`)
 - العربية: `ar-svd-1865.jsonl.gz`، `ar-keh-2012.jsonl.gz`، `ar-deutero-1877/`
