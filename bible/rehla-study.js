@@ -2194,7 +2194,79 @@ function bookDetail(id,chapterNumber=1){
 
 function showDict(){
  const p=document.getElementById('studyPanel');
- p.innerHTML='<div class="card"><div class="eyebrow">معاجم وفهارس</div><h2>قاموس رِحلة</h2><p class="note">تعريفات عربية وشواهد من اللغات الأصلية. ابحث عن معنى عربي أو مدخل أصلي أو رقم Strong’s أو النطق.</p><div class="study-search"><input id="dictQ" type="search" placeholder="ابحث عن كلمة أو مفهوم أو صيغة قبطية"><button id="dictGo" class="primary">بحث</button></div><div id="dictRows" class="study-list" style="margin-top:12px"></div></div>';
+ p.innerHTML=`<style>
+ .rehla-dictionary{--dict-green:#173c2c;--dict-line:#dfe7e0;--dict-muted:#66766b;color:var(--text,#20352a)}
+ .rehla-dictionary-hero{padding:18px;border:1px solid var(--dict-line);border-radius:20px;background:linear-gradient(145deg,#f4f8f4 0%,#fff 70%);position:relative;overflow:hidden}
+ .rehla-dictionary-hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(23,60,44,.08);border-radius:50%;left:-55px;top:-65px;box-shadow:0 0 0 18px rgba(23,60,44,.025),0 0 0 38px rgba(23,60,44,.02)}
+ .rehla-dictionary-eyebrow{font-size:.76rem;font-weight:800;color:#7b6843;letter-spacing:.02em}
+ .rehla-dictionary-hero h2{margin:5px 0 7px;font-size:1.45rem;color:var(--dict-green)}
+ .rehla-dictionary-hero p{margin:0;color:var(--dict-muted);font-size:.91rem;line-height:1.8;max-width:58ch}
+ .dict-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;margin-top:16px;position:relative;z-index:1}
+ .dict-search-row input{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1px solid #cbd8ce;border-radius:13px;background:#fff;color:#20352a;font:inherit;outline:none}
+ .dict-search-row input:focus{border-color:#52765f;box-shadow:0 0 0 3px rgba(23,60,44,.1)}
+ .dict-search-row button{min-height:46px;padding:9px 14px;border:0;border-radius:12px;background:var(--dict-green);color:#fff;font:inherit;font-weight:750}
+ .dict-search-row button.dict-clear{background:#e9efea;color:#294936}
+ .dict-shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0;position:relative;z-index:1}
+ .dict-shortcuts button,.dict-filter{border:1px solid var(--dict-line);border-radius:999px;padding:7px 11px;background:#fff;color:#355341;font:inherit;font-size:.8rem;font-weight:700}
+ .dict-shortcuts button{background:#f8faf8}
+ .dict-filter-row{display:flex;gap:7px;overflow-x:auto;padding:13px 1px 4px;scrollbar-width:thin}
+ .dict-filter[aria-pressed=true]{background:var(--dict-green);border-color:var(--dict-green);color:#fff}
+ .dict-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+ .dict-stat{padding:10px 11px;border:1px solid var(--dict-line);border-radius:13px;background:#fff}
+ .dict-stat b{display:block;font-size:1.05rem;color:var(--dict-green);font-variant-numeric:tabular-nums}
+ .dict-stat span{font-size:.72rem;color:var(--dict-muted)}
+ .dict-result-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 9px}
+ .dict-result-head strong{font-size:.92rem;color:#294936}
+ .dict-result-head small{font-size:.76rem;color:var(--dict-muted)}
+ .dict-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+ .dict-entry-card{padding:14px;border:1px solid var(--dict-line);border-radius:16px;background:#fff;box-shadow:0 4px 15px rgba(25,53,35,.035);min-width:0}
+ .dict-entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+ .dict-entry-top h3{margin:0;color:var(--dict-green);font-size:1rem}
+ .dict-entry-kind{display:inline-flex;padding:4px 8px;border-radius:999px;background:#edf3ee;color:#496451;font-size:.68rem;font-weight:800;white-space:nowrap}
+ .dict-entry-original{margin:10px 0 7px;padding:10px;border-radius:11px;background:#f5f8f5;display:grid;gap:4px}
+ .dict-entry-original b{font-size:.72rem;color:var(--dict-muted)}
+ .dict-entry-original .dict-lemma{font-family:"SBL Greek","Noto Serif",serif;font-size:1.18rem;color:#203d2b;overflow-wrap:anywhere}
+ .dict-entry-original .dict-translit{font-size:.78rem;color:#52685a;direction:ltr;text-align:left}
+ .dict-entry-gloss{font-size:.78rem;color:#68766b;line-height:1.6}
+ .dict-entry-meaning{margin:9px 0 0;font-size:.94rem;line-height:1.8;color:#263d2e}
+ .dict-entry-arabic{margin:5px 0 0;font-size:.8rem;line-height:1.7;color:#596d5e}
+ .dict-entry-source{margin-top:10px;padding-top:8px;border-top:1px solid #edf1ed;font-size:.68rem;line-height:1.6;color:#78857b}
+ .dict-entry-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+ .dict-entry-actions button{border:1px solid #d8e2da;border-radius:9px;padding:6px 9px;background:#f7faf7;color:#355341;font:inherit;font-size:.75rem;font-weight:700}
+ .dict-empty{padding:22px 14px;text-align:center;border:1px dashed #cbd8ce;border-radius:15px;background:#f8faf8;color:#637268;line-height:1.8}
+ .dict-empty b{display:block;color:#294936;margin-bottom:4px}
+ .dict-section-label{margin:15px 2px 8px;font-size:.84rem;font-weight:800;color:#496451}
+ .dict-coptic-note{padding:9px 11px;border-radius:10px;background:#fbf8f0;color:#77643f;font-size:.75rem;line-height:1.7}
+ @media(max-width:430px){.dict-search-row{grid-template-columns:minmax(0,1fr) auto}.dict-search-row .dict-clear{grid-column:2}.dict-overview{gap:6px}.dict-stat{padding:9px 7px}.dict-stat span{font-size:.67rem}}
+ </style>
+ <section class="rehla-dictionary" dir="rtl">
+  <div class="rehla-dictionary-hero">
+   <div class="rehla-dictionary-eyebrow">مركز المعاجم والفهارس</div>
+   <h2>قاموس رِحلة</h2>
+   <p>ابحث في المعاني العربية، واللمّات اليونانية والعبرية، والنطق، وأرقام Strong. كل مدخل يعرض بياناته ومصدره بوضوح.</p>
+   <div class="dict-search-row">
+    <input id="dictQ" type="search" autocomplete="off" spellcheck="false" aria-label="ابحث في قاموس رِحلة" placeholder="مثال: G5037 أو محبة أو νόμος">
+    <button id="dictGo" type="button">ابحث</button>
+    <button id="dictClear" class="dict-clear" type="button" aria-label="مسح البحث">مسح</button>
+   </div>
+   <div class="dict-shortcuts" aria-label="عمليات بحث مقترحة">
+    <button type="button" data-dict-query="G5037">G5037</button>
+    <button type="button" data-dict-query="G3551">G3551</button>
+    <button type="button" data-dict-query="G1125">G1125</button>
+    <button type="button" data-dict-query="H7225">H7225</button>
+    <button type="button" data-dict-query="محبة">محبة</button>
+    <button type="button" data-dict-query="نعمة">نعمة</button>
+   </div>
+  </div>
+  <div class="dict-filter-row" role="group" aria-label="تصفية أنواع النتائج">
+   <button type="button" class="dict-filter" data-dict-filter="all" aria-pressed="true">الكل</button>
+   <button type="button" class="dict-filter" data-dict-filter="strong" aria-pressed="false">Strong واللغات الأصلية</button>
+   <button type="button" class="dict-filter" data-dict-filter="concept" aria-pressed="false">المفاهيم العربية</button>
+   <button type="button" class="dict-filter" data-dict-filter="coptic" aria-pressed="false">المفردات القبطية</button>
+  </div>
+  <div class="dict-overview" id="dictOverview" aria-live="polite"></div>
+  <div id="dictRows" aria-live="polite"></div>
+ </section>`;
  const originalLinks={
   'نعمة':[{id:'G5485',ref:'أف 2:8'}],'إيمان':[{id:'G4102',ref:'عب 11:1'}],
   'عهد':[{id:'H1285',ref:'خر 24:7'},{id:'G1242',ref:'لو 22:20'}],
@@ -2207,34 +2279,49 @@ function showDict(){
   'الله':[{id:'H0430',ref:'تك 1:1'}],'كلمة':[{id:'H1697',ref:'تث 8:3'}],
   'روح':[{id:'H7307',ref:'تك 1:2'}],'سلام':[{id:'H7965',ref:'مز 29:11'}]
  };
- let localLexicon=null,localCopticLexicon=null;
- const loadLexicon=async()=>{if(localLexicon)return localLexicon;try{const r=await fetch('./data/strongs-ar.json?v=28',{cache:'force-cache'});if(!r.ok)return null;localLexicon=await r.json();return localLexicon}catch(e){return null}};
+ let localLexicon=null,localCopticLexicon=null,activeFilter='all';
+ const loadLexicon=async()=>{if(localLexicon)return localLexicon;try{const r=await fetch('./data/strongs-ar.json?v=31',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);localLexicon=await r.json();return localLexicon}catch(e){console.error('Rehla dictionary load failed',e);return null}};
  const loadCopticLexicon=async()=>{if(localCopticLexicon)return localCopticLexicon;try{const r=await fetch('./data/BOHAIRIC_LEXICON_SEED.json',{cache:'force-cache'});if(!r.ok)return null;localCopticLexicon=await r.json();return localCopticLexicon}catch(e){return null}};
+ const digits=s=>String(s||'').replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)));
+ const queryKey=s=>{let q=searchKey(digits(String(s||'').trim()));q=q.replace(/^([gh])\s*0*(\d{1,4})$/i,(_,prefix,num)=>prefix+num.padStart(4,'0'));return q};
+ const entrySearchText=(id,e)=>[id,e.meaning,(e.arabic||[]).join(' '),e.pronunciation,e.sourceLemma,e.sourceTransliteration,e.sourceGloss,e.source].join(' ');
+ const strongMatches=(lex,q)=>Object.entries(lex||{}).filter(([id,e])=>/^([GH])\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning&&(!q||queryKey(entrySearchText(id,e)).includes(q)));
+ const strongCard=(id,e)=>'<article class="dict-entry-card"><div class="dict-entry-top"><h3>'+esc(id)+'</h3><span class="dict-entry-kind">'+(e.language==='greek'?'يوناني':'عبري')+'</span></div>'+(e.sourceLemma?'<div class="dict-entry-original"><b>المدخل في اللغة الأصلية</b><span class="dict-lemma" dir="ltr" lang="'+(e.language==='greek'?'grc':'he')+'">'+esc(e.sourceLemma)+'</span>'+(e.sourceTransliteration?'<span class="dict-translit">'+esc(e.sourceTransliteration)+'</span>':'')+(e.sourceGloss?'<span class="dict-entry-gloss">المقابل المعجمي: '+esc(e.sourceGloss)+'</span>':'')+'</div>':'')+(e.pronunciation?'<p class="dict-entry-arabic"><b>النطق بالعربية:</b> '+esc(e.pronunciation)+'</p>':'')+'<p class="dict-entry-meaning">'+esc(e.meaning)+'</p>'+(e.arabic?.length?'<p class="dict-entry-arabic"><b>المعاني العربية:</b> '+esc(e.arabic.join('، '))+'</p>':'')+(e.reviewStatus==='source-reviewed'?'<div class="dict-entry-source">حالة المدخل: تمت مراجعته أمام المعجم الأصلي.</div>':'')+'<div class="dict-entry-source">المصدر: '+esc(e.source||'قاموس رِحلة المحلي')+'</div><div class="dict-entry-actions"><button type="button" data-dict-copy="'+esc(id)+'">نسخ رقم Strong</button></div></article>';
+ const conceptCard=x=>{const links=(originalLinks[x[0]]||[]).filter(link=>{const e=localLexicon?.[link.id];return e&&typeof e==='object'&&e.language&&e.meaning});return'<article class="dict-entry-card"><div class="dict-entry-top"><h3>'+esc(x[0])+'</h3><span class="dict-entry-kind">مفهوم عربي</span></div><p class="dict-entry-meaning">'+esc(x[1])+'</p><div class="dict-entry-actions"><button type="button" class="secondary study-ref" data-ref="'+esc(x[2])+'">افتح الشاهد: '+esc(x[2])+'</button></div>'+(links.length?'<div class="dict-entry-original"><b>مدخل مرتبط باللغة الأصلية</b>'+links.map(link=>'<div><span dir="ltr">'+esc(link.id)+'</span> · '+esc(localLexicon[link.id].meaning)+' <button type="button" class="secondary study-original-ref" data-original-ref="'+esc(link.ref)+'">افتح الشاهد</button></div>').join('')+'</div>':'')+'</article>'};
+ let lastQuery='';
  const render=async()=>{
-  const q=searchKey(document.getElementById('dictQ').value.trim());
-  const rows=dict.filter(x=>!q||searchKey(x[0]).includes(q)||searchKey(x[1]).includes(q)||searchKey(x[2]).includes(q));
-  const lex=await loadLexicon(),coptic=await loadCopticLexicon();
-  const arabicHtml=rows.map(x=>{
-   const links=(originalLinks[x[0]]||[]).filter(link=>{const e=lex?.[link.id];return e&&typeof e==='object'&&e.language&&e.meaning});
-   const original=links.length?'<div class="study-original" style="margin-top:10px;padding:10px;border-radius:12px;background:#f3f6f4"><b>مدخل اللغة الأصلية</b>'+links.map(link=>{const e=lex[link.id],language=e.language==='hebrew'?'عبري':'يوناني',pron=e.pronunciation?'<span>النطق: '+esc(e.pronunciation)+'</span>':'';return'<div style="margin-top:8px"><b>'+language+' · '+esc(link.id)+'</b><p>'+esc(e.meaning)+'</p>'+(pron?'<small>'+pron+'</small><br>':'')+'<button class="secondary study-original-ref" data-original-ref="'+esc(link.ref)+'">افتح الشاهد في الكتاب: '+esc(link.ref)+'</button></div>'}).join('')+'</div>':'';
-   return'<div class="study-card"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><button class="secondary study-ref" data-ref="'+esc(x[2])+'">'+esc(x[2])+'</button>'+original+'</div>';
-  }).join('');
-  const copticEntries=(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||searchKey(e.lemma).includes(q)||searchKey(e.arabic_gloss).includes(q)||searchKey(e.english_gloss).includes(q)||forms.some(f=>searchKey(f).includes(q))||String(e.id).toLowerCase().includes(q)});
-  const copticHtml=copticEntries.length?'<section class="study-card"><h3>المفردات القبطية البحيرية <span class="study-chip">مسودة بحثية غير معتمدة</span></h3><p class="note">حالة الملف: <code>RESEARCH_SEED_NOT_APP_DATA</code> — قاعدة بحثية قابلة للتتبع وليست معجمًا منشورًا معتمدًا. تظهر الصيغ البحيرية المسجلة في المصدر فقط.</p>'+copticEntries.map(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B');return'<article class="study-card"><h3 dir="ltr">'+esc(e.lemma)+'</h3><p><b>الصيغة البحيرية:</b> '+forms.map(f=>'<span dir="ltr">'+esc(f.form)+'</span>').join('، ')+'</p><p><b>المعنى:</b> '+esc(e.arabic_gloss||'لم يثبت بعد')+'</p><small>رقم المدخل '+esc(e.id)+' · '+esc(e.part_of_speech||'النوع قيد المراجعة')+'</small>'+(e.notes?'<p class="note">'+esc(e.notes)+'</p>':'')+'<p><a href="'+esc(e.source_url||'https://coptic-dictionary.org')+'" target="_blank" rel="noopener">مصدر المدخل في المعجم القبطي</a></p></article>'}).join('')+'</section>':'';
-  const validStrongEntries=Object.entries(lex||{}).filter(([id,e])=>/^([GH])\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning);
-  const greekStrongCount=validStrongEntries.filter(([id])=>id.startsWith('G')).length;
-  const hebrewStrongCount=validStrongEntries.filter(([id])=>id.startsWith('H')).length;
-  const strongMatches=q?validStrongEntries.filter(([id,e])=>searchKey([id,e.meaning,e.pronunciation,(e.arabic||[]).join(' '),e.source,e.sourceLemma,e.sourceTransliteration,e.sourceGloss].join(' ')).includes(q)).slice(0,40):[];
-  const strongHtml=strongMatches.length?'<section class="study-card"><h3>معجم Strong’s بالعربية</h3><p class="note">نتائج من القاموس المحلي: '+greekStrongCount+' مدخلًا يونانيًا و'+hebrewStrongCount+' مدخلًا عبريًا. تظهر هنا النتائج المطابقة لبحثك.</p>'+strongMatches.map(([id,e])=>'<article class="study-card"><h3>'+esc(id)+' · '+(e.language==='greek'?'يوناني':'عبري')+'</h3>'+(e.sourceLemma?'<p dir="ltr" lang="'+(e.language==='greek'?'grc':'he')+'"><b>المدخل الأصلي:</b> '+esc(e.sourceLemma)+'</p>':'')+(e.sourceTransliteration?'<small><b>النقل اللاتيني:</b> '+esc(e.sourceTransliteration)+'</small><br>':'')+(e.sourceGloss?'<small><b>المقابل في المعجم المصدر:</b> '+esc(e.sourceGloss)+'</small><br>':'')+(e.pronunciation?'<p><b>النطق بالعربية:</b> '+esc(e.pronunciation)+'</p>':'')+'<p>'+esc(e.meaning)+'</p>'+(e.arabic?.length?'<p><b>المقابلات العربية:</b> '+esc(e.arabic.join('، '))+'</p>':'')+(e.reviewStatus==='source-reviewed'?'<small>حالة المراجعة: تمت مراجعة المدخل أمام المعجم الأصلي.</small><br>':'')+(e.source?'<small>المصدر: '+esc(e.source)+'</small>':'')+'</article>').join('')+'</section>':'';
-
-  document.getElementById('dictRows').innerHTML=(arabicHtml||copticHtml||strongHtml)?arabicHtml+copticHtml+strongHtml:'<div class="study-empty">لا توجد نتيجة محلية.</div>';
-  document.querySelectorAll('#dictRows [data-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.ref));
-  document.querySelectorAll('#dictRows [data-original-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.originalRef));
+  const input=p.querySelector('#dictQ'),q=queryKey(input?.value||''),lex=await loadLexicon(),coptic=await loadCopticLexicon();
+  const validStrong=Object.entries(lex||{}).filter(([id,e])=>/^([GH])\d{4}$/.test(id)&&e&&typeof e==='object'&&e.language&&e.meaning);
+  const strong=activeFilter==='concept'||activeFilter==='coptic'?[]:strongMatches(lex,q).slice(0,36);
+  const concepts=activeFilter==='strong'||activeFilter==='coptic'?[]:dict.filter(x=>!q||queryKey([x[0],x[1],x[2]].join(' ')).includes(q)).slice(0,24);
+  const copticEntries=activeFilter==='strong'||activeFilter==='concept'?[]:(coptic?.entries||[]).filter(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B').map(f=>f.form);return !q||queryKey([e.lemma,e.arabic_gloss,e.english_gloss,String(e.id),...forms].join(' ')).includes(q)}).slice(0,18);
+  const popularIds=['G0026','G2316','G2962','G2424','G5547','G4151'];
+  const featured=!q&&activeFilter!=='concept'&&activeFilter!=='coptic'?popularIds.map(id=>[id,lex?.[id]]).filter(([,e])=>e&&typeof e==='object'): [];
+  const visibleStrong=q?strong:featured;
+  p.querySelector('#dictOverview').innerHTML='<div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('G')).length+'</b><span>مداخل يونانية</span></div><div class="dict-stat"><b>'+validStrong.filter(([id])=>id.startsWith('H')).length+'</b><span>مداخل عبرية</span></div><div class="dict-stat"><b>'+((coptic?.entries||[]).length)+'</b><span>سجلات قبطية بحثية</span></div>';
+  let html='';
+  if(visibleStrong.length){html+='<div class="dict-result-head"><strong>'+(q?'نتائج Strong واللغات الأصلية':'مداخل مقترحة')+'</strong><small>'+visibleStrong.length+' نتيجة</small></div><div class="dict-result-grid">'+visibleStrong.map(([id,e])=>strongCard(id,e)).join('')+'</div>'}
+  if(concepts.length){html+='<div class="dict-result-head"><strong>المفاهيم والمعاني العربية</strong><small>'+concepts.length+' نتيجة</small></div><div class="dict-result-grid">'+concepts.map(conceptCard).join('')+'</div>'}
+  if(copticEntries.length){html+='<div class="dict-result-head"><strong>المفردات القبطية البحيرية</strong><small>'+copticEntries.length+' سجل بحثي</small></div><div class="dict-coptic-note">هذه بيانات بحثية قابلة للتتبع، وليست معجمًا منشورًا معتمدًا. تظهر الصيغ المسجلة في المصدر فقط.</div><div class="dict-result-grid">'+copticEntries.map(e=>{const forms=(e.forms||[]).filter(f=>f.dialect==='B');return'<article class="dict-entry-card"><div class="dict-entry-top"><h3 dir="ltr">'+esc(e.lemma)+'</h3><span class="dict-entry-kind">قبطي بحيري</span></div><p class="dict-entry-meaning">'+forms.map(f=>'<span dir="ltr">'+esc(f.form)+'</span>').join('، ')+'</p><p class="dict-entry-arabic"><b>المعنى:</b> '+esc(e.arabic_gloss||'لم يثبت بعد')+'</p><div class="dict-entry-source">رقم المدخل '+esc(e.id)+' · '+esc(e.part_of_speech||'النوع قيد المراجعة')+'</div>'+(e.source_url?'<div class="dict-entry-actions"><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener">مصدر المدخل</a></div>':'')+'</article>'}).join('')+'</div>'}
+  const count=visibleStrong.length+concepts.length+copticEntries.length;
+  if(q&&!count)html='<div class="dict-empty"><b>لم نعثر على مدخل مطابق</b>جرّب رقم Strong مثل G5037، أو كلمة عربية، أو اللمّة اليونانية أو العبرية.</div>';
+  if(!q&&!count)html='<div class="dict-empty"><b>ابدأ البحث في القاموس</b>اكتب رقم Strong أو معنى عربي أو كلمة من اللغات الأصلية.</div>';
+  p.querySelector('#dictRows').innerHTML=html||'<div class="dict-empty">لا توجد نتائج في هذا التصنيف.</div>';
+  p.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.ref));
+  p.querySelectorAll('[data-original-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.originalRef));
+  p.querySelectorAll('[data-dict-copy]').forEach(b=>b.onclick=async()=>{const value=b.dataset.dictCopy;try{await navigator.clipboard.writeText(value);b.textContent='تم النسخ'}catch{const temp=document.createElement('textarea');temp.value=value;p.appendChild(temp);temp.select();document.execCommand('copy');temp.remove();b.textContent='تم النسخ'}});
+  lastQuery=q;
  };
- document.getElementById('dictGo').onclick=render;
- document.getElementById('dictQ').oninput=render;
+ const input=p.querySelector('#dictQ');
+ p.querySelector('#dictGo').onclick=render;
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();render()}});
+ input.addEventListener('input',render);
+ p.querySelector('#dictClear').onclick=()=>{input.value='';activeFilter='all';p.querySelectorAll('[data-dict-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dictFilter==='all')));render();input.focus()};
+ p.querySelectorAll('[data-dict-query]').forEach(b=>b.onclick=()=>{input.value=b.dataset.dictQuery;activeFilter='all';p.querySelectorAll('[data-dict-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.dictFilter==='all')));render();input.focus()});
+ p.querySelectorAll('[data-dict-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.dictFilter;p.querySelectorAll('[data-dict-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
  render();
 }
+
 function showLanguageStudy(initialQuery=''){
  const p=document.getElementById('studyPanel');
  p.innerHTML='<style>'+

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 23,
+    "version": 24,
     "description": "مصادر دراسة النص الأصلي في تطبيق رِحلة",
     "purpose": "تسجيل مصادر النص اليوناني والمعاجم والمورفولوجيا وترخيص كل مصدر قبل إدخال بيانات محلية موسعة"
   },
@@ -52,9 +52,9 @@
     ],
     "note": "Greek glosses and definitions are supplied in their source language. Arabic meanings are shown only when an Arabic entry exists in Rehla's curated local dictionary.",
     "arabicCoverage": {
-      "entries": 532,
+      "entries": 552,
       "policy": "تُعرض المعاني العربية اليونانية فقط للمداخل التي لها سجل عربي محلي تمت مراجعته. لا تُحوّل التعريفات الإنجليزية آليًا إلى معانٍ عربية.",
-      "note": "تضم الطبقة العربية اليونانية الآن 532 مدخلًا مهيكلًا ومراجعًا أمام اللمّة والمقابل المعجمي في المصدر المحلي. بقيت 561 صيغة عربية قديمة مختصرة غير مهيكلة خارج عدّ التغطية حتى مراجعتها أمام مصدرها."
+      "note": "تضم الطبقة العربية اليونانية الآن 552 مدخلًا مهيكلًا ومراجعًا أمام اللمّة والنقل اللاتيني والمقابل المعجمي في المصدر المحلي. بقيت 541 صيغة عربية قديمة مختصرة غير مهيكلة خارج عدّ التغطية حتى مراجعتها أمام مصدرها."
     }
   },
   "localWordStudy": {
@@ -90,10 +90,10 @@
   "arabicLocalLexicon": {
     "source": "قاموس رِحلة المحلي، صياغات عربية مراجعة بالاستناد إلى Strong's وSTEPBible TBESG/TBESH وBSB-publishing/bsb-data-output",
     "license": "Arabic wording is original editorial content. Source lexicon data retains the licenses recorded above.",
-    "entries": 579,
+    "entries": 599,
     "hebrewEntries": 47,
-    "greekEntries": 532,
-    "scope": "579 مدخلًا عربيًا مهيكلًا ومراجعًا: 532 يونانيًا و47 عبريًا. تبقى 561 صيغة عربية قديمة مختصرة غير مهيكلة خارج هذا العدد حتى مراجعتها أمام مصدرها.",
+    "greekEntries": 552,
+    "scope": "599 مدخلًا عربيًا مهيكلًا ومراجعًا: 552 يونانيًا و47 عبريًا. تبقى 541 صيغة عربية قديمة مختصرة غير مهيكلة خارج هذا العدد حتى مراجعتها أمام مصدرها.",
     "pronunciation": "نطق عربي مُراجع ومخزن محليًا للمداخل التي تمت مراجعتها، بالاستناد إلى النقل الصوتي في STEPBible TBESH/TBESG.",
     "policy": "المعنى العربي صياغة تحريرية من رِحلة. كل مدخل مهيكل جديد يحتفظ باللمّة والنقل اللاتيني والمقابل المعجمي في ملفات STEPBible TBESH/TBESG وBSB-publishing/bsb-data-output، مع رخصة المصدر CC BY 4.0. لا تُعرض ترجمة آلية للتعريف الإنجليزي، ولا تُعتمد صيغة قديمة غير مهيكلة قبل مطابقتها بالمصدر.",
     "lookupNormalization": {
@@ -107,8 +107,84 @@
       "note": "عند تحميل دراسة النص العبري WLC، تُحوّل أرقام Strong's المجردة إلى مفاتيح H ذات أربعة أرقام قبل البحث في القاموس المحلي. أما اليونانية فتحتفظ ببادئة G وصيغتها ذات أربعة أرقام."
     },
     "pronunciationDisplay": "يظهر النطق العربي المحلي حتى إذا لم يوفر سجل الكلمة تحليلًا صوتيًا لاتينيًا.",
-    "note": "قاموس رِحلة العربي يضم 579 مدخلًا مهيكلًا ومراجعًا: 47 عبرية و532 يونانية. بقيت 561 صيغة عربية قديمة غير مهيكلة خارج العدد المعتمد وتحتاج مراجعة مصدرية.",
+    "note": "قاموس رِحلة العربي يضم 599 مدخلًا مهيكلًا ومراجعًا: 47 عبرية و552 يونانية. بقيت 541 صيغة عربية قديمة غير مهيكلة خارج العدد المعتمد وتحتاج مراجعة مصدرية.",
     "latestBatch": {
+      "date": "2026-12-28",
+      "authoredEntries": 20,
+      "netNewStructuredEntries": 20,
+      "greekAuthored": 20,
+      "hebrewAuthored": 0,
+      "source": "BSB-publishing/bsb-data-output base/lexicon/greek.jsonl; STEPBible TBESG / Tyndale House Cambridge; RP2018 local corpus for frequency ordering",
+      "license": "CC BY 4.0 for source lexical fields; Arabic meanings are original Rehla editorial content",
+      "note": "تم اختيار أعلى 20 صيغة متبقية بترتيب تكرارها المحسوب من جميع ملفات RP2018 المحلية للأسفار الـ27، ثم مطابقة اللمّة والنقل اللاتيني والمقابل المعجمي في القاموس اليوناني المحلي. حُفظت الصياغة العربية السابقة كما هي دون إنشاء نطق أو ترجمة آلية.",
+      "reviewedIds": [
+        "G3498",
+        "G2398",
+        "G0129",
+        "G2087",
+        "G5087",
+        "G1799",
+        "G5315",
+        "G5117",
+        "G4228",
+        "G2089",
+        "G3367",
+        "G2033",
+        "G1538",
+        "G2419",
+        "G3123",
+        "G3699",
+        "G0305",
+        "G2597",
+        "G3475",
+        "G3992"
+      ],
+      "frequencyCounts": {
+        "G3498": 131,
+        "G2398": 113,
+        "G0129": 98,
+        "G2087": 98,
+        "G5087": 97,
+        "G1799": 96,
+        "G5315": 96,
+        "G5117": 94,
+        "G4228": 93,
+        "G2089": 92,
+        "G3367": 91,
+        "G2033": 89,
+        "G1538": 83,
+        "G2419": 83,
+        "G3123": 82,
+        "G3699": 81,
+        "G0305": 80,
+        "G2597": 80,
+        "G3475": 80,
+        "G3992": 80
+      },
+      "reviewStatus": "source-reviewed"
+    },
+    "previousBatch": {
+      "date": "2026-12-04",
+      "authoredEntries": 1,
+      "netNewEntries": 1,
+      "hebrewAuthored": 0,
+      "greekAuthored": 1,
+      "source": "STEPBible TBESG / Tyndale House Cambridge",
+      "license": "CC BY 4.0",
+      "note": "Added G3191 μελετάω with contextual Arabic senses: يتأمل، يتدبر، يدبر أو يخطط، يمارس، يعتني بشيء. The prior G3996 entry remains in previousBatch."
+    },
+    "legacyUnstructuredEntries": 541,
+    "earlierBatch": {
+      "date": "2026-12-04",
+      "authoredEntries": 1,
+      "netNewEntries": 1,
+      "hebrewAuthored": 0,
+      "greekAuthored": 1,
+      "source": "STEPBible TBESG / Tyndale House Cambridge; Matthew 5:4 morphology cross-checked against RP2018 study data",
+      "license": "CC BY 4.0 for STEPBible TBESG; RP2018 text/morphology source license retained in rp2018 record",
+      "note": "Added G3996 πενθέω with contextual Arabic glosses: يحزن، ينوح، يندب. No Arabic pronunciation was invented. Added a participle lesson using οἱ πενθοῦντες in Matthew 5:4."
+    },
+    "previousLatestBatch": {
       "date": "2026-12-28",
       "authoredEntries": 20,
       "netNewStructuredEntries": 20,
@@ -161,42 +237,6 @@
         "G3753": 105,
         "G1849": 103
       },
-      "reviewStatus": "source-reviewed"
-    },
-    "previousBatch": {
-      "date": "2026-12-04",
-      "authoredEntries": 1,
-      "netNewEntries": 1,
-      "hebrewAuthored": 0,
-      "greekAuthored": 1,
-      "source": "STEPBible TBESG / Tyndale House Cambridge",
-      "license": "CC BY 4.0",
-      "note": "Added G3191 μελετάω with contextual Arabic senses: يتأمل، يتدبر، يدبر أو يخطط، يمارس، يعتني بشيء. The prior G3996 entry remains in previousBatch."
-    },
-    "legacyUnstructuredEntries": 561,
-    "earlierBatch": {
-      "date": "2026-12-04",
-      "authoredEntries": 1,
-      "netNewEntries": 1,
-      "hebrewAuthored": 0,
-      "greekAuthored": 1,
-      "source": "STEPBible TBESG / Tyndale House Cambridge; Matthew 5:4 morphology cross-checked against RP2018 study data",
-      "license": "CC BY 4.0 for STEPBible TBESG; RP2018 text/morphology source license retained in rp2018 record",
-      "note": "Added G3996 πενθέω with contextual Arabic glosses: يحزن، ينوح، يندب. No Arabic pronunciation was invented. Added a participle lesson using οἱ πενθοῦντες in Matthew 5:4."
-    },
-    "previousLatestBatch": {
-      "date": "2026-12-28",
-      "authoredEntries": 48,
-      "netNewStructuredEntries": 48,
-      "greekAuthored": 41,
-      "hebrewAuthored": 7,
-      "source": "BSB-publishing/bsb-data-output + STEPBible TBESG/TBESH / Tyndale House Cambridge",
-      "license": "CC BY 4.0 for source lexical fields; Arabic meanings are original Rehla editorial content",
-      "note": "تمت مراجعة 41 مدخلًا يونانيًا شائعًا وربطها بلمّتها ونقلها اللاتيني ومقابلها المعجمي المصدر، وتصحيح عدم التطابق في G0018 (ἀγαθός: good) وG0068 (ἀγρός: field). أضيفت 7 مداخل عبرية شائعة: H3068 وH2617 وH3820 وH0935 وH3318 وH0398 وH4480. لم تُنشأ معانٍ أو نُطق آلي، ولم تُحتسب 601 صيغة قديمة غير مهيكلة ضمن التغطية المراجعة.",
-      "correctedEntries": [
-        "G0018",
-        "G0068"
-      ],
       "reviewStatus": "source-reviewed"
     },
     "batch01": {
