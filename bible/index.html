@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v193 · توسيع دراسة الكلمات الأصلية</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v194 · إتاحة دراسة RP2018 لكل أسفار العهد الجديد</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -2551,7 +2551,10 @@ async function loadLocalOriginalLanguageVerse(language,bookCode,chapter,verse){
 }
 async function loadLocalRp2018VerseWordStudy(bookCode,chapter,verse){
  const code=String(bookCode||"").toUpperCase();
- const path="./data/word-study/rp2018/"+encodeURIComponent(code)+".csv";
+ const manifest=await loadLocalWordStudyManifest();
+ const item=manifest?.rp2018?.[code];
+ if(!item?.path)throw new Error("RP2018_LOCAL_BOOK_MISSING");
+ const path=item.path;
  const response=await fetch(path,{cache:"force-cache"});
  if(!response.ok)throw new Error("RP2018_LOCAL_HTTP_"+response.status);
  const csv=await response.text();
@@ -3203,7 +3206,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=446").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=447").catch(()=>{}));}
 </script>
 <script>
 (function(){
