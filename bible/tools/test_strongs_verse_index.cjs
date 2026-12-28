@@ -29,7 +29,7 @@ for (const file of manifest.indexed_files) {
       assert.ok(chunk._meta.books.includes(book), `${strong}: unexpected book ${book}`);
       assert.ok(Array.isArray(refs) && refs.length, `${strong}: empty reference list`);
       assert.equal(new Set(refs).size, refs.length, `${strong}: duplicate references in ${book}`);
-      for (const ref of refs) assert.match(ref, /^\\d+:\\d+$/);
+      for (const ref of refs) assert.match(ref, /^\d+:\d+$/);
       index[strong][book] = [...new Set([...(index[strong][book] || []), ...refs])];
     }
   }
@@ -48,7 +48,7 @@ for (const [strong, expected] of Object.entries({
   }
 }
 const studyJs = fs.readFileSync(path.join(root, "rehla-study.js"), "utf8");
-assert.match(studyJs, /strongs-verse-index-manifest\\.json/);
+assert.match(studyJs, /strongs-verse-index-manifest\.json/);
 assert.match(studyJs, /data-dict-witness/);
-assert.match(studyJs, /openBook\\(code,Number\\(chapter\\),String\\(verse\\)\\)/);
+assert.match(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)/);
 console.log(`Strong witness index OK: ${Object.keys(index).length} Strong IDs across ${books.size} RP2018 books, ${verses} verses and ${tokens} tokens.`);
