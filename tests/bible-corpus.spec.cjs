@@ -1387,7 +1387,7 @@ test('pilot original-language datasets resolve Genesis, Psalm 23/22 and Matthew 
     const response = await fetch('./data/word-study/lxx/psalms-lxx.jsonl.gz');
     if (!response.ok) throw new Error('LXX Psalm dataset unavailable');
     const raw = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text();
-    const sourcePsalm22 = raw.split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line))
+    const sourcePsalm22 = raw.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
       .find(row => Number(row.chapter) === 22 && Number(row.verse) === 1);
     return {
       genesisHebrew: genesis.hebrew.length,
