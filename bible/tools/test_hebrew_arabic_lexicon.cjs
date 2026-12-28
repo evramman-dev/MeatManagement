@@ -84,7 +84,7 @@ assert.equal(sandbox.convert("sh", "H0001"), "ش");
 assert.equal(sandbox.convert("av", "H0001"), "أَڤ");
 assert.ok(!sandbox.convert("ya.shar", "H3477").includes("."), "syllable separators must not appear in Arabic output");
 
-console.log("Rehla Hebrew Arabic lexicon checks passed: 9 Job 1:1 entries, 4 pronunciation corrections, 40 Hebrew entries, 451 Greek entries, G3996 and G3191, transliteration rules, metadata, and cache version.");
+
 
 assert.ok(dictionary.H3068, "H3068 must exist");
 assert.equal(dictionary.H3068.language, "hebrew");
@@ -328,3 +328,32 @@ assert.ok(dictionary.G3598.sourceLemma && dictionary.G3598.sourceGloss && dictio
 
 assert.ok(dictionary.G0018.arabic.includes("جيد"), "G0018 must match ἀγαθός / good");
 assert.ok(dictionary.G0068.arabic.includes("حقل"), "G0068 must match ἀγρός / field");
+
+// Source-alignment gate for every entry in this reviewed batch.
+const greekSource = {};
+for (let part = 1; part <= 8; part++) {
+  Object.assign(greekSource, JSON.parse(fs.readFileSync(root + "/data/greek-strongs-" + part + ".json", "utf8")));
+}
+const hebrewSource = {};
+for (let part = 1; part <= 10; part++) {
+  Object.assign(hebrewSource, JSON.parse(fs.readFileSync(root + "/data/hebrew-strongs-" + part + ".json", "utf8")));
+}
+const reviewedIds = ["G5100","G1492","G1097","G2476","G5495","G4074","G1122","G2570","G0740","G0649","G0142","G0991","G3844","G4098","G2590","G5217","G3752","G3704","G2112","G2521","G3762","G1715","G0591","G4687","G5602","G5185","G5399","G1056","G3825","G2281","G0018","G0068","G3850","G4137","G5590","G5346","G0032","G0190","G4863","G3650","G3598","H3068","H2617","H3820","H0935","H3318","H0398","H4480"];
+for (const id of reviewedIds) {
+  const entry = dictionary[id];
+  const sourceEntry = id.startsWith("G") ? greekSource[id] : hebrewSource[id];
+  assert.ok(sourceEntry, id + " must resolve to its local original-language source entry");
+  assert.equal(entry.reviewStatus, "source-reviewed", id + " review status");
+  assert.equal(entry.sourceLemma, sourceEntry.lemma, id + " source lemma alignment");
+  assert.equal(entry.sourceTransliteration, sourceEntry.transliteration, id + " source transliteration alignment");
+  assert.equal(entry.sourceGloss, sourceEntry.gloss, id + " source gloss alignment");
+  assert.ok(entry.source.includes("Tyndale House") && entry.source.includes("CC BY 4.0"), id + " source attribution and licence");
+}
+assert.equal(reviewedIds.length, 48, "the reviewed batch must contain 48 entries");
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 492);
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
+assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\\d{4}$/.test(id) && typeof entry === "string").length, 601);
+assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 601);
+assert.equal(dictionary.G0018.sourceGloss, "good");
+assert.equal(dictionary.G0068.sourceGloss, "field");
+console.log("Rehla Arabic Strong lexicon checks passed: 48 source-aligned entries, 47 Hebrew, 492 Greek, 601 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
