@@ -32,7 +32,7 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 assert.equal(metadata.arabicLocalLexicon.entries, 559, "local Arabic lexicon total coverage");
 assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 47, "local Arabic Hebrew coverage");
-assert.equal(metadata.arabicLocalLexicon.greekEntries, 492, "local Arabic Greek coverage");
+assert.equal(metadata.arabicLocalLexicon.greekEntries, 512, "local Arabic Greek coverage");
 
 
 assert.ok(dictionary.G3996, "G3996 must exist in the Arabic Greek dictionary");
