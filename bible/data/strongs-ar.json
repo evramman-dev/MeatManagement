@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "version": 27,
+    "version": 28,
     "language": "ar",
-    "description": "قاموس محلي لمعاني Strong's العبرية والآرامية واليونانية داخل تطبيق رِحلة",
-    "license": "Strong's Exhaustive Concordance definitions are public domain. Numbered senses from OpenScriptures Strong's dictionary are CC BY-SA 3.0. Greek TBESG lexical data is from STEPBible Data under CC BY 4.0. Arabic wording here is an original concise Arabic rendering for the listed senses.",
+    "description": "قاموس محلي لمعاني Strong's العبرية والآرامية واليونانية داخل تطبيق رِحلة، مع إحالة كل مدخل عربي مهيكل إلى اللمّة والمقابل المعجمي في المصدر.",
+    "license": "Arabic meanings are Rehla editorial wording. Source lemma and gloss fields retain STEPBible TBESH/TBESG data under CC BY 4.0; original Strong's source files retain their recorded licenses.",
     "attribution": "Strong's Exhaustive Concordance of the Bible (1890)؛ OpenScriptures Strong's dictionary؛ STEPBible Data / Tyndale House Cambridge (TBESG)",
     "languages": [
       "hebrew",
@@ -2193,50 +2193,614 @@
     "source": "قاموس رِحلة المحلي، مراجعة بمعجم Strong's ومراجع دراسة كلمات عربية"
   },
   "G0749": "رئيس كهنة، رئيس الكهنة",
-  "G0190": "يتبع، يتبع وراء",
-  "G4863": "يجمع، يحشد، يجتمع",
-  "G1122": "كاتب، ناسخ",
-  "G5495": "يد، يد الإنسان",
-  "G4074": "بطرس",
-  "G1492": "يرى، يعرف، يدرك",
-  "G3650": "كل، بأكمله، كامل",
+  "G0190": {
+    "language": "greek",
+    "arabic": [
+      "يتبع",
+      "يرافق"
+    ],
+    "meaning": "يتبع أو يرافق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἀκολουθέω",
+    "sourceTransliteration": "akoloutheō",
+    "sourceGloss": "to follow",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G4863": {
+    "language": "greek",
+    "arabic": [
+      "يجمع",
+      "يحشد",
+      "يجمع معًا"
+    ],
+    "meaning": "يجمع أو يحشد أو يضمّ معًا",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "συνάγω",
+    "sourceTransliteration": "sunagō",
+    "sourceGloss": "to assemble",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G1122": {
+    "language": "greek",
+    "arabic": [
+      "كاتب",
+      "ناسخ",
+      "كاتب الشريعة"
+    ],
+    "meaning": "كاتب أو ناسخ، وفي السياق اليهودي كاتب الشريعة أو معلمها",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "γραμματεύς",
+    "sourceTransliteration": "grammateus",
+    "sourceGloss": "scribe",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5495": {
+    "language": "greek",
+    "arabic": [
+      "يد",
+      "يد الإنسان"
+    ],
+    "meaning": "اليد، وقد تُستخدم مجازًا للدلالة على الفعل أو السلطان",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "χείρ",
+    "sourceTransliteration": "cheir",
+    "sourceGloss": "hand",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G4074": {
+    "language": "greek",
+    "arabic": [
+      "بطرس"
+    ],
+    "meaning": "بطرس، اسم سمعان الرسول",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "Πέτρος",
+    "sourceTransliteration": "Petros",
+    "sourceGloss": "Peter",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G1492": {
+    "language": "greek",
+    "arabic": [
+      "يرى",
+      "يدرك",
+      "يعرف"
+    ],
+    "meaning": "يرى أو يدرك، وتأتي صيغته οἶδα بمعنى يعرف",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "εἴδω",
+    "sourceTransliteration": "eidō",
+    "sourceGloss": "to perceive: understand",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3650": {
+    "language": "greek",
+    "arabic": [
+      "كل",
+      "كامل",
+      "بأكمله"
+    ],
+    "meaning": "كل أو كامل أو بأكمله",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὅλος",
+    "sourceTransliteration": "holos",
+    "sourceGloss": "all",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "G5610": "ساعة، وقت",
-  "G3598": "طريق، سبيل، طريق سفر",
-  "G5100": "أحد، شخص ما، شيء ما",
-  "G2476": "يقف، يقيم، يثبت",
-  "G0649": "يرسل، يبعث",
-  "G2570": "جيد، صالح، حسن",
-  "G0740": "خبز، أرغفة",
+  "G3598": {
+    "language": "greek",
+    "arabic": [
+      "طريق",
+      "سبيل",
+      "مسلك"
+    ],
+    "meaning": "طريق أو سبيل، وقد تأتي مجازًا للدلالة على المسلك أو النهج",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὁδός",
+    "sourceTransliteration": "hodos",
+    "sourceGloss": "road",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5100": {
+    "language": "greek",
+    "arabic": [
+      "أحد",
+      "شخص ما",
+      "شيء ما"
+    ],
+    "meaning": "شخص ما أو شيء ما أو واحد غير معيّن بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "τις",
+    "sourceTransliteration": "tis",
+    "sourceGloss": "one",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2476": {
+    "language": "greek",
+    "arabic": [
+      "يقف",
+      "يقيم",
+      "يثبت"
+    ],
+    "meaning": "يقف أو يجعل الشيء قائمًا، ويأتي بمعنى يثبت أو يقيم بحسب الصيغة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἵστημι",
+    "sourceTransliteration": "histēmi",
+    "sourceGloss": "to stand",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0649": {
+    "language": "greek",
+    "arabic": [
+      "يرسل",
+      "يبعث"
+    ],
+    "meaning": "يرسل أو يبعث شخصًا أو شيئًا في مهمة أو بتكليف",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἀποστέλλω",
+    "sourceTransliteration": "apostellō",
+    "sourceGloss": "to send",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2570": {
+    "language": "greek",
+    "arabic": [
+      "جيد",
+      "صالح",
+      "حسن",
+      "جميل"
+    ],
+    "meaning": "جيد أو صالح أو جميل، بحسب الشيء الموصوف والسياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "καλός",
+    "sourceTransliteration": "kalos",
+    "sourceGloss": "good",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0740": {
+    "language": "greek",
+    "arabic": [
+      "خبز",
+      "رغيف",
+      "طعام"
+    ],
+    "meaning": "خبز أو رغيف، وقد يأتي بمعنى الطعام",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἄρτος",
+    "sourceTransliteration": "artos",
+    "sourceGloss": "bread",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "G0630": "يطلق، يصرف، يحرر",
-  "G0032": "ملاك، رسول",
-  "G1097": "يعرف، يدرك، يفهم",
+  "G0032": {
+    "language": "greek",
+    "arabic": [
+      "ملاك",
+      "رسول"
+    ],
+    "meaning": "ملاك أو رسول يحمل رسالة، بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἄγγελος",
+    "sourceTransliteration": "angelos",
+    "sourceGloss": "angel",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G1097": {
+    "language": "greek",
+    "arabic": [
+      "يعرف",
+      "يدرك",
+      "يفهم"
+    ],
+    "meaning": "يعرف أو يتعرّف أو يفهم",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "γινώσκω",
+    "sourceTransliteration": "ginōskō",
+    "sourceGloss": "to know",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "G3303": "من جهة، حقًا، بالفعل",
-  "G0142": "يرفع، يأخذ، يزيل",
-  "G0991": "ينظر، يتطلع، يلاحظ",
-  "G3844": "من عند، بجانب، بواسطة",
-  "G4098": "يسقط، يقع",
-  "G2590": "ثمر، ثمرة، نتاج",
-  "G5217": "يذهب، يمضي",
-  "G3752": "متى، عندما",
-  "G3704": "لكي، حتى، كيف",
-  "G2112": "حالًا، فورًا",
-  "G2521": "يجلس، يقيم",
-  "G3762": "لا أحد، لا شيء",
-  "G1715": "أمام، قبالة، في مواجهة",
-  "G0591": "يرد، يعيد، يؤدي",
-  "G4687": "يزرع، ينثر",
-  "G5602": "هنا، في هذا المكان",
-  "G5185": "أعمى",
-  "G5399": "يخاف، يخشى",
-  "G1056": "الجليل",
-  "G3825": "مرة أخرى، من جديد",
-  "G2281": "البحر",
-  "G0018": "آخر، آخرون",
-  "G0068": "حجر",
-  "G3850": "مثل، مثل قصصي",
-  "G4137": "يكمل، يتمم، يملأ",
-  "G5590": "نفس، حياة، شخص",
-  "G5346": "يقول، يعلن",
+  "G0142": {
+    "language": "greek",
+    "arabic": [
+      "يرفع",
+      "يحمل",
+      "يأخذ",
+      "يزيل"
+    ],
+    "meaning": "يرفع أو يحمل أو يأخذ، وقد يأتي بمعنى يزيل أو ينزع",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "αἴρω",
+    "sourceTransliteration": "airō",
+    "sourceGloss": "to take up",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0991": {
+    "language": "greek",
+    "arabic": [
+      "يرى",
+      "ينظر",
+      "يتطلع",
+      "يلاحظ"
+    ],
+    "meaning": "يرى أو ينظر، وقد يدل على التبصر أو الانتباه",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "βλέπω",
+    "sourceTransliteration": "blepō",
+    "sourceGloss": "to see",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3844": {
+    "language": "greek",
+    "arabic": [
+      "بجانب",
+      "من عند",
+      "بواسطة"
+    ],
+    "meaning": "بجانب أو من عند، وقد تفيد المصدر أو المصاحبة أو القرب بحسب الحالة والسياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "παρά",
+    "sourceTransliteration": "para",
+    "sourceGloss": "from/with/beside",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G4098": {
+    "language": "greek",
+    "arabic": [
+      "يسقط",
+      "يقع",
+      "يخرّ"
+    ],
+    "meaning": "يسقط أو يقع، وقد يدل على السقوط أو الانكفاء",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "πίπτω",
+    "sourceTransliteration": "piptō",
+    "sourceGloss": "to collapse",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2590": {
+    "language": "greek",
+    "arabic": [
+      "ثمر",
+      "ثمرة",
+      "نتاج"
+    ],
+    "meaning": "ثمرة أو نتاج، ويأتي مجازًا لنتيجة العمل أو السلوك",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "καρπός",
+    "sourceTransliteration": "karpos",
+    "sourceGloss": "fruit",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5217": {
+    "language": "greek",
+    "arabic": [
+      "يذهب",
+      "يمضي",
+      "ينصرف"
+    ],
+    "meaning": "يمضي أو يذهب أو ينصرف",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὑπάγω",
+    "sourceTransliteration": "hupagō",
+    "sourceGloss": "to go",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3752": {
+    "language": "greek",
+    "arabic": [
+      "حينما",
+      "متى",
+      "كلما"
+    ],
+    "meaning": "حينما أو متى أو كلما، وهي أداة زمنية قد تحمل معنى الشرط",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὅταν",
+    "sourceTransliteration": "hotan",
+    "sourceGloss": "when(-ever)",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3704": {
+    "language": "greek",
+    "arabic": [
+      "كيف",
+      "لكي",
+      "حتى"
+    ],
+    "meaning": "كيف، أو لكي وحتى للدلالة على الغرض بحسب تركيب الجملة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὅπως",
+    "sourceTransliteration": "hopōs",
+    "sourceGloss": "that",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2112": {
+    "language": "greek",
+    "arabic": [
+      "حالًا",
+      "فورًا",
+      "في الحال"
+    ],
+    "meaning": "حالًا أو فورًا أو مباشرة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "εὐθέως",
+    "sourceTransliteration": "eutheōs",
+    "sourceGloss": "immediately",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2521": {
+    "language": "greek",
+    "arabic": [
+      "يجلس",
+      "يقعد"
+    ],
+    "meaning": "يجلس أو يكون جالسًا",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "κάθημαι",
+    "sourceTransliteration": "kathēmai",
+    "sourceGloss": "to sit",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3762": {
+    "language": "greek",
+    "arabic": [
+      "لا أحد",
+      "لا شيء"
+    ],
+    "meaning": "لا أحد أو لا شيء، بحسب الاسم أو الضمير الذي يصفه",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "οὐδείς",
+    "sourceTransliteration": "oudeis",
+    "sourceGloss": "none",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G1715": {
+    "language": "greek",
+    "arabic": [
+      "أمام",
+      "قبالة",
+      "في حضور"
+    ],
+    "meaning": "أمام أو في حضور، وقد تأتي بمعنى قبالة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἔμπροσθεν",
+    "sourceTransliteration": "emprosthen",
+    "sourceGloss": "before",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0591": {
+    "language": "greek",
+    "arabic": [
+      "يرد",
+      "يعيد",
+      "يؤدي",
+      "يدفع"
+    ],
+    "meaning": "يرد أو يعيد، ويأتي بمعنى يؤدي ما عليه أو يدفع",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἀποδίδωμι",
+    "sourceTransliteration": "apodidōmi",
+    "sourceGloss": "to pay",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G4687": {
+    "language": "greek",
+    "arabic": [
+      "يزرع",
+      "يبذر",
+      "ينثر"
+    ],
+    "meaning": "يزرع أو يبذر، ويُستخدم مجازًا في بعض السياقات",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "σπείρω",
+    "sourceTransliteration": "speirō",
+    "sourceGloss": "to sow",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5602": {
+    "language": "greek",
+    "arabic": [
+      "هنا",
+      "في هذا الموضع"
+    ],
+    "meaning": "هنا أو في هذا الموضع",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ὧδε",
+    "sourceTransliteration": "hōde",
+    "sourceGloss": "here",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5185": {
+    "language": "greek",
+    "arabic": [
+      "أعمى"
+    ],
+    "meaning": "أعمى، وقد يُستخدم مجازًا لعدم الإدراك",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "τυφλός",
+    "sourceTransliteration": "tuphlos",
+    "sourceGloss": "blind",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5399": {
+    "language": "greek",
+    "arabic": [
+      "يخاف",
+      "يخشى",
+      "يهاب"
+    ],
+    "meaning": "يخاف أو يهاب، وقد تأتي الصيغة المتعدية بمعنى يثير الخوف",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "φοβέω",
+    "sourceTransliteration": "phobeō",
+    "sourceGloss": "to fear",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G1056": {
+    "language": "greek",
+    "arabic": [
+      "الجليل"
+    ],
+    "meaning": "الجليل، اسم الإقليم الواقع شمال فلسطين في زمن العهد الجديد",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "Γαλιλαία",
+    "sourceTransliteration": "Galilaia",
+    "sourceGloss": "Galilee",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3825": {
+    "language": "greek",
+    "arabic": [
+      "مرة أخرى",
+      "من جديد"
+    ],
+    "meaning": "مرة أخرى أو من جديد، وقد تأتي للتأكيد أو الإضافة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "πάλιν",
+    "sourceTransliteration": "palin",
+    "sourceGloss": "again",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G2281": {
+    "language": "greek",
+    "arabic": [
+      "البحر"
+    ],
+    "meaning": "البحر، ويُستخدم الاسم أيضًا للبحيرات والمياه الداخلية بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "θάλασσα",
+    "sourceTransliteration": "thalassa",
+    "sourceGloss": "sea",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0018": {
+    "language": "greek",
+    "arabic": [
+      "جيد",
+      "صالح",
+      "نافع"
+    ],
+    "meaning": "جيد أو صالح أو نافع، في المعنى الحسي أو الأخلاقي بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἀγαθός",
+    "sourceTransliteration": "agathos",
+    "sourceGloss": "good",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G0068": {
+    "language": "greek",
+    "arabic": [
+      "حقل",
+      "أرض زراعية",
+      "أرض"
+    ],
+    "meaning": "حقل أو أرض زراعية، وقد يدل على الريف أو الأراضي خارج المدينة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ἀγρός",
+    "sourceTransliteration": "agros",
+    "sourceGloss": "field",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G3850": {
+    "language": "greek",
+    "arabic": [
+      "مثل",
+      "مثل قصصي",
+      "تشبيه"
+    ],
+    "meaning": "مثل أو تشبيه، ويُستخدم خاصةً للمثل القصصي",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "παραβολή",
+    "sourceTransliteration": "parabolē",
+    "sourceGloss": "parable",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G4137": {
+    "language": "greek",
+    "arabic": [
+      "يملأ",
+      "يتمم",
+      "يكمل",
+      "يحقق"
+    ],
+    "meaning": "يملأ أو يتمم، وقد يعني يحقق أو يكمل بحسب المفعول والسياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "πληρόω",
+    "sourceTransliteration": "plēroō",
+    "sourceGloss": "to fulfill",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5590": {
+    "language": "greek",
+    "arabic": [
+      "نفس",
+      "حياة",
+      "شخص",
+      "كائن حي"
+    ],
+    "meaning": "النفس أو الحياة أو الشخص، بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "ψυχή",
+    "sourceTransliteration": "psuchē",
+    "sourceGloss": "soul",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "G5346": {
+    "language": "greek",
+    "arabic": [
+      "يقول",
+      "يصرّح",
+      "يعلن"
+    ],
+    "meaning": "يقول أو يصرّح أو يعلن",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "φημί",
+    "sourceTransliteration": "phēmi",
+    "sourceGloss": "to assert",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "G3735": "جبل",
   "G2323": "يشفي، يعالج",
   "G4983": "جسد",
@@ -5450,5 +6014,111 @@
     ],
     "meaning": "يتأمل أو يتدبر، وقد يعني يدبر أو يخطط، أو يعتني بشيء ويمارسه بحسب السياق",
     "source": "قاموس رِحلة المحلي، بالاستناد إلى Strong's وSTEPBible TBESG"
+  },
+  "H3068": {
+    "language": "hebrew",
+    "arabic": [
+      "الرب",
+      "الاسم الإلهي"
+    ],
+    "meaning": "اسم الله الخاص في النص العبري، وتترجمه الترجمات العربية غالبًا «الرب»",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "יְהֹוָה",
+    "sourceTransliteration": "ye.ho.vah",
+    "sourceGloss": "LORD",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H2617": {
+    "language": "hebrew",
+    "arabic": [
+      "رحمة",
+      "إحسان",
+      "لطف",
+      "أمانة وفية"
+    ],
+    "meaning": "إحسان أو رحمة أو لطف، وقد يبرز معنى الوفاء والأمانة في العلاقة أو العهد",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "חֶ֫סֶד",
+    "sourceTransliteration": "che.sed",
+    "sourceGloss": "kindness",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H3820": {
+    "language": "hebrew",
+    "arabic": [
+      "قلب",
+      "فكر",
+      "إرادة",
+      "باطن الإنسان"
+    ],
+    "meaning": "القلب أو الفكر أو الإرادة أو باطن الإنسان بحسب السياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "לֵב",
+    "sourceTransliteration": "lev",
+    "sourceGloss": "heart",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H0935": {
+    "language": "hebrew",
+    "arabic": [
+      "يأتي",
+      "يدخل",
+      "يصل"
+    ],
+    "meaning": "يأتي أو يدخل أو يصل، وقد يتغير المعنى بحسب البناء الصرفي",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "בּוֹא",
+    "sourceTransliteration": "bo",
+    "sourceGloss": "to come (in): come",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H3318": {
+    "language": "hebrew",
+    "arabic": [
+      "يخرج",
+      "ينطلق",
+      "يبرز"
+    ],
+    "meaning": "يخرج أو ينطلق أو يبرز إلى الخارج",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "יָצָא",
+    "sourceTransliteration": "ya.tsa",
+    "sourceGloss": "to come out: come",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H0398": {
+    "language": "hebrew",
+    "arabic": [
+      "يأكل",
+      "يتناول",
+      "يلتهم"
+    ],
+    "meaning": "يأكل أو يتناول، وقد يأتي بمعنى يلتهم أو يستهلك بحسب الفاعل والسياق",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "אָכַל",
+    "sourceTransliteration": "a.khal",
+    "sourceGloss": "to eat",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
+  },
+  "H4480": {
+    "language": "hebrew",
+    "arabic": [
+      "من",
+      "مِنْ خارج",
+      "منذ"
+    ],
+    "meaning": "من أو خارج من أو منذ، وتحدد العلاقة الدقيقة بحسب تركيب الجملة",
+    "source": "STEPBible TBESG / Tyndale House Cambridge (CC BY 4.0)",
+    "sourceLemma": "מִן־",
+    "sourceTransliteration": "min",
+    "sourceGloss": "from",
+    "reviewStatus": "source-reviewed",
+    "reviewedAt": "2026-12-28"
   }
 }
