@@ -1,5 +1,5 @@
-// Rehla Service Worker v444: caches language defaults with the split core/data strategy
-const CACHE="rehla-v445";
+// Rehla Service Worker v446: caches the complete local original-language word-study corpus
+const CACHE="rehla-v446";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -87,6 +87,30 @@ const HEAVY_DATA_ASSETS=[
   "./data/research/user-misc-studies-curated-20261222.json"
 ];
 const isHeavyDataRequest=pathname=>/\/data\/|\/fonts\/|\/lib\//.test(pathname);
+async function precacheWordStudyDatasets(dataCache){
+  try{
+    let manifestResponse=await dataCache.match("./data/word-study/manifest.json");
+    if(!manifestResponse){
+      manifestResponse=await fetch("./data/word-study/manifest.json");
+      if(!manifestResponse.ok)return;
+      await dataCache.put("./data/word-study/manifest.json",manifestResponse.clone());
+    }
+    const manifest=await manifestResponse.clone().json();
+    const assets=[...Object.values(manifest.wlc||{}),...Object.values(manifest.lxx||{})]
+      .map(item=>item&&item.path).concat(manifest.greek_lemma_index&&manifest.greek_lemma_index.path)
+      .filter(path=>typeof path==="string"&&path.startsWith("./data/word-study/"));
+    const unique=[...new Set(assets)];
+    const batchSize=4;
+    for(let index=0;index<unique.length;index+=batchSize){
+      const batch=unique.slice(index,index+batchSize);
+      await Promise.allSettled(batch.map(async asset=>{
+        if(!await dataCache.match(asset))await dataCache.add(asset);
+      }));
+    }
+  }catch(error){
+    console.warn("Original-language word-study precache incomplete",error);
+  }
+}
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(CORE_ASSETS);
@@ -98,6 +122,7 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
       if(!existing)await dataCache.add(asset);
     }catch(e){}
   }));
+  await precacheWordStudyDatasets(dataCache);
   await Promise.allSettled(ORIGINAL_LANGUAGE_FONT_URLS.map(async fontUrl=>{try{if(!await dataCache.match(fontUrl))await dataCache.add(fontUrl)}catch(e){}}));
   await self.skipWaiting();
 })()));
