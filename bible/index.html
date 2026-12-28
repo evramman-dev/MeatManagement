@@ -2511,8 +2511,18 @@ async function loadLocalWordStudyBook(language,bookCode){
 }
 async function loadLocalOriginalLanguageVerse(language,bookCode,chapter,verse){
  const rows=await loadLocalWordStudyBook(language,bookCode);
- const chapterOffset=language==="lxx"?(READER_LXX_LOCAL_BOOKS[String(bookCode||"").toUpperCase()]?.chapterOffset||0):0;
- const sourceChapter=Number(chapter)+chapterOffset;
+ const code=String(bookCode||"").toUpperCase();
+ let sourceChapter=Number(chapter);
+ if(language==="lxx"){
+  const local=READER_LXX_LOCAL_BOOKS[code]||{};
+  sourceChapter+=Number(local.chapterOffset||0);
+  if(code==="PSA"){
+   const psalm=Number(chapter);
+   // Hebrew numbering and LXX numbering differ by one through Psalms 11–113 and 117–146.
+   // The combined/split boundary psalms (9–10, 114–116, 147) need verse-level mapping and are not shifted here.
+   if((psalm>=11&&psalm<=113)||(psalm>=117&&psalm<=146))sourceChapter=psalm-1;
+  }
+ }
  const selected=rows.filter(row=>Number(row.chapter)===sourceChapter&&Number(row.verse)===Number(verse));
  if(!selected.length)throw new Error("LOCAL_WORD_STUDY_VERSE_MISSING");
  let greekIndex=null;
@@ -2533,7 +2543,7 @@ async function loadLocalOriginalLanguageVerse(language,bookCode,chapter,verse){
    parsing:morph,
    morphology:morph,
    partOfSpeech:String(sourceWord.pos||""),
-   source:String(sourceWord.source||(language==="wlc"?"Open Scriptures Hebrew Bible (OSHB), CC BY 4.0":"OpenScriptorium LXX Morphology, CC BY 4.0")),
+   source:(language==="wlc"?"Open Scriptures Hebrew Bible (OSHB), CC BY 4.0":"OpenScriptorium LXX Morphology, CC BY 4.0")+(sourceWord.source?" · "+String(sourceWord.source):""),
    confidence:String(sourceWord.confidence||"")
   });
  }));
@@ -3193,7 +3203,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=444").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=445").catch(()=>{}));}
 </script>
 <script>
 (function(){

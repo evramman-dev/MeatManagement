@@ -55,14 +55,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v192');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=444")');
+  expect(html).toContain('register("./sw.js?v=445")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v444"');
+  expect(worker).toContain('const CACHE="rehla-v445"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -74,6 +74,15 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
   expect(worker).toContain('"./rehla-study.js?v=606"');
+  for (const asset of [
+    '"./data/word-study/wlc/GEN.jsonl.gz"',
+    '"./data/word-study/wlc/PSA.jsonl.gz"',
+    '"./data/word-study/lxx/genesis.jsonl.gz"',
+    '"./data/word-study/lxx/psalms-lxx.jsonl.gz"',
+    '"./data/word-study/greek-lemma-index.json.gz"',
+    '"./data/word-study/rp2018/MAT.csv"'
+  ]) expect(worker).toContain(asset);
+
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
@@ -1364,6 +1373,44 @@ test('word study opens the canonical Greek word analysis with Arabic explanation
   await expect(detail).toContainText('معه');
   await expect(detail).toContainText('معنى الكلمة في هذه الآية');
   await expect(detail).toContainText('حرف الجر μετά');
+});
+
+
+test('pilot original-language datasets resolve Genesis, Psalm 23/22 and Matthew 1 locally', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const [genesis, psalm, matthew] = await Promise.all([
+      window.rehlaGetCanonicalStudyWords('GEN', 1, 1),
+      window.rehlaGetCanonicalStudyWords('PSA', 23, 1),
+      window.rehlaGetCanonicalStudyWords('MAT', 1, 1)
+    ]);
+    const response = await fetch('./data/word-study/lxx/psalms-lxx.jsonl.gz');
+    if (!response.ok) throw new Error('LXX Psalm dataset unavailable');
+    const raw = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text();
+    const sourcePsalm22 = raw.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
+      .find(row => Number(row.chapter) === 22 && Number(row.verse) === 1);
+    return {
+      genesisHebrew: genesis.hebrew.length,
+      genesisGreek: genesis.greek.length,
+      genesisHebrewSource: genesis.hebrew[0]?.source || '',
+      genesisGreekSource: genesis.greek[0]?.source || '',
+      psalmGreek: psalm.greek.length,
+      psalmGreekFirstWord: psalm.greek[0]?.text || '',
+      sourcePsalm22FirstWord: sourcePsalm22?.words?.[0]?.surface || '',
+      matthewGreek: matthew.greek.length,
+      matthewMorphology: matthew.greek[0]?.morphology || '',
+      matthewSource: matthew.greek[0]?.source || ''
+    };
+  });
+  expect(result.genesisHebrew).toBeGreaterThan(0);
+  expect(result.genesisGreek).toBeGreaterThan(0);
+  expect(result.genesisHebrewSource).toContain('Open Scriptures');
+  expect(result.genesisGreekSource).toContain('OpenScriptorium');
+  expect(result.psalmGreek).toBeGreaterThan(0);
+  expect(result.psalmGreekFirstWord).toBe(result.sourcePsalm22FirstWord);
+  expect(result.matthewGreek).toBeGreaterThan(0);
+  expect(result.matthewMorphology).toMatch(/[A-Z]/);
+  expect(result.matthewSource).toContain('Robinson-Pierpont 2018');
 });
 
 test('word-study lexicon lookup uses local dictionaries only', async () => {
