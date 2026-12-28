@@ -1,4 +1,4 @@
-// Rehla Service Worker v452: caches the complete local original-language word-study corpus
+// Rehla Service Worker v453: caches the complete local original-language word-study corpus
 const CACHE="rehla-v453";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
