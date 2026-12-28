@@ -2129,7 +2129,17 @@ function bookDetail(id,chapterNumber=1){
   let shown=0;
   const sections=report.querySelectorAll('[data-research-section]');
   const searchable=sections.length?sections:report.querySelectorAll('.pilot-study-unit,.pilot-study-intro');
-  searchable.forEach(section=>{const match=!query||searchKey(section.textContent).includes(query);section.hidden=!match;if(match)shown++});
+  let firstMatchedStage='';
+  searchable.forEach(section=>{
+   const match=!query||searchKey(section.textContent).includes(query);
+   section.hidden=!match;
+   if(match){
+    shown++;
+    const stagePanel=section.closest('[data-research-stage-panel]');
+    if(!firstMatchedStage&&stagePanel)firstMatchedStage=stagePanel.dataset.researchStagePanel;
+   }
+  });
+  if(query&&firstMatchedStage)report.querySelector('[data-research-stage="'+firstMatchedStage+'"]')?.click();
   const empty=report.querySelector('[data-research-empty]');if(empty)empty.remove();
   if(query&&!shown){const message=document.createElement('div');message.className='study-research-empty';message.dataset.researchEmpty='true';message.textContent='لا توجد نتيجة داخل عناوين ووحدات الدراسة الحالية.';report.appendChild(message)}
  };
