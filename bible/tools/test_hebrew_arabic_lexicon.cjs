@@ -392,6 +392,7 @@ for (const id of legacyBatch03) {
 }
 const studyScript = fs.readFileSync(root + "/rehla-study.js", "utf8");
 assert.ok(studyScript.includes("./data/strongs-ar.json?v=31"), "dictionary screen must request the current local lexicon");
+assert.ok(!studyScript.includes("strongs-ar.json?v=28"), "all study screens must use the current local lexicon cache key");
 assert.ok(studyScript.includes("data-dict-query"), "dictionary quick-search shortcuts must be present");
 assert.ok(studyScript.includes("data-dict-filter"), "dictionary result filters must be present");
 assert.ok(studyScript.includes("function showDict()"), "Rehla dictionary screen must be implemented");
