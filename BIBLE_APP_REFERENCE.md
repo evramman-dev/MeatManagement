@@ -230,3 +230,13 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - التغطية التي جرى فحصها: 7,957 سجل آية و140,149 كلمة، في ملفات بحجم إجمالي 3,421,544 بايت. جميع أسطر الملفات الـ27 اجتازت فحص بنية CSV واستخراج رموز Strong's والتحليل الصرفي دون أسطر تالفة.
 - اختبارات المتصفح تغطي الآن وجود الملفات الـ27 في الكاش، واسترجاع عينات من متى ومرقس وأعمال الرسل ورومية والعبرانيين والرؤيا.
 - الإصدار المستهدف الواجهة v194 وService Worker v447. لا تغيير على نصوص RP2018 أو النصوص العربية أو أرقام الآيات.
+
+## 2026-12-28 — Source-reviewed Arabic Strong lexicon expansion
+- Rehla Arabic Strong dictionary v28; app v195; study module v607; Service Worker v448.
+- Promoted 41 frequently used Greek Strong entries from legacy Arabic strings into structured source-reviewed records. Each now carries the exact source lemma, source transliteration, source gloss, attribution, review status and review date.
+- Corrected two Strong-number mismatches found during source comparison: G0018 = ἀγαθός (good), not “آخر”; G0068 = ἀγρός (field), not “حجر”.
+- Added seven Hebrew entries checked against STEPBible TBESH: H3068, H2617, H3820, H0935, H3318, H0398 and H4480. The divine name H3068 is identified as the Hebrew proper name translated “الرب”; no Arabic pronunciation was inferred.
+- Curated structured coverage is now 539 entries: 492 Greek and 47 Hebrew. 601 remaining legacy one-line Arabic glosses stay outside the reviewed count until checked against their source.
+- Dictionary search now includes original-language lemma, transliteration and source gloss, and displays those source fields beside the Arabic editorial meaning.
+- Updated lexicon cache key to strongs-ar.json?v=28; CI now runs a source-alignment test against all eight Greek and ten Hebrew local source dictionaries.
+- No Bible text, translation, or verse numbering changed.
