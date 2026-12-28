@@ -1,6 +1,6 @@
 # خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
 
-> **آخر تحديث:** 2026-12-27  
+> **آخر تحديث:** 2026-12-28  
 > **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
 
 ## 1. موقع التطبيق في المستودع
@@ -27,7 +27,7 @@
 - الأصلية: `he-wlc-2017.jsonl.gz`، `grc-koine-rp-2018.jsonl.gz`، `grc-lxx-brenton-1851.jsonl.gz`، `grc-lxx-swete-1907-ecclesiastes.jsonl.gz`
 - القبطية البحيرية: `cop-bohairic-deir-anba-bishoi-nt.jsonl.gz`، `cop-bohairic-horner-nt.jsonl.gz`، `cop-bohairic-psalms-151.json`، `cop-bohairic-ot/`
 - الإنجليزية: 9 ترجمات محلية (`asv, bsb, dby, dra, gnv, kjvd, msb, webbe, ylt`).
-- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**451** يوناني + **40** عبري)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
+- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**512** يوناني + **47** عبري؛ إجمالي 559 مدخلًا مهيكلًا)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
 - البحوث: `bible/data/research/` (ومنها `PSALM_23_FOUR_WITNESS_EXTRACT.json`، `user-misc-studies-curated-20261222.json`، وملفات البطاركة 1–118).
 
 ## 5. أدوات الفحص والاختبارات
@@ -55,3 +55,9 @@
 - محرك اللغات الأصلية في `bible/index.html` يقدّم النطاق القبطي `U+03E2–U+03EF` على الكشف اليوناني، إلى جانب النطاق القبطي الأساسي `U+2C80–U+2CFF`.
 - تُوسم هذه المحارف `lang="cop"` وتستخدم CS Ava Veni · Unicode. تبقى المحارف اليونانية العادية `lang="grc"` وتستخدم SBL Greek.
 - الإصدار المنشور v190، وService Worker cache `rehla-v440`. لا تغيير في نصوص Corpus أو ترقيم الآيات.
+
+
+## 2026-12-28 — بنية قاموس Strong العربي v29
+- القاموس `bible/data/strongs-ar.json` يضم الآن 559 مدخلًا مهيكلًا ومراجعًا، إضافة إلى 581 قيمة نصية قديمة لم تُراجع بعد.
+- المداخل المهيكلة تحفظ اللغة ورقم Strong واللمّة الأصلية والنقل اللاتيني والمقابل المعجمي المصدر وحالة المراجعة وتاريخها، إلى جانب الصياغة العربية التحريرية.
+- تُحمّل الواجهة `strongs-ar.json?v=29`، وارتفع Service Worker إلى `rehla-v449` لضمان تحديث الكاش.
