@@ -1,6 +1,6 @@
 # خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
 
-> **آخر تحديث:** 2026-12-28  
+> **آخر تحديث:** 2026-12-29  
 > **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
 
 ## 1. موقع التطبيق في المستودع
@@ -28,6 +28,7 @@
 - القبطية البحيرية: `cop-bohairic-deir-anba-bishoi-nt.jsonl.gz`، `cop-bohairic-horner-nt.jsonl.gz`، `cop-bohairic-psalms-151.json`، `cop-bohairic-ot/`
 - الإنجليزية: 9 ترجمات محلية (`asv, bsb, dby, dra, gnv, kjvd, msb, webbe, ylt`).
 - المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**572** يوناني + **47** عبري؛ إجمالي 619 مدخلًا مهيكلًا، و521 صيغة قديمة متبقية خارج التغطية المراجعة)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
+- فهرس شواهد Strong: `strongs-verse-index-manifest.json` وثلاثة أجزاء `strongs-verse-index-rp2018-1..3.json`. يربط 1,085 رقم Strong بمواضعها في 27 سفرًا من RP2018 (7,957 سجل آية، 140,149 كلمة). يخزن المراجع فقط، ولا ينسخ نص الآيات. نطاقه الحالي العهد الجديد اليوناني.
 - البحوث: `bible/data/research/` (ومنها `PSALM_23_FOUR_WITNESS_EXTRACT.json`، `user-misc-studies-curated-20261222.json`، وملفات البطاركة 1–118).
 
 ## 5. أدوات الفحص والاختبارات
@@ -35,6 +36,7 @@
 - `node bible/tools/audit-books.mjs` — الجرد الآلي الكامل للـ73 سفرًا (يكتب `bible/docs/REHLA_BOOK_AUDIT_LIVE.md` و`bible/data/audits/book-study-audit.json`).
 - `python3 bible/tools/qa_coptic_catalog.py` — تحقق من كتالوج الأسفار القبطية.
 - `tests/bible-corpus.spec.cjs` — اختبارات Playwright الكاملة لتطبيق رِحلة.
+- `node bible/tools/test_strongs_verse_index.cjs` — تحقق من فهرس Strong ومراجع RP2018 وأمثلة G5037 وG3551 وG1125.
 - GitHub Actions: `.github/workflows/bible-corpus-browser.yml` و`validate-index-syntax.yml`.
 ## 6. خطوط النصوص الأصلية
 - ملف الخط القبطي المحلي: bible/fonts/CS-Ava-Veni.woff2، مع إبقاء FreeSerif.ttf كبديل.
@@ -70,3 +72,11 @@
 - التغطية: 619 مدخلًا مهيكلًا ومراجعًا (572 يونانيًا و47 عبريًا)، مع 521 صيغة عربية قديمة غير مهيكلة متبقية.
 - ملفات التحميل: `bible/data/strongs-ar.json?v=32`، و`bible/rehla-study.js?v=609`، وService Worker `rehla-v452`.
 - لا تغيير على نصوص الكتاب أو الترجمات أو ترقيم الآيات.
+
+
+## 2026-12-29 — ربط قاموس Strong بشواهد RP2018
+- أضيفت طبقة فهرسة عكسية من رقم Strong إلى السفر والإصحاح والآية، مشتقة من ملفات RP2018 المحلية الـ27.
+- تتكون من manifest وثلاثة أجزاء؛ تغطي 1,085 رقم Strong فريدًا، و7,957 سجل آية، و140,149 كلمة مصدرية.
+- شاشة القاموس تحمل الفهرس عند عرض مداخل Strong، وتؤجل رسم قوائم المراجع حتى فتح تفاصيل الشواهد. كل مرجع يفتح موضعه في القارئ.
+- WLC والسبعينية لم يدخلا هذا الفهرس بعد. لا يُعرض نقصهما على أنه عدم وجود شاهد.
+- التطبيق v200، `rehla-study.js?v=610`، Service Worker `rehla-v453`.
