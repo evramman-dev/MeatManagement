@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "generated_at": "reproducible-build",
+  "source": {
+    "name": "Robinson-Pierpont Byzantine Textform 2018",
+    "repository": "https://github.com/byztxt/byzantine-majority-text",
+    "commit": "27a45ff1b7be6c17ccbfeac414f3f55732ae8e28",
+    "license": "Unlicense / Public Domain",
+    "data": "Local per-word Strong numbers and morphological parsing from all 27 New Testament CSV datasets."
+  },
+  "scope": {
+    "language": "Greek",
+    "testament": "New Testament",
+    "books": 27,
+    "verses": 7957,
+    "tokens": 140149,
+    "coverage_note": "This index contains verse references only. It does not copy verse text. Hebrew WLC and Old Testament LXX witness indexing are not included in this version."
+  },
+  "indexed_files": [
+    {
+      "path": "./data/strongs-verse-index-rp2018-1.json",
+      "books": [
+        "1CO",
+        "1JO",
+        "1PE",
+        "1TH",
+        "1TI",
+        "2CO",
+        "2JO",
+        "2PE",
+        "2TH"
+      ],
+      "verses": 1227,
+      "tokens": 20606,
+      "entries": 845
+    },
+    {
+      "path": "./data/strongs-verse-index-rp2018-2.json",
+      "books": [
+        "2TI",
+        "3JO",
+        "ACT",
+        "COL",
+        "EPH",
+        "GAL",
+        "HEB",
+        "JAM",
+        "JOH"
+      ],
+      "verses": 2793,
+      "tokens": 49103,
+      "entries": 1029
+    },
+    {
+      "path": "./data/strongs-verse-index-rp2018-3.json",
+      "books": [
+        "JUD",
+        "LUK",
+        "MAR",
+        "MAT",
+        "PHM",
+        "PHP",
+        "REV",
+        "ROM",
+        "TIT"
+      ],
+      "verses": 3937,
+      "tokens": 70440,
+      "entries": 1051
+    }
+  ]
+}
