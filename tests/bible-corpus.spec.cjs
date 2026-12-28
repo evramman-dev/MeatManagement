@@ -1417,7 +1417,9 @@ test('pilot original-language datasets resolve Genesis, Psalm 23/22 and Matthew 
   expect(result.matthewSource).toContain('Robinson-Pierpont 2018');
 });
 
-test('full local Hebrew and LXX word-study corpora resolve across canonical books', async ({ page }) => {
+test.describe('offline local Hebrew and LXX word-study corpora', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('full local Hebrew and LXX word-study corpora resolve across canonical books', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto(new URL('bible/', baseURL).toString());
   const result = await page.evaluate(async () => {
@@ -1469,6 +1471,7 @@ test('full local Hebrew and LXX word-study corpora resolve across canonical book
   }
   expect(result.samples.find(item => item.book === 'DAN').hebrew).toBeGreaterThan(0);
   expect(result.samples.find(item => item.book === 'EXO').hebrew).toBeGreaterThan(0);
+  });
 });
 
 test('word-study lexicon lookup uses local dictionaries only', async () => {
