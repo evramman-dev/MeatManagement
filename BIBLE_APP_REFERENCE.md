@@ -248,3 +248,12 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - ارتفع عدد المداخل العربية المهيكلة والمراجعة إلى 559 (512 يونانيًا و47 عبريًا)، وتبقى 581 صيغة قديمة غير مهيكلة.
 - لا نطق عربي مُختلق ولا ترجمة آلية للتعريفات. التقرير: `bible/docs/REHLA_STRONGS_LEGACY_REVIEW_20261228.md`.
 - قاموس Strong v29، واجهة التطبيق v196، Service Worker v449. لا تغيير في نص الكتاب أو الترجمات أو ترقيم الآيات.
+
+
+## 2026-12-28 — Strong Arabic legacy review, batch 02
+- Extracted occurrence counts for legacy Greek Strong numbers from all 27 local RP2018 book CSVs and ranked remaining entries by corpus frequency.
+- Source-reviewed the next 20 entries: G5037, G3551, G1125, G2889, G2041, G1391, G3972, G5228, G4561, G3568, G5456, G4862, G3306, G2919, G3624, G0599, G3870, G4459, G3753, G1849.
+- Each entry now retains its existing Arabic wording and records source lemma, transliteration, lexical gloss, source attribution, review status and review date. No Arabic pronunciation or machine-translated definition was added.
+- Coverage: 579 structured reviewed entries (532 Greek, 47 Hebrew); 561 legacy strings remain outside the approved count.
+- Target release: app v197, Strong dictionary v30, Service Worker rehla-v450. No Bible text, translation or verse numbering changed.
+- Detailed audit: `bible/docs/REHLA_STRONGS_LEGACY_REVIEW_20261228_BATCH_02.md`.
