@@ -3,7 +3,7 @@
  * Bible text remains outside this model.
  */
 
-export const REHLA_STUDY_SCHEMA_VERSION = 1;
+export const REHLA_STUDY_SCHEMA_VERSION = 2;
 
 export const bookIntroductionShape = {
   id: "",
@@ -52,6 +52,16 @@ export const verseStudyShape = {
   chapter: 0,
   verse: 0,
   summary: "",
+  information: "",
+  explanation: "",
+  theologicalMeaning: "",
+  languageAnalysis: [],
+  textualVariants: [],
+  textualComparison: [],
+  lexiconEntries: [],
+  reflection: "",
+  prayer: "",
+  patristicInterpretation: [],
   context: {
     before: "",
     after: "",
@@ -71,6 +81,7 @@ export const verseStudyShape = {
     political: ""
   },
   translationNotes: [],
+  sourceRefs: [],
   application: "",
   rehlaSummary: "",
   topics: [],

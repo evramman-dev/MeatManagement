@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
-import { REHLA_STUDY_PILOTS, validateRehlaPilot } from "./index.js";
+import { REHLA_PILOT_METHOD, REHLA_STUDY_PILOTS, validateRehlaPilot } from "./index.js";
 import { REHLA_BIBLE_BOOKS } from "../books.js";
 import { REHLA_BOOK_STUDIES } from "../content/index.js";
 import { REHLA_SOURCE_REGISTRY } from "../sources.js";
+import { REHLA_VERSE_CHAPTER_STUDIES } from "../content/index.js";
+import { REHLA_STUDY_STAGES, getAvailableVerseStudyStages } from "../methodology.js";
+import { REHLA_STUDY_RECORD_STAGES, normalizeLegacyVerseStudy, validateStudyRecord } from "../record-schema.js";
+import { PSALM_23_RESEARCH_REPORT } from "./psalm23-research.js";
 
 const expectedPilots = ["matthew", "psalm23"];
 assert.deepEqual(Object.keys(REHLA_STUDY_PILOTS).sort(), expectedPilots);
@@ -212,5 +216,89 @@ assert.ok(matthew.units.some(unit =>
   unit.reference?.chapterEnd === 1 &&
   unit.reference?.verseEnd === 17
 ), "Matthew pilot must retain the genealogy unit Matthew 1:1-17");
+
+
+/* Shared-method audit across all existing verse chapters, pilot units and Psalm research. */
+const canonicalStages = REHLA_STUDY_STAGES.map(stage => stage.id);
+assert.deepEqual(canonicalStages, ["text", ...REHLA_STUDY_RECORD_STAGES],
+  "all study layers must follow the same canonical sequence");
+assert.deepEqual(REHLA_PILOT_METHOD.sequence, REHLA_STUDY_RECORD_STAGES,
+  "pilot literary units must use the same stage sequence as verse records");
+
+const expectedChapterVerseCounts = {
+  GEN: { 1: 31, 2: 25, 3: 24, 4: 26, 5: 32, 6: 22, 7: 24, 8: 22 },
+  MAT: { 1: 25, 2: 23, 3: 17 }
+};
+const chapterInventory = [];
+const unresolvedChapterSources = new Set();
+let normalizedVerseCount = 0;
+for (const [bookCode, chapters] of Object.entries(REHLA_VERSE_CHAPTER_STUDIES)) {
+  for (const [chapterKey, study] of Object.entries(chapters)) {
+    const chapterNo = Number(chapterKey);
+    assert.equal(study.bookCode, bookCode, `${bookCode} ${chapterNo}: bookCode mismatch`);
+    assert.equal(Number(study.chapter), chapterNo, `${bookCode} ${chapterNo}: chapter number mismatch`);
+    assert.ok(Array.isArray(study.verses) && study.verses.length > 0, `${bookCode} ${chapterNo}: verse records required`);
+    const expectedCount = expectedChapterVerseCounts[bookCode]?.[chapterNo];
+    assert.ok(Number.isInteger(expectedCount), `${bookCode} ${chapterNo}: expected verse count must be declared`);
+    assert.equal(study.verses.length, expectedCount,
+      `${bookCode} ${chapterNo}: every canonical verse must have exactly one study record`);
+    const orderedVerseNumbers = study.verses.map(verse => Number(verse.verse)).sort((a,b)=>a-b);
+    assert.deepEqual(orderedVerseNumbers, Array.from({length:expectedCount},(_,index)=>index+1),
+      `${bookCode} ${chapterNo}: study records must cover every verse exactly once`);
+    const verseIds = study.verses.map(verse => verse.id);
+    assert.equal(new Set(verseIds).size, verseIds.length, `${bookCode} ${chapterNo}: duplicate verse record IDs`);
+    for (const verse of study.verses) {
+      const normalized = normalizeLegacyVerseStudy(verse, study);
+      const validation = validateStudyRecord(normalized);
+      assert.equal(validation.valid, true,
+        `${bookCode} ${chapterNo}:${verse.verse}: ${validation.errors.join("; ")}`);
+      const stages = getAvailableVerseStudyStages(verse, study).map(stage => stage.id);
+      assert.ok(stages.includes("text"), `${verse.id}: text stage must remain available`);
+      assert.ok(stages.every(stage => canonicalStages.includes(stage)), `${verse.id}: non-canonical stage found`);
+      normalizedVerseCount += 1;
+      for (const source of normalized.stages.sources?.records || []) {
+        const sourceId = source.sourceId || source.id;
+        if (sourceId && !sourceRegistryById.has(sourceId)) unresolvedChapterSources.add(sourceId);
+      }
+    }
+    chapterInventory.push({ bookCode, chapter: chapterNo, verses: study.verses.length });
+  }
+}
+assert.deepEqual([...unresolvedChapterSources].sort(), [],
+  "every source cited by a verse chapter must resolve in the central source registry");
+
+let pilotUnitCount = 0;
+for (const pilot of Object.values(REHLA_STUDY_PILOTS)) {
+  for (const unit of pilot.units || []) {
+    pilotUnitCount += 1;
+    const stages = getAvailableVerseStudyStages(unit).map(stage => stage.id).filter(id => id !== "text");
+    assert.ok(stages.every(stage => REHLA_PILOT_METHOD.sequence.includes(stage)),
+      `${unit.id}: pilot unit uses a stage outside the canonical method`);
+  }
+}
+const psalmStageMap = {
+  scope: "comparison", numbering: "comparison", comparison: "comparison",
+  language: "language", lexicon: "lexicon", structure: "context", context: "context",
+  exegesis: "exegesis", theology: "theology", patristic: "patristic",
+  reflection: "application", conclusion: "application", sources: "sources", review: "sources"
+};
+const unresolvedPsalmSections = PSALM_23_RESEARCH_REPORT.sections
+  .filter(section => !REHLA_STUDY_STAGES.some(stage => stage.id === psalmStageMap[section.id]))
+  .map(section => section.id);
+assert.deepEqual(unresolvedPsalmSections, [],
+  "every Psalm 23 research section must map into the canonical stage sequence");
+assert.ok(PSALM_23_RESEARCH_REPORT.sections.some(section => section.id === "numbering"),
+  "Psalm 23 must retain its separate Masoretic/LXX/Bohairic numbering analysis");
+
+console.log("Rehla unified study audit:", JSON.stringify({
+  canonicalStages,
+  verseChapterCount: chapterInventory.length,
+  verseRecordCount: normalizedVerseCount,
+  pilotUnitCount,
+  psalm23ResearchSections: PSALM_23_RESEARCH_REPORT.sections.length,
+  registeredStudySources: REHLA_SOURCE_REGISTRY.length,
+  unregisteredChapterSources: [...unresolvedChapterSources],
+  chapterInventory
+}));
 
 console.log("Rehla pilots: structure, source gating, review state, and parallel numbering passed.");

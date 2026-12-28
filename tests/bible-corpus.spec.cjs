@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v190');
+  await expect(page.locator('.version')).toContainText('v191');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=442")');
+  expect(html).toContain('register("./sw.js?v=443")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v442"');
+  expect(worker).toContain('const CACHE="rehla-v443"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -71,8 +71,9 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-1.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
+  expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=603"');
+  expect(worker).toContain('"./rehla-study.js?v=605"');
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
@@ -2024,11 +2025,13 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('3 إصحاحات');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('22 وحدات تفسيرية');
   await page.locator('[data-integrated-pane="map"]').click();
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
   await page.locator('[data-study-stage="reflection"]').click();
-  await expect(page.locator('.pilot-study-book [data-pilot-stage="reflection"].active')).toBeVisible();
+  await expect(page.locator('.pilot-study-book [data-pilot-stage="application"].active')).toBeVisible();
   await page.locator('[data-integrated-pane="research"]').click();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('إنجيل متى');
@@ -2040,7 +2043,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   const beatitudes = page.locator('.pilot-study-unit').filter({ hasText: 'التطويبات: ملامح حياة الملكوت' });
   await expect(beatitudes).toHaveCount(1);
   await beatitudes.locator('summary').click();
-  await expect(beatitudes.locator('[data-pilot-layer]')).toHaveCount(5);
+  await expect(beatitudes.locator('[data-pilot-layer]')).toHaveCount(4);
   await expect(beatitudes.locator('[data-pilot-panel]').first()).toBeVisible();
   await beatitudes.locator('[data-pilot-layer]').filter({ hasText: 'المعنى والتفسير' }).click();
   await expect(beatitudes.locator('[data-pilot-panel]').nth(1)).toBeVisible();
@@ -2066,6 +2069,10 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   expect(noHorizontalOverflow).toBe(true);
 
   await chooseBook('العهد القديم', 'الأسفار الشعرية والحكمية', 'PSA');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('14 أقسام بحثية');
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-research]')).toBeVisible();
+  await page.locator('#verseStudyDiscovery [data-discovery-research]').click();
+  await expect(page.locator('[data-integrated-content="research"]')).toBeVisible();
   await expect(page.locator('.pilot-study-book')).toHaveCount(1);
   await expect(page.locator('.pilot-study-book')).toContainText('مزمور');
   const textAvailability = page.locator('#canonicalVerseAvailability .study-text-availability');
@@ -2099,6 +2106,7 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   await expect(research.locator('[data-research-section="patristic"]')).toBeVisible();
   await expect(research.locator('[data-research-section="theology"]')).toBeHidden();
   await page.locator('#studyResearchClear').click();
+  await page.locator('[data-research-stage="theology"]').click();
   await expect(research.locator('[data-research-section="theology"]')).toBeVisible();
   await page.locator('[data-integrated-pane="map"]').click();
   await page.locator('[data-integrated-pane="research"]').click();
@@ -2122,9 +2130,9 @@ test('verse study shows evidence-backed stages and hides unavailable layers', as
   await page.locator('[data-integrated-pane="text"]').click();
   await expect(page.locator('[data-verse-tab="comparison"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="language"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="background"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="meaning"]')).toBeVisible();
-  await expect(page.locator('[data-verse-tab="cross"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="context"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="exegesis"]')).toBeVisible();
+  await expect(page.locator('[data-verse-tab="theology"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="application"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="sources"]')).toBeVisible();
   await expect(page.locator('[data-verse-tab="patristic"]')).toHaveCount(0);
@@ -2152,10 +2160,10 @@ test('Rehla canonical study-record schema preserves legacy Genesis verse evidenc
   const result = validateStudyRecord(normalized);
   expect(result.valid).toBe(true);
   expect(normalized.id).toBe('GEN-1-1');
-  expect(normalized.stages.language.analyses[0].hebrew).toBe('בְּרֵאשִׁית');
+  expect(normalized.stages.language.terms[0].hebrew).toBe('בְּרֵאשִׁית');
   expect(normalized.stages.exegesis.meaning).toBe('معنى محفوظ');
-  expect(normalized.stages.sources[0].sourceId).toBe('sample-source');
-  expect(normalized.stages.review.status).toBe('draft');
+  expect(normalized.stages.sources.records[0].sourceId).toBe('sample-source');
+  expect(normalized.stages.sources.review.status).toBe('draft');
   expect(normalized.legacy.keyWords[0].source).toContain('يحتاج مراجعة');
 });
 
@@ -2751,7 +2759,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v190', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v191', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -2946,7 +2954,7 @@ test('Genesis 1:1 word study separates word-linked references from verse-level r
   await expect(linked).toContainText('ملاحظة الكلمة في دراسة رِحلة');
   await expect(linked).toContainText('مسودة تحتاج مراجعة');
   await expect(linked.locator('[data-study-word-ref]')).toHaveCount(1);
-  await page.locator('[data-verse-tab="cross"]').click();
+  await page.locator('[data-verse-tab="theology"]').click();
   await expect(page.locator('.study-verse-tab-content')).toContainText('يوحنا 1:1-3');
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);

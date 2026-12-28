@@ -361,8 +361,22 @@ const rows = [
   ]
 ];
 const sourcesFor = (verse) => {
-  if (verse >= 13) return [sources[0], sources[1], sources[2], sources[3], sources[4]];
-  return [sources[0], sources[1], sources[2], sources[3], sources[4]];
+  const unit = verse >= 13 ? "متى 3:13-17" : "متى 3:1-12";
+  const locators = {
+    "usccb-matthew-3-notes": "Notes on Matthew 3:1-17; chapter-level notes, not a verse-specific claim locator",
+    "yale-bible-study-matthew-3": verse >= 13
+      ? "Jesus' Baptism (3:13-17)"
+      : "The Appearance of John the Baptist (3:1-12)",
+    "working-preacher-matthew-3": "Commentary on Matthew 3:1-17; chapter-level discussion",
+    "tadros-yacoub-malty-matthew-3": "تفسير متى 3:1-17؛ موضع الإصحاح الكامل",
+    "antonios-fikry-matthew-3": "تفسير الإصحاح الثالث؛ موضع الإصحاح الكامل"
+  };
+  return sources.map(source => ({
+    ...source,
+    scope: unit + " — إحالة إلى وحدة أدبية، وليست إثباتًا مستقلًا لكل عبارة",
+    locator: locators[source.sourceId] || source.locator,
+    status: "source-checked-review-required"
+  }));
 };
 export const MATTHEW_3_VERSE_STUDY = {
   bookCode:"MAT",

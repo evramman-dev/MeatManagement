@@ -1222,6 +1222,86 @@ export const REHLA_SOURCE_REGISTRY = [
     access: "open-study-notes",
     reuse: "citation-and-original-synthesis"
   },
+  {
+    id: "net-bible",
+    name: "NET Bible — Translator Notes",
+    type: "study-bible-notes",
+    language: "en",
+    url: "https://netbible.org/",
+    scope: "Chapter-specific translator notes cited inline for Genesis 6-8. Use each study record's chapter URL and locator; do not treat the home page as the verse-level citation.",
+    access: "open-web-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "academic-study-genesis-6",
+    name: "Academic study — Genesis 6:1-4 and the Nephilim",
+    type: "academic-article",
+    language: "en",
+    url: "https://doi.org/10.3390/rel16080972",
+    scope: "Research discussion cited in Genesis 6, especially the interpretation of the sons of God and Nephilim. Verify the article's specific argument before attributing any individual claim.",
+    access: "open-academic-article",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "new-cambridge-genesis",
+    name: "New Cambridge Bible Commentary — Genesis",
+    type: "academic-commentary",
+    language: "en",
+    url: "https://www.cambridge.org/core/books/genesis/",
+    scope: "Book-level commentary cited for Genesis 7. Chapter and page locators must be retained in each use; this registry entry does not imply access to the full volume.",
+    access: "academic-book-reference",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "coptic-treasures",
+    name: "مشروع الكنوز القبطية — تفسير سفر التكوين",
+    type: "church-commentary",
+    language: "ar",
+    url: "https://coptic-treasures.com/chapter/genesis-008-tadros-malaty/",
+    scope: "Genesis 8 commentary. Use only for the chapter and sections identified in the linked study record.",
+    access: "open-web-reference",
+    reuse: "synthesis-only"
+  },
+  {
+    id: "usccb-matthew-3-notes",
+    name: "United States Conference of Catholic Bishops — Matthew 3 notes",
+    type: "study-bible-notes",
+    language: "en",
+    url: "https://bible.usccb.org/bible/matthew/3",
+    scope: "Matthew 3:1-17; John the Baptist, repentance, baptism and the baptism of Jesus.",
+    access: "open-study-notes",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "yale-bible-study-matthew-3",
+    name: "Yale Bible Study — Matthew 1-3: The Ancestry and Birth of Jesus",
+    type: "academic-study-guide",
+    language: "en",
+    url: "https://yalebiblestudy.org/courses/the-gospel-of-matthew/lessons/ancestry-and-birth-study-guide/",
+    scope: "Matthew 1-3; sections 'The Appearance of John the Baptist (3:1-12)' and 'Jesus' Baptism (3:13-17)' provide direct coverage of Matthew 3.",
+    access: "open-academic-study-guide",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "working-preacher-matthew-3",
+    name: "Working Preacher — Commentary on Matthew 3:1-17",
+    type: "academic-commentary",
+    language: "en",
+    url: "https://www.workingpreacher.org/commentaries/narrative-lectionary/jesus-baptism-matthew-2/commentary-on-matthew-31-17-2",
+    scope: "Matthew 3:1-17; narrative and theological commentary on John the Baptist and Jesus' baptism.",
+    access: "open-academic-commentary",
+    reuse: "citation-and-original-synthesis"
+  },
+  {
+    id: "tadros-yacoub-malty-matthew-3",
+    name: "القمص تادرس يعقوب ملطي — تفسير متى 3",
+    type: "church-commentary",
+    language: "ar",
+    url: "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-03.html",
+    scope: "Matthew 3:1-17; John the Baptist, preparation for the way and the baptism of Christ.",
+    access: "open-web-reference",
+    reuse: "synthesis-only"
+  }
 ];
 
 export function getRehlaSource(id) {
