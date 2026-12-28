@@ -40,6 +40,9 @@ jobs:
       - name: Validate Arabic Strong lexicon against source dictionaries
         run: node bible/tools/test_hebrew_arabic_lexicon.cjs
 
+      - name: Validate Strong verse witness index
+        run: node bible/tools/test_strongs_verse_index.cjs
+
 
       - name: Validate Rehla pilot study data and publication gates
         run: node bible/study/pilots/validate.mjs
