@@ -62,7 +62,7 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 25, "original-language metadata version");
+assert.equal(metadata._meta.version, 26, "original-language metadata version");
 assert.equal(dictionary._meta.version, 32, "Arabic Strong lexicon version");
 assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
