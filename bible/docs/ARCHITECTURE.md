@@ -27,7 +27,7 @@
 - الأصلية: `he-wlc-2017.jsonl.gz`، `grc-koine-rp-2018.jsonl.gz`، `grc-lxx-brenton-1851.jsonl.gz`، `grc-lxx-swete-1907-ecclesiastes.jsonl.gz`
 - القبطية البحيرية: `cop-bohairic-deir-anba-bishoi-nt.jsonl.gz`، `cop-bohairic-horner-nt.jsonl.gz`، `cop-bohairic-psalms-151.json`، `cop-bohairic-ot/`
 - الإنجليزية: 9 ترجمات محلية (`asv, bsb, dby, dra, gnv, kjvd, msb, webbe, ylt`).
-- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**532** يوناني + **47** عبري؛ إجمالي 579 مدخلًا مهيكلًا)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
+- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**572** يوناني + **47** عبري؛ إجمالي 619 مدخلًا مهيكلًا، و521 صيغة قديمة متبقية خارج التغطية المراجعة)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
 - البحوث: `bible/data/research/` (ومنها `PSALM_23_FOUR_WITNESS_EXTRACT.json`، `user-misc-studies-curated-20261222.json`، وملفات البطاركة 1–118).
 
 ## 5. أدوات الفحص والاختبارات
@@ -63,3 +63,10 @@
 - تُحمّل الواجهة `strongs-ar.json?v=30`، وارتفع Service Worker إلى `rehla-v450` لضمان تحديث الكاش.
 
 - الدفعة الثانية اختيرت حسب تكرار Strong في ملفات RP2018 المحلية للأسفار الـ27، مع مطابقة المصدر قبل ترقية أي صيغة عربية قديمة.
+
+
+## 2026-12-28 — تحديث قاموس Strong بعد الدفعة الرابعة
+- قاموس Strong العربي: v32، وبيانات مصادر اللغات الأصلية: v25.
+- التغطية: 619 مدخلًا مهيكلًا ومراجعًا (572 يونانيًا و47 عبريًا)، مع 521 صيغة عربية قديمة غير مهيكلة متبقية.
+- ملفات التحميل: `bible/data/strongs-ar.json?v=32`، و`bible/rehla-study.js?v=609`، وService Worker `rehla-v452`.
+- لا تغيير على نصوص الكتاب أو الترجمات أو ترقيم الآيات.
