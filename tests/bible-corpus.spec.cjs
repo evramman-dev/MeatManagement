@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v192');
+  await expect(page.locator('.version')).toContainText('v193');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=445")');
+  expect(html).toContain('register("./sw.js?v=446")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v445"');
+  expect(worker).toContain('const CACHE="rehla-v446"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -83,6 +83,10 @@ test('PWA cache and liturgical script versions match the current Today release',
     '"./data/word-study/rp2018/MAT.csv"'
   ]) expect(worker).toContain(asset);
 
+  expect(worker).toContain('async function precacheWordStudyDatasets(dataCache)');
+  expect(worker).toContain('Object.values(manifest.wlc||{})');
+  expect(worker).toContain('Object.values(manifest.lxx||{})');
+  expect(worker).toContain('const batchSize=4');
   expect(worker).toContain("SBL_grk.ttf");
   expect(worker).toContain("SBL_Hbrw.ttf");
   expect(worker).toContain("ORIGINAL_LANGUAGE_FONT_URLS");
@@ -1411,6 +1415,54 @@ test('pilot original-language datasets resolve Genesis, Psalm 23/22 and Matthew 
   expect(result.matthewGreek).toBeGreaterThan(0);
   expect(result.matthewMorphology).toMatch(/[A-Z]/);
   expect(result.matthewSource).toContain('Robinson-Pierpont 2018');
+});
+
+test('full local Hebrew and LXX word-study corpora resolve across canonical books', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(async () => {
+    const manifest = await (await fetch('./data/word-study/manifest.json')).json();
+    const assets = [
+      ...Object.values(manifest.wlc || {}),
+      ...Object.values(manifest.lxx || {}),
+      manifest.greek_lemma_index
+    ].filter(Boolean);
+    const checks = await Promise.all(assets.map(async item => ({
+      path: item.path,
+      ok: (await fetch(item.path, { method: 'HEAD' })).ok
+    })));
+    const samples = await Promise.all([
+      window.rehlaGetCanonicalStudyWords('EXO', 1, 1),
+      window.rehlaGetCanonicalStudyWords('DAN', 1, 1),
+      window.rehlaGetCanonicalStudyWords('TOB', 1, 1),
+      window.rehlaGetCanonicalStudyWords('BAR', 1, 1),
+      window.rehlaGetCanonicalStudyWords('SIR', 1, 1),
+      window.rehlaGetCanonicalStudyWords('1MA', 1, 1),
+      window.rehlaGetCanonicalStudyWords('1ES', 1, 1)
+    ]);
+    return {
+      wlcBooks: Object.keys(manifest.wlc || {}).length,
+      lxxBooks: Object.keys(manifest.lxx || {}).length,
+      declaredVerses: manifest.totals,
+      missingAssets: checks.filter(item => !item.ok).map(item => item.path),
+      samples: samples.map((item, index) => ({
+        book: ['EXO', 'DAN', 'TOB', 'BAR', 'SIR', '1MA', '1ES'][index],
+        hebrew: item.hebrew.length,
+        greek: item.greek.length,
+        greekSource: item.greek[0]?.source || ''
+      }))
+    };
+  });
+  expect(result.wlcBooks).toBe(39);
+  expect(result.lxxBooks).toBe(59);
+  expect(result.declaredVerses.wlc).toBe(23213);
+  expect(result.declaredVerses.lxx).toBe(30603);
+  expect(result.missingAssets).toEqual([]);
+  for (const sample of result.samples) {
+    expect(sample.greek, sample.book + ' local LXX words').toBeGreaterThan(0);
+    expect(sample.greekSource).toContain('OpenScriptorium');
+  }
+  expect(result.samples.find(item => item.book === 'DAN').hebrew).toBeGreaterThan(0);
+  expect(result.samples.find(item => item.book === 'EXO').hebrew).toBeGreaterThan(0);
 });
 
 test('word-study lexicon lookup uses local dictionaries only', async () => {
