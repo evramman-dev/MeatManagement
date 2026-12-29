@@ -3355,5 +3355,9 @@ test('Rehla displays every unique and ambiguous LXX lemma location with the corr
   const possibleVerse = possible.locator('[data-dict-witness-book]').first();
   await expect(possibleVerse).toBeVisible();
   await possibleVerse.click();
-  await expect(page.locator('#dictWitnessDialog')).toContainText('اليونانية · السبعينية');
+  const possibleDialog = page.locator('#dictWitnessDialog');
+  await expect(possibleDialog).toContainText('اليونانية · السبعينية');
+  await expect(possibleDialog).toContainText('العربية · فان دايك');
+  await page.keyboard.press('Escape');
+  await expect(possibleDialog).toHaveCount(0);
 });
