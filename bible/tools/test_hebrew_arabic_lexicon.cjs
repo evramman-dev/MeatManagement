@@ -417,10 +417,12 @@ assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(metadata.arabicLocalLexicon.latestBatch.reviewedIds.length, 20);
 
 const studyScript = fs.readFileSync(root + "/rehla-study.js", "utf8");
-assert.ok(studyScript.includes("./data/strongs-ar.json?v=33"), "dictionary screen must request the current local lexicon");
+assert.ok(studyScript.includes("./data/strongs-ar.json?v=34"), "dictionary screen must request the current local lexicon");
 assert.ok(!studyScript.includes("strongs-ar.json?v=28"), "all study screens must use the current local lexicon cache key");
 assert.ok(studyScript.includes("data-dict-query"), "dictionary quick-search shortcuts must be present");
 assert.ok(studyScript.includes("data-dict-filter"), "dictionary result filters must be present");
+assert.ok(studyScript.includes("([a-z]?)"), "dictionary search must support suffixed Strong identifiers");
+assert.ok(studyScript.includes("[A-Z]?"), "dictionary index must include suffixed Strong identifiers");
 assert.ok(studyScript.includes("function showDict()"), "Rehla dictionary screen must be implemented");
 for (const id of ["G5037","G3551","G1125"]) {
   const entry = dictionary[id];
