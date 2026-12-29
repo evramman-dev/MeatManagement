@@ -18,6 +18,12 @@ class LxxStrongCrosswalkTests(unittest.TestCase):
         self.assertEqual(MODULE.classify_candidates({"G2316", "G2317"}), ("ambiguous", None))
         self.assertEqual(MODULE.classify_candidates(set()), ("unmatched", None))
 
+    def test_ambiguous_candidates_keep_separate_verse_locations(self):
+        index = MODULE.defaultdict(lambda: MODULE.defaultdict(set))
+        MODULE.record_ambiguous_reference(index, {"G3551", "G3549"}, "genesis", "1:1")
+        self.assertEqual(index["G3551"]["genesis"], {"1:1"})
+        self.assertEqual(index["G3549"]["genesis"], {"1:1"})
+
     def test_duplicate_candidate_ids_do_not_create_false_ambiguity(self):
         self.assertEqual(MODULE.classify_candidates(["G2316", "G2316"]), ("unique", "G2316"))
 

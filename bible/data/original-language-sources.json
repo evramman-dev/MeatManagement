@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 26,
+    "version": 27,
     "description": "مصادر دراسة النص الأصلي في تطبيق رِحلة",
     "purpose": "تسجيل مصادر النص اليوناني والمعاجم والمورفولوجيا وترخيص كل مصدر قبل إدخال بيانات محلية موسعة",
     "lastUpdated": "2026-12-29"
@@ -55,7 +55,17 @@
     "arabicCoverage": {
       "entries": 572,
       "policy": "تُعرض المعاني العربية اليونانية فقط للمداخل التي لها سجل عربي محلي تمت مراجعته. لا تُحوّل التعريفات الإنجليزية آليًا إلى معانٍ عربية.",
-      "note": "تضم الطبقة العربية اليونانية الآن 572 مدخلًا مهيكلًا ومراجعًا أمام اللمّة والنقل اللاتيني والمقابل المعجمي في المصدر المحلي. بقيت 521 صيغة عربية قديمة مختصرة غير مهيكلة خارج عدّ التغطية حتى مراجعتها أمام مصدرها."
+      "note": "تضم الطبقة العربية اليونانية 572 مدخلًا. أُضيفت بيانات المصدر الأصلية إلى جميعها بالمطابقة الدقيقة لمعرّف Strong. حالة المراجعة المصدرية المستقلة قائمة لـ121 مدخلًا فقط، أما 451 مدخلًا فربط مصدرها دقيق دون اعتماد مراجعة تحريرية مستقلة."
+    },
+    "cardSourceCoverage": {
+      "entries": 572,
+      "linkedEntries": 572,
+      "sourceReviewedEntries": 121,
+      "linkedOnlyEntries": 451,
+      "source": "STEPBible TBESG / Tyndale House Cambridge; BSB-publishing/bsb-data-output",
+      "license": "CC BY 4.0",
+      "matching": "Exact Strong identifier only",
+      "note": "All 572 Arabic-curated Greek entries receive source-native fields by exact Strong ID. 121 retain an independent source-reviewed status; 451 are source-linked only and are not presented as independently reviewed."
     }
   },
   "localWordStudy": {
