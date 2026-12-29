@@ -5,7 +5,7 @@ import { getRehlaSource } from "../study/sources.js";
 
 const dataDirectory = new URL("../data/", import.meta.url);
 const dictionaryFiles = (await import("node:fs")).readdirSync(dataDirectory)
-  .filter(name => /^greek-strongs-\\d+\\.json$/.test(name));
+  .filter(name => /^greek-strongs-\d+\.json$/.test(name));
 const knownStrongIds = new Set(dictionaryFiles.flatMap(file =>
   Object.keys(JSON.parse(readFileSync(new URL(file, dataDirectory), "utf8")))
 ));
