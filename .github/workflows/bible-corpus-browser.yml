@@ -63,7 +63,7 @@ jobs:
 
       - name: Validate Rehla pilot study data and publication gates
         run: node bible/study/pilots/validate.mjs
-
+\n      - name: Audit original-language study words and Strong references\n        run: node bible/tools/audit_original_word_strongs.mjs\n
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save @playwright/test
