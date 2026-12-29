@@ -45,10 +45,11 @@ for (const file of chapterFiles) {
     const verse = verseMatch?.[1] ?? "?";
     const seen = new Map();
     for (const word of words) {
+      const language = word && typeof word === "object" ? (word.hebrew ? "hebrew" : word.greek ? "greek" : null) : null;
+      const surface = word && typeof word === "object" ? (word.hebrew ?? word.greek ?? "") : "";
+      // keyWords also contains Arabic thematic labels in several chapters; audit only original-language entries.
+      if (!language || !surface) continue;
       total++;
-      const language = word.hebrew ? "hebrew" : word.greek ? "greek" : null;
-      const surface = word.hebrew ?? word.greek ?? "";
-      if (!language || !surface) { errors.push(`${path.basename(file)} v${verse}: word entry has no Hebrew/Greek surface`); continue; }
       if (!word.strongId) { withoutStrong++; continue; }
       withStrong++;
       const id = String(word.strongId).toUpperCase();
