@@ -55,7 +55,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v205');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=457")');
+  expect(html).toContain('register("./sw.js?v=458")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -3343,7 +3343,7 @@ test('Rehla displays every unique and ambiguous LXX lemma location with the corr
   await expect(uniqueDialog).toBeVisible();
   await expect(uniqueDialog).toContainText('اليونانية · السبعينية');
   await expect(uniqueDialog).toContainText('العربية · فان دايك');
-  await uniqueDialog.locator('[data-dict-modal-close]').first().click();
+  await uniqueDialog.locator('.dict-witness-close').click();
   await search.fill('G3551');
   const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
   await expect(ambiguous).toBeVisible();
