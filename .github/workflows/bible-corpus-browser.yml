@@ -37,6 +37,11 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Rebuild Greek Strong card source bridge and verify it is committed
+        run: |
+          python3 bible/tools/build_greek_strong_card_index.py
+          git diff --exit-code -- bible/data/greek-strongs-card-index.json
+
       - name: Validate Arabic Strong lexicon against source dictionaries
         run: node bible/tools/test_hebrew_arabic_lexicon.cjs
 

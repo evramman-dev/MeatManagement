@@ -3252,10 +3252,15 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   const witnesses = card.locator('[data-dict-witnesses]');
   await expect(witnesses.locator('summary')).toContainText(/١٨٨|188/);
   await witnesses.locator('summary').click();
-  const verse = witnesses.locator('[data-dict-witness="MAT|22:10"]');
+  const verse = witnesses.locator('[data-dict-witness-book="MAT"][data-dict-witness-ref="22:10"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
+  const dialog = page.locator('#dictWitnessDialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('اليونانية · RP2018');
+  await expect(dialog).toContainText('العربية · فان دايك');
+  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
 });
 
 
@@ -3272,10 +3277,15 @@ test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', a
   const witnesses = card.locator('.dict-witnesses');
   await expect(witnesses.locator('summary')).toContainText('WLC');
   await witnesses.locator('summary').click();
-  const verse = witnesses.locator('[data-dict-witness="GEN|1:1"]');
+  const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:1"]');
   await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
-  await expect(page.locator('#chapterContent .reader-verse, #chapterContent .reader-verse-unit').first()).toBeVisible();
+  const dialog = page.locator('#dictWitnessDialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('العبرية · WLC');
+  await expect(dialog).toContainText('العربية · فان دايك');
+  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
 });
 
 
@@ -3292,7 +3302,7 @@ test('Rehla Hebrew and Greek Strong cards show a consistent source and review st
   await expect(hebrew).toContainText('אֱלֹהִים');
   await expect(hebrew).toContainText('e.lo.him');
   await expect(hebrew).toContainText('God');
-  await expect(hebrew).toContainText('مطابقة آلية لمعرّف Strong');
+  await expect(hebrew).toContainText('ربط بمعرّف Strong المطابق');
   await expect(hebrew).toContainText('CC BY 4.0');
   await expect(hebrew.locator('details.dict-source-definition')).toBeVisible();
   await search.fill('G5037');
@@ -3302,10 +3312,18 @@ test('Rehla Hebrew and Greek Strong cards show a consistent source and review st
   await expect(greek).toContainText('te');
   await expect(greek).toContainText('and/both');
   await expect(greek).toContainText('تمت مراجعة بيانات المصدر');
+  await search.fill('G0026');
+  const agape = page.locator('.dict-entry-card').filter({ hasText: 'G0026' }).first();
+  await expect(agape).toBeVisible();
+  await expect(agape).toContainText('ἀγάπη');
+  await expect(agape).toContainText('agapē');
+  await expect(agape).toContainText('love');
+  await expect(agape).toContainText('ربط بمعرّف Strong المطابق');
+  await expect(agape).toContainText('CC BY 4.0');
 });
 
 
-test('Rehla displays only unique exact-lemma LXX Strong witnesses', async ({ page }) => {
+test('Rehla displays every unique and ambiguous LXX lemma location with the correct confidence label', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="study"]').click();
   await page.locator('[data-study-home="library"]').click();
@@ -3316,13 +3334,26 @@ test('Rehla displays only unique exact-lemma LXX Strong witnesses', async ({ pag
   const unique = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
   await expect(unique).toBeVisible();
   const lxx = unique.locator('[data-dict-lxx-witnesses]');
-  await expect(lxx.locator('summary')).toContainText('شواهد السبعينية');
-  await expect(lxx.locator('summary')).toContainText('مطابقة كلمة');
+  await expect(lxx.locator('summary')).toContainText('مواضع المطابقة الفريدة');
   await lxx.locator('summary').click();
-  await expect(lxx.locator('.dict-witness-group').first()).toBeVisible();
+  const uniqueVerse = lxx.locator('[data-dict-witness-book]').first();
+  await expect(uniqueVerse).toBeVisible();
+  await uniqueVerse.click();
+  const uniqueDialog = page.locator('#dictWitnessDialog');
+  await expect(uniqueDialog).toBeVisible();
+  await expect(uniqueDialog).toContainText('اليونانية · السبعينية');
+  await expect(uniqueDialog).toContainText('العربية · فان دايك');
+  await uniqueDialog.locator('[data-dict-modal-close]').first().click();
   await search.fill('G3551');
   const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
   await expect(ambiguous).toBeVisible();
-  await expect(ambiguous).toContainText('استُبعدت هذه الحالات الملتبسة');
-  await expect(ambiguous.locator('[data-dict-lxx-witnesses]')).toHaveCount(0);
+  await expect(ambiguous).not.toContainText('لم نعرض شواهد السبعينية');
+  const possible = ambiguous.locator('[data-dict-lxx-ambiguous]');
+  await expect(possible).toHaveCount(1);
+  await expect(possible.locator('summary')).toContainText('مواضع اللمّة المحتملة');
+  await possible.locator('summary').click();
+  const possibleVerse = possible.locator('[data-dict-witness-book]').first();
+  await expect(possibleVerse).toBeVisible();
+  await possibleVerse.click();
+  await expect(page.locator('#dictWitnessDialog')).toContainText('اليونانية · السبعينية');
 });

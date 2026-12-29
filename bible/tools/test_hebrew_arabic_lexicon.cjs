@@ -7,6 +7,7 @@ const root = __dirname + "/..";
 const dictionary = JSON.parse(fs.readFileSync(root + "/data/strongs-ar.json", "utf8"));
 const metadata = JSON.parse(fs.readFileSync(root + "/data/original-language-sources.json", "utf8"));
 const hebrewSourceBridge = JSON.parse(fs.readFileSync(root + "/data/hebrew-strongs-card-index.json", "utf8"));
+const greekSourceBridge = JSON.parse(fs.readFileSync(root + "/data/greek-strongs-card-index.json", "utf8"));
 const html = fs.readFileSync(root + "/index.html", "utf8");
 const sw = fs.readFileSync(root + "/sw.js", "utf8");
 
@@ -62,14 +63,23 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 26, "original-language metadata version");
+assert.equal(metadata._meta.version, 27, "original-language metadata version");
+assert.equal(greekSourceBridge._meta.linkedEntries, 572, "all curated Greek Strong entries link to source metadata");
+assert.equal(greekSourceBridge._meta.reviewedEntries, 121, "reviewed Greek entries remain distinct");
+assert.equal(greekSourceBridge._meta.linkedOnlyEntries, 451, "linked-only Greek entries are not labelled reviewed");
+assert.equal(greekSourceBridge.entries.G0026.sourceLemma, "ἀγάπη");
+assert.equal(greekSourceBridge.entries.G0026.sourceTransliteration, "agapē");
+assert.equal(greekSourceBridge.entries.G0026.sourceGloss, "love");
+assert.equal(greekSourceBridge.entries.G0026.sourceReviewStatus, "exact-strong-id-linked");
+assert.ok(greekSourceBridge.entries.G0026.sourceDefinition);
 assert.equal(dictionary._meta.version, 32, "Arabic Strong lexicon version");
 assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 457, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(cacheVersion >= 458, "Rehla service worker cache must be refreshed after lexicon changes");
 assert.ok(sw.includes('"./data/strongs-ar.json?v=32"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=1"'), "Greek source bridge must be cached locally");
 assert.ok(html.includes('fetch("./data/strongs-ar.json?v=32"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
