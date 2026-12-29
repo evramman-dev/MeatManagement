@@ -1363,6 +1363,23 @@ test('remaining English editions open representative local text in the reader', 
 });
 
 
+test('Rehla dictionary loads the refreshed Strong entries and supports suffixed IDs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('G4733');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^G4733$/ })).toBeVisible();
+  await expect(page.locator('#dictRows')).toContainText('στερέωμα');
+  await search.fill('H0216');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^H0216$/ })).toBeVisible();
+  await search.fill('H7287A');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^H7287A$/ })).toBeVisible();
+});
+
 test('word study opens the canonical Greek word analysis with Arabic explanation and verified context', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
