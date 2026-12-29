@@ -1301,7 +1301,7 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Matthew 3:1-17; John the Baptist, preparation for the way and the baptism of Christ.",
     access: "open-web-reference",
     reuse: "synthesis-only"
-  }
+  },
   {
     id: "yale-matthew-4-5-study-guide",
     name: "Yale Bible Study — Matthew 4-8: The Sermon on the Mount",
