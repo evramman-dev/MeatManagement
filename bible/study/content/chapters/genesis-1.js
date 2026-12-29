@@ -43,7 +43,7 @@ export const GENESIS_1_VERSE_STUDY = {
       {
         "hebrew": "אֱלֹהִים",
         "pronunciation": "إلوهيم",
-        "strongId":"H0430","meaning": "الله",
+        "meaning": "الله",
         "note": "اسم إلهي يأتي هنا مع فعل مفرد؛ لا تكفي صيغة الاسم وحدها لإثبات عقيدة الثالوث."
       },
       {
