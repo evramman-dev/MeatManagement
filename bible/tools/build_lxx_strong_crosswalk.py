@@ -91,7 +91,14 @@ def build() -> dict:
                     continue
                 record = json.loads(line)
                 total_verses += 1
-                reference = str(record.get("reference") or f'{record.get("chapter")}:{record.get("verse")}')
+                source_reference = str(record.get("reference") or "")
+                chapter_value = record.get("chapter")
+                verse_value = record.get("verse")
+                if chapter_value is not None and verse_value is not None:
+                    reference = f"{chapter_value}:{verse_value}"
+                else:
+                    match = re.search(r"(\d+:\d+[a-z]?)$", source_reference, re.I)
+                    reference = match.group(1) if match else source_reference
                 for word in record.get("words") or []:
                     total_words += 1
                     lemma = str(word.get("lemma") or "").strip()
