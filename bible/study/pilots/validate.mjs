@@ -227,7 +227,7 @@ assert.deepEqual(REHLA_PILOT_METHOD.sequence, REHLA_STUDY_RECORD_STAGES,
 
 const expectedChapterVerseCounts = {
   GEN: { 1: 31, 2: 25, 3: 24, 4: 26, 5: 32, 6: 22, 7: 24, 8: 22 },
-  MAT: { 1: 25, 2: 23, 3: 17 }
+  MAT: { 1: 25, 2: 23, 3: 17, 4: 25, 5: 48 }
 };
 const chapterInventory = [];
 const unresolvedChapterSources = new Set();
