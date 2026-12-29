@@ -63,7 +63,7 @@ assert.doesNotMatch(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)
 // LXX does not, so its Strong references remain a unique-lemma crosswalk only.
 const zlib = require("node:zlib");
 const readJsonlGzip = (relativePath) => zlib.gunzipSync(fs.readFileSync(path.join(root, relativePath))).toString("utf8")
-  .split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+   .split(/\r\n|\n|\r/).filter(Boolean).map((line) => JSON.parse(line));
 const normalizeGreek = (value) => String(value || "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const wordStrongIds = (word) => {
