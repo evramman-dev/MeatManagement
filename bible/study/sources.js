@@ -1301,7 +1301,18 @@ export const REHLA_SOURCE_REGISTRY = [
     scope: "Matthew 3:1-17; John the Baptist, preparation for the way and the baptism of Christ.",
     access: "open-web-reference",
     reuse: "synthesis-only"
-  }
+  },
+  {
+    id: "yale-matthew-4-5-study-guide",
+    name: "Yale Bible Study — Matthew 4-8: The Sermon on the Mount",
+    type: "academic-study-guide",
+    language: "en",
+    url: "https://yalebiblestudy.org/courses/the-gospel-of-matthew/lessons/sermon-on-the-mount-study-guide/",
+    scope: "Matthew 4:1-17 and Matthew 5:1-48; temptation, movement to Galilee, Beatitudes, salt and light, Torah, antitheses and enemy-love teaching.",
+    access: "open-academic-study-guide",
+    reuse: "citation-and-original-synthesis"
+  },
+
 ];
 
 export function getRehlaSource(id) {

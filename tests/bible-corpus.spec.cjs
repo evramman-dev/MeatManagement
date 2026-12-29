@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v205');
+  await expect(page.locator('.version')).toContainText('v206');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=458")');
+  expect(html).toContain('register("./sw.js?v=459")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v458"');
+  expect(worker).toContain('const CACHE="rehla-v459"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
@@ -73,7 +73,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=615"');
+  expect(worker).toContain('"./rehla-study.js?v=616"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2168,8 +2168,10 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
-  await expect(page.locator('#verseStudyDiscovery')).toContainText('3 إصحاحات');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('5 إصحاحات');
   await expect(page.locator('#verseStudyDiscovery')).toContainText('22 وحدات تفسيرية');
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-chapter="4"]')).toBeVisible();
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-chapter="5"]')).toBeVisible();
   await page.locator('[data-integrated-pane="map"]').click();
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
@@ -2931,7 +2933,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v205', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v206', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
