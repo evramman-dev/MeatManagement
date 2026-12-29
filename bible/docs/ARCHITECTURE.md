@@ -1,6 +1,6 @@
 # خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
 
-> **آخر تحديث:** 2026-12-29  
+> **آخر تحديث:** 2026-12-30  
 > **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
 
 ## 1. موقع التطبيق في المستودع
@@ -36,7 +36,7 @@
 - `node bible/tools/audit-books.mjs` — الجرد الآلي الكامل للـ73 سفرًا (يكتب `bible/docs/REHLA_BOOK_AUDIT_LIVE.md` و`bible/data/audits/book-study-audit.json`).
 - `python3 bible/tools/qa_coptic_catalog.py` — تحقق من كتالوج الأسفار القبطية.
 - `tests/bible-corpus.spec.cjs` — اختبارات Playwright الكاملة لتطبيق رِحلة.
-- `node bible/tools/test_strongs_verse_index.cjs` — تحقق من فهرس Strong ومراجع RP2018 وأمثلة G5037 وG3551 وG1125.
+- `node bible/tools/test_strongs_verse_index.cjs` — تحقق من فهرس Strong وRP2018، وعينات WLC H0216 وLXX G4733، ومنع ترقية LXX G3551/G8405 الملتبسة إلى شواهد مؤكدة.
 - GitHub Actions: `.github/workflows/bible-corpus-browser.yml` و`validate-index-syntax.yml`.
 ## 6. خطوط النصوص الأصلية
 - ملف الخط القبطي المحلي: bible/fonts/CS-Ava-Veni.woff2، مع إبقاء FreeSerif.ttf كبديل.
@@ -147,3 +147,11 @@
 - إجمالي سجلات دراسة الآيات 344، وإحالات المصادر 600، ولا توجد إحالات غير مسجلة.
 - ملفات متى 4 و5 أضيفت في PR #1217، بإجمالي 73 آية. حالة المحتوى draft وتظل المراجعة العلمية مستقلة عن اكتمال البنية.
 - تقرير التغطية المرجعي هو `bible/docs/REHLA_BOOK_AUDIT_LIVE.md`، ويُعاد توليده بواسطة `node bible/tools/audit-books.mjs`.
+
+
+## 2026-12-30 — اختبارات عينات شواهد اللغات الأصلية
+- يقرأ `test_strongs_verse_index.cjs` ملفات WLC وLXX المضغوطة مباشرة باستخدام `node:zlib` للتحقق من سجلات المصدر، إلى جانب فهارس Strong.
+- عينة WLC: H0216 في التكوين 1:3 من `words[].strongs` الصريح.
+- عينة LXX: لمّة `στερέωμα` في التكوين 1:6 وربطها الفريد بـG4733.
+- عينة الالتباس: التثنية 4:8 تحت `ambiguousIndex` لكل من G3551 وG8405، مع التأكد من غيابها عن `index` المؤكد.
+- اختبار شفرة العرض يتحقق من الفصل بين مجموعتي المطابقة الفريدة واللمّة المحتملة ومن نص التنبيه. يظل فحص المتصفح المرئي شرطًا منفصلًا.
