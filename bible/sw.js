@@ -1,5 +1,5 @@
-// Rehla Service Worker v458: caches the complete local original-language word-study corpus
-const CACHE="rehla-v458";
+// Rehla Service Worker v459: caches the complete local original-language word-study corpus
+const CACHE="rehla-v459";
 const DATA_CACHE="rehla-data-v1";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=615",
+  "./rehla-study.js?v=616",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -28,6 +28,8 @@ const CORE_ASSETS=[
   "./study/content/chapters/matthew-1.js",
   "./study/content/chapters/matthew-2.js",
   "./study/content/chapters/matthew-3.js",
+  "./study/content/chapters/matthew-4.js",
+  "./study/content/chapters/matthew-5.js",
   "./study/pilots/index.js",
   "./study/pilots/psalm23-research.js",
   "./study/psalm23-experience.js?v=1"
