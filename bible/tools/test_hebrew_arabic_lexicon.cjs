@@ -362,12 +362,12 @@ for (const id of reviewedIds) {
 }
 assert.equal(reviewedIds.length, 128, "the reviewed entries must contain 68 entries");
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 573);
-assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 53);
 assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 521);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
-console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 47 Hebrew, 572 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
+console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 53 Hebrew, 573 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
 
 const legacyBatch01 = ["G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618"];
 for (const id of legacyBatch01) {
