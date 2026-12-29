@@ -31,10 +31,10 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
   assert.equal(entry.language, "hebrew", id + " language");
 }
 
-assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
-assert.equal(metadata.arabicLocalLexicon.entries, 619, "local Arabic lexicon total coverage");
-assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 47, "local Arabic Hebrew coverage");
-assert.equal(metadata.arabicLocalLexicon.greekEntries, 572, "local Arabic Greek coverage");
+assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 53);
+assert.equal(metadata.arabicLocalLexicon.entries, 626, "local Arabic lexicon total coverage");
+assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 53, "local Arabic Hebrew coverage");
+assert.equal(metadata.arabicLocalLexicon.greekEntries, 573, "local Arabic Greek coverage");
 
 
 assert.ok(dictionary.G3996, "G3996 must exist in the Arabic Greek dictionary");
@@ -56,31 +56,31 @@ for (const [id, pronunciation] of Object.entries(pronunciationCorrections)) {
 }
 assert.equal(
   Object.values(dictionary).filter(entry => entry.language === "hebrew").length,
-  47,
-  "the local Hebrew Arabic lexicon must contain 47 explicitly tagged entries"
+  53,
+  "the local Hebrew Arabic lexicon must contain 53 explicitly tagged entries"
 );
 assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebrew");
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 27, "original-language metadata version");
-assert.equal(greekSourceBridge._meta.linkedEntries, 572, "all curated Greek Strong entries link to source metadata");
-assert.equal(greekSourceBridge._meta.reviewedEntries, 121, "reviewed Greek entries remain distinct");
+assert.equal(metadata._meta.version, 28, "original-language metadata version");
+assert.equal(greekSourceBridge._meta.linkedEntries, 573, "all curated Greek Strong entries link to source metadata");
+assert.equal(greekSourceBridge._meta.reviewedEntries, 122, "reviewed Greek entries remain distinct");
 assert.equal(greekSourceBridge._meta.linkedOnlyEntries, 451, "linked-only Greek entries are not labelled reviewed");
 assert.equal(greekSourceBridge.entries.G0026.sourceLemma, "ἀγάπη");
 assert.equal(greekSourceBridge.entries.G0026.sourceTransliteration, "agapē");
 assert.equal(greekSourceBridge.entries.G0026.sourceGloss, "love");
 assert.equal(greekSourceBridge.entries.G0026.sourceReviewStatus, "exact-strong-id-linked");
 assert.ok(greekSourceBridge.entries.G0026.sourceDefinition);
-assert.equal(dictionary._meta.version, 32, "Arabic Strong lexicon version");
-assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 572);
-assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 47);
+assert.equal(dictionary._meta.version, 33, "Arabic Strong lexicon version");
+assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 573);
+assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 53);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
 assert.ok(cacheVersion >= 458, "Rehla service worker cache must be refreshed after lexicon changes");
-assert.ok(sw.includes('"./data/strongs-ar.json?v=32"'), "updated Arabic lexicon must use a fresh cache key");
-assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=1"'), "Greek source bridge must be cached locally");
-assert.ok(html.includes('fetch("./data/strongs-ar.json?v=32"'), "reader dictionary must request the new lexicon version");
+assert.ok(sw.includes('"./data/strongs-ar.json?v=33"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=2"'), "Greek source bridge must be cached locally");
+assert.ok(html.includes('fetch("./data/strongs-ar.json?v=33"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
 const end = html.indexOf("\nlet READER_LOCAL_STRONGS_AR", start);
@@ -361,13 +361,13 @@ for (const id of reviewedIds) {
   assert.ok(entry.source.includes("Tyndale House") && entry.source.includes("CC BY 4.0"), id + " source attribution and licence");
 }
 assert.equal(reviewedIds.length, 128, "the reviewed entries must contain 68 entries");
-assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 572);
-assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 47);
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 573);
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 53);
 assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 521);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
-console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 47 Hebrew, 572 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
+console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 53 Hebrew, 573 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
 
 const legacyBatch01 = ["G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618"];
 for (const id of legacyBatch01) {
@@ -388,7 +388,7 @@ for (const id of legacyBatch02) {
   assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
   assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " preserved Arabic editorial sense");
 }
-assert.equal(metadata.arabicLocalLexicon.entries, 619);
+assert.equal(metadata.arabicLocalLexicon.entries, 626);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(Object.values(dictionary).filter(v => typeof v === "string").length, 521, "remaining legacy glosses");
 
@@ -412,12 +412,12 @@ for (const id of legacyBatch04) {
   assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
   assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " preserved Arabic editorial sense");
 }
-assert.equal(metadata.arabicLocalLexicon.entries, 619);
+assert.equal(metadata.arabicLocalLexicon.entries, 626);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(metadata.arabicLocalLexicon.latestBatch.reviewedIds.length, 20);
 
 const studyScript = fs.readFileSync(root + "/rehla-study.js", "utf8");
-assert.ok(studyScript.includes("./data/strongs-ar.json?v=32"), "dictionary screen must request the current local lexicon");
+assert.ok(studyScript.includes("./data/strongs-ar.json?v=33"), "dictionary screen must request the current local lexicon");
 assert.ok(!studyScript.includes("strongs-ar.json?v=28"), "all study screens must use the current local lexicon cache key");
 assert.ok(studyScript.includes("data-dict-query"), "dictionary quick-search shortcuts must be present");
 assert.ok(studyScript.includes("data-dict-filter"), "dictionary result filters must be present");
@@ -428,7 +428,7 @@ for (const id of ["G5037","G3551","G1125"]) {
 }
 
 
-assert.equal(hebrewSourceBridge._meta.linkedEntries, 47, "all curated Hebrew Strong entries must have exact-ID source metadata");
+assert.equal(hebrewSourceBridge._meta.linkedEntries, 53, "all curated Hebrew Strong entries must have exact-ID source metadata");
 assert.equal(hebrewSourceBridge._meta.license, "CC BY 4.0");
 assert.deepEqual(hebrewSourceBridge.entries.H0430, {
   sourceLemma: "אֱלֹהִים",
@@ -447,7 +447,7 @@ assert.deepEqual(hebrewSourceBridge.entries.H0430, {
 assert.ok(dictionary.G5037.sourceLemma && dictionary.G5037.sourceTransliteration && dictionary.G5037.sourceGloss);
 assert.equal(dictionary.G5037.reviewStatus, "source-reviewed");
 
-assert.ok(studyScript.includes("hebrew-strongs-card-index.json?v=1"), "dictionary must load the exact-ID Hebrew source bridge");
+assert.ok(studyScript.includes("hebrew-strongs-card-index.json?v=2"), "dictionary must load the exact-ID Hebrew source bridge");
 assert.ok(studyScript.includes("exact-strong-id-linked"), "dictionary must distinguish source linkage from editorial review");
 for (const [id, fields] of Object.entries(hebrewSourceBridge.entries)) {
   assert.ok(dictionary[id] && dictionary[id].language === "hebrew", id + " must exist in the curated Hebrew dictionary");
@@ -458,6 +458,14 @@ for (const [id, fields] of Object.entries(hebrewSourceBridge.entries)) {
 assert.ok(studyScript.includes("loadLxxStrongVerseIndex"), "dictionary must load the verified LXX lemma crosswalk");
 assert.ok(studyScript.includes("data-dict-lxx-witnesses"), "Greek cards must expose unique LXX lemma witnesses");
 assert.ok(studyScript.includes("unique-exact-lemma"), "LXX card witnesses must require a unique exact lemma match");
+
+
+for (const id of ["H0216","H7549","H6754","H1823","H7287A","H3533"]) {
+  assert.equal(hebrewSourceBridge.entries[id]?.sourceReviewStatus, "exact-strong-id-linked", id + " exact Hebrew source link");
+  assert.equal(dictionary[id]?.reviewStatus, "source-reviewed", id + " Arabic entry review status");
+}
+assert.equal(greekSourceBridge.entries.G4733?.sourceReviewStatus, "source-reviewed", "G4733 Greek source bridge review status");
+assert.equal(dictionary.G4733?.reviewStatus, "source-reviewed", "G4733 Arabic entry review status");
 
 assert.equal(hebrewSourceBridge.entries.H0430.sourceReviewStatus, "exact-strong-id-linked");
 assert.equal(dictionary.H0430.reviewStatus, undefined, "source linkage must not be presented as completed editorial review");

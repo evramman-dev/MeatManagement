@@ -11,7 +11,7 @@ const chapterFiles = [
 ].map(name => path.join(root, "bible/study/content/chapters", name));
 const lexicon = JSON.parse(fs.readFileSync(path.join(root, "bible/data/strongs-ar.json"), "utf8"));
 const errors = [];
-let total = 0, withStrong = 0, withoutStrong = 0, duplicateCount = 0;
+let total = 0, withStrong = 0, withoutStrong = 0, compositeCount = 0, compositeComponents = 0, duplicateCount = 0;
 
 function arrayEnd(source, start) {
   let depth = 0, quote = null, escaped = false;
@@ -50,6 +50,20 @@ for (const file of chapterFiles) {
       // keyWords also contains Arabic thematic labels in several chapters; audit only original-language entries.
       if (!language || !surface) continue;
       total++;
+      if (word.strongStatus === "composite") {
+        compositeCount++;
+        if (word.strongId) errors.push(path.basename(file) + " v" + verse + ": composite expression " + surface + " must not use one Strong ID for the whole phrase");
+        const components = Array.isArray(word.strongComponents) ? word.strongComponents : [];
+        if (components.length < 2) errors.push(path.basename(file) + " v" + verse + ": composite expression " + surface + " needs at least two separately tagged components");
+        for (const component of components) {
+          const componentId = String(component?.strongId ?? "").toUpperCase();
+          const expectedComponentPrefix = language === "hebrew" ? "H" : "G";
+          if (!component?.surface || !componentId.startsWith(expectedComponentPrefix)) errors.push(path.basename(file) + " v" + verse + ": invalid Strong component in " + surface);
+          if (!Object.hasOwn(lexicon, componentId)) errors.push(path.basename(file) + " v" + verse + ": " + surface + " component " + (component?.surface ?? "?") + " references missing Arabic lexicon entry " + componentId);
+          else compositeComponents++;
+        }
+        continue;
+      }
       if (!word.strongId) { withoutStrong++; continue; }
       withStrong++;
       const id = String(word.strongId).toUpperCase();
@@ -65,10 +79,10 @@ for (const file of chapterFiles) {
     pattern.lastIndex = end + 1;
   }
 }
-console.log(`Original-word audit: ${total} entries; ${withStrong} with Strong; ${withoutStrong} without Strong; ${duplicateCount} duplicates.`);
+console.log(`Original-word audit: ${total} entries; ${withStrong} with Strong; ${compositeCount} composite expressions (${compositeComponents} linked components); ${withoutStrong} unlinked atomic entries; ${duplicateCount} duplicates.`);
 if (errors.length) {
   console.error(errors.map(item => `- ${item}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("All recorded Strong IDs exist in the local Arabic lexicon, match the language prefix, and have no duplicate word/ID pair within a verse.");
+  console.log("All recorded Strong IDs and composite components exist in the local Arabic lexicon, match the language prefix, and have no duplicate word/ID pair within a verse.");
 }

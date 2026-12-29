@@ -2734,7 +2734,7 @@ async function loadArabicLexiconGloss(strongs){
  if(READER_WORD_STUDY_CACHE[key])return READER_WORD_STUDY_CACHE[key];
  try{
   if(!READER_LOCAL_STRONGS_AR){
-   const response=await fetch("./data/strongs-ar.json?v=32",{cache:"force-cache"});
+   const response=await fetch("./data/strongs-ar.json?v=33",{cache:"force-cache"});
    if(!response.ok)return null;
    READER_LOCAL_STRONGS_AR=await response.json();
   }
