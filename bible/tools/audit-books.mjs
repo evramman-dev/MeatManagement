@@ -213,7 +213,10 @@ const summary = {
   unresolvedSourceRefs: unresolvedSources,
   totalNarrativeWords: totalWords,
   avgNarrativeWordsPerBook: Math.round(totalWords / rows.length),
-  sourceRegistryCount: REHLA_SOURCE_REGISTRY.length
+  sourceRegistryCount: REHLA_SOURCE_REGISTRY.length,
+  verseChapterTotals,
+  missingSummarizedChapters: verseChapterSummaryGaps,
+  psalm23Audit
 };
 
 fs.mkdirSync(path.dirname(outJson), { recursive: true });
