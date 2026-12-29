@@ -1460,7 +1460,7 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
       ...Object.values(manifest.rp2018 || {}),
       manifest.greek_lemma_index
     ].filter(Boolean);
-    const cache = await caches.open('rehla-data-v1');
+    const cache = await caches.open('rehla-data-v2');
     const checks = await Promise.all(assets.map(async item => ({
       path: item.path,
       ok: (await fetch(item.path, { method: 'HEAD' })).ok,
@@ -2952,7 +2952,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v208', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v209', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
