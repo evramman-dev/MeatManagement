@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { REHLA_BIBLE_BOOKS } from "../study/books.js";
 import { REHLA_BOOK_STUDIES, REHLA_VERSE_CHAPTER_STUDIES } from "../study/content/index.js";
 import { PSALM_23_RESEARCH_REPORT } from "../study/pilots/psalm23-research.js";
@@ -20,6 +21,29 @@ const repoRoot = path.resolve(__dirname, "..", "..");
 const outMd = path.join(repoRoot, "bible", "docs", "REHLA_BOOK_AUDIT_LIVE.md");
 const outJson = path.join(repoRoot, "bible", "data", "audits", "book-study-audit.json");
 const chaptersDir = path.join(repoRoot, "bible", "study", "content", "chapters");
+const wordStudyDir = path.join(repoRoot, "bible", "data", "word-study");
+const wordStudyManifest = JSON.parse(fs.readFileSync(path.join(wordStudyDir, "manifest.json"), "utf8"));
+const wlcChapterCache = new Map();
+const getWlcChapterCoverage = (bookCode, chapter) => {
+  const file = wordStudyManifest.wlc?.[bookCode];
+  if (!file) return null;
+  if (!wlcChapterCache.has(bookCode)) {
+    const relative = String(file.path || "").replace(/^\.\//, "");
+    const compressed = fs.readFileSync(path.join(repoRoot, "bible", relative));
+    const text = gunzipSync(compressed).toString("utf8");
+    const rows = text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+    wlcChapterCache.set(bookCode, rows);
+  }
+  const verses = wlcChapterCache.get(bookCode).filter(row => Number(row.chapter) === Number(chapter));
+  return {
+    edition: "Westminster Leningrad Codex / Open Scriptures Hebrew Bible",
+    sourceCommit: wordStudyManifest.sources?.wlc?.commit || "",
+    verseCount: verses.length,
+    wordCount: verses.reduce((sum, row) => sum + (Array.isArray(row.words) ? row.words.length : 0), 0),
+    wordsWithStrongCount: verses.reduce((sum, row) => sum + (row.words || []).filter(word => Boolean(word.strongs)).length, 0),
+    missingWordRows: verses.filter(row => !Array.isArray(row.words) || row.words.length === 0).length
+  };
+};
 
 const REQUIRED_FIELDS = [
   "bookCode", "title", "summary", "introduction", "purpose",
@@ -163,7 +187,8 @@ for (const [bookCode, chapterMap] of Object.entries(REHLA_VERSE_CHAPTER_STUDIES 
       requiredFieldGaps: missingRequired,
       distinctContextCount: new Set(contexts).size,
       verseSourceRefs,
-      unresolvedVerseSources: [...new Set(unresolvedVerseSources)]
+      unresolvedVerseSources: [...new Set(unresolvedVerseSources)],
+      wlcWordCoverage: getWlcChapterCoverage(bookCode, chapter)
     });
   }
   const summarizedChapters = Array.isArray(bookStudy?.chapterSummaries?.chapters)
@@ -191,7 +216,13 @@ const verseChapterTotals = {
     field,
     verseChapterRows.reduce((sum, row) => sum + row.fieldCoverage[field], 0)
   ])),
-  missingSummarizedChapters: verseChapterSummaryGaps.length
+  missingSummarizedChapters: verseChapterSummaryGaps.length,
+  wlcWordCoverage: {
+    chapterCount: verseChapterRows.filter(row => row.wlcWordCoverage).length,
+    verseCount: verseChapterRows.reduce((sum, row) => sum + (row.wlcWordCoverage?.verseCount || 0), 0),
+    wordCount: verseChapterRows.reduce((sum, row) => sum + (row.wlcWordCoverage?.wordCount || 0), 0),
+    wordsWithStrongCount: verseChapterRows.reduce((sum, row) => sum + (row.wlcWordCoverage?.wordsWithStrongCount || 0), 0)
+  }
 };
 const psalm23Audit = {
   status: PSALM_23_RESEARCH_REPORT.status || "unknown",
@@ -265,6 +296,10 @@ const mdLines = [
   `| فجوات الحقول الأساسية في سجلات الآيات | ${verseChapterTotals.missingRequiredFields} |`,
   `| إصحاحات لها ملخص عام دون ملف دراسة آية بآية | ${verseChapterTotals.missingSummarizedChapters} |`,
   `| تقرير مزمور 23 | ${psalm23Audit.sections} قسمًا · ${psalm23Audit.status} |`,
+  `| فصول الدراسة التي لها تغطية كلمات عبرية WLC | ${summary.wlcWordCoverage.chapterCount} |`,
+  `| آيات WLC في فصول الدراسة | ${summary.wlcWordCoverage.verseCount} |`,
+  `| كلمات WLC المصدرية في فصول الدراسة | ${summary.wlcWordCoverage.wordCount} |`,
+  `| كلمات WLC ذات رقم Strong في فصول الدراسة | ${summary.wlcWordCoverage.wordsWithStrongCount} |`,
   "",
   "### تغطية حقول سجلات الآيات",
   "",
@@ -274,9 +309,9 @@ const mdLines = [
   "",
   "### تفاصيل النماذج الحالية",
   "",
-  "| السفر | الإصحاح | الآيات | السياقات المختلفة | كلمات أصلية | لاهوت | إحالات مصادر | فجوات أساسية |",
+  "| السفر | الإصحاح | الآيات | السياقات المختلفة | ملاحظات كلمات منتقاة | كلمات WLC المصدرية | آيات WLC | لاهوت | إحالات مصادر | فجوات أساسية |",
   "|---|---:|---:|---:|---:|---:|---:|---:|",
-  ...verseChapterRows.map(row => `| ${row.bookTitle} | ${row.chapter} | ${row.verseCount} | ${row.distinctContextCount} | ${row.fieldCoverage.keyWords} | ${row.fieldCoverage.theology} | ${row.verseSourceRefs} | ${row.requiredFieldGaps.length} |`),
+  ...verseChapterRows.map(row => `| ${row.bookTitle} | ${row.chapter} | ${row.verseCount} | ${row.distinctContextCount} | ${row.fieldCoverage.keyWords} | ${row.wlcWordCoverage?.wordCount ?? "—"} | ${row.wlcWordCoverage?.verseCount ?? "—"} | ${row.fieldCoverage.theology} | ${row.verseSourceRefs} | ${row.requiredFieldGaps.length} |`),
   "",
   "### إصحاحات لها ملخص عام وتحتاج دراسة آية بآية",
   "",
