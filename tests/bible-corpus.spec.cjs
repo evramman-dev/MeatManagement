@@ -3344,41 +3344,85 @@ test('Rehla Hebrew and Greek Strong cards show a consistent source and review st
 });
 
 
-test('Rehla displays every unique and ambiguous LXX lemma location with the correct confidence label', async ({ page }) => {
+test('Rehla displays unique and ambiguous LXX witnesses with responsive readable witness dialogs', async ({ page }, testInfo) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="study"]').click();
   await page.locator('[data-study-home="library"]').click();
   await page.locator('[data-library-tab="dictionary"]').click();
   const search = page.locator('#dictQ');
   await expect(search).toBeVisible();
-  await search.fill('G5037');
-  const unique = page.locator('.dict-entry-card').filter({ hasText: 'G5037' }).first();
+
+  // G4733 is a unique exact-lemma crosswalk in Genesis 1:6–8, not an explicit LXX Strong ID.
+  await search.fill('G4733');
+  const unique = page.locator('.dict-entry-card').filter({ hasText: 'G4733' }).first();
   await expect(unique).toBeVisible();
   const lxx = unique.locator('[data-dict-lxx-witnesses]');
   await expect(lxx.locator('summary')).toContainText('مواضع المطابقة الفريدة');
   await lxx.locator('summary').click();
-  const uniqueVerse = lxx.locator('[data-dict-witness-book]').first();
+  const uniqueVerse = lxx.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:6"]');
   await expect(uniqueVerse).toBeVisible();
   await uniqueVerse.click();
+
   const uniqueDialog = page.locator('#dictWitnessDialog');
   await expect(uniqueDialog).toBeVisible();
   await expect(uniqueDialog).toContainText('اليونانية · السبعينية');
   await expect(uniqueDialog).toContainText('العربية · فان دايك');
+  await expect(uniqueDialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(uniqueDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+
+  const assertDialogFitsViewport = async () => {
+    const metrics = await uniqueDialog.evaluate((modal) => {
+      const dialog = modal.querySelector('.dict-witness-dialog');
+      const body = modal.querySelector('.dict-witness-dialog-body');
+      const close = modal.querySelector('.dict-witness-close');
+      const rect = dialog.getBoundingClientRect();
+      const closeRect = close.getBoundingClientRect();
+      return {
+        left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+        width: rect.width, viewportWidth: innerWidth, viewportHeight: innerHeight,
+        bodyClientWidth: body.clientWidth, bodyScrollWidth: body.scrollWidth,
+        closeLeft: closeRect.left, closeRight: closeRect.right,
+        closeTop: closeRect.top, closeBottom: closeRect.bottom
+      };
+    });
+    expect(metrics.left).toBeGreaterThanOrEqual(-1);
+    expect(metrics.right).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+    expect(metrics.top).toBeGreaterThanOrEqual(-1);
+    expect(metrics.bottom).toBeLessThanOrEqual(metrics.viewportHeight + 1);
+    expect(metrics.width).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+    expect(metrics.bodyScrollWidth).toBeLessThanOrEqual(metrics.bodyClientWidth + 1);
+    expect(metrics.closeLeft).toBeGreaterThanOrEqual(-1);
+    expect(metrics.closeRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+    expect(metrics.closeTop).toBeGreaterThanOrEqual(-1);
+    expect(metrics.closeBottom).toBeLessThanOrEqual(metrics.viewportHeight + 1);
+  };
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await assertDialogFitsViewport();
+  await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-unique-desktop.png') });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await assertDialogFitsViewport();
+  await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-unique-mobile.png') });
+
   await uniqueDialog.locator('.dict-witness-close').click();
   await search.fill('G3551');
   const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
   await expect(ambiguous).toBeVisible();
-  await expect(ambiguous).not.toContainText('لم نعرض شواهد السبعينية');
   const possible = ambiguous.locator('[data-dict-lxx-ambiguous]');
   await expect(possible).toHaveCount(1);
   await expect(possible.locator('summary')).toContainText('مواضع اللمّة المحتملة');
   await possible.locator('summary').click();
-  const possibleVerse = possible.locator('[data-dict-witness-book]').first();
+  const possibleVerse = possible.locator('[data-dict-witness-book="DEU"][data-dict-witness-ref="4:8"]');
   await expect(possibleVerse).toBeVisible();
   await possibleVerse.click();
+
   const possibleDialog = page.locator('#dictWitnessDialog');
+  await expect(possibleDialog).toBeVisible();
   await expect(possibleDialog).toContainText('اليونانية · السبعينية');
   await expect(possibleDialog).toContainText('العربية · فان دايك');
+  await expect(possibleDialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(possibleDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-ambiguous-mobile.png') });
   await page.keyboard.press('Escape');
   await expect(possibleDialog).toHaveCount(0);
 });
