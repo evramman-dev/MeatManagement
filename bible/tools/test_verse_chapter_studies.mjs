@@ -40,4 +40,26 @@ for (const expected of expectations) {
   });
   assert.equal(contexts.size, expected.verses, `Matthew ${expected.chapter} has verse-specific context`);
 }
-console.log("Matthew 4-5 validation passed: 73 verses, full fields, unique contexts, registered sources and valid Strong IDs.");
+const genesisExpectations = [
+  { chapter: 1, verses: 31 },
+  { chapter: 2, verses: 25 },
+  { chapter: 6, verses: 22 },
+  { chapter: 7, verses: 24 }
+];
+for (const expected of genesisExpectations) {
+  const study = getVerseChapterStudy("GEN", expected.chapter);
+  assert.ok(study, `Genesis ${expected.chapter} study exists`);
+  assert.equal(study.verses.length, expected.verses, `Genesis ${expected.chapter} has full verse coverage`);
+  assert.equal(study.review.status, "draft");
+  const contexts = new Set();
+  study.verses.forEach((verse, index) => {
+    assert.equal(verse.verse, index + 1);
+    assert.equal(verse.id, `GEN-${expected.chapter}-${index + 1}`);
+    assert.ok(verse.summary && verse.meaning && verse.context);
+    assert.ok(verse.context.before && verse.context.after && verse.context.whyHere);
+    contexts.add(JSON.stringify(verse.context));
+    assert.equal(verse.review.status, "draft");
+  });
+  assert.equal(contexts.size, expected.verses, `Genesis ${expected.chapter} has verse-specific context`);
+}
+console.log("Matthew 4-5 and Genesis 1, 2, 6-7 validation passed: 175 verses checked, unique contexts and draft status preserved.");
