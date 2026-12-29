@@ -53,17 +53,19 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v208');
+  await expect(page.locator('.version')).toContainText('v209');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=461")');
+  expect(html).toContain('register("./sw.js?v=462")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v461"');
-  expect(worker).toContain('const DATA_CACHE="rehla-data-v1"');
+  expect(worker).toContain('const CACHE="rehla-v462"');
+  expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
+  expect(worker).toContain('"./data/strongs-ar.json?v=34"');
+  expect(worker).toContain('"./data/greek-strongs-card-index.json?v=3"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
@@ -73,7 +75,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=617"');
+  expect(worker).toContain('"./rehla-study.js?v=618"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -1361,6 +1363,23 @@ test('remaining English editions open representative local text in the reader', 
 });
 
 
+test('Rehla dictionary loads the refreshed Strong entries and supports suffixed IDs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('G4733');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^G4733$/ })).toBeVisible();
+  await expect(page.locator('#dictRows')).toContainText('امتداد');
+  await search.fill('H0216');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^H0216$/ })).toBeVisible();
+  await search.fill('H7287A');
+  await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^H7287A$/ })).toBeVisible();
+});
+
 test('word study opens the canonical Greek word analysis with Arabic explanation and verified context', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(new URL('bible/', baseURL).toString());
@@ -1441,7 +1460,7 @@ test.describe('offline local Hebrew and LXX word-study corpora', () => {
       ...Object.values(manifest.rp2018 || {}),
       manifest.greek_lemma_index
     ].filter(Boolean);
-    const cache = await caches.open('rehla-data-v1');
+    const cache = await caches.open('rehla-data-v2');
     const checks = await Promise.all(assets.map(async item => ({
       path: item.path,
       ok: (await fetch(item.path, { method: 'HEAD' })).ok,
@@ -2933,7 +2952,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v208', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v209', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
