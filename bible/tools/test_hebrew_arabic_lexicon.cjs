@@ -72,15 +72,15 @@ assert.equal(greekSourceBridge.entries.G0026.sourceTransliteration, "agapē");
 assert.equal(greekSourceBridge.entries.G0026.sourceGloss, "love");
 assert.equal(greekSourceBridge.entries.G0026.sourceReviewStatus, "exact-strong-id-linked");
 assert.ok(greekSourceBridge.entries.G0026.sourceDefinition);
-assert.equal(dictionary._meta.version, 33, "Arabic Strong lexicon version");
+assert.equal(dictionary._meta.version, 34, "Arabic Strong lexicon version");
 assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 573);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 53);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 458, "Rehla service worker cache must be refreshed after lexicon changes");
-assert.ok(sw.includes('"./data/strongs-ar.json?v=33"'), "updated Arabic lexicon must use a fresh cache key");
-assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=2"'), "Greek source bridge must be cached locally");
-assert.ok(html.includes('fetch("./data/strongs-ar.json?v=33"'), "reader dictionary must request the new lexicon version");
+assert.ok(cacheVersion >= 462, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(sw.includes('"./data/strongs-ar.json?v=34"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=3"'), "Greek source bridge must be cached locally");
+assert.ok(html.includes('fetch("./data/strongs-ar.json?v=34"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
 const end = html.indexOf("\nlet READER_LOCAL_STRONGS_AR", start);
