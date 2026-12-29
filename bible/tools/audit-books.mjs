@@ -311,7 +311,7 @@ const mdLines = [
   "### تفاصيل النماذج الحالية",
   "",
   "| السفر | الإصحاح | الآيات | السياقات المختلفة | ملاحظات كلمات منتقاة | كلمات WLC المصدرية | آيات WLC | لاهوت | إحالات مصادر | فجوات أساسية |",
-  "|---|---:|---:|---:|---:|---:|---:|---:|",
+  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
   ...verseChapterRows.map(row => `| ${row.bookTitle} | ${row.chapter} | ${row.verseCount} | ${row.distinctContextCount} | ${row.fieldCoverage.keyWords} | ${row.wlcWordCoverage?.wordCount ?? "—"} | ${row.wlcWordCoverage?.verseCount ?? "—"} | ${row.fieldCoverage.theology} | ${row.verseSourceRefs} | ${row.requiredFieldGaps.length} |`),
   "",
   "### إصحاحات لها ملخص عام وتحتاج دراسة آية بآية",
