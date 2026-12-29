@@ -2168,8 +2168,10 @@ test('pilot Bible study units appear inside their matching book workspace', asyn
   };
 
   await chooseBook('العهد الجديد', 'الأناجيل', 'MAT');
-  await expect(page.locator('#verseStudyDiscovery')).toContainText('3 إصحاحات');
+  await expect(page.locator('#verseStudyDiscovery')).toContainText('5 إصحاحات');
   await expect(page.locator('#verseStudyDiscovery')).toContainText('22 وحدات تفسيرية');
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-chapter="4"]')).toBeVisible();
+  await expect(page.locator('#verseStudyDiscovery [data-discovery-chapter="5"]')).toBeVisible();
   await page.locator('[data-integrated-pane="map"]').click();
   await expect(page.locator('[data-study-stage="reflection"]')).toBeVisible();
   await expect(page.locator('[data-study-stage="patristic"]')).toBeHidden();
