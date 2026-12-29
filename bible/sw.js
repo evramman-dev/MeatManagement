@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=617",
+  "./rehla-study.js?v=618",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
