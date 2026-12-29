@@ -1373,7 +1373,7 @@ test('Rehla dictionary loads the refreshed Strong entries and supports suffixed 
   await expect(search).toBeVisible();
   await search.fill('G4733');
   await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^G4733$/ })).toBeVisible();
-  await expect(page.locator('#dictRows')).toContainText('στερέωμα');
+  await expect(page.locator('#dictRows')).toContainText('امتداد');
   await search.fill('H0216');
   await expect(page.locator('#dictRows .dict-entry-card h3').filter({ hasText: /^H0216$/ })).toBeVisible();
   await search.fill('H7287A');
