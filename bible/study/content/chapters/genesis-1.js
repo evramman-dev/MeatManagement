@@ -43,7 +43,7 @@ export const GENESIS_1_VERSE_STUDY = {
       {
         "hebrew": "אֱלֹהִים",
         "pronunciation": "إلوهيم",
-        "meaning": "الله",
+        "strongId":"H0430","meaning": "الله",
         "note": "اسم إلهي يأتي هنا مع فعل مفرد؛ لا تكفي صيغة الاسم وحدها لإثبات عقيدة الثالوث."
       },
       {
@@ -137,13 +137,13 @@ export const GENESIS_1_VERSE_STUDY = {
       {
         "hebrew": "רוּחַ",
         "pronunciation": "رُواح",
-        "meaning": "روح أو ريح أو نَفَس بحسب السياق",
+        "strongId":"H7307","meaning": "روح أو ريح أو نَفَس بحسب السياق",
         "note": "لفظ متعدد الدلالة، ويحدد السياق المقصود."
       },
       {
         "hebrew": "תְּהוֹם",
         "pronunciation": "تِهوم",
-        "meaning": "الغمر أو العمق",
+        "strongId":"H8415","meaning": "الغمر أو العمق",
         "note": "يرتبط بمياه العمق في نصوص الخلق."
       },
       {
@@ -218,7 +218,7 @@ export const GENESIS_1_VERSE_STUDY = {
       {
         "greek": "φῶς",
         "pronunciation": "فوس",
-        "meaning": "نور",
+        "strongId":"G5457","meaning": "نور",
         "note": "اللفظ اليوناني في السبعينية، ويظهر في يوحنا 1:4."
       }
     ],
@@ -1475,7 +1475,7 @@ export const GENESIS_1_VERSE_STUDY = {
       {
         "greek": "εἰκών",
         "pronunciation": "إيكون",
-        "meaning": "صورة",
+        "strongId":"G1504","meaning": "صورة",
         "note": "يستخدم في العهد الجديد عن المسيح وصورة الله، مثل كولوسي 1:15."
       }
     ],
