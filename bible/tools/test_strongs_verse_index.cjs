@@ -59,4 +59,56 @@ assert.match(studyJs, /openDictionaryWitness\(button\.dataset\.dictWitnessBook/)
 assert.match(studyJs, /rehlaGetStudyVerseTexts/);
 assert.match(studyJs, /dictWitnessDialog/);
 assert.doesNotMatch(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)/);
-console.log(`Strong witness index OK: ${Object.keys(index).length} Strong IDs across ${books.size} RP2018 books, ${verses} verses and ${tokens} tokens.`);
+// Source-level Old Testament sample checks: WLC carries explicit Hebrew Strong IDs;
+// LXX does not, so its Strong references remain a unique-lemma crosswalk only.
+const zlib = require("node:zlib");
+const readJsonlGzip = (relativePath) => zlib.gunzipSync(fs.readFileSync(path.join(root, relativePath))).toString("utf8")
+   .split(/\r\n|\n|\r/).filter(Boolean).map((line) => JSON.parse(line));
+const normalizeGreek = (value) => String(value || "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const wordStrongIds = (word) => {
+  const raw = Array.isArray(word.strongs) ? word.strongs.join(" ") : String(word.strongs || "");
+  return raw.match(/\bH0*\d{1,4}\b/gi) || [];
+};
+
+// WLC Genesis 1:3: H0216 is taken from the source word record itself.
+const wlcGenesis = readJsonlGzip("data/word-study/wlc/GEN.jsonl.gz");
+const wlcGenesis13 = wlcGenesis.find((row) => Number(row.chapter) === 1 && Number(row.verse) === 3);
+assert.ok(wlcGenesis13, "WLC source-native Genesis 1:3 record missing");
+const lightWord = (wlcGenesis13.words || []).find((word) =>
+  wordStrongIds(word).some((id) => {
+    const match = id.toUpperCase().match(/^H0*(\d+)$/);
+    return match && "H" + match[1].padStart(4, "0") === "H0216";
+  })
+);
+assert.ok(lightWord, "WLC Genesis 1:3 must contain explicit H0216");
+assert.ok(lightWord.lemma, "WLC H0216 sample must retain its source lemma");
+
+// LXX Genesis 1:6: the source word lemma is crosswalked to one Strong ID.
+const lxxGenesis = readJsonlGzip("data/word-study/lxx/genesis.jsonl.gz");
+const lxxGenesis16 = lxxGenesis.find((row) => Number(row.chapter) === 1 && Number(row.verse) === 6);
+assert.ok(lxxGenesis16, "LXX source-native Genesis 1:6 record missing");
+assert.ok((lxxGenesis16.words || []).some((word) => normalizeGreek(word.lemma) === "στερεωμα"),
+  "LXX Genesis 1:6 must retain the source lemma stereoma");
+const lxxIndex = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root, "data/strongs-verse-index-lxx.json.gz"))).toString("utf8"));
+const greekCardIndex = read("greek-strongs-card-index.json").entries;
+assert.ok(greekCardIndex.G4733, "G4733 source-linked lexicon entry missing");
+assert.equal(greekCardIndex.G4733.sourceLemma, "στερέωμα");
+assert.ok(lxxIndex.index.G4733?.genesis?.includes("1:6"), "Unique LXX G4733 Genesis 1:6 reference missing");
+
+// Deuteronomy 4:8 is deliberately ambiguous: νόμος maps to both G3551 and G8405.
+for (const id of ["G3551", "G8405"]) {
+  assert.ok(lxxIndex.ambiguousIndex[id]?.deuteronomy?.includes("4:8"), `${id}: ambiguous Deuteronomy 4:8 reference missing`);
+  assert.equal(lxxIndex.index[id]?.deuteronomy?.includes("4:8") || false, false,
+    `${id}: ambiguous Deuteronomy 4:8 must not be promoted to a confirmed match`);
+}
+assert.ok(greekCardIndex.G3551, "G3551 source-linked lexicon entry missing");
+assert.equal(greekCardIndex.G3551.sourceLemma, "νόμος");
+
+const lxxStart = studyJs.indexOf("const lxxByBook=");
+const lxxEnd = studyJs.indexOf("const sourceLabel=", lxxStart);
+const lxxUi = studyJs.slice(lxxStart, lxxEnd);
+assert.match(lxxUi, /مواضع المطابقة الفريدة في السبعينية/);
+assert.match(lxxUi, /مواضع اللمّة المحتملة في السبعينية/);
+assert.match(lxxUi, /من دون نسبتها إلى رقم واحد على سبيل الجزم/);
+console.log(`Strong witness index OK: ${Object.keys(index).length} RP2018 Strong IDs; WLC H0216 source sample; LXX G4733 unique sample; G3551/G8405 ambiguity preserved.`);
