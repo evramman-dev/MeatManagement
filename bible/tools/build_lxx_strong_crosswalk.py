@@ -37,12 +37,6 @@ def classify_candidates(candidates: set[str] | list[str]) -> tuple[str, str | No
         return "ambiguous", None
     return "unmatched", None
 
-def record_ambiguous_reference(index, candidate_ids, book: str, reference: str) -> None:
-    """Keep candidate lemma locations visible without asserting a unique Strong ID."""
-    for candidate_id in candidate_ids:
-        index[candidate_id][book].add(reference)
-
-
 
 def load_greek_candidates() -> dict[str, set[str]]:
     result: dict[str, set[str]] = defaultdict(set)
@@ -76,7 +70,6 @@ def build() -> dict:
     ambiguous_lemmas: Counter[str] = Counter()
     ambiguous_candidates: dict[str, set[str]] = {}
     ambiguous_by_strong: Counter[str] = Counter()
-    ambiguous_index: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
 
     lxx_books = manifest.get("lxx") or {}
     total_verses = 0
@@ -107,7 +100,6 @@ def build() -> dict:
                         ambiguous_candidates[key] = set(options)
                         for candidate_id in options:
                             ambiguous_by_strong[candidate_id] += 1
-                        record_ambiguous_reference(ambiguous_index, options, book, reference)
                         continue
                     if status == "unmatched":
                         unmatched_occurrences += 1
@@ -126,13 +118,6 @@ def build() -> dict:
         }
         for strong_id, by_book in sorted(index.items())
     }
-    ambiguous_compact = {
-        strong_id: {
-            book: sorted(refs, key=lambda value: tuple(int(x) if x.isdigit() else x for x in re.split(r"(\d+)", value)))
-            for book, refs in sorted(by_book.items())
-        }
-        for strong_id, by_book in sorted(ambiguous_index.items())
-    }
     meta = {
         "source": "OpenScriptorium LXX Morphology / Rahlfs Septuagint 1935",
         "sourceCommit": manifest.get("sources", {}).get("lxx", {}).get("commit"),
@@ -140,7 +125,7 @@ def build() -> dict:
         "greekLexiconLicense": "CC BY 4.0",
         "lxxTextLicense": "Public Domain",
         "matchingMethod": "Exact normalized lemma match against all local Greek Strong source entries",
-        "acceptanceRule": "Include only lemmas resolving to exactly one Strong ID; exclude all ambiguous candidates",
+        "acceptanceRule": "Include unique lemmas in the confirmed index; preserve ambiguous lemma locations separately as unconfirmed candidates",
         "confidence": "unique-exact-lemma",
         "books": len(lxx_books),
         "verseRecords": total_verses,
@@ -150,12 +135,11 @@ def build() -> dict:
         "matchedVerseReferences": sum(len(refs) for by_book in compact.values() for refs in by_book.values()),
         "ambiguousWordOccurrences": ambiguous_occurrences,
         "ambiguousLemmaForms": len(ambiguous_lemmas),
-        "ambiguousVerseReferences": sum(len(refs) for by_book in ambiguous_compact.values() for refs in by_book.values()),
         "wordOccurrencesWithUniqueMatchOutsideRehlaArabicDictionary": unique_not_in_rehla,
         "unmatchedWordOccurrences": unmatched_occurrences,
         "note": "This is a lemma-based crosswalk, not an explicit Strong number in the LXX source. No verse-level alignment or contextual guess is used."
     }
-    payload = {"_meta": meta, "index": compact, "wordOccurrencesByStrong": dict(sorted(matched_by_id.items())), "ambiguousIndex": ambiguous_compact, "ambiguousWordOccurrencesByStrong": dict(sorted(ambiguous_by_strong.items()))}
+    payload = {"_meta": meta, "index": compact, "wordOccurrencesByStrong": dict(sorted(matched_by_id.items())), "ambiguousWordOccurrencesByStrong": dict(sorted(ambiguous_by_strong.items()))}
     OUT_GZIP.parent.mkdir(parents=True, exist_ok=True)
     with OUT_GZIP.open("wb") as raw:
         with gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0, compresslevel=9) as gz:
@@ -180,7 +164,7 @@ def build() -> dict:
         "",
         "- تطبيع Unicode وإزالة علامات التشكيل اليونانية ثم مطابقة اللمّة كما وردت في سجل الكلمة.",
         "- يُقبل الربط فقط إذا قادت اللمّة إلى رقم Strong واحد لا غير عبر جميع ملفات المعجم الأصلي.",
-        "- لا تُنسب اللمم التي تقابل أكثر من رقم Strong إلى معرّف واحد. تُحفظ مواضعها في فهرس مستقل للّمم المحتملة، وتُعرض للمستخدم بوسم يوضح أنها غير حاسمة.",
+        "- تُستبعد اللمم التي تقابل أكثر من رقم Strong، ولا تُعرض كشواهد مؤكدة.",
         "- لا تُستخدم مقابلة الآيات أو الترجمة أو المعنى أو التخمين السياقي لإنشاء الربط.",
         "",
         "## النتائج",
@@ -192,7 +176,6 @@ def build() -> dict:
         f"- أرقام Strong المتاحة في قاموس رِحلة: {meta['matchedStrongIds']:,}.",
         f"- إجمالي مراجع الآيات المفهرسة عبر أرقام Strong: {meta['matchedVerseReferences']:,}.",
         f"- كلمات بلمّة ملتبسة: {meta['ambiguousWordOccurrences']:,} عبر {meta['ambiguousLemmaForms']:,} لمّة.",
-        f"- مواضع آيات اللمم الملتبسة المحفوظة للعرض غير الحاسم: {meta['ambiguousVerseReferences']:,}.",
         f"- كلمات ذات مطابقة لمّة فريدة لرقم غير موجود في القاموس العربي الحالي: {meta['wordOccurrencesWithUniqueMatchOutsideRehlaArabicDictionary']:,}.",
         f"- كلمات بلا مطابقة: {meta['unmatchedWordOccurrences']:,}.",
         "",
@@ -207,7 +190,7 @@ def build() -> dict:
         "",
         "## حدود النتيجة",
         "",
-        "الربط الفريد باللمّة دليل معجمي عالي الثقة، لكنه لا يحوّل بيانات LXX إلى مصدر يحوي أرقام Strong صريحة. تُعرض المواضع الفريدة كشواهد مرتبطة، وتُعرض مواضع اللمم الملتبسة في مجموعة مستقلة بوصفها مواضع محتملة لا تحسم رقم Strong. لا تُستخدم مقابلة الآيات أو الترجمة أو التخمين السياقي.",
+        "الربط الفريد باللمّة دليل معجمي عالي الثقة، لكنه لا يحوّل بيانات LXX إلى مصدر يحوي أرقام Strong صريحة. تظل اللمم الملتبسة غير مرتبطة. يعرض التطبيق فقط الحالات الفريدة التي اجتازت قاعدة القبول.",
         ""
     ]
     OUT_REPORT.write_text("\n".join(report), encoding="utf-8")
