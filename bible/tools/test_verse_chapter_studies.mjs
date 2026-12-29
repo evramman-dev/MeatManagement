@@ -3,8 +3,12 @@ import { readFileSync } from "node:fs";
 import { getVerseChapterStudy } from "../study/content/index.js";
 import { getRehlaSource } from "../study/sources.js";
 
-const greekDictionary = JSON.parse(readFileSync(new URL("../data/greek-strongs-1.json", import.meta.url), "utf8"));
-const knownStrongIds = new Set(Object.keys(greekDictionary));
+const dataDirectory = new URL("../data/", import.meta.url);
+const dictionaryFiles = (await import("node:fs")).readdirSync(dataDirectory)
+  .filter(name => /^greek-strongs-\\d+\\.json$/.test(name));
+const knownStrongIds = new Set(dictionaryFiles.flatMap(file =>
+  Object.keys(JSON.parse(readFileSync(new URL(file, dataDirectory), "utf8")))
+));
 const expectations = [{ chapter: 4, verses: 25 }, { chapter: 5, verses: 48 }];
 const allIds = new Set();
 
