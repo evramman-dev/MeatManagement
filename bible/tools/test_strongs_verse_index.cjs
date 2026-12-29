@@ -63,12 +63,12 @@ assert.doesNotMatch(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)
 // LXX does not, so its Strong references remain a unique-lemma crosswalk only.
 const zlib = require("node:zlib");
 const readJsonlGzip = (relativePath) => zlib.gunzipSync(fs.readFileSync(path.join(root, relativePath))).toString("utf8")
-  .split(/\\r?\\n/).filter(Boolean).map((line) => JSON.parse(line));
+  .split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
 const normalizeGreek = (value) => String(value || "").normalize("NFD")
-  .replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const wordStrongIds = (word) => {
   const raw = Array.isArray(word.strongs) ? word.strongs.join(" ") : String(word.strongs || "");
-  return raw.match(/\\bH0*\\d{1,4}\\b/gi) || [];
+  return raw.match(/\bH0*\d{1,4}\b/gi) || [];
 };
 
 // WLC Genesis 1:3: H0216 is taken from the source word record itself.
@@ -77,7 +77,7 @@ const wlcGenesis13 = wlcGenesis.find((row) => Number(row.chapter) === 1 && Numbe
 assert.ok(wlcGenesis13, "WLC source-native Genesis 1:3 record missing");
 const lightWord = (wlcGenesis13.words || []).find((word) =>
   wordStrongIds(word).some((id) => {
-    const match = id.toUpperCase().match(/^H0*(\\d+)$/);
+    const match = id.toUpperCase().match(/^H0*(\d+)$/);
     return match && "H" + match[1].padStart(4, "0") === "H0216";
   })
 );
