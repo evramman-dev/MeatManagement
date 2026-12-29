@@ -44,6 +44,8 @@ jobs:
           python-version: "3.12"
       - name: Validate Matthew 4-5 verse-study models
         run: node bible/tools/test_verse_chapter_studies.mjs
+      - name: Audit original-language study words and Strong references
+        run: node bible/tools/audit_original_word_strongs.mjs
       - name: Regenerate the live 73-book study audit
         run: node bible/tools/audit-books.mjs
       - name: Print machine-readable book audit summary
