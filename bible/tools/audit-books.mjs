@@ -246,6 +246,7 @@ const summary = {
   avgNarrativeWordsPerBook: Math.round(totalWords / rows.length),
   sourceRegistryCount: REHLA_SOURCE_REGISTRY.length,
   verseChapterTotals,
+  wlcWordCoverage: verseChapterTotals.wlcWordCoverage,
   missingSummarizedChapters: verseChapterSummaryGaps,
   psalm23Audit
 };
