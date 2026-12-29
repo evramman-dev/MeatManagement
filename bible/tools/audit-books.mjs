@@ -11,7 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { REHLA_BIBLE_BOOKS } from "../study/books.js";
-import { REHLA_BOOK_STUDIES } from "../study/content/index.js";
+import { REHLA_BOOK_STUDIES, REHLA_VERSE_CHAPTER_STUDIES } from "../study/content/index.js";
+import { PSALM_23_RESEARCH_REPORT } from "../study/pilots/psalm23-research.js";
 import { REHLA_SOURCE_REGISTRY } from "../study/sources.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -117,6 +118,88 @@ const rows = REHLA_BIBLE_BOOKS.map((book) => {
   };
 });
 
+const verseChapterRows = [];
+const verseChapterSummaryGaps = [];
+const verseChapterFieldNames = [
+  "summary", "meaning", "context", "keyWords", "theology",
+  "crossReferences", "interpretiveNotes", "translationNotes",
+  "topics", "sourceRecords", "review"
+];
+const requiredVerseFields = ["id", "bookCode", "chapter", "verse", "summary", "meaning", "context", "review"];
+for (const [bookCode, chapterMap] of Object.entries(REHLA_VERSE_CHAPTER_STUDIES || {})) {
+  const book = REHLA_BIBLE_BOOKS.find(item => item.bookCode === bookCode);
+  const bookStudy = REHLA_BOOK_STUDIES[bookCode];
+  const chapters = Object.entries(chapterMap || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+  for (const [chapterKey, study] of chapters) {
+    const chapter = Number(chapterKey);
+    const verses = Array.isArray(study.verses) ? study.verses : [];
+    const coverage = Object.fromEntries(verseChapterFieldNames.map(field => [
+      field,
+      verses.filter(verse => hasValue(verse[field])).length
+    ]));
+    const missingRequired = verses.flatMap(verse =>
+      requiredVerseFields.filter(field => !hasValue(verse[field])).map(field => ({
+        verse: verse.verse ?? verse.id ?? "unknown",
+        field
+      }))
+    );
+    const unresolvedVerseSources = [];
+    let verseSourceRefs = 0;
+    for (const verse of verses) {
+      for (const source of Array.isArray(verse.sourceRecords) ? verse.sourceRecords : []) {
+        verseSourceRefs += 1;
+        if (!sourceById.has(source.sourceId)) unresolvedVerseSources.push(source.sourceId);
+      }
+    }
+    const contexts = verses.map(verse => JSON.stringify(verse.context || {}));
+    verseChapterRows.push({
+      bookCode,
+      bookTitle: book?.title || bookCode,
+      chapter,
+      title: study.title || "",
+      status: study.review?.status || "unknown",
+      verseCount: verses.length,
+      fieldCoverage: coverage,
+      requiredFieldGaps: missingRequired,
+      distinctContextCount: new Set(contexts).size,
+      verseSourceRefs,
+      unresolvedVerseSources: [...new Set(unresolvedVerseSources)]
+    });
+  }
+  const summarizedChapters = Array.isArray(bookStudy?.chapterSummaries?.chapters)
+    ? bookStudy.chapterSummaries.chapters.map(item => Number(item.chapter)).filter(Number.isFinite)
+    : [];
+  const presentChapters = new Set(chapters.map(([number]) => Number(number)));
+  for (const chapter of summarizedChapters) {
+    if (!presentChapters.has(chapter)) {
+      verseChapterSummaryGaps.push({
+        bookCode,
+        bookTitle: book?.title || bookCode,
+        chapter,
+        title: bookStudy.chapterSummaries.chapters.find(item => Number(item.chapter) === chapter)?.title || ""
+      });
+    }
+  }
+}
+const verseChapterTotals = {
+  chapterCount: verseChapterRows.length,
+  verseCount: verseChapterRows.reduce((sum, row) => sum + row.verseCount, 0),
+  verseSourceRefs: verseChapterRows.reduce((sum, row) => sum + row.verseSourceRefs, 0),
+  unresolvedVerseSources: verseChapterRows.reduce((sum, row) => sum + row.unresolvedVerseSources.length, 0),
+  missingRequiredFields: verseChapterRows.reduce((sum, row) => sum + row.requiredFieldGaps.length, 0),
+  fieldCoverage: Object.fromEntries(verseChapterFieldNames.map(field => [
+    field,
+    verseChapterRows.reduce((sum, row) => sum + row.fieldCoverage[field], 0)
+  ])),
+  missingSummarizedChapters: verseChapterSummaryGaps.length
+};
+const psalm23Audit = {
+  status: PSALM_23_RESEARCH_REPORT.status || "unknown",
+  sections: Array.isArray(PSALM_23_RESEARCH_REPORT.sections) ? PSALM_23_RESEARCH_REPORT.sections.length : 0,
+  sectionIds: (PSALM_23_RESEARCH_REPORT.sections || []).map(section => section.id),
+  title: PSALM_23_RESEARCH_REPORT.title || ""
+};
+
 const summary = {
   generatedAt: new Date().toISOString().slice(0, 10),
   totalBooks: REHLA_BIBLE_BOOKS.length,
@@ -130,11 +213,14 @@ const summary = {
   unresolvedSourceRefs: unresolvedSources,
   totalNarrativeWords: totalWords,
   avgNarrativeWordsPerBook: Math.round(totalWords / rows.length),
-  sourceRegistryCount: REHLA_SOURCE_REGISTRY.length
+  sourceRegistryCount: REHLA_SOURCE_REGISTRY.length,
+  verseChapterTotals,
+  missingSummarizedChapters: verseChapterSummaryGaps,
+  psalm23Audit
 };
 
 fs.mkdirSync(path.dirname(outJson), { recursive: true });
-fs.writeFileSync(outJson, JSON.stringify({ summary, books: rows }, null, 2) + "\n", "utf8");
+fs.writeFileSync(outJson, JSON.stringify({ summary, books: rows, verseChapterStudies: verseChapterRows, missingSummarizedChapters: verseChapterSummaryGaps, psalm23: psalm23Audit }, null, 2) + "\n", "utf8");
 
 const mdLines = [
   "# جرد آلي حي لملفات الأسفار الـ73 في «رِحلة»",
@@ -166,6 +252,39 @@ const mdLines = [
   "| الحقل | عدد الأسفار الناقصة |",
   "|---|---:|",
   ...GAP_FIELDS.map((f) => `| \`${f}\` | ${gapTotals[f]} |`),
+  "",
+  "## تدقيق نماذج دراسة الإصحاحات والآيات",
+  "",
+  "| المؤشر | القيمة |",
+  "|---|---:|",
+  `| ملفات الإصحاحات المرتبطة ببيانات الدراسة | ${summary.chapterStudyFiles.length} |`,
+  `| سجلات دراسة الإصحاحات الفعلية | ${verseChapterTotals.chapterCount} |`,
+  `| مجموع سجلات الآيات | ${verseChapterTotals.verseCount} |`,
+  `| إحالات المصادر داخل سجلات الآيات | ${verseChapterTotals.verseSourceRefs} |`,
+  `| إحالات مصادر غير مسجلة داخل سجلات الآيات | ${verseChapterTotals.unresolvedVerseSources} |`,
+  `| فجوات الحقول الأساسية في سجلات الآيات | ${verseChapterTotals.missingRequiredFields} |`,
+  `| إصحاحات لها ملخص عام دون ملف دراسة آية بآية | ${verseChapterTotals.missingSummarizedChapters} |`,
+  `| تقرير مزمور 23 | ${psalm23Audit.sections} قسمًا · ${psalm23Audit.status} |`,
+  "",
+  "### تغطية حقول سجلات الآيات",
+  "",
+  "| الحقل | سجلات مكتملة |",
+  "|---|---:|",
+  ...verseChapterFieldNames.map(field => `| \`${field}\` | ${verseChapterTotals.fieldCoverage[field]} / ${verseChapterTotals.verseCount} |`),
+  "",
+  "### تفاصيل النماذج الحالية",
+  "",
+  "| السفر | الإصحاح | الآيات | السياقات المختلفة | كلمات أصلية | لاهوت | إحالات مصادر | فجوات أساسية |",
+  "|---|---:|---:|---:|---:|---:|---:|---:|",
+  ...verseChapterRows.map(row => `| ${row.bookTitle} | ${row.chapter} | ${row.verseCount} | ${row.distinctContextCount} | ${row.fieldCoverage.keyWords} | ${row.fieldCoverage.theology} | ${row.verseSourceRefs} | ${row.requiredFieldGaps.length} |`),
+  "",
+  "### إصحاحات لها ملخص عام وتحتاج دراسة آية بآية",
+  "",
+  ...(verseChapterSummaryGaps.length
+    ? verseChapterSummaryGaps.map(row => `- ${row.bookTitle} ${row.chapter}: ${row.title}`)
+    : ["- لا توجد فجوات في الإصحاحات التي لها ملخصات عامة."]),
+  "",
+  `تقرير مزمور 23: ${psalm23Audit.sections} قسمًا، والحالة «${psalm23Audit.status}». وجود الأقسام لا يعني اعتمادها علميًا.`,
   "",
   "## جدول تفصيلي لكل سفر",
   "",
