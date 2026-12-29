@@ -71,7 +71,7 @@ const genesisWlc = wordManifest.wlc.GEN;
 assert.ok(genesisWlc, "WLC Genesis word corpus is registered");
 const genesisWlcPath = new URL(genesisWlc.path.replace("./data/word-study/", ""), wordStudyDirectory);
 const genesisWlcRows = gunzipSync(readFileSync(genesisWlcPath)).toString("utf8")
-  .split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+  .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
 const genesisChapterOne = genesisWlcRows.filter(row => Number(row.chapter) === 1);
 assert.equal(genesisChapterOne.length, 31, "WLC has all 31 Genesis 1 verse records");
 assert.deepEqual(genesisChapterOne.map(row => Number(row.verse)), Array.from({ length: 31 }, (_, i) => i + 1));
@@ -79,7 +79,7 @@ const genesisWlcWords = genesisChapterOne.flatMap(row => row.words || []);
 assert.ok(genesisWlcWords.length > 0, "Genesis 1 WLC source words exist");
 assert.ok(genesisWlcWords.every(word => word.surface && word.lemma && word.parsing && word.source),
   "Genesis 1 WLC words retain surface, lemma, morphology and source");
-assert.ok(genesisWlcWords.some(word => /^H\\d+/.test(String(word.strongs || ""))),
+assert.ok(genesisWlcWords.some(word => /^H\d+/.test(String(word.strongs || ""))),
   "Genesis 1 WLC includes source Strong identifiers");
 console.log(`Genesis 1 WLC source validation passed: ${genesisChapterOne.length} verses, ${genesisWlcWords.length} words, ${genesisWlcWords.filter(word => word.strongs).length} with Strong IDs; source commit pinned.`);
 
