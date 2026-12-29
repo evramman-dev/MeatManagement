@@ -33,7 +33,7 @@ function arrayEnd(source, start) {
 for (const file of chapterFiles) {
   if (!fs.existsSync(file)) { errors.push(`Missing chapter file: ${path.relative(root, file)}`); continue; }
   const source = fs.readFileSync(file, "utf8");
-  const pattern = /["']keyWords["']\\s*:\\s*\\[/g;
+  const pattern = /["']keyWords["']\s*:\s*\[/g;
   let match;
   while ((match = pattern.exec(source))) {
     const start = source.indexOf("[", match.index);
@@ -41,7 +41,7 @@ for (const file of chapterFiles) {
     let words;
     try { words = JSON.parse(source.slice(start, end + 1)); }
     catch (error) { errors.push(`${path.basename(file)}: keyWords is not valid JSON: ${error.message}`); pattern.lastIndex = end + 1; continue; }
-    const verseMatch = [...source.slice(0, match.index).matchAll(/["']verse["']\\s*:\\s*(\\d+)/g)].at(-1);
+    const verseMatch = [...source.slice(0, match.index).matchAll(/["']verse["']\s*:\s*(\d+)/g)].at(-1);
     const verse = verseMatch?.[1] ?? "?";
     const seen = new Map();
     for (const word of words) {
@@ -66,7 +66,7 @@ for (const file of chapterFiles) {
 }
 console.log(`Original-word audit: ${total} entries; ${withStrong} with Strong; ${withoutStrong} without Strong; ${duplicateCount} duplicates.`);
 if (errors.length) {
-  console.error(errors.map(item => `- ${item}`).join("\\n"));
+  console.error(errors.map(item => `- ${item}`).join("\n"));
   process.exitCode = 1;
 } else {
   console.log("All recorded Strong IDs exist in the local Arabic lexicon, match the language prefix, and have no duplicate word/ID pair within a verse.");
