@@ -6,7 +6,7 @@
     "greekLexiconLicense": "CC BY 4.0",
     "lxxTextLicense": "Public Domain",
     "matchingMethod": "Exact normalized lemma match against all local Greek Strong source entries",
-    "acceptanceRule": "Include only lemmas resolving to exactly one Strong ID; exclude all ambiguous candidates",
+    "acceptanceRule": "Include unique lemmas in the confirmed index; preserve ambiguous lemma locations separately as unconfirmed candidates",
     "confidence": "unique-exact-lemma",
     "books": 59,
     "verseRecords": 30603,
