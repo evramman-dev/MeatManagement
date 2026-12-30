@@ -67,6 +67,9 @@ jobs:
       - name: Audit original-language study words and Strong references
         run: node bible/tools/audit_original_word_strongs.mjs
 
+      - name: Verify original-language study word token alignment
+        run: node bible/tools/test_original_word_token_alignment.cjs
+
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save @playwright/test
