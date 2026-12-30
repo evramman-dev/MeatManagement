@@ -784,7 +784,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
   const saveStudyLocation=()=>{const current=get('rehla.study.location.v1',{});const next=current&&typeof current==='object'&&!Array.isArray(current)?current:{};if(!safeStorageBatch([['rehla.study.location.v1',JSON.stringify({...next,book:id,chapter:activeChapter,verse:activeVerse,tab:activeTab,updatedAt:Date.now()})]]))announceStudyStorageError()};
   const studyTextCache=new Map();
   let studyLexiconPromise=null;
-  const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json?v=34',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
+  const getStudyLexicon=()=>{if(!studyLexiconPromise)studyLexiconPromise=fetch('./data/strongs-ar.json?v=35',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return studyLexiconPromise};
   const normalizeStudyWord=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u0591-\u05C7]/g,'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[־ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ך/g,'כ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/ς/g,'σ').toLowerCase();
   const tokenizeStudyText=s=>String(s||'').replace(/[¶]/g,' ').split(/[\s،؛,.!?׃־]+/u).map(x=>x.trim()).filter(Boolean);
   const hebrewToArabic=s=>String(s||'').replace(/[א-תךםןףץ]/g,ch=>({'א':'','ב':'ب','ג':'ج','ד':'د','ה':'ه','ו':'و','ז':'ز','ח':'ح','ט':'ط','י':'ي','כ':'ك','ך':'ك','ל':'ل','מ':'م','ם':'م','נ':'ن','ן':'ن','ס':'س','ע':'ع','פ':'ف','ף':'ف','צ':'ص','ץ':'ص','ק':'ق','ר':'ر','ש':'ش','ת':'ت'}[ch]||ch)).replace(/[ְֱֲֳִֵֶַָׇֹֻ]/g,m=>({'ְ':'ْ','ֱ':'َ','ֲ':'َ','ֳ':'ُ','ִ':'ِ','ֵ':'ي','ֶ':'ِ','ַ':'َ','ָ':'ا','ֹ':'و','ֻ':'ُ','ׇ':'َ'}[m]||'' )).replace(/[ּ־ׁׂׅׄ]/g,'');
@@ -2340,7 +2340,7 @@ function showDict(){
     if(!manifestResponse.ok)throw new Error('WLC word-study manifest unavailable');
     const manifest=await manifestResponse.json();
     const sourceCommit=manifest.sources?.wlc?.commit||'unversioned';
-    const cacheKey=new Request(new URL('./data/strongs-verse-index-wlc-runtime-v1.json?source='+encodeURIComponent(sourceCommit),location.href).href);
+    const cacheKey=new Request(new URL('./data/strongs-verse-index-wlc-runtime-v2.json?source='+encodeURIComponent(sourceCommit),location.href).href);
     let dataCache=null;
     try{
      dataCache=await caches.open('rehla-data-v1');
@@ -2376,10 +2376,13 @@ function showDict(){
        for(const word of record.words||[]){
         bookWords++;
         const raw=Array.isArray(word.strongs)?word.strongs.join(' '):String(word.strongs||'');
-        const matches=raw.match(/\bH0*(\d{1,4})\b/gi)||[];
+        const matches=raw.match(/\bH0*(\d{1,4})([A-Z])?\b/gi)||[];
         for(const match of matches){
-         const digits=match.replace(/\D/g,'');
-         const id='H'+digits.padStart(4,'0');
+         const parsed=match.toUpperCase().match(/^H0*(\d{1,4})([A-Z]?)$/);
+         const digits=parsed[1];
+         const baseId='H'+digits.padStart(4,'0');
+         const extendedId=baseId+parsed[2];
+         const id=parsed[2]&&localLexicon?.[extendedId]?.language==='hebrew'?extendedId:baseId;
          const byBook=index[id]||(index[id]=Object.create(null));
          const refs=byBook[book]||(byBook[book]=[]);
          if(refs[refs.length-1]!==reference)refs.push(reference);
@@ -2417,7 +2420,7 @@ function showDict(){
   }
   return await localLxxStrongVerseIndexPromise;
  };
- const loadLexicon=async()=>{if(localLexicon)return localLexicon;if(!localLexiconPromise){localLexiconPromise=(async()=>{const r=await fetch('./data/strongs-ar.json?v=34',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const lexicon=await r.json();for(const [path,language] of [['./data/hebrew-strongs-card-index.json?v=2','hebrew'],['./data/greek-strongs-card-index.json?v=3','greek']]){try{const sourceResponse=await fetch(path,{cache:'force-cache'});if(sourceResponse.ok){const bridge=await sourceResponse.json();for(const [id,fields] of Object.entries(bridge.entries||{})){if(lexicon[id]&&lexicon[id].language===language)Object.assign(lexicon[id],fields)}}}catch(sourceError){console.warn(language+' Strong source metadata bridge unavailable',sourceError)}}localLexicon=lexicon;return localLexicon})().catch(e=>{console.error('Rehla dictionary load failed',e);localLexiconPromise=null;return null})}return await localLexiconPromise};
+ const loadLexicon=async()=>{if(localLexicon)return localLexicon;if(!localLexiconPromise){localLexiconPromise=(async()=>{const r=await fetch('./data/strongs-ar.json?v=35',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const lexicon=await r.json();for(const [path,language] of [['./data/hebrew-strongs-card-index.json?v=2','hebrew'],['./data/greek-strongs-card-index.json?v=4','greek']]){try{const sourceResponse=await fetch(path,{cache:'force-cache'});if(sourceResponse.ok){const bridge=await sourceResponse.json();for(const [id,fields] of Object.entries(bridge.entries||{})){if(lexicon[id]&&lexicon[id].language===language)Object.assign(lexicon[id],fields)}}}catch(sourceError){console.warn(language+' Strong source metadata bridge unavailable',sourceError)}}localLexicon=lexicon;return localLexicon})().catch(e=>{console.error('Rehla dictionary load failed',e);localLexiconPromise=null;return null})}return await localLexiconPromise};
  const loadCopticLexicon=async()=>{if(localCopticLexicon)return localCopticLexicon;try{const r=await fetch('./data/BOHAIRIC_LEXICON_SEED.json',{cache:'force-cache'});if(!r.ok)return null;localCopticLexicon=await r.json();return localCopticLexicon}catch(e){return null}};
  const digits=s=>String(s||'').replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)));
  const queryKey=s=>{let q=searchKey(digits(String(s||'').trim()));q=q.replace(/^([gh])\s*0*(\d{1,4})([a-z]?)$/i,(_,prefix,num,suffix)=>prefix+num.padStart(4,'0')+suffix.toUpperCase());return q};
