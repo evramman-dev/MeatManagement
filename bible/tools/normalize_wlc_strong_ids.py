@@ -66,7 +66,7 @@ def main() -> None:
         if source_file.is_file():
             metadata["bytes"] = source_file.stat().st_size
     manifest_path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"WLC extended Strong normalization: {total} token records updated across {len(files)} books.")
