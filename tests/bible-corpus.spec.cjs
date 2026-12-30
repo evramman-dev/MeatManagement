@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v209');
+  await expect(page.locator('.version')).toContainText('v210');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=464")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
@@ -62,10 +62,10 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v464"');
+  expect(worker).toContain('const CACHE="rehla-v465"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
-  expect(worker).toContain('"./data/strongs-ar.json?v=34"');
-  expect(worker).toContain('"./data/greek-strongs-card-index.json?v=3"');
+  expect(worker).toContain('"./data/strongs-ar.json?v=35"');
+  expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
@@ -2952,7 +2952,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v209', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v210', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3222,7 +3222,8 @@ test('Rehla dictionary finds reviewed Strong numbers and displays source-aligned
   for (const [id, lemma, gloss] of [
     ['G5037', 'τε', 'and/both'],
     ['G3551', 'νόμος', 'law'],
-    ['G1125', 'γράφω', 'to write']
+    ['G1125', 'γράφω', 'to write'],
+    ['G5057', 'τελώνης', 'tax collector']
   ]) {
     await page.locator('#dictQ').fill(id);
     await expect(page.locator('#dictRows')).toContainText(id);
@@ -3284,6 +3285,29 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
 });
 
+
+test('Rehla H7287A dictionary entry opens its exact WLC Genesis 1:28 witness', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await page.locator('[data-library-tab="dictionary"]').click();
+  const search = page.locator('#dictQ');
+  await expect(search).toBeVisible();
+  await search.fill('H7287A');
+  const card = page.locator('.dict-entry-card').filter({ hasText: 'H7287A' }).first();
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('רָדָה');
+  const witnesses = card.locator('.dict-witnesses');
+  await expect(witnesses.locator('summary')).toContainText('WLC');
+  await witnesses.locator('summary').click();
+  const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:28"]');
+  await expect(verse).toBeVisible();
+  await verse.click();
+  const dialog = page.locator('#dictWitnessDialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('العبرية · WLC');
+  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
+});
 
 test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
