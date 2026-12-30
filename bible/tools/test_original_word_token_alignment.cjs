@@ -63,7 +63,7 @@ for (let chapter = 1; chapter <= 3; chapter++) {
 }
 for (let chapter = 4; chapter <= 5; chapter++) {
   const s = fs.readFileSync(path.join(dir, "matthew-" + chapter + ".js"), "utf8");
-  const rows = readBlock(s, "const rows =", "[", "]");
+  const rows = readBlock(s, "const rows", "[", "]");
   for (const row of rows) for (const w of row.k || []) {
     if (!w.greek || !w.strongId) continue;
     stats.matthew.checked++;
