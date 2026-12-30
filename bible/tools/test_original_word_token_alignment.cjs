@@ -34,7 +34,9 @@ const greek = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f\u1f0
 const hebrew = v => String(v || "").normalize("NFD").replace(/[\u0591-\u05c7]/g, "").replace(/[^\p{Script=Hebrew}\p{N}]/gu, "");
 const strong = n => "G" + String(Number(n)).padStart(4, "0");
 
-const greekLexicon = JSON.parse(fs.readFileSync(path.join(root, "bible/data/greek-strongs-card-index.json"), "utf8")).entries;
+const greekLexicon = {};
+for (let n = 1; n <= 6; n++) Object.assign(greekLexicon,
+  JSON.parse(fs.readFileSync(path.join(root, "bible/data/greek-strongs-" + n + ".json"), "utf8")));
 const hebrewLexicon = JSON.parse(fs.readFileSync(path.join(root, "bible/data/strongs-ar.json"), "utf8"));
 const csv = fs.readFileSync(path.join(root, "bible/data/word-study/rp2018/MAT.csv"), "utf8");
 const rp = new Map();
@@ -69,7 +71,7 @@ for (let chapter = 4; chapter <= 5; chapter++) {
     if (!w.greek || !w.strongId) continue;
     stats.matthew.checked++;
     const tokens = rp.get(chapter + ":" + Number(row.v)) || [];
-    const lexicalLemma = greekLexicon[w.strongId.toUpperCase()]?.sourceLemma;
+    const lexicalLemma = greekLexicon[w.strongId.toUpperCase()]?.lemma;
     const sourceTokens = tokens.filter(t => t.id === w.strongId.toUpperCase());
     if (!sourceTokens.length) unverified.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId + " (no RP2018 token with this ID)");
     else if (!lexicalLemma || !String(lexicalLemma).split(",").some(item => greek(item) === greek(w.greek))) errors.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId + " does not match the source dictionary lemma " + (lexicalLemma || "(missing)") + ".");
