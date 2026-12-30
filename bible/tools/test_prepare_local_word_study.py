@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Regression tests for preserving extended Strong IDs in OSHB/WLC records."""
+import gzip
+import json
+import unittest
+from pathlib import Path
+
+from bible.tools.prepare_local_word_study import strongs_from_oshb_lemma
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class OShbStrongSuffixTests(unittest.TestCase):
+    def test_preserves_extended_strong_suffix(self):
+        self.assertEqual(strongs_from_oshb_lemma("c/7287 a"), "H7287A")
+        self.assertEqual(strongs_from_oshb_lemma("7287 a"), "H7287A")
+
+    def test_preserves_base_strong_ids(self):
+        self.assertEqual(strongs_from_oshb_lemma("c/3533"), "H3533")
+        self.assertEqual(strongs_from_oshb_lemma("d776"), "H0776")
+        self.assertEqual(strongs_from_oshb_lemma("c/b/5775"), "H5775")
+
+    def test_ignores_non_numeric_lemma(self):
+        self.assertIsNone(strongs_from_oshb_lemma("l"))
+        self.assertIsNone(strongs_from_oshb_lemma(""))
+
+    def test_genesis_1_28_source_record_keeps_h7287a(self):
+        path = ROOT / "bible/data/word-study/wlc/GEN.jsonl.gz"
+        found = None
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if int(row.get("chapter", 0)) == 1 and int(row.get("verse", 0)) == 28:
+                    found = row
+                    break
+        self.assertIsNotNone(found, "WLC Genesis 1:28 record is missing")
+        rada = [word for word in found["words"] if word.get("lemma") == "c/7287 a"]
+        self.assertEqual(len(rada), 1, "Expected one OSHB lemma c/7287 a in Genesis 1:28")
+        self.assertEqual(rada[0].get("strongs"), "H7287A")
+
+
+if __name__ == "__main__":
+    unittest.main()
