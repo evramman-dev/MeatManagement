@@ -111,4 +111,22 @@ const lxxUi = studyJs.slice(lxxStart, lxxEnd);
 assert.match(lxxUi, /مواضع المطابقة الفريدة في السبعينية/);
 assert.match(lxxUi, /مواضع اللمّة المحتملة في السبعينية/);
 assert.match(lxxUi, /من دون نسبتها إلى رقم واحد على سبيل الجزم/);
+// Matthew 1:1: the study's selected Greek lemmas must resolve to the same
+// verse in the RP2018-derived reverse index. This is a verse-level consistency
+// gate; it does not claim token-position alignment or independently validate glosses.
+for (const id of ["G0976", "G1078", "G2424", "G5547"]) {
+  assert.ok(dictionary[id], `${id}: Matthew 1:1 study sample is absent from the local dictionary`);
+  assert.ok(index[id]?.MAT?.includes("1:1"), `${id}: Matthew 1:1 study sample is absent from the RP2018 verse index`);
+}
+
+// Genesis 1:3: keep the WLC source-native H0216 sample distinct from the
+// Septuagint Greek sample. Both study entries must retain their language IDs.
+const genesisStudy = fs.readFileSync(path.join(root, "study/content/chapters/genesis-1.js"), "utf8");
+const genesis13Start = genesisStudy.indexOf('"verse": 3');
+const genesis13End = genesisStudy.indexOf('"verse": 4', genesis13Start);
+const genesis13Study = genesisStudy.slice(genesis13Start, genesis13End);
+assert.match(genesis13Study, /"hebrew":\s*"אוֹר"[\s\S]*?"strongId":\s*"H0216"/);
+assert.match(genesis13Study, /"greek":\s*"φῶς"[\s\S]*?"strongId":\s*"G5457"/);
+assert.ok(dictionary.H0216 && dictionary.G5457, "Genesis 1:3 study samples must resolve to local dictionary entries");
+
 console.log(`Strong witness index OK: ${Object.keys(index).length} RP2018 Strong IDs; WLC H0216 source sample; LXX G4733 unique sample; G3551/G8405 ambiguity preserved.`);
