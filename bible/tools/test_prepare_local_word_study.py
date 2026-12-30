@@ -41,6 +41,18 @@ class OShbStrongSuffixTests(unittest.TestCase):
         self.assertEqual(len(rada), 1, "Expected one OSHB lemma c/7287 a in Genesis 1:28")
         self.assertEqual(rada[0].get("strongs"), "H7287A")
 
+    def test_genesis_1_1_does_not_invent_h1254a(self):
+        path = ROOT / "bible/data/word-study/wlc/GEN.jsonl.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if int(row.get("chapter", 0)) == 1 and int(row.get("verse", 0)) == 1:
+                    bara = [word for word in row["words"] if word.get("lemma") == "1254 a"]
+                    self.assertEqual(len(bara), 1)
+                    self.assertEqual(bara[0].get("strongs"), "H1254")
+                    return
+        self.fail("WLC Genesis 1:1 record is missing")
+
 
 if __name__ == "__main__":
     unittest.main()
