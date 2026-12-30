@@ -9,7 +9,6 @@ from pathlib import Path
 from prepare_local_word_study import strongs_from_oshb_lemma
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = ROOT.parent
 WLC_DIR = ROOT / "data" / "word-study" / "wlc"
 LEXICON = json.loads((ROOT / "data" / "strongs-ar.json").read_text(encoding="utf-8"))
 AVAILABLE_STRONG_IDS = set(LEXICON)
