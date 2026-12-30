@@ -93,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bible/docs/REHLA_BOOK_AUDIT_LIVE.md bible/data/audits/book-study-audit.json bible/docs/REHLA_LXX_STRONG_LEMMA_CROSSWALK_20261229.md bible/data/audits/lxx-strong-lemma-crosswalk.json bible/data/strongs-verse-index-lxx.json.gz bible/data/word-study/wlc/
+          git add bible/docs/REHLA_BOOK_AUDIT_LIVE.md bible/data/audits/book-study-audit.json bible/docs/REHLA_LXX_STRONG_LEMMA_CROSSWALK_20261229.md bible/data/audits/lxx-strong-lemma-crosswalk.json bible/data/strongs-verse-index-lxx.json.gz bible/data/word-study/wlc/ bible/data/word-study/manifest.json
           if git diff --cached --quiet; then
             echo "Generated audit and LXX crosswalk are already current."
           else
