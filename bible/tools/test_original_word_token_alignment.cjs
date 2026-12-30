@@ -123,4 +123,4 @@ console.log("Unverified source-ID links (" + unverified.length + "): " + unverif
 if (errors.length) {
   console.error(errors.map(x => "- " + x).join("\n"));
   process.exitCode = 1;
-} else console.log("All audited original-language surface/Strong pairs match the exact source verse.");
+} else console.log("All confirmed source-token/Strong pairs match; unresolved links remain explicitly listed and are not counted as confirmed.");
