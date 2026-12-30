@@ -12,17 +12,20 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class OShbStrongSuffixTests(unittest.TestCase):
     def test_preserves_extended_strong_suffix(self):
-        self.assertEqual(strongs_from_oshb_lemma("c/7287 a"), "H7287A")
-        self.assertEqual(strongs_from_oshb_lemma("7287 a"), "H7287A")
+        self.assertEqual(strongs_from_oshb_lemma("c/7287 a", {"H7287A"}), "H7287A")
+        self.assertEqual(strongs_from_oshb_lemma("7287 a", {"H7287A"}), "H7287A")
+
+    def test_falls_back_when_extended_lexicon_entry_is_absent(self):
+        self.assertEqual(strongs_from_oshb_lemma("1254 a", {"H1254"}), "H1254")
 
     def test_preserves_base_strong_ids(self):
-        self.assertEqual(strongs_from_oshb_lemma("c/3533"), "H3533")
-        self.assertEqual(strongs_from_oshb_lemma("d776"), "H0776")
-        self.assertEqual(strongs_from_oshb_lemma("c/b/5775"), "H5775")
+        self.assertEqual(strongs_from_oshb_lemma("c/3533", {"H3533"}), "H3533")
+        self.assertEqual(strongs_from_oshb_lemma("d776", {"H0776"}), "H0776")
+        self.assertEqual(strongs_from_oshb_lemma("c/b/5775", {"H5775"}), "H5775")
 
     def test_ignores_non_numeric_lemma(self):
-        self.assertIsNone(strongs_from_oshb_lemma("l"))
-        self.assertIsNone(strongs_from_oshb_lemma(""))
+        self.assertIsNone(strongs_from_oshb_lemma("l", {"H0001"}))
+        self.assertIsNone(strongs_from_oshb_lemma("", {"H0001"}))
 
     def test_genesis_1_28_source_record_keeps_h7287a(self):
         path = ROOT / "bible/data/word-study/wlc/GEN.jsonl.gz"
