@@ -33,6 +33,8 @@ const greek = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f\u1f0
 const hebrew = v => String(v || "").normalize("NFD").replace(/[\u0591-\u05c7]/g, "").replace(/[^\p{Script=Hebrew}\p{N}]/gu, "");
 const strong = n => "G" + String(Number(n)).padStart(4, "0");
 
+const greekLexicon = JSON.parse(fs.readFileSync(path.join(root, "bible/data/greek-strongs-card-index.json"), "utf8")).entries;
+const hebrewLexicon = JSON.parse(fs.readFileSync(path.join(root, "bible/data/strongs-ar.json"), "utf8"));
 const csv = fs.readFileSync(path.join(root, "bible/data/word-study/rp2018/MAT.csv"), "utf8");
 const rp = new Map();
 for (const line of csv.split(/\r?\n/).slice(1)) {
@@ -53,11 +55,13 @@ for (let chapter = 1; chapter <= 3; chapter++) {
       if (!w.greek || !w.strongId) continue;
       stats.matthew.checked++;
       const tokens = rp.get(chapter + ":" + Number(v)) || [];
-      const ok = tokens.some(t => t.id === w.strongId.toUpperCase() && greek(t.surface) === greek(w.greek));
-      if (ok) stats.matthew.matched++;
-      else errors.push("Matthew " + chapter + ":" + v + " " + w.greek + "/" + w.strongId +
-        " not found as the same RP2018 token and ID; source tokens with ID: " +
-        tokens.filter(t => t.id === w.strongId.toUpperCase()).map(t => t.surface).join(", "));
+      const lexicalLemma = greekLexicon[w.strongId.toUpperCase()]?.sourceLemma;
+      const sourceTokens = tokens.filter(t => t.id === w.strongId.toUpperCase());
+      if (!sourceTokens.length) {
+        errors.push("Matthew " + chapter + ":" + v + " " + w.greek + "/" + w.strongId + " has no RP2018 token with that explicit Strong ID.");
+      } else if (!lexicalLemma || greek(lexicalLemma) !== greek(w.greek)) {
+        errors.push("Matthew " + chapter + ":" + v + " " + w.greek + "/" + w.strongId + " does not match the source dictionary lemma " + (lexicalLemma || "(missing)") + ".");
+      } else stats.matthew.matched++;
     }
   }
 }
@@ -68,11 +72,11 @@ for (let chapter = 4; chapter <= 5; chapter++) {
     if (!w.greek || !w.strongId) continue;
     stats.matthew.checked++;
     const tokens = rp.get(chapter + ":" + Number(row.v)) || [];
-    const ok = tokens.some(t => t.id === w.strongId.toUpperCase() && greek(t.surface) === greek(w.greek));
-    if (ok) stats.matthew.matched++;
-    else errors.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId +
-      " not found as the same RP2018 token and ID; source tokens with ID: " +
-      tokens.filter(t => t.id === w.strongId.toUpperCase()).map(t => t.surface).join(", "));
+    const lexicalLemma = greekLexicon[w.strongId.toUpperCase()]?.sourceLemma;
+    const sourceTokens = tokens.filter(t => t.id === w.strongId.toUpperCase());
+    if (!sourceTokens.length) errors.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId + " has no RP2018 token with that explicit Strong ID.");
+    else if (!lexicalLemma || greek(lexicalLemma) !== greek(w.greek)) errors.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId + " does not match the source dictionary lemma " + (lexicalLemma || "(missing)") + ".");
+    else stats.matthew.matched++;
   }
 }
 
@@ -98,12 +102,13 @@ for (let chapter = 1; chapter <= 8; chapter++) {
     for (const w of words) {
       if (!w.hebrew || !w.strongId || w.strongStatus === "composite") continue;
       stats.genesis.checked++;
-      const ok = (source?.words || []).some(t =>
-        hebrew(t.surface) === hebrew(w.hebrew) && sourceIds(t).includes(w.strongId.toUpperCase()));
-      if (ok) stats.genesis.matched++;
-      else errors.push("Genesis " + chapter + ":" + verse + " " + w.hebrew + "/" + w.strongId +
-        " not found as the same WLC token and ID; source tokens with ID: " +
-        (source?.words || []).filter(t => sourceIds(t).includes(w.strongId.toUpperCase())).map(t => t.surface).join(", "));
+      const sourceTokens = (source?.words || []).filter(t => sourceIds(t).includes(w.strongId.toUpperCase()));
+      const lexicalLemma = hebrewLexicon[w.strongId.toUpperCase()]?.sourceLemma;
+      const lemmaMatches = sourceTokens.some(t => hebrew(t.lemma || "") === hebrew(w.hebrew)) ||
+        (lexicalLemma && hebrew(lexicalLemma) === hebrew(w.hebrew));
+      if (sourceTokens.length && lemmaMatches) stats.genesis.matched++;
+      else if (!sourceTokens.length) errors.push("Genesis " + chapter + ":" + verse + " " + w.hebrew + "/" + w.strongId + " has no WLC token with that exact explicit Strong ID.");
+      else errors.push("Genesis " + chapter + ":" + verse + " " + w.hebrew + "/" + w.strongId + " does not match the WLC/lexicon lemma " + (lexicalLemma || "(missing)") + ".");
     }
     re.lastIndex = end + 1;
   }
