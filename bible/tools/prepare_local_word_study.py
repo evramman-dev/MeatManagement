@@ -155,9 +155,15 @@ def visible_words(verse):
     return result
 
 def strongs_from_oshb_lemma(lemma):
+    # OSHB encodes extended Strong homonyms as a trailing type letter,
+    # e.g. c/7287 a. Preserve that letter instead of collapsing H7287A to H7287.
     raw = str(lemma or "").split("/")[-1].strip()
-    match = re.search(r"(\d+)", raw)
-    return "H" + match.group(1) if match else None
+    match = re.fullmatch(r"[A-Za-z]?0*(\d+)(?:\s+([a-z]))?", raw, re.I)
+    if not match:
+        return None
+    number = str(int(match.group(1))).zfill(4)
+    suffix = (match.group(2) or "").upper()
+    return "H" + number + suffix
 
 def build_wlc(source_root, output_dir):
     source_dir = source_root / "wlc"
