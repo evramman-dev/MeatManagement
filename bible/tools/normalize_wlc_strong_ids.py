@@ -59,7 +59,18 @@ def main() -> None:
             print(f"{path.name}: preserved {changed} source Strong suffix(es)")
             for example in examples:
                 print("  " + example)
+    manifest_path = ROOT / "data" / "word-study" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for book, metadata in manifest.get("wlc", {}).items():
+        source_file = WLC_DIR / f"{book}.jsonl.gz"
+        if source_file.is_file():
+            metadata["bytes"] = source_file.stat().st_size
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     print(f"WLC extended Strong normalization: {total} token records updated across {len(files)} books.")
+    print("WLC manifest byte sizes refreshed.")
 
 
 if __name__ == "__main__":
