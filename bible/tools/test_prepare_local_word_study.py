@@ -53,6 +53,13 @@ class OShbStrongSuffixTests(unittest.TestCase):
                     return
         self.fail("WLC Genesis 1:1 record is missing")
 
+    def test_wlc_manifest_byte_sizes_match_normalized_files(self):
+        manifest_path = ROOT / "bible/data/word-study/manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for book, metadata in manifest["wlc"].items():
+            source_file = ROOT / "bible/data/word-study/wlc" / f"{book}.jsonl.gz"
+            self.assertEqual(metadata["bytes"], source_file.stat().st_size, book)
+
 
 if __name__ == "__main__":
     unittest.main()
