@@ -125,8 +125,8 @@ const genesisStudy = fs.readFileSync(path.join(root, "study/content/chapters/gen
 const genesis13Start = genesisStudy.indexOf('"verse": 3');
 const genesis13End = genesisStudy.indexOf('"verse": 4', genesis13Start);
 const genesis13Study = genesisStudy.slice(genesis13Start, genesis13End);
-assert.match(genesis13Study, /"hebrew":\\s*"אוֹר"[\\s\\S]*?"strongId":\\s*"H0216"/);
-assert.match(genesis13Study, /"greek":\\s*"φῶς"[\\s\\S]*?"strongId":\\s*"G5457"/);
+assert.match(genesis13Study, /"hebrew":\s*"אוֹר"[\s\S]*?"strongId":\s*"H0216"/);
+assert.match(genesis13Study, /"greek":\s*"φῶς"[\s\S]*?"strongId":\s*"G5457"/);
 assert.ok(dictionary.H0216 && dictionary.G5457, "Genesis 1:3 study samples must resolve to local dictionary entries");
 
 console.log(`Strong witness index OK: ${Object.keys(index).length} RP2018 Strong IDs; WLC H0216 source sample; LXX G4733 unique sample; G3551/G8405 ambiguity preserved.`);
