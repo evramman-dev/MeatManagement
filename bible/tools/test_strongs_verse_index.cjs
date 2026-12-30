@@ -82,7 +82,19 @@ const lightWord = (wlcGenesis13.words || []).find((word) =>
   })
 );
 assert.ok(lightWord, "WLC Genesis 1:3 must contain explicit H0216");
+
 assert.ok(lightWord.lemma, "WLC H0216 sample must retain its source lemma");
+
+// WLC Genesis 1:28 retains the lexicon-supported extended ID H7287A.
+const wlcGenesis128 = wlcGenesis.find((row) => Number(row.chapter) === 1 && Number(row.verse) === 28);
+assert.ok(wlcGenesis128, "WLC source-native Genesis 1:28 record missing");
+const dominionWord = (wlcGenesis128.words || []).find((word) =>
+  wordStrongIds(word).some((id) => id.toUpperCase() === "H7287A")
+);
+assert.ok(dominionWord, "WLC Genesis 1:28 must preserve exact extended Strong H7287A");
+assert.equal(dictionary.H7287A.sourceLemma, "רָדָה");
+assert.match(studyJs, /H0\*\(\\d\{1,4\}\)\(\[A-Z\]\)\?/);
+
 
 // LXX Genesis 1:6: the source word lemma is crosswalked to one Strong ID.
 const lxxGenesis = readJsonlGzip("data/word-study/lxx/genesis.jsonl.gz");
