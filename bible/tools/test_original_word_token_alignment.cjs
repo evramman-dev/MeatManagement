@@ -119,7 +119,7 @@ for (let chapter = 1; chapter <= 8; chapter++) {
 }
 console.log("Token alignment: Matthew " + stats.matthew.matched + "/" + stats.matthew.checked +
   " RP2018 Greek pairs; Genesis " + stats.genesis.matched + "/" + stats.genesis.checked + " WLC Hebrew pairs.");
-const expectedUnverified = new Set(["Matthew 5:47|G1482", "Genesis 1:28|H7287A"]);
+const expectedUnverified = new Set();
 const actualUnverified = new Set(unverified.map(line => {
   const ref = line.match(/^(Matthew|Genesis) (\d+:\d+)/);
   const id = line.match(/\/(G\d{4}|H\d{4}[A-Z]?)/);
@@ -133,4 +133,4 @@ console.log("Unverified source-ID links (" + unverified.length + "): " + unverif
 if (errors.length) {
   console.error(errors.map(x => "- " + x).join("\n"));
   process.exitCode = 1;
-} else console.log("All confirmed source-token/Strong pairs match; unresolved links remain explicitly listed and are not counted as confirmed.");
+} else console.log("All source-token/Strong pairs match their RP2018 or WLC source records; no unresolved links remain in this pilot scope.");
