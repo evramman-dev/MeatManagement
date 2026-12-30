@@ -217,10 +217,10 @@ assert.equal(dictionary.G2590.language, "greek");
 assert.equal(dictionary.G2590.reviewStatus, "source-reviewed");
 assert.ok(dictionary.G2590.sourceLemma && dictionary.G2590.sourceGloss && dictionary.G2590.sourceTransliteration);
 
-assert.ok(dictionary.G5207, "G5207 must exist in reviewed Greek Arabic lexicon");
-assert.equal(dictionary.G5207.language, "greek");
-assert.equal(dictionary.G5207.reviewStatus, "source-reviewed");
-assert.ok(dictionary.G5207.sourceLemma && dictionary.G5207.sourceGloss && dictionary.G5207.sourceTransliteration);
+assert.ok(dictionary.G5217, "G5217 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G5217.language, "greek");
+assert.equal(dictionary.G5217.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G5217.sourceLemma && dictionary.G5217.sourceGloss && dictionary.G5217.sourceTransliteration);
 
 assert.ok(dictionary.G3752, "G3752 must exist in reviewed Greek Arabic lexicon");
 assert.equal(dictionary.G3752.language, "greek");
@@ -237,10 +237,10 @@ assert.equal(dictionary.G2112.language, "greek");
 assert.equal(dictionary.G2112.reviewStatus, "source-reviewed");
 assert.ok(dictionary.G2112.sourceLemma && dictionary.G2112.sourceGloss && dictionary.G2112.sourceTransliteration);
 
-assert.ok(dictionary.G2520, "G2520 must exist in reviewed Greek Arabic lexicon");
-assert.equal(dictionary.G2520.language, "greek");
-assert.equal(dictionary.G2520.reviewStatus, "source-reviewed");
-assert.ok(dictionary.G2520.sourceLemma && dictionary.G2520.sourceGloss && dictionary.G2520.sourceTransliteration);
+assert.ok(dictionary.G2521, "G2521 must exist in reviewed Greek Arabic lexicon");
+assert.equal(dictionary.G2521.language, "greek");
+assert.equal(dictionary.G2521.reviewStatus, "source-reviewed");
+assert.ok(dictionary.G2521.sourceLemma && dictionary.G2521.sourceGloss && dictionary.G2521.sourceTransliteration);
 
 assert.ok(dictionary.G3762, "G3762 must exist in reviewed Greek Arabic lexicon");
 assert.equal(dictionary.G3762.language, "greek");
@@ -359,7 +359,7 @@ const hebrewSource = {};
 for (let part = 1; part <= 10; part++) {
   Object.assign(hebrewSource, JSON.parse(fs.readFileSync(root + "/data/hebrew-strongs-" + part + ".json", "utf8")));
 }
-const reviewedIds = ["G5100","G1492","G1097","G2476","G5495","G4074","G1122","G2570","G0740","G0649","G0142","G0991","G3844","G4098","G2590","G5207","G3752","G3704","G2112","G2520","G3762","G1715","G0591","G4687","G5602","G5185","G5399","G1056","G3825","G2281","G0018","G0068","G3850","G4137","G5590","G5346","G0032","G0190","G4863","G3650","G3598","H3068","H2617","H3820","H0935","H3318","H0398","H4480","G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618","G5037","G3551","G1125","G2889","G2041","G1391","G3972","G5228","G4561","G3568","G5456","G4862","G3306","G2919","G3624","G0599","G3870","G4459","G3753","G1849","G3498","G2398","G0129","G2087","G5087","G1799","G5315","G5117","G4228","G2089","G3367","G2033","G1538","G2419","G3123","G3699","G0305","G2597","G3475","G3992","G0756","G4750","G1699","G4383","G4592","G3140","G0071","G0615","G4613","G2776","G4442","G5457","G2474","G4487","G4245","G4143","G1535","G1427","G2362","G1140","G5057"];
+const reviewedIds = ["G5100","G1492","G1097","G2476","G5495","G4074","G1122","G2570","G0740","G0649","G0142","G0991","G3844","G4098","G2590","G5217","G3752","G3704","G2112","G2521","G3762","G1715","G0591","G4687","G5602","G5185","G5399","G1056","G3825","G2281","G0018","G0068","G3850","G4137","G5590","G5346","G0032","G0190","G4863","G3650","G3598","H3068","H2617","H3820","H0935","H3318","H0398","H4480","G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618","G5037","G3551","G1125","G2889","G2041","G1391","G3972","G5228","G4561","G3568","G5456","G4862","G3306","G2919","G3624","G0599","G3870","G4459","G3753","G1849","G3498","G2398","G0129","G2087","G5087","G1799","G5315","G5117","G4228","G2089","G3367","G2033","G1538","G2419","G3123","G3699","G0305","G2597","G3475","G3992","G0756","G4750","G1699","G4383","G4592","G3140","G0071","G0615","G4613","G2776","G4442","G5457","G2474","G4487","G4245","G4143","G1535","G1427","G2362","G1140","G5057"];
 for (const id of reviewedIds) {
   const entry = dictionary[id];
   const sourceEntry = id.startsWith("G") ? greekSource[id] : hebrewSource[id];
