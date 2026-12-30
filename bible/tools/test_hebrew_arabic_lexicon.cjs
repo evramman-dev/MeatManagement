@@ -88,7 +88,7 @@ const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
 assert.ok(cacheVersion >= 465, "Rehla service worker cache must be refreshed after lexicon changes");
 assert.ok(sw.includes('"./data/strongs-ar.json?v=35"'), "updated Arabic lexicon must use a fresh cache key");
 assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=4"'), "Greek source bridge must be cached locally");
-assert.ok(html.includes('fetch("./data/strongs-ar.json?v=34"'), "reader dictionary must request the new lexicon version");
+assert.ok(html.includes('fetch("./data/strongs-ar.json?v=35"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
 const end = html.indexOf("\nlet READER_LOCAL_STRONGS_AR", start);
@@ -369,13 +369,13 @@ for (const id of reviewedIds) {
   assert.ok(entry.source.includes("Tyndale House") && entry.source.includes("CC BY 4.0"), id + " source attribution and licence");
 }
 assert.equal(reviewedIds.length, 128, "the reviewed entries must contain 68 entries");
-assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 573);
+assert.equal(Object.values(dictionary).filter(entry => entry.language === "greek").length, 574);
 assert.equal(Object.values(dictionary).filter(entry => entry.language === "hebrew").length, 53);
 assert.equal(Object.entries(dictionary).filter(([id, entry]) => /^[GH]\d{4}$/.test(id) && typeof entry === "string").length, 521);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(dictionary.G0018.sourceGloss, "good");
 assert.equal(dictionary.G0068.sourceGloss, "field");
-console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 53 Hebrew, 573 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
+console.log("Rehla Arabic Strong lexicon checks passed: 128 source-aligned entries, 53 Hebrew, 574 Greek, 521 legacy glosses held outside reviewed coverage, G0018/G0068 corrections, pronunciation, metadata, and cache version.");
 
 const legacyBatch01 = ["G0749","G5610","G0630","G3303","G3735","G2323","G4983","G4336","G3745","G4413","G4374","G5043","G5273","G4095","G5620","G5007","G1321","G4624","G0154","G5618"];
 for (const id of legacyBatch01) {
@@ -420,12 +420,12 @@ for (const id of legacyBatch04) {
   assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
   assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " preserved Arabic editorial sense");
 }
-assert.equal(metadata.arabicLocalLexicon.entries, 626);
+assert.equal(metadata.arabicLocalLexicon.entries, 627);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(metadata.arabicLocalLexicon.latestBatch.reviewedIds.length, 20);
 
 const studyScript = fs.readFileSync(root + "/rehla-study.js", "utf8");
-assert.ok(studyScript.includes("./data/strongs-ar.json?v=34"), "dictionary screen must request the current local lexicon");
+assert.ok(studyScript.includes("./data/strongs-ar.json?v=35"), "dictionary screen must request the current local lexicon");
 assert.ok(!studyScript.includes("strongs-ar.json?v=28"), "all study screens must use the current local lexicon cache key");
 assert.ok(studyScript.includes("data-dict-query"), "dictionary quick-search shortcuts must be present");
 assert.ok(studyScript.includes("data-dict-filter"), "dictionary result filters must be present");
