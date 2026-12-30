@@ -32,10 +32,18 @@ for (const [id, [meaning, pronunciation]] of Object.entries(expected)) {
 }
 
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 53);
-assert.equal(metadata.arabicLocalLexicon.entries, 626, "local Arabic lexicon total coverage");
+assert.equal(metadata.arabicLocalLexicon.entries, 627, "local Arabic lexicon total coverage");
 assert.equal(metadata.arabicLocalLexicon.hebrewEntries, 53, "local Arabic Hebrew coverage");
-assert.equal(metadata.arabicLocalLexicon.greekEntries, 573, "local Arabic Greek coverage");
+assert.equal(metadata.arabicLocalLexicon.greekEntries, 574, "local Arabic Greek coverage");
 
+
+assert.ok(dictionary.G5057, "G5057 must be a structured Arabic Greek entry");
+assert.equal(dictionary.G5057.language, "greek");
+assert.ok(dictionary.G5057.arabic.includes("عشّار"));
+assert.equal(greekSourceBridge.entries.G5057.sourceLemma, "τελώνης");
+assert.equal(greekSourceBridge.entries.G5057.sourceTransliteration, "telōnēs");
+assert.equal(greekSourceBridge.entries.G5057.sourceGloss, "tax collector");
+assert.equal(greekSourceBridge.entries.G5057.sourceReviewStatus, "exact-strong-id-linked");
 
 assert.ok(dictionary.G3996, "G3996 must exist in the Arabic Greek dictionary");
 assert.equal(dictionary.G3996.language, "greek", "G3996 language");
@@ -63,23 +71,23 @@ assert.equal(dictionary.H7225.language, "hebrew", "H7225 must be tagged as Hebre
 assert.ok(dictionary.H7363.arabic.includes("يضعف"), "H7363 must retain the Qal sense of growing weak");
 assert.ok(dictionary.H7363.arabic.includes("يحوم"), "H7363 must retain the Piel sense of hovering");
 assert.match(dictionary.H7363.meaning, /تكوين 1:2/, "H7363 must explain its Genesis 1:2 contextual sense");
-assert.equal(metadata._meta.version, 28, "original-language metadata version");
-assert.equal(greekSourceBridge._meta.linkedEntries, 573, "all curated Greek Strong entries link to source metadata");
+assert.equal(metadata._meta.version, 29, "original-language metadata version");
+assert.equal(greekSourceBridge._meta.linkedEntries, 574, "all curated Greek Strong entries link to source metadata");
 assert.equal(greekSourceBridge._meta.reviewedEntries, 122, "reviewed Greek entries remain distinct");
-assert.equal(greekSourceBridge._meta.linkedOnlyEntries, 451, "linked-only Greek entries are not labelled reviewed");
+assert.equal(greekSourceBridge._meta.linkedOnlyEntries, 452, "linked-only Greek entries are not labelled reviewed");
 assert.equal(greekSourceBridge.entries.G0026.sourceLemma, "ἀγάπη");
 assert.equal(greekSourceBridge.entries.G0026.sourceTransliteration, "agapē");
 assert.equal(greekSourceBridge.entries.G0026.sourceGloss, "love");
 assert.equal(greekSourceBridge.entries.G0026.sourceReviewStatus, "exact-strong-id-linked");
 assert.ok(greekSourceBridge.entries.G0026.sourceDefinition);
-assert.equal(dictionary._meta.version, 34, "Arabic Strong lexicon version");
-assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 573);
+assert.equal(dictionary._meta.version, 35, "Arabic Strong lexicon version");
+assert.equal(metadata.greekLocalLexicon.arabicCoverage.entries, 574);
 assert.equal(metadata.hebrewLocalLexicon.arabicCoverage.entries, 53);
 
 const cacheVersion = Number(sw.match(/const CACHE="rehla-v(\d+)"/)?.[1] || 0);
-assert.ok(cacheVersion >= 462, "Rehla service worker cache must be refreshed after lexicon changes");
-assert.ok(sw.includes('"./data/strongs-ar.json?v=34"'), "updated Arabic lexicon must use a fresh cache key");
-assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=3"'), "Greek source bridge must be cached locally");
+assert.ok(cacheVersion >= 465, "Rehla service worker cache must be refreshed after lexicon changes");
+assert.ok(sw.includes('"./data/strongs-ar.json?v=35"'), "updated Arabic lexicon must use a fresh cache key");
+assert.ok(sw.includes('"./data/greek-strongs-card-index.json?v=4"'), "Greek source bridge must be cached locally");
 assert.ok(html.includes('fetch("./data/strongs-ar.json?v=34"'), "reader dictionary must request the new lexicon version");
 
 const start = html.indexOf("function arabicPronunciationFromTransliteration");
@@ -388,7 +396,7 @@ for (const id of legacyBatch02) {
   assert.ok(entry.sourceLemma && entry.sourceTransliteration && entry.sourceGloss, id + " source alignment");
   assert.ok(Array.isArray(entry.arabic) && entry.arabic.length > 0, id + " preserved Arabic editorial sense");
 }
-assert.equal(metadata.arabicLocalLexicon.entries, 626);
+assert.equal(metadata.arabicLocalLexicon.entries, 627);
 assert.equal(metadata.arabicLocalLexicon.legacyUnstructuredEntries, 521);
 assert.equal(Object.values(dictionary).filter(v => typeof v === "string").length, 521, "remaining legacy glosses");
 
