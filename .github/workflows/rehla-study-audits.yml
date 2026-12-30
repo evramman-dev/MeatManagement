@@ -36,6 +36,10 @@ on:
       - "bible/data/greek-strongs-*.json"
       - "bible/data/strongs-ar.json"
 
+concurrency:
+  group: rehla-study-audits-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
