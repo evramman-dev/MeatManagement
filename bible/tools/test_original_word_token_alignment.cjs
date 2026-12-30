@@ -119,6 +119,16 @@ for (let chapter = 1; chapter <= 8; chapter++) {
 }
 console.log("Token alignment: Matthew " + stats.matthew.matched + "/" + stats.matthew.checked +
   " RP2018 Greek pairs; Genesis " + stats.genesis.matched + "/" + stats.genesis.checked + " WLC Hebrew pairs.");
+const expectedUnverified = new Set(["Matthew 5:47|G1482", "Genesis 1:28|H7287A"]);
+const actualUnverified = new Set(unverified.map(line => {
+  const ref = line.match(/^(Matthew|Genesis) (\d+:\d+)/);
+  const id = line.match(/\/(G\d{4}|H\d{4}[A-Z]?)/);
+  return ref && id ? ref[1] + " " + ref[2] + "|" + id[1] : line;
+}));
+if (actualUnverified.size !== expectedUnverified.size ||
+    [...expectedUnverified].some(item => !actualUnverified.has(item))) {
+  errors.push("Unexpected unresolved source-ID set: " + [...actualUnverified].join(", "));
+}
 console.log("Unverified source-ID links (" + unverified.length + "): " + unverified.join("; "));
 if (errors.length) {
   console.error(errors.map(x => "- " + x).join("\n"));
