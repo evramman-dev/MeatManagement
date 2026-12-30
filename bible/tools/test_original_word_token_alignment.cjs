@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+const fs = require("node:fs");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const root = process.cwd();
+const dir = path.join(root, "bible/study/content/chapters");
+const errors = [];
+const stats = { matthew: { checked: 0, matched: 0 }, genesis: { checked: 0, matched: 0 } };
+
+function blockEnd(s, start, open, close) {
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < s.length; i++) {
+    const ch = s[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "\`") { quote = ch; continue; }
+    if (ch === open) depth++;
+    else if (ch === close && --depth === 0) return i;
+  }
+  throw new Error("Unclosed source block");
+}
+function readBlock(s, marker, open, close) {
+  const at = s.indexOf(marker);
+  if (at < 0) throw new Error("Missing source marker: " + marker);
+  const start = s.indexOf(open, at), end = blockEnd(s, start, open, close);
+  return JSON.parse(s.slice(start, end + 1));
+}
+const greek = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f\u1f00-\u1fff]/g, "").toLowerCase().replace(/[^\p{Script=Greek}\p{N}]/gu, "");
+const hebrew = v => String(v || "").normalize("NFD").replace(/[\u0591-\u05c7]/g, "").replace(/[^\p{Script=Hebrew}\p{N}]/gu, "");
+const strong = n => "G" + String(Number(n)).padStart(4, "0");
+
+const csv = fs.readFileSync(path.join(root, "bible/data/word-study/rp2018/MAT.csv"), "utf8");
+const rp = new Map();
+for (const line of csv.split(/\r?\n/).slice(1)) {
+  if (!line) continue;
+  const a = line.indexOf(","), b = line.indexOf(",", a + 1);
+  const chapter = Number(line.slice(0, a)), verse = Number(line.slice(a + 1, b));
+  const tokens = [];
+  const re = /(\S+)\s+(\d+)\s+\{([^}]+)\}/g;
+  let m;
+  while ((m = re.exec(line.slice(b + 1)))) tokens.push({ surface: m[1], id: strong(m[2]) });
+  rp.set(chapter + ":" + verse, tokens);
+}
+for (let chapter = 1; chapter <= 3; chapter++) {
+  const s = fs.readFileSync(path.join(dir, "matthew-" + chapter + ".js"), "utf8");
+  const map = readBlock(s, "keyWords:({", "{", "}");
+  for (const [v, words] of Object.entries(map)) {
+    for (const w of words || []) {
+      if (!w.greek || !w.strongId) continue;
+      stats.matthew.checked++;
+      const tokens = rp.get(chapter + ":" + Number(v)) || [];
+      const ok = tokens.some(t => t.id === w.strongId.toUpperCase() && greek(t.surface) === greek(w.greek));
+      if (ok) stats.matthew.matched++;
+      else errors.push("Matthew " + chapter + ":" + v + " " + w.greek + "/" + w.strongId +
+        " not found as the same RP2018 token and ID; source tokens with ID: " +
+        tokens.filter(t => t.id === w.strongId.toUpperCase()).map(t => t.surface).join(", "));
+    }
+  }
+}
+for (let chapter = 4; chapter <= 5; chapter++) {
+  const s = fs.readFileSync(path.join(dir, "matthew-" + chapter + ".js"), "utf8");
+  const rows = readBlock(s, "const rows =", "[", "]");
+  for (const row of rows) for (const w of row.k || []) {
+    if (!w.greek || !w.strongId) continue;
+    stats.matthew.checked++;
+    const tokens = rp.get(chapter + ":" + Number(row.v)) || [];
+    const ok = tokens.some(t => t.id === w.strongId.toUpperCase() && greek(t.surface) === greek(w.greek));
+    if (ok) stats.matthew.matched++;
+    else errors.push("Matthew " + chapter + ":" + row.v + " " + w.greek + "/" + w.strongId +
+      " not found as the same RP2018 token and ID; source tokens with ID: " +
+      tokens.filter(t => t.id === w.strongId.toUpperCase()).map(t => t.surface).join(", "));
+  }
+}
+
+const wlcRows = zlib.gunzipSync(fs.readFileSync(path.join(root, "bible/data/word-study/wlc/GEN.jsonl.gz")))
+  .toString("utf8").split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+const wlc = new Map(wlcRows.map(r => [Number(r.chapter) + ":" + Number(r.verse), r]));
+function sourceIds(w) {
+  const raw = Array.isArray(w.strongs) ? w.strongs.join(" ") : String(w.strongs || "");
+  return (raw.match(/\bH0*\d+[A-Z]?\b/gi) || []).map(x => {
+    const m = x.toUpperCase().match(/^H0*(\d+)([A-Z]?)$/);
+    return "H" + String(Number(m[1])).padStart(4, "0") + m[2];
+  });
+}
+for (let chapter = 1; chapter <= 8; chapter++) {
+  const s = fs.readFileSync(path.join(dir, "genesis-" + chapter + ".js"), "utf8");
+  const re = /["']keyWords["']\s*:\s*\[/g;
+  let match;
+  while ((match = re.exec(s))) {
+    const start = s.indexOf("[", match.index), end = blockEnd(s, start, "[", "]");
+    const words = JSON.parse(s.slice(start, end + 1));
+    const prev = [...s.slice(0, match.index).matchAll(/["']verse["']\s*:\s*(\d+)/g)].at(-1);
+    const verse = Number(prev?.[1] || 0), source = wlc.get(chapter + ":" + verse);
+    for (const w of words) {
+      if (!w.hebrew || !w.strongId || w.strongStatus === "composite") continue;
+      stats.genesis.checked++;
+      const ok = (source?.words || []).some(t =>
+        hebrew(t.surface) === hebrew(w.hebrew) && sourceIds(t).includes(w.strongId.toUpperCase()));
+      if (ok) stats.genesis.matched++;
+      else errors.push("Genesis " + chapter + ":" + verse + " " + w.hebrew + "/" + w.strongId +
+        " not found as the same WLC token and ID; source tokens with ID: " +
+        (source?.words || []).filter(t => sourceIds(t).includes(w.strongId.toUpperCase())).map(t => t.surface).join(", "));
+    }
+    re.lastIndex = end + 1;
+  }
+}
+console.log("Token alignment: Matthew " + stats.matthew.matched + "/" + stats.matthew.checked +
+  " RP2018 Greek pairs; Genesis " + stats.genesis.matched + "/" + stats.genesis.checked + " WLC Hebrew pairs.");
+if (errors.length) {
+  console.error(errors.map(x => "- " + x).join("\n"));
+  process.exitCode = 1;
+} else console.log("All audited original-language surface/Strong pairs match the exact source verse.");
