@@ -68,7 +68,7 @@ const normalizeGreek = (value) => String(value || "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const wordStrongIds = (word) => {
   const raw = Array.isArray(word.strongs) ? word.strongs.join(" ") : String(word.strongs || "");
-  return raw.match(/\bH0*\d{1,4}\b/gi) || [];
+  return raw.match(/\bH0*\d{1,4}[A-Z]?\b/gi) || [];
 };
 
 // WLC Genesis 1:3: H0216 is taken from the source word record itself.
