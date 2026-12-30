@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-STRONG_RE = re.compile(r"(?<![A-Za-z0-9])([HG])0*(\d{1,4})(?!\d)", re.I)
+STRONG_RE = re.compile(r"(?<![A-Za-z0-9])([HG])0*(\d{1,4})([A-Z]?)(?![A-Za-z0-9])", re.I)
 FIELD_HINTS = re.compile(r"strong|lemma|morph|parsing|word|token|verse|chapter|book|ref|osis", re.I)
 
 
@@ -65,7 +65,7 @@ def inspect_source(source_id, meta, root):
                         if not isinstance(item, (str, int)):
                             continue
                         for match in STRONG_RE.finditer(str(item)):
-                            strong = match.group(1).upper() + match.group(2).zfill(4)
+                            strong = match.group(1).upper() + match.group(2).zfill(4) + match.group(3).upper()
                             strong_by_field[key] += 1
                             strong_occurrences += 1
                             strong_ids.add(strong)

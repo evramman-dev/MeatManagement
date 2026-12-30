@@ -154,12 +154,21 @@ def visible_words(verse):
     walk(verse)
     return result
 
-def strongs_from_oshb_lemma(lemma):
+def strongs_from_oshb_lemma(lemma, available_strong_ids=None):
+    # OSHB suffix letters disambiguate source lemmas (e.g. c/7287 a).
+    # Keep the extended ID only when Rehla has that exact lexicon entry;
+    # otherwise retain the base Strong ID instead of inventing a missing key.
     raw = str(lemma or "").split("/")[-1].strip()
-    match = re.search(r"(\d+)", raw)
-    return "H" + match.group(1) if match else None
+    match = re.fullmatch(r"[A-Za-z]?0*(\d+)(?:\s+([a-z]))?", raw, re.I)
+    if not match:
+        return None
+    base = "H" + str(int(match.group(1))).zfill(4)
+    suffix = (match.group(2) or "").upper()
+    extended = base + suffix
+    available = set(available_strong_ids or ())
+    return extended if suffix and extended in available else base
 
-def build_wlc(source_root, output_dir):
+def build_wlc(source_root, output_dir, available_strong_ids=None):
     source_dir = source_root / "wlc"
     out_dir = output_dir / "wlc"
     manifest = {}
@@ -195,7 +204,7 @@ def build_wlc(source_root, output_dir):
                 words.append({
                     "surface": surface,
                     "lemma": lemma,
-                    "strongs": strongs_from_oshb_lemma(lemma),
+                    "strongs": strongs_from_oshb_lemma(lemma, available_strong_ids),
                     "parsing": morph,
                     "pos": None,
                     "confidence": "source-reviewed",
@@ -234,7 +243,8 @@ def main():
     lxx_root = clone_at(LXX_REPO, LXX_COMMIT, work_dir / "lxx-morph")
     oshb_root = clone_at(OSHB_REPO, OSHB_COMMIT, work_dir / "morphhb")
     lxx_manifest, lxx_totals = build_lxx(work_dir / "lxx-morph", output_dir)
-    wlc_manifest, wlc_totals = build_wlc(work_dir / "morphhb", output_dir)
+    strong_lexicon = json.loads((repo_root / "bible/data/strongs-ar.json").read_text(encoding="utf-8"))
+    wlc_manifest, wlc_totals = build_wlc(work_dir / "morphhb", output_dir, set(strong_lexicon))
     greek_index = build_greek_lemma_index(repo_root, output_dir)
     manifest = {
         "version": 1,

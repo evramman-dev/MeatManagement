@@ -7,6 +7,11 @@ on:
       - "bible/tools/audit-books.mjs"
       - "bible/tools/build_lxx_strong_crosswalk.py"
       - "bible/tools/test_lxx_strong_crosswalk.py"
+      - "bible/tools/prepare_local_word_study.py"
+      - "bible/tools/normalize_wlc_strong_ids.py"
+      - "bible/tools/test_prepare_local_word_study.py"
+      - "bible/tools/test_original_word_token_alignment.cjs"
+      - "bible/tools/audit_original_language_strong_sources.py"
       - "bible/data/word-study/**"
       - "bible/data/greek-strongs-*.json"
       - "bible/data/strongs-ar.json"
@@ -22,9 +27,18 @@ on:
       - "bible/tools/audit-books.mjs"
       - "bible/tools/build_lxx_strong_crosswalk.py"
       - "bible/tools/test_lxx_strong_crosswalk.py"
+      - "bible/tools/prepare_local_word_study.py"
+      - "bible/tools/normalize_wlc_strong_ids.py"
+      - "bible/tools/test_prepare_local_word_study.py"
+      - "bible/tools/test_original_word_token_alignment.cjs"
+      - "bible/tools/audit_original_language_strong_sources.py"
       - "bible/data/word-study/**"
       - "bible/data/greek-strongs-*.json"
       - "bible/data/strongs-ar.json"
+
+concurrency:
+  group: rehla-study-audits-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -42,6 +56,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Preserve OSHB extended Strong suffixes in local WLC data
+        run: python bible/tools/normalize_wlc_strong_ids.py
+      - name: Test OSHB extended Strong suffix preservation
+        run: python -m unittest bible.tools.test_prepare_local_word_study -v
+      - name: Verify original-language study word token alignment
+        run: node bible/tools/test_original_word_token_alignment.cjs
       - name: Validate Matthew 4-5 verse-study models
         run: node bible/tools/test_verse_chapter_studies.mjs
       - name: Audit original-language study words and Strong references
@@ -73,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bible/docs/REHLA_BOOK_AUDIT_LIVE.md bible/data/audits/book-study-audit.json bible/docs/REHLA_LXX_STRONG_LEMMA_CROSSWALK_20261229.md bible/data/audits/lxx-strong-lemma-crosswalk.json bible/data/strongs-verse-index-lxx.json.gz
+          git add bible/docs/REHLA_BOOK_AUDIT_LIVE.md bible/data/audits/book-study-audit.json bible/docs/REHLA_LXX_STRONG_LEMMA_CROSSWALK_20261229.md bible/data/audits/lxx-strong-lemma-crosswalk.json bible/data/strongs-verse-index-lxx.json.gz bible/data/word-study/wlc/ bible/data/word-study/manifest.json
           if git diff --cached --quiet; then
             echo "Generated audit and LXX crosswalk are already current."
           else
