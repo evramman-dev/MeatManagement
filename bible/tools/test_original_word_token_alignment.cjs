@@ -121,8 +121,8 @@ console.log("Token alignment: Matthew " + stats.matthew.matched + "/" + stats.ma
   " RP2018 Greek pairs; Genesis " + stats.genesis.matched + "/" + stats.genesis.checked + " WLC Hebrew pairs.");
 const expectedUnverified = new Set(["Matthew 5:47|G1482", "Genesis 1:28|H7287A"]);
 const actualUnverified = new Set(unverified.map(line => {
-  const ref = line.match(/^(Matthew|Genesis) (\\d+:\\d+)/);
-  const id = line.match(/\\/(G\\d{4}|H\\d{4}[A-Z]?)/);
+  const ref = line.match(/^(Matthew|Genesis) (\d+:\d+)/);
+  const id = line.match(/\\/(G\d{4}|H\d{4}[A-Z]?)/);
   return ref && id ? ref[1] + " " + ref[2] + "|" + id[1] : line;
 }));
 if (actualUnverified.size !== expectedUnverified.size ||
