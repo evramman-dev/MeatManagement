@@ -53,19 +53,20 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v210');
+  await expect(page.locator('.version')).toContainText('v211');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=465")');
+  expect(html).toContain('register("./sw.js?v=466")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v465"');
+  expect(worker).toContain('const CACHE="rehla-v466"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
+  expect(worker).toContain('"./data/research/messianic-patterns-and-prophecy-seeds-20261220.json"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
   expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
@@ -75,7 +76,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=619"');
+  expect(worker).toContain('"./rehla-study.js?v=620"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -2952,7 +2953,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v210', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v211', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3449,4 +3450,31 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-ambiguous-mobile.png') });
   await page.keyboard.press('Escape');
   await expect(possibleDialog).toHaveCount(0);
+});
+
+
+test('typology and messianic research library filters, searches and opens exact Bible references', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.locator('.nav button[data-view="study"]').click();
+  await page.locator('[data-study-home="library"]').click();
+  await expect(page.locator('[data-library-tab="patterns"]')).toBeVisible();
+  await page.locator('[data-library-tab="patterns"]').click();
+  await expect(page.locator('#patternCount')).toContainText('20');
+  await expect(page.locator('#patternRows')).toContainText('آدم وآدم الأخير');
+  await expect(page.locator('#patternRows')).toContainText('فلك نوح');
+  await expect(page.locator('[data-pattern-id="hosea-out-of-egypt"]')).toContainText('تطبيق نمطي لا نبوءة مستقبلية مباشرة');
+  await expect(page.locator('[data-pattern-id="zechariah-thirty-silver"]')).toContainText('اقتباس مركب');
+  await page.locator('[data-pattern-filter="messianic"]').click();
+  await expect(page.locator('#patternCount')).toContainText('10 من 20');
+  await page.locator('#patternSearch').fill('هوشع');
+  await expect(page.locator('#patternRows')).toContainText('من مصر دعوت ابني');
+  await page.locator('[data-pattern-ref="هو 11:1"]').click();
+  await expect(page.locator('#read')).toHaveClass(/active/);
+  await expect(page.locator('.nav button[data-view="read"]')).toHaveClass(/active/);
+  const dimensions = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
