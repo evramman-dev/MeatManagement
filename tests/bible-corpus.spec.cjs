@@ -55,7 +55,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v213');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=467")');
+  expect(html).toContain('register("./sw.js?v=468")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -405,7 +405,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(synaxSettings.font).toContain('Amiri');
   expect(synaxSettings.size).toBe('20px');
   expect(Math.abs(parseFloat(synaxSettings.line)-47)).toBeLessThan(1);
-  expect(synaxSettings.word).toBe('3px');
+  expect(synaxSettings.word).toBe('2px');
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
     host.querySelector('.synax-saint-card').innerHTML = "<div class='synaxarium-body'><p>نص السيرة للاختبار</p></div>";
@@ -418,7 +418,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(synaxBodySettings.font).toContain('Amiri');
   expect(synaxBodySettings.size).toBe('20px');
   expect(Math.abs(parseFloat(synaxBodySettings.line)-47)).toBeLessThan(1);
-  expect(synaxBodySettings.word).toBe('3px');
+  expect(synaxBodySettings.word).toBe('2px');
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/reader-fullscreen/);
   const fullscreenSynaxBodySettings = await page.locator('#standaloneSynaxContent .synaxarium-body p').first().evaluate(el => {
@@ -428,7 +428,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(fullscreenSynaxBodySettings.font).toContain('Amiri');
   expect(fullscreenSynaxBodySettings.size).toBe('20px');
   expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-47)).toBeLessThan(1);
-  expect(fullscreenSynaxBodySettings.word).toBe('3px');
+  expect(fullscreenSynaxBodySettings.word).toBe('2px');
   await page.locator('#standaloneSynaxContent [data-liturgical-exit]').click();
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/reader-fullscreen/);
 });
@@ -1854,7 +1854,7 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
   expect(layout.firstText).toBe('الفقرة الأولى تبدأ هنا، وتكمل في السطر التالي دون كسر إجباري.');
   expect(layout.fontSize).toBe('21px');
   expect(layout.lineHeight).toBeCloseTo(53.55, 1);
-  expect(layout.wordSpacing).toBe('3px');
+  expect(layout.wordSpacing).toBe('2px');
   expect(layout.textAlign).toBe('justify');
   expect(layout.direction).toBe('rtl');
 });
@@ -2995,7 +2995,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v212', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v213', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
