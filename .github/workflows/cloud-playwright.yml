@@ -68,7 +68,7 @@ jobs:
       - name: Run safe browser checks without production login
         if: github.event_name != 'push' || github.ref != 'refs/heads/main' || vars.QA_LIVE_SMOKE_APPROVED != 'true'
         env:
-          BASE_URL: https://evramman-dev.github.io/MeatManagement/
+          BASE_URL: ${{ github.ref == 'refs/heads/main' && 'https://evramman-dev.github.io/MeatManagement/' || 'http://127.0.0.1:4173/' }}
           QA_ROLE_TESTS_SAFE_ENVIRONMENT: ${{ secrets.QA_ROLE_TESTS_SAFE_ENVIRONMENT }}
           QA_SUPABASE_URL: ${{ secrets.QA_SUPABASE_URL }}
           QA_SUPABASE_ANON_KEY: ${{ secrets.QA_SUPABASE_ANON_KEY }}
