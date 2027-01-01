@@ -62,7 +62,7 @@ test('PWA cache and liturgical script versions match the current Today release',
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v467"');
+  expect(worker).toContain('const CACHE="rehla-v468"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
@@ -1854,7 +1854,7 @@ test('inline Synaxarium paragraphs inherit reading typography and preserve natur
   expect(layout.firstText).toBe('الفقرة الأولى تبدأ هنا، وتكمل في السطر التالي دون كسر إجباري.');
   expect(layout.fontSize).toBe('21px');
   expect(layout.lineHeight).toBeCloseTo(53.55, 1);
-  expect(layout.wordSpacing).toBe('2px');
+  expect(layout.wordSpacing).toBe('3px');
   expect(layout.textAlign).toBe('justify');
   expect(layout.direction).toBe('rtl');
 });
