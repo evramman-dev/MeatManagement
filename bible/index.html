@@ -851,35 +851,7 @@ body:has(#home.active){background:#f3f2eb}
 /* Use the same verse-number element metrics as the Bible reader in all readings renderers. */
 
 </style>
-<style id="rehla-reading-compact-route-v213">
-#copticReadings .reading-top{margin:8px 0 10px!important;padding:10px 12px;border-radius:14px}
-#copticReadings .reading-top h2{font-size:22px!important;margin:2px 0 4px!important}
-#copticReadings .reading-date-gateway{margin:9px 0;padding:12px}
-#copticReadings .reading-content-section{margin:11px 0;padding:12px}
-#copticReadings .reading-content-heading{gap:8px;margin-bottom:7px}
-#copticReadings .reading-content-heading .coptic-reading-heading{font-size:17px;margin:2px 0}
-#copticReadings .reading-content-heading p{font-size:11px;line-height:1.65;margin:3px 0}
-#copticReadings .reading-section-nav{gap:5px;margin:8px 0;padding:5px}
-#copticReadings .reading-section-nav a{padding:6px 8px;font-size:11px}
-#copticReadings .reading-source{margin:6px 0;padding:6px 9px}
-#copticReadings .coptic-reference-card{padding:9px 11px;margin:8px 0;border-radius:13px}
-#copticReadings .coptic-reference-group{margin-bottom:4px;font-size:13px}
-#copticReadings .coptic-reference-link{padding:6px 2px;line-height:1.65;font-size:12px}
-#copticReadingTextSections .reading-route-strip{position:sticky;top:6px;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:7px;margin:4px 0 10px;border:1px solid #dce5de;border-radius:13px;background:rgba(250,252,249,.96);backdrop-filter:blur(8px);scrollbar-width:none}
-#copticReadingTextSections .reading-route-strip::-webkit-scrollbar{display:none}
-#copticReadingTextSections .reading-route-strip button{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid #dce5de;border-radius:999px;background:#fff;color:#244b37;padding:6px 10px;font-size:11px}
-#copticReadingTextSections .reading-route-strip button span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eaf1eb;color:#244b37;font-size:10px}
-#copticReadingTextSections .coptic-reading-group-heading{font-size:16px;line-height:1.45;margin:14px 2px 6px;padding-top:2px;scroll-margin-top:62px}
-#copticReadingTextSections .liturgical-reading{padding:10px 2px}
-#copticReadingTextSections .liturgical-reading h3{font-size:17px;margin:0 0 6px}
-#copticReadingTextSections .liturgical-reading .reading-verse{font-size:17px;line-height:1.95;margin:6px 0}
-#copticReadingTextSections .liturgical-reading .reading-verse-flow{font-size:var(--reading-size,18px);line-height:var(--reading-line,1.95);margin:8px 0}
-#copticReadingTextSections .reading-gospel-opening,#copticReadingTextSections .liturgical-reading .reading-rubric,#copticReadingTextSections .reading-preamble{font-size:13px;line-height:1.8;margin:7px 3px}
-#copticReadingTextSections .liturgical-reading .reading-ref-line{font-size:11px;margin-bottom:5px}
-#copticReadingTextSections .liturgical-reading .reading-ending{font-size:13px;line-height:1.8;margin:7px 3px}
-#copticReadingTextSections .liturgical-reading-head .reading-back-button{font-size:10px;padding:4px 7px}
-@media(max-width:520px){#copticReadings .reading-top{padding:10px 11px}#copticReadingTextSections .reading-route-strip{top:4px}}
-</style></head>
+</head>
 <body>
 <div class="app">
 <header>
@@ -3420,5 +3392,33 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
-</body>
+<style id="rehla-reading-compact-route-v213">
+#copticReadings .reading-top{margin:8px 0 10px!important;padding:10px 12px;border-radius:14px}
+#copticReadings .reading-top h2{font-size:22px!important;margin:2px 0 4px!important}
+#copticReadings .reading-date-gateway{margin:9px 0;padding:12px}
+#copticReadings .reading-content-section{margin:11px 0;padding:12px}
+#copticReadings .reading-content-heading{gap:8px;margin-bottom:7px}
+#copticReadings .reading-content-heading .coptic-reading-heading{font-size:17px;margin:2px 0}
+#copticReadings .reading-content-heading p{font-size:11px;line-height:1.65;margin:3px 0}
+#copticReadings .reading-section-nav{gap:5px;margin:8px 0;padding:5px}
+#copticReadings .reading-section-nav a{padding:6px 8px;font-size:11px}
+#copticReadings .reading-source{margin:6px 0;padding:6px 9px}
+#copticReadings .coptic-reference-card{padding:9px 11px;margin:8px 0;border-radius:13px}
+#copticReadings .coptic-reference-group{margin-bottom:4px;font-size:13px}
+#copticReadings .coptic-reference-link{padding:6px 2px;line-height:1.65;font-size:12px}
+#copticReadingTextSections .reading-route-strip{position:sticky;top:6px;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:7px;margin:4px 0 10px;border:1px solid #dce5de;border-radius:13px;background:rgba(250,252,249,.96);backdrop-filter:blur(8px);scrollbar-width:none}
+#copticReadingTextSections .reading-route-strip::-webkit-scrollbar{display:none}
+#copticReadingTextSections .reading-route-strip button{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid #dce5de;border-radius:999px;background:#fff;color:#244b37;padding:6px 10px;font-size:11px}
+#copticReadingTextSections .reading-route-strip button span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eaf1eb;color:#244b37;font-size:10px}
+#copticReadingTextSections .coptic-reading-group-heading{font-size:16px;line-height:1.45;margin:14px 2px 6px;padding-top:2px;scroll-margin-top:62px}
+#copticReadingTextSections .liturgical-reading{padding:10px 2px}
+#copticReadingTextSections .liturgical-reading h3{font-size:17px;margin:0 0 6px}
+#copticReadingTextSections .liturgical-reading .reading-verse{font-size:17px;line-height:1.95;margin:6px 0}
+#copticReadingTextSections .liturgical-reading .reading-verse-flow{font-size:var(--reading-size,18px);line-height:var(--reading-line,1.95);margin:8px 0}
+#copticReadingTextSections .reading-gospel-opening,#copticReadingTextSections .liturgical-reading .reading-rubric,#copticReadingTextSections .reading-preamble{font-size:13px;line-height:1.8;margin:7px 3px}
+#copticReadingTextSections .liturgical-reading .reading-ref-line{font-size:11px;margin-bottom:5px}
+#copticReadingTextSections .liturgical-reading .reading-ending{font-size:13px;line-height:1.8;margin:7px 3px}
+#copticReadingTextSections .liturgical-reading-head .reading-back-button{font-size:10px;padding:4px 7px}
+@media(max-width:520px){#copticReadings .reading-top{padding:10px 11px}#copticReadingTextSections .reading-route-strip{top:4px}}
+</style></body>
 </html>
