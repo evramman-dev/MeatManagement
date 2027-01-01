@@ -625,6 +625,7 @@ async function renderCopticReadingsForDate(date){
  const cacheKey="rehla.copticReadings."+dateKey,calendarKey="rehla.copticReadings.calendar."+dateKey;
  let readings=null,calendar=null;
  try{readings=JSON.parse(window.rehlaSafeStorageRead?.(cacheKey)||"null");calendar=JSON.parse(window.rehlaSafeStorageRead?.(calendarKey)||"null")}catch(e){}
+ if(readings&&typeof window.rehlaHasPsalmReadingReferences==="function"&&!window.rehlaHasPsalmReadingReferences(readings))readings=null;
  const paint=async()=>{
   if(token!==copticReadingDateRequest)return;
   const c=calendar?.coptic||copticDateFallback(target);
