@@ -68,10 +68,8 @@ test('product management opens all three category lists in a visible modal', asy
     { key: 'finished', page: '#productCategoryPageFinished', title: 'منتجات المخللات' },
     { key: 'components', page: '#productCategoryPageComponents', title: 'توابل ومكونات الوصفات' }
   ];
-  for (const category of categories) {
-    await page.locator('#productCategoryHub [data-category-key="' + category.key + '"]').evaluate(el => el.click()).catch(async () => {
-      await page.locator('#productCategoryHub .data-category-card').nth(categories.findIndex(x => x.key === category.key)).evaluate(el => el.click());
-    });
+  for (const [index, category] of categories.entries()) {
+    await page.locator('#productCategoryHub .data-category-card').nth(index).evaluate(el => el.click());
     await expect(page.locator(category.page)).toBeVisible();
     await page.locator(category.page + ' .dash-item').first().evaluate(el => el.click());
     await expect(page.locator('#productListModal')).toBeVisible();
