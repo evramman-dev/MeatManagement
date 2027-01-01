@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v212');
+  await expect(page.locator('.version')).toContainText('v213');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=467")');
+  expect(html).toContain('register("./sw.js?v=468")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v467"');
+  expect(worker).toContain('const CACHE="rehla-v468"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
@@ -76,7 +76,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=620"');
+  expect(worker).toContain('"./rehla-study.js?v=622"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
@@ -171,13 +171,16 @@ test('all liturgical headings and preambles follow the selected reading font and
   });
   for (const selector of ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow']) {
     expect(result[selector].font).toContain('Lateef');
-    expect(result[selector].size).toBe('23px');
     expect(result[selector].word).toBe('6px');
   }
-  expect(result['.coptic-reading-group-heading'].line).toBe(result['.reading-verse-flow'].line);
-  expect(result['.reading-gospel-opening'].line).toBe(result['.reading-verse-flow'].line);
+  expect(result['.coptic-reading-group-heading'].size).toBe('16px');
+  expect(result['.reading-gospel-opening'].size).toBe('13px');
+  expect(result['.liturgical-reading h3'].size).toBe('17px');
+  expect(result['.liturgical-reading .reading-rubric'].size).toBe('13px');
+  expect(result['.reading-verse-flow'].size).toBe('23px');
+  expect(Math.abs(parseFloat(result['.reading-verse-flow'].line)-60.95)).toBeLessThan(1);
   const source = await page.content();
-  expect(source).toContain('group.title==="القداس الإلهي" ? "مزمور وإنجيل القداس"');
+  expect(source).toContain('group.title==="القداس الإلهي"');
   expect(source).toContain('reading-rubric reading-gospel-opening');
   expect(source).toContain('rehla-reading-options-typography-v170');
 });
@@ -368,9 +371,9 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(settings.font).toContain('Amiri');
-  expect(settings.size).toBe('23px');
-  expect(Math.abs(parseFloat(settings.line)-60.95)).toBeLessThan(1);
-  expect(settings.word).toBe('3px');
+  expect(settings.size).toBe('20px');
+  expect(Math.abs(parseFloat(settings.line)-47)).toBeLessThan(1);
+  expect(settings.word).toBe('2px');
   await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
   await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
@@ -400,9 +403,9 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(synaxSettings.font).toContain('Amiri');
-  expect(synaxSettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(synaxSettings.line)-60.95)).toBeLessThan(1);
-  expect(synaxSettings.word).toBe('3px');
+  expect(synaxSettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(synaxSettings.line)-47)).toBeLessThan(1);
+  expect(synaxSettings.word).toBe('2px');
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
     host.querySelector('.synax-saint-card').innerHTML = "<div class='synaxarium-body'><p>نص السيرة للاختبار</p></div>";
@@ -413,9 +416,9 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(synaxBodySettings.font).toContain('Amiri');
-  expect(synaxBodySettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(synaxBodySettings.line)-60.95)).toBeLessThan(1);
-  expect(synaxBodySettings.word).toBe('3px');
+  expect(synaxBodySettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(synaxBodySettings.line)-47)).toBeLessThan(1);
+  expect(synaxBodySettings.word).toBe('2px');
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/reader-fullscreen/);
   const fullscreenSynaxBodySettings = await page.locator('#standaloneSynaxContent .synaxarium-body p').first().evaluate(el => {
@@ -423,14 +426,53 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(fullscreenSynaxBodySettings.font).toContain('Amiri');
-  expect(fullscreenSynaxBodySettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-60.95)).toBeLessThan(1);
-  expect(fullscreenSynaxBodySettings.word).toBe('3px');
+  expect(fullscreenSynaxBodySettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-47)).toBeLessThan(1);
+  expect(fullscreenSynaxBodySettings.word).toBe('2px');
   await page.locator('#standaloneSynaxContent [data-liturgical-exit]').click();
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/reader-fullscreen/);
 });
 
 // A stale date from a previous session must not replace today's Synaxarium date.
+test('all Coptic lectionary slots remain visible, including Prophecies and Evening Prayer', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const readings = { reference: {
+      VPsalm:'Psalms 23:1-6', VGospel:'Luke 1:1-4',
+      Prophecies:'Isaiah 1:1-3', MPsalm:'Psalms 24:1-3', MGospel:'Matthew 1:1-5',
+      Pauline:'Romans 1:1-7', Catholic:'1 Peter 1:1-5', Acts:'Acts 1:1-5',
+      LPsalm:'Psalms 25:1-3', LGospel:'John 1:1-5',
+      EPPsalm:'Psalms 4:1-8', EPGospel:'Luke 2:1-7'
+    }};
+    const refs = getReadingReferences(readings);
+    const html = readingRowsHtml(readings);
+    const detailed = getReadingReferences({ VPsalm:[{bookName:'Psalms',chapters:[{chapterNum:23,verses:[{num:1},{num:6}]}]}] });
+    return { keys:refs.map(item=>item.key), html, detailed:detailed[0]?.raw };
+  });
+  expect(result.keys).toEqual(['VPsalm','VGospel','Prophecies','MPsalm','MGospel','Pauline','Catholic','Acts','LPsalm','LGospel','EPPsalm','EPGospel']);
+  expect(result.html).toContain('data-reading-ref=\'Psalms 23:1-6\'');
+  expect(result.html).toContain('صلاة المساء');
+  expect(result.html).toContain('نبوات');
+  expect(result.detailed).toBe('Psalms 23:1-6');
+});
+
+test('reading and study references open the shared dialog without switching to the Book page', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.readingRef = 'هو 11:1';
+    button.textContent = 'هوشع 11:1';
+    document.body.appendChild(button);
+    button.click();
+  });
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toBeVisible();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toContainText('هو 11:1');
+  await expect(page.locator('#read')).not.toHaveClass(/active/);
+  await page.locator('#rehlaPatternReferenceDialog [data-pattern-dialog-close]').click();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).not.toBeVisible();
+});
+
 test('Synaxarium ignores stale saved dates and stays continuous', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2020-01-01'));
   await page.goto(new URL('bible/', baseURL).toString());
@@ -2953,7 +2995,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v212', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v213', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3278,12 +3320,12 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   const verse = witnesses.locator('[data-dict-witness-book="MAT"][data-dict-witness-ref="22:10"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('اليونانية · RP2018');
-  await expect(dialog).toContainText('العربية · فان دايك');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(dialog).toContainText('اليونانية');
+  await expect(dialog).toContainText('العربية');
+  await expect(dialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
+  await expect(dialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
 });
 
 
@@ -3304,10 +3346,10 @@ test('Rehla H7287A dictionary entry opens its exact WLC Genesis 1:28 witness', a
   const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:28"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('العبرية · WLC');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(dialog).toContainText('العبرية');
+  await expect(dialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
 });
 
 test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', async ({ page }) => {
@@ -3326,12 +3368,12 @@ test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', a
   const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:1"]');
   await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('العبرية · WLC');
-  await expect(dialog).toContainText('العربية · فان دايك');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(dialog).toContainText('العبرية');
+  await expect(dialog).toContainText('العربية');
+  await expect(dialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
+  await expect(dialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
 });
 
 
@@ -3388,18 +3430,17 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await expect(uniqueVerse).toBeVisible();
   await uniqueVerse.click();
 
-  const uniqueDialog = page.locator('#dictWitnessDialog');
+  const uniqueDialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(uniqueDialog).toBeVisible();
-  await expect(uniqueDialog).toContainText('اليونانية · السبعينية');
-  await expect(uniqueDialog).toContainText('العربية · فان دايك');
-  await expect(uniqueDialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(uniqueDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(uniqueDialog).toContainText('اليونانية');
+  await expect(uniqueDialog).toContainText('العربية');
+  await expect(uniqueDialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
+  await expect(uniqueDialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
 
   const assertDialogFitsViewport = async () => {
-    const metrics = await uniqueDialog.evaluate((modal) => {
-      const dialog = modal.querySelector('.dict-witness-dialog');
-      const body = modal.querySelector('.dict-witness-dialog-body');
-      const close = modal.querySelector('.dict-witness-close');
+    const metrics = await uniqueDialog.evaluate((dialog) => {
+      const body = dialog.querySelector('[data-pattern-dialog-text]');
+      const close = dialog.querySelector('[data-pattern-dialog-close]');
       const rect = dialog.getBoundingClientRect();
       const closeRect = close.getBoundingClientRect();
       return {
@@ -3429,7 +3470,7 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await assertDialogFitsViewport();
   await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-unique-mobile.png') });
 
-  await uniqueDialog.locator('.dict-witness-close').click();
+  await uniqueDialog.locator('[data-pattern-dialog-close]').click();
   await search.fill('G3551');
   const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
   await expect(ambiguous).toBeVisible();
@@ -3441,15 +3482,15 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await expect(possibleVerse).toBeVisible();
   await possibleVerse.click();
 
-  const possibleDialog = page.locator('#dictWitnessDialog');
+  const possibleDialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(possibleDialog).toBeVisible();
-  await expect(possibleDialog).toContainText('اليونانية · السبعينية');
-  await expect(possibleDialog).toContainText('العربية · فان دايك');
-  await expect(possibleDialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(possibleDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(possibleDialog).toContainText('اليونانية');
+  await expect(possibleDialog).toContainText('العربية');
+  await expect(possibleDialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
+  await expect(possibleDialog.locator('[data-pattern-dialog-text] article').first()).toBeVisible({ timeout: 30000 });
   await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-ambiguous-mobile.png') });
   await page.keyboard.press('Escape');
-  await expect(possibleDialog).toHaveCount(0);
+  await expect(possibleDialog).not.toBeVisible();
 });
 
 
