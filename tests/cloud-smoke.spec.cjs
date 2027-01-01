@@ -57,7 +57,8 @@ test('product management opens its category hub and raw materials page without h
     document.getElementById('dataCategoryCardproducts')?.click();
     const target = document.getElementById('sectionProducts');
     return {
-      calls, targetClass:target?.className, parentId:target?.parentElement?.id,
+      calls, openName:window.__openSectionName, productDebug:window.__productOpenDebug||null,
+      targetClass:target?.className, parentId:target?.parentElement?.id,
       parentClass:target?.parentElement?.className,
       dashboardClass:document.getElementById('dataDashboard')?.className,
       menuClass:document.getElementById('menuProducts')?.className,
