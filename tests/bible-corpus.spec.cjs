@@ -171,7 +171,7 @@ test('all liturgical headings and preambles follow the selected reading font and
   });
   for (const selector of ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow']) {
     expect(result[selector].font).toContain('Lateef');
-    expect(result[selector].size).toBe('23px');
+    expect(result[selector].size).toBe('20px');
     expect(result[selector].word).toBe('6px');
   }
   expect(result['.coptic-reading-group-heading'].line).toBe(result['.reading-verse-flow'].line);
@@ -368,8 +368,8 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(settings.font).toContain('Amiri');
-  expect(settings.size).toBe('23px');
-  expect(Math.abs(parseFloat(settings.line)-60.95)).toBeLessThan(1);
+  expect(settings.size).toBe('20px');
+  expect(Math.abs(parseFloat(settings.line)-47)).toBeLessThan(1);
   expect(settings.word).toBe('3px');
   await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
@@ -400,8 +400,8 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(synaxSettings.font).toContain('Amiri');
-  expect(synaxSettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(synaxSettings.line)-60.95)).toBeLessThan(1);
+  expect(synaxSettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(synaxSettings.line)-47)).toBeLessThan(1);
   expect(synaxSettings.word).toBe('3px');
   await page.evaluate(() => {
     const host = document.getElementById('standaloneSynaxContent');
@@ -413,8 +413,8 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(synaxBodySettings.font).toContain('Amiri');
-  expect(synaxBodySettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(synaxBodySettings.line)-60.95)).toBeLessThan(1);
+  expect(synaxBodySettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(synaxBodySettings.line)-47)).toBeLessThan(1);
   expect(synaxBodySettings.word).toBe('3px');
   await page.locator('#standaloneSynaxContent [data-liturgical-fullscreen]').click();
   await expect(page.locator('#standaloneSynaxContent')).toHaveClass(/reader-fullscreen/);
@@ -423,14 +423,53 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
     return {font:style.fontFamily,size:style.fontSize,line:style.lineHeight,word:style.wordSpacing};
   });
   expect(fullscreenSynaxBodySettings.font).toContain('Amiri');
-  expect(fullscreenSynaxBodySettings.size).toBe('23px');
-  expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-60.95)).toBeLessThan(1);
+  expect(fullscreenSynaxBodySettings.size).toBe('20px');
+  expect(Math.abs(parseFloat(fullscreenSynaxBodySettings.line)-47)).toBeLessThan(1);
   expect(fullscreenSynaxBodySettings.word).toBe('3px');
   await page.locator('#standaloneSynaxContent [data-liturgical-exit]').click();
   await expect(page.locator('#standaloneSynaxContent')).not.toHaveClass(/reader-fullscreen/);
 });
 
 // A stale date from a previous session must not replace today's Synaxarium date.
+test('all Coptic lectionary slots remain visible, including Prophecies and Evening Prayer', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const result = await page.evaluate(() => {
+    const readings = { reference: {
+      VPsalm:'Psalms 23:1-6', VGospel:'Luke 1:1-4',
+      Prophecies:'Isaiah 1:1-3', MPsalm:'Psalms 24:1-3', MGospel:'Matthew 1:1-5',
+      Pauline:'Romans 1:1-7', Catholic:'1 Peter 1:1-5', Acts:'Acts 1:1-5',
+      LPsalm:'Psalms 25:1-3', LGospel:'John 1:1-5',
+      EPPsalm:'Psalms 4:1-8', EPGospel:'Luke 2:1-7'
+    }};
+    const refs = getReadingReferences(readings);
+    const html = readingRowsHtml(readings);
+    const detailed = getReadingReferences({ VPsalm:[{bookName:'Psalms',chapters:[{chapterNum:23,verses:[{num:1},{num:6}]}]}] });
+    return { keys:refs.map(item=>item.key), html, detailed:detailed[0]?.raw };
+  });
+  expect(result.keys).toEqual(['VPsalm','VGospel','Prophecies','MPsalm','MGospel','Pauline','Catholic','Acts','LPsalm','LGospel','EPPsalm','EPGospel']);
+  expect(result.html).toContain('data-reading-ref=\'Psalms 23:1-6\'');
+  expect(result.html).toContain('صلاة المساء');
+  expect(result.html).toContain('نبوات');
+  expect(result.detailed).toBe('Psalms 23:1-6');
+});
+
+test('reading and study references open the shared dialog without switching to the Book page', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.readingRef = 'هو 11:1';
+    button.textContent = 'هوشع 11:1';
+    document.body.appendChild(button);
+    button.click();
+  });
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toBeVisible();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toContainText('هو 11:1');
+  await expect(page.locator('#read')).not.toHaveClass(/active/);
+  await page.locator('#rehlaPatternReferenceDialog [data-pattern-dialog-close]').click();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).not.toBeVisible();
+});
+
 test('Synaxarium ignores stale saved dates and stays continuous', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('rh_synax_last_day.v1', '2020-01-01'));
   await page.goto(new URL('bible/', baseURL).toString());
