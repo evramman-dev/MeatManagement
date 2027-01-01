@@ -1856,7 +1856,7 @@ function renderPilotBookStudy(bookId,host,textHost){
    return '<details class="study-card pilot-study-unit"><summary><span class="study-chip">'+esc(refLabel(unit))+'</span><h3>'+esc(unit.title)+'</h3><small>'+esc(statusLabel(unit.review?.status||pilot.status))+'</small></summary>'+
     renderLayers(unit,unit.id)+
     (unit.review?.notes?'<p class="pilot-study-note">'+esc(unit.review.notes)+'</p>':'')+
-    '<div class="study-actions"><button type="button" class="secondary" data-pilot-ref="'+esc(ref)+'">افتح موضع الدراسة في الكتاب</button></div>'+
+    '<div class="study-actions"><button type="button" class="secondary" data-pilot-ref="'+esc(ref)+'">عرض الشاهد</button></div>'+
     '<p class="pilot-study-note">هذه وحدة تعليمية قيد المراجعة، وليست تفسيرًا معتمدًا أو منشورًا نهائيًا.</p></details>';
   };
   const reportMarkup=researchReport?renderResearchReport(researchReport,'research'):'';
@@ -2428,21 +2428,9 @@ function showDict(){
  const lxxBookCodes={'1-chronicles':'1CH','1-esdras':'1ES','1-kings':'1KI','1-maccabees':'1MA','1-samuel':'1SA','2-chronicles':'2CH','2-esdras':'2ES','2-kings':'2KI','2-maccabees':'2MA','2-samuel':'2SA','3-maccabees':'3MA','4-maccabees':'4MA','amos':'AMO','baruch':'BAR','bel-and-the-dragon':'BEL','bel-and-the-dragon-theodotion':'BEL','daniel':'DAN','daniel-theodotion':'DAN','deuteronomy':'DEU','ecclesiastes':'ECC','esther-greek':'EST','exodus':'EXO','ezekiel':'EZK','genesis':'GEN','habakkuk':'HAB','haggai':'HAG','hosea':'HOS','isaiah':'ISA','jeremiah-lxx':'JER','job-lxx':'JOB','joel':'JOL','jonah':'JON','joshua':'JOS','joshua-vaticanus-b':'JOS','judges':'JDG','judges-vaticanus-b':'JDG','judith':'JDT','lamentations':'LAM','letter-of-jeremiah':'LJE','leviticus':'LEV','malachi':'MAL','micah':'MIC','nahum':'NAM','numbers':'NUM','obadiah':'OBA','psalms-lxx':'PSA','ruth':'RUT','sirach':'SIR','song-of-solomon':'SNG','susanna':'SUS','susanna-theodotion':'SUS','tobit':'TOB','tobit-sinaiticus':'TOB','wisdom':'WIS','zechariah':'ZEC','zephaniah':'ZEP'};
  const ntBookCodes=new Set(['MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV']);
  const openDictionaryWitness=async(bookCode,reference,language='auto')=>{
-  const code=String(bookCode||'').toUpperCase(),refText=String(reference||'').trim(),parts=refText.match(/(?:^|\s)(\d+):(\d+[a-z]?)$/i),chapter=Number(parts?.[1]),verse=String(parts?.[2]||'');
-  if(!code||!Number.isInteger(chapter)||!verse)return;
-  const mode=language==='auto'?(ntBookCodes.has(code)?'greek':'hebrew'):language;
-  const bookName=books.find(book=>book.id===code)?.name||code;
-  let modal=document.getElementById('dictWitnessDialog');if(modal)modal.remove();
-  modal=document.createElement('div');modal.id='dictWitnessDialog';modal.className='dict-witness-modal';
-  modal.innerHTML='<div class="dict-witness-backdrop" data-dict-modal-close></div><section class="dict-witness-dialog" role="dialog" aria-modal="true" aria-labelledby="dictWitnessTitle" dir="rtl"><header class="dict-witness-dialog-head"><div><span>شاهد من النص الكتابي</span><h2 id="dictWitnessTitle">'+esc(bookName)+' · '+esc(chapter+':'+verse)+'</h2></div><button type="button" class="dict-witness-close" data-dict-modal-close aria-label="إغلاق">×</button></header><div class="dict-witness-dialog-body"><div class="dict-witness-loading">جاري تحميل النصين من المخزون المحلي…</div></div><footer><span>نصوص رِحلة المحلية</span><button type="button" data-dict-modal-close>إغلاق</button></footer></section>';
-  document.body.appendChild(modal);
-  const close=()=>{modal.remove();document.removeEventListener('keydown',onKey)},onKey=event=>{if(event.key==='Escape')close()};
-  modal.querySelectorAll('[data-dict-modal-close]').forEach(button=>button.addEventListener('click',close));document.addEventListener('keydown',onKey);
-  const body=modal.querySelector('.dict-witness-dialog-body');
-  try{if(typeof window.rehlaGetStudyVerseTexts!=='function')throw new Error('Local study text service is unavailable');const texts=await window.rehlaGetStudyVerseTexts(code,chapter,verse);if(!modal.isConnected)return;
-   const original=mode==='hebrew'?texts.hebrew:texts.greek,originalTitle=mode==='hebrew'?'العبرية · WLC':(mode==='lxx'?'اليونانية · السبعينية':'اليونانية · RP2018');
-   body.innerHTML='<section class="dict-witness-text-card dict-witness-original"><div class="dict-witness-text-label"><b>'+originalTitle+'</b><span>النص الأصلي</span></div><p dir="'+(mode==='hebrew'?'rtl':'ltr')+'" lang="'+(mode==='hebrew'?'he':'grc')+'">'+(original?esc(original):'لا يتوفر نص هذه الآية في المصدر المحلي المحدد.')+'</p></section><section class="dict-witness-text-card dict-witness-arabic"><div class="dict-witness-text-label"><b>العربية · فان دايك</b><span>النص العربي</span></div><p dir="rtl" lang="ar">'+(texts.arabic?esc(texts.arabic):'لا يتوفر نص عربي محلي لهذه الآية في نسخة فان دايك.')+'</p></section>';
-  }catch(error){if(modal.isConnected)body.innerHTML='<div class="dict-witness-error">تعذر تحميل نص الشاهد من المخزون المحلي.</div>';console.warn('Dictionary witness modal failed',error)}
+  const code=String(bookCode||'').toUpperCase(),match=String(reference||'').trim().match(/(\d+):(\d+[a-z]?)/i);
+  if(!code||!match)return;
+  if(typeof window.openRehlaReferenceDialog==='function')return window.openRehlaReferenceDialog(match[1]+':'+match[2],'شاهد من النص الكتابي',code);
  };
  const openDictionaryReference=(reference,language='auto')=>{const value=String(reference||'').trim().replace(/^([12])\s+(?=[أ-ي])/,'$1');const match=value.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);const code=match&&refs[match[1]];if(code)openDictionaryWitness(code,match[2]+':'+(match[3]||'1'),language)};
  const witnessGroupMarkup=(groups,language)=>groups.map(([book,refs])=>{const code=language==='lxx'?lxxBookCodes[book]:book,name=books.find(item=>item.id===code)?.name||book;return '<section class="dict-witness-group"><strong>'+esc(name)+' · '+refs.length.toLocaleString('ar-EG')+' موضعًا</strong><div class="dict-witness-refs">'+refs.map(ref=>code?'<button type="button" data-dict-witness-book="'+esc(code)+'" data-dict-witness-ref="'+esc(ref)+'" data-dict-witness-language="'+esc(language)+'">'+esc(ref)+'</button>':'<span class="dict-witness-ref-static">'+esc(ref)+'</span>').join('')+'</div></section>'}).join('');
