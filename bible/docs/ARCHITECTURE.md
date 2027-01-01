@@ -1,5 +1,8 @@
 # خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
 
+> **حالة التشغيل بعد PR #1239 — 2027-01-01:** الإصدار v210؛ `rehla-study.js?v=619`؛ Service Worker `rehla-v465`؛ قاموس Strong العربي v35؛ جسر Strong اليوناني v4؛ 627 مدخلًا عربيًا مهيكلًا (574 يونانيًا و53 عبريًا). آخر commit: `3c2fd15231f00a36eb00aa01951a27fb1ceac41a`. التفاصيل التشغيلية في `CURRENT_STATE.md`.
+
+
 > **آخر تحديث:** 2026-12-30  
 > **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
 
@@ -27,7 +30,7 @@
 - الأصلية: `he-wlc-2017.jsonl.gz`، `grc-koine-rp-2018.jsonl.gz`، `grc-lxx-brenton-1851.jsonl.gz`، `grc-lxx-swete-1907-ecclesiastes.jsonl.gz`
 - القبطية البحيرية: `cop-bohairic-deir-anba-bishoi-nt.jsonl.gz`، `cop-bohairic-horner-nt.jsonl.gz`، `cop-bohairic-psalms-151.json`، `cop-bohairic-ot/`
 - الإنجليزية: 9 ترجمات محلية (`asv, bsb, dby, dra, gnv, kjvd, msb, webbe, ylt`).
-- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**572** يوناني + **47** عبري؛ إجمالي 619 مدخلًا مهيكلًا، و521 صيغة قديمة متبقية خارج التغطية المراجعة)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
+- المعاجم والروابط: `hebrew-strongs-1..10.json`، `greek-strongs-1..8.json`، `strongs-ar.json` (**574** يوناني + **53** عبري؛ إجمالي 627 مدخلًا مهيكلًا، و520 صيغة قديمة متبقية خارج التغطية المراجعة)، `cross-references.json`، `BOHAIRIC_LEXICON_SEED.json` (`RESEARCH_SEED_NOT_APP_DATA`).
 - فهرس شواهد Strong: `strongs-verse-index-manifest.json` وثلاثة أجزاء `strongs-verse-index-rp2018-1..3.json`. يربط 1,085 رقم Strong بمواضعها في 27 سفرًا من RP2018 (7,957 سجل آية، 140,149 كلمة). يخزن المراجع فقط، ولا ينسخ نص الآيات. نطاقه الحالي العهد الجديد اليوناني.
 - البحوث: `bible/data/research/` (ومنها `PSALM_23_FOUR_WITNESS_EXTRACT.json`، `user-misc-studies-curated-20261222.json`، وملفات البطاركة 1–118).
 
@@ -201,7 +204,7 @@
 - التكوين 1:28: أكد ملف OSHB عند commit المثبت في manifest أن lemma المصدر هي `c/7287 a` للكلمة `וּ/רְד֞וּ`. حافظنا على لاحقة التمييز `a` كمعرّف `H7287A` لأن هذا المدخل موجود في قاموس رِحلة. لا نضيف اللاحقة إلى رقم آخر إلا إذا وجد المدخل الممتد المقابل في القاموس، مثل إبقاء `1254 a` على `H1254` لعدم وجود `H1254A`.
 - عُدلت دالة تحويل OSHB، وأضيفت أداة تطبيع لبيانات WLC المحلية واختبارات تمنع فقد لاحقة Strong الممتدة.
 - نتيجة الفحص المستهدفة: متى 307/307، والتكوين 17/17، دون روابط غير مؤكدة في نطاق العينة.
-- لا تغيير في نص الكتاب أو ترقيم الآيات أو تصميم الواجهة. إصدار الواجهة يظل v209، وService Worker أصبح `rehla-v464`.
+- لا تغيير في نص الكتاب أو ترقيم الآيات أو تصميم الواجهة. إصدار الواجهة يظل v209، وService Worker أصبح `rehla-v465`.
 
 ## 2026-12-30 — إصلاح بحث G5057 وفهرسة WLC للمعرّفات الممتدة
 - حُوّل G5057 من قيمة عربية نصية قديمة إلى مدخل يوناني مهيكل قابل للبحث، مع الإبقاء على المعنى العربي «عشّار، جابي الضرائب» وربطه بالمصدر الدقيق τελώνης / telōnēs / tax collector من STEPBible TBESG. راجعنا المعنى العربي مقابل المقابل المعجمي والتعريف الأصلي، وسُجلت مراجعة المدخل بتاريخ 2026-12-30.
