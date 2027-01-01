@@ -1586,16 +1586,12 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
   const gospelItem=groupItems.find(x=>x.key.endsWith("Gospel"));
   const gospelPart=gospelItem?splitReadingReferences(gospelItem.raw||"").map(parseReadingReferencePart).filter(Boolean)[0]:null;
   const groupPreamble=hasGospel?"<div class='reading-rubric reading-gospel-opening'>"+escapeHtml(copticReadingIntro(gospelItem?.key,gospelPart))+"</div>":"";
-  if(group.title==="عشية"||group.title==="باكر")sections.push(groupPreamble);
   for(const item of groupItems){
    if(group.title==="القداس الإلهي"&&item.key==="Synaxarium"){
     if(window.renderLocalSynaxariumInline)sections.push(await window.renderLocalSynaxariumInline(dateKey));
     continue;
    }
-   if(group.title==="القداس الإلهي"&&item.key==="LPsalm"){
-    sections.push("<div class='coptic-reading-group-heading'>"+escapeHtml(groupTitle)+"</div>");
-    if(groupPreamble)sections.push(groupPreamble);
-   }
+   if(group.title==="القداس الإلهي"&&item.key==="LPsalm")sections.push("<div class='coptic-reading-group-heading'>"+escapeHtml(groupTitle)+"</div>");
    const parts=splitReadingReferences(item.raw).map(parseReadingReferencePart).filter(Boolean);
    const title=copticReadingHeading(item.group,item.key,item.label);
    let verseHtml="";
@@ -1608,6 +1604,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    }
    const firstPart=parts[0];
    const isGospel=item.key.endsWith("Gospel");
+   if(isGospel&&groupPreamble)sections.push(groupPreamble);
    const middleIntro=isGospel?"<div class='reading-rubric reading-gospel-opening'>"+escapeHtml(copticGospelTextIntro())+"</div>":"<div class='reading-rubric'>"+escapeHtml(copticReadingIntro(item.key,firstPart))+"</div>";
    sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
@@ -1622,7 +1619,6 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
  applyCopticReadingDisplay();
  host.querySelectorAll(".liturgical-reading").forEach(el=>el.classList.add("reader-font-"+(copticReadingDisplay.font||"naskh")));
  host.querySelectorAll("[data-reading-route]").forEach(button=>button.addEventListener("click",()=>document.getElementById("reading-group-"+button.dataset.readingRoute)?.scrollIntoView({behavior:"smooth",block:"start"})));
- host.querySelectorAll("[data-reading-ref]").forEach(button=>button.addEventListener("click",()=>openReadingReference(button.dataset.readingRef,button.textContent.trim())));
  document.querySelectorAll("[data-reading-target]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingTarget)?.scrollIntoView({behavior:"smooth",block:"start"}));
  document.querySelectorAll("[data-reading-back]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.readingBack)?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
