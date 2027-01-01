@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v211');
+  await expect(page.locator('.version')).toContainText('v212');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=466")');
+  expect(html).toContain('register("./sw.js?v=467")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v466"');
+  expect(worker).toContain('const CACHE="rehla-v467"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
@@ -2953,7 +2953,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v211', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v212', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
@@ -3453,7 +3453,7 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
 });
 
 
-test('typology and messianic research library filters, searches and opens exact Bible references', async ({ page }) => {
+test('typology and messianic research library opens Bible references in an in-page dialog', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 820 });
   await page.goto(new URL('bible/', baseURL).toString());
   await page.locator('.nav button[data-view="study"]').click();
@@ -3470,8 +3470,12 @@ test('typology and messianic research library filters, searches and opens exact 
   await page.locator('#patternSearch').fill('هوشع');
   await expect(page.locator('#patternRows')).toContainText('من مصر دعوت ابني');
   await page.locator('[data-pattern-ref="هو 11:1"]').click();
-  await expect(page.locator('#read')).toHaveClass(/active/);
-  await expect(page.locator('.nav button[data-view="read"]')).toHaveClass(/active/);
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toBeVisible();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toContainText('هو 11:1');
+  await expect(page.locator('#read')).not.toHaveClass(/active/);
+  await expect(page.locator('.nav button[data-view="read"]')).not.toHaveClass(/active/);
+  await page.locator('#rehlaPatternReferenceDialog [data-pattern-dialog-close]').click();
+  await expect(page.locator('#rehlaPatternReferenceDialog')).not.toBeVisible();
   const dimensions = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
     client: document.documentElement.clientWidth
