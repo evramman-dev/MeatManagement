@@ -3277,7 +3277,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 <script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20261225-safe-cache-v172"></script>
 
 <style id="rehla-reading-options-typography-v170">
-/* Every reading text element follows the font and spacing selected in Reading Options. */
+/* Reading options control the verse text; headings and preambles use a compact hierarchy. */
 .coptic-reading-text-display.reading-font-naskh{font-family:"Noto Naskh Arabic","Amiri",serif}
 .coptic-reading-text-display.reading-font-amiri{font-family:"Amiri","Noto Naskh Arabic",serif}
 .coptic-reading-text-display.reading-font-scheherazade{font-family:"Scheherazade New","Noto Naskh Arabic",serif}
@@ -3285,17 +3285,27 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .coptic-reading-text-display.reading-font-lateef{font-family:"Lateef","Noto Naskh Arabic",serif}
 .coptic-reading-text-display.reading-font-ruqaa{font-family:"Aref Ruqaa","Amiri",serif}
 .coptic-reading-text-display.reading-font-amoshref-naskh{font-family:"Amoshref Naskh","Noto Naskh Arabic",serif}
-#copticReadings #copticReadingTextSections .coptic-reading-group-heading,
+#copticReadings #copticReadingTextSections .coptic-reading-group-heading{
+ font-family:inherit!important;font-size:16px!important;line-height:1.45!important;
+ word-spacing:var(--reading-word,0px)!important;margin:14px 2px 6px!important;
+}
 #copticReadings #copticReadingTextSections .reading-gospel-opening,
 #copticReadings #copticReadingTextSections .reading-rubric,
-#copticReadings #copticReadingTextSections .liturgical-reading h3,
-#copticReadings #copticReadingTextSections .reading-ref-line,
-#copticReadings #copticReadingTextSections .reading-ending,
 #copticReadings #copticReadingTextSections .reading-preamble,
 #copticReadings #copticReadingTextSections .synaxarium-preamble{
- font-family:inherit!important;
- font-size:var(--reading-size,20px)!important;
- line-height:var(--reading-line,2.2)!important;
+ font-family:inherit!important;font-size:13px!important;line-height:1.8!important;
+ word-spacing:var(--reading-word,0px)!important;margin:7px 3px!important;
+}
+#copticReadings #copticReadingTextSections .liturgical-reading h3{
+ font-family:inherit!important;font-size:17px!important;line-height:1.5!important;
+ word-spacing:var(--reading-word,0px)!important;
+}
+#copticReadings #copticReadingTextSections .reading-ref-line{
+ font-family:inherit!important;font-size:11px!important;line-height:1.5!important;
+ word-spacing:var(--reading-word,0px)!important;
+}
+#copticReadings #copticReadingTextSections .reading-ending{
+ font-family:inherit!important;font-size:13px!important;line-height:1.8!important;
  word-spacing:var(--reading-word,0px)!important;
 }
 .liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,
