@@ -2749,9 +2749,14 @@ function openPatternReferenceDialog(reference,label='الشاهد الكتابي
   });
  }
  parts=parts.filter(part=>part&&part.bookCode&&Number(part.chapter)>=1&&Number(part.chapter)<=Number(chapters[part.bookCode]||0));
- if(!parts.length)return false;
  let dialog=document.getElementById('rehlaPatternReferenceDialog');
  if(!dialog){dialog=document.createElement('dialog');dialog.id='rehlaPatternReferenceDialog';dialog.style.cssText='width:min(620px,calc(100% - 24px));max-width:620px;max-height:85dvh;padding:0;border:1px solid #d7e2d8;border-radius:18px;background:#fbfcfa;color:#244333;box-shadow:0 20px 70px #10271955;overflow:auto';document.body.appendChild(dialog);dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});}
+ if(!parts.length){
+  dialog.innerHTML='<div style="padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><span class="study-section-kicker">رِحلة · نص الشاهد</span><h3 style="margin:5px 0">'+esc(label)+' · '+esc(value)+'</h3></div><button type="button" data-pattern-dialog-close class="secondary" aria-label="إغلاق">إغلاق</button></div><div class="study-card" style="margin-top:12px"><p class="note">لم نتمكن من تحديد موضع هذا المرجع في فهرس الأسفار المحلي. لم يتم نقلك إلى صفحة الكتاب.</p></div></div>';
+  dialog.querySelector('[data-pattern-dialog-close]').addEventListener('click',()=>dialog.close());
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+  return true;
+ }
  dialog.innerHTML='<div style="padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><span class="study-section-kicker">رِحلة · نص الشاهد</span><h3 style="margin:5px 0">'+esc(label)+' · '+esc(value)+'</h3></div><button type="button" data-pattern-dialog-close class="secondary" aria-label="إغلاق">إغلاق</button></div><div data-pattern-dialog-text class="study-card" style="margin-top:12px"><p class="note">جاري تحميل نص الشاهد من المكتبة المحلية…</p></div></div>';
  dialog.querySelector('[data-pattern-dialog-close]').addEventListener('click',()=>dialog.close());
  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
