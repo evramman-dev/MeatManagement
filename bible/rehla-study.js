@@ -864,7 +864,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
     '<div class="study-verse-picker-head"><div><span class="study-section-kicker">تصفح الآيات</span><strong>الآية '+verseNo+' من '+total+'</strong></div><span class="study-chip">'+esc(verse.review?.status||data.review?.status||'draft')+'</span></div>'+
     (verseUnitCard||'')+
     '<div class="study-verse-picker">'+(data.verses||[]).map(v=>'<button type="button" class="'+(Number(v.verse)===verseNo?'active':'')+'" data-pick-verse="'+v.verse+'">'+v.verse+'</button>').join('')+'</div>'+
-    '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">'+esc(bookLabel)+' · الإصحاح '+new Intl.NumberFormat('ar-EG').format(activeChapter)+'</span><h3>الآية '+new Intl.NumberFormat('ar-EG').format(verseNo)+'</h3></div><button type="button" class="study-open-reader" data-open-reader>افتح في الكتاب</button></div>'+
+    '<article class="study-verse-detail"><div class="study-verse-detail-head"><div><span class="study-section-kicker">'+esc(bookLabel)+' · الإصحاح '+new Intl.NumberFormat('ar-EG').format(activeChapter)+'</span><h3>الآية '+new Intl.NumberFormat('ar-EG').format(verseNo)+'</h3></div><button type="button" class="study-open-reader" data-open-reader>عرض الشاهد</button></div>'+
     '<div class="study-stage-text-label">01 · النص الكتابي والترجمات</div><div class="study-verse-texts" data-study-verse-texts><div class="study-text-line"><b>العربية</b><p>جاري تحميل نص الآية...</p></div></div>'+
     '<nav class="study-verse-tabs" aria-label="أقسام دراسة الآية">'+tabLabels.map(([key,label])=>'<button type="button" data-verse-tab="'+key+'" class="'+(activeTab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>'+
     '<div class="study-verse-tab-content">'+body+'</div>'+
@@ -872,7 +872,7 @@ function renderCanonicalVerseStudy(id,host,preferredChapter=0){
    results.querySelectorAll('[data-pick-verse]').forEach(b=>b.addEventListener('click',()=>{activeVerse=Number(b.dataset.pickVerse);saveStudyLocation();draw()}));
    results.querySelectorAll('[data-verse-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.verseTab;saveStudyLocation();draw()}));
    results.querySelectorAll('[data-verse-ref]').forEach(b=>b.addEventListener('click',()=>openRef(b.dataset.verseRef)));
-   results.querySelector('[data-open-reader]')?.addEventListener('click',()=>openBook(id,activeChapter,String(verseNo)));
+   results.querySelector('[data-open-reader]')?.addEventListener('click',()=>openPatternReferenceDialog(String(activeChapter)+':'+String(verseNo),'نص الآية',code));
    results.querySelector('[data-prev-verse]')?.addEventListener('click',()=>{if(activeVerse>1){activeVerse--;saveStudyLocation();draw()}});
    results.querySelector('[data-next-verse]')?.addEventListener('click',()=>{if(activeVerse<total){activeVerse++;saveStudyLocation();draw()}});
    hydrateStudyVerseTexts(results,code,activeChapter,verseNo,verse);
@@ -1188,7 +1188,7 @@ const journeyProgress=()=>{const id=safeStorageText('rh_journey_id',''),day=Math
 const meta=b=>{const g=groups[b.group]||['عدة كتّاب بحسب تقليد السفر','العصر الكتابي','عرض رسالة السفر في سياقه','الله والإنسان والعهد'];const s=special[b.id],x=bookIntroExtra[b.id];return{author:x?.[0]||s?.[0]||g[0],period:x?.[1]||g[1],purpose:x?.[2]||g[2],theme:x?.[3]||s?.[1]||g[3],chapters:chapters[b.id]||0}};
 const refs={'مز':'PSA','أم':'PRO','إش':'ISA','مت':'MAT','مر':'MRK','لو':'LUK','يو':'JHN','أع':'ACT','رو':'ROM','كو':'COL','عب':'HEB','يع':'JAS','بط':'1PE','غل':'GAL','أف':'EPH','في':'PHP','تس':'1TH','تك':'GEN','خر':'EXO','تث':'DEU','عد':'NUM','لا':'LEV','1صم':'1SA','2صم':'2SA','1مل':'1KI','2مل':'2KI','1كو':'1CO','2كو':'2CO','يش':'JOS','قض':'JDG','را':'RUT','1يو':'1JN','2يو':'2JN','3يو':'3JN','رؤ':'REV','2بط':'2PE','2تس':'2TH','1تي':'1TI','2تي':'2TI','تي':'1TI','تيط':'TIT','فل':'PHM','يع':'JAS','دا':'DAN','حز':'EZK','هو':'HOS','يؤ':'JOL','عا':'AMO','عو':'OBA','يون':'JON','مي':'MIC','نا':'NAM','حب':'HAB','صف':'ZEP','حج':'HAG','زك':'ZEC','ملا':'MAL','نح':'NEH','عز':'EZR','است':'EST','أي':'JOB','جا':'JAS','بط':'1PE','1بط':'1PE','1تس':'1TH','روث':'RUT','1مك':'1MA','2مك':'2MA'};
 function openBook(id,ch,verse='all'){const b=books.find(x=>x.id===id);if(!b)return;try{readerSelection.book=id;readerSelection.bookName=b.name;readerSelection.chapter=ch;readerSelection.verse=verse||'all';readerSelection.covenant=b.testament==='العهد القديم'?'OT':'NT';saveReaderSelection()}catch{};if(typeof showView==='function')showView('read',document.querySelector('[data-view="read"]'));if(typeof openSelectedReader==='function')openSelectedReader();saveRead(id,ch,verse);render()}
-function openRef(r){const value=String(r||'').trim();const compact=value.replace(/^([12])\s+(?=[أ-ي])/,'$1');const m=compact.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);const id=m&&refs[m[1]];const parsed=id?{bookCode:id,chapter:Number(m[2])}:typeof parseChapterReference==='function'?parseChapterReference(value):null;if(!parsed?.bookCode)return false;const chapter=Number(parsed.chapter),max=Number(chapters[parsed.bookCode]||0),verseMatch=value.match(/:(\d+)/),verse=verseMatch?Number(verseMatch[1]):null;if(!Number.isInteger(chapter)||chapter<1||!max||chapter>max||(verse!==null&&(!Number.isInteger(verse)||verse<1)))return false;openBook(parsed.bookCode,chapter,verse===null?'all':String(verse));return true}
+function openRef(r){return openPatternReferenceDialog(r,'الشاهد الكتابي')}
 function map(title,a){return '<div class="study-card"><h3>'+title+'</h3><p>'+a.join(' · ')+'</p></div>'}
 function inject(){const nav=document.querySelector('.nav .nav-inner');if(nav&&!nav.querySelector('[data-view="study"]')){const nb=document.createElement('button');nb.dataset.view='study';nb.textContent='الدراسة';nb.onclick=()=>window.openRehlaStudyCenter(nb);const readerNav=nav.querySelector('[data-view="read"]');if(readerNav)readerNav.after(nb);else nav.appendChild(nb)}let sec=document.getElementById('study');if(!sec){sec=document.createElement('section');sec.id='study';sec.className='view';sec.innerHTML='<div id="rehlaStudyCenter" class="study-hero"><div class="study-hero-head"><span class="study-hero-kicker">مركز الدراسة</span><span class="study-hero-label">الكتاب المقدس</span></div><h2>الكتاب في رِحلة</h2><p class="study-hero-description">مساحة واحدة لفهم الأسفار والكلمات والموضوعات ومتابعة تقدمك.</p></div><div id="studyPanel"></div>';document.querySelector('.nav').before(sec)}const studyHero=document.getElementById('rehlaStudyCenter');if(studyHero&&!document.getElementById('rehlaLibraryStatusButton')){const actions=document.createElement('div');actions.className='study-hero-actions study-actions';actions.innerHTML='<button type="button" class="secondary" id="rehlaLibraryStatusButton">حالة مكتبة رِحلة</button>';studyHero.appendChild(actions);actions.querySelector('#rehlaLibraryStatusButton').addEventListener('click',showLibraryStatus)}const homeStudyButton=document.getElementById('homeStudyButton');if(homeStudyButton)homeStudyButton.onclick=()=>window.openRehlaStudyCenter();if(!document.getElementById('rehlaStudyStyles')){const st=document.createElement('style');st.id='rehlaStudyStyles';st.textContent=`.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav-inner{display:flex;width:max-content;min-width:100%;max-width:none;justify-content:space-around}.nav-inner button{flex:0 0 auto;min-width:62px}.study-hero{background:linear-gradient(135deg,#263b35,#315748);color:#fff}.study-hero,.study-hero *{color:#fff!important}.study-hero .study-card{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.32)!important}.study-hero .study-chip{background:rgba(255,255,255,.2)!important}.study-hero .secondary{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.48)!important;color:#fff!important}.study-hero .primary{background:#fff!important;color:#173c2c!important;border-color:#fff!important}.study-hero .study-progress{background:rgba(255,255,255,.25)!important}.study-hero .study-progress i{background:#d6eadf!important}.home-study-entry{border:1px solid #cbd9d0;background:#f5f8f6}.home-study-entry h2{margin:4px 0 8px}.home-study-entry p{line-height:1.7}.study-actions,.study-search{display:flex;gap:8px;flex-wrap:wrap}.study-tabs{display:flex;gap:7px;overflow:auto;padding:10px 2px;scrollbar-width:none}.study-liturgical-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:12px;border:1px solid var(--border,#d8dfdb);border-radius:16px;background:#f8faf8}.study-liturgical-entry p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.7}.study-liturgical-entry .study-actions{flex:0 0 auto}.study-tabs button{white-space:nowrap;border:1px solid var(--border,#d8dfdb);background:#fff;border-radius:999px;padding:9px 13px}.study-tabs button.active{background:#263b35;color:#fff}.study-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.study-card{background:#fff;border:1px solid var(--border,#d8dfdb);border-radius:16px;padding:14px}.study-card h3{margin:0 0 7px}.study-card p{line-height:1.7}.study-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.study-meta div{background:#f3f6f4;border-radius:10px;padding:8px}.study-map{background:#fff;border:1px solid var(--border,#d8dfdb);border-radius:16px;padding:12px}.study-map svg{width:100%;background:#f3f6f4;border-radius:12px;color:#315748}.study-search input{flex:1;min-width:0}.study-card,.study-map,.study-hero{min-width:0;overflow-wrap:anywhere}.study-card button{max-width:100%}.study-card h3,.study-card p,.study-stat span{overflow-wrap:anywhere}.study-meta{min-width:0}.study-grid{min-width:0}@media(max-width:520px){.study-liturgical-entry{display:block}.study-liturgical-entry .study-actions{margin-top:8px}.study-grid{grid-template-columns:1fr}.study-card{padding:12px}.study-tabs{max-width:100%;-webkit-overflow-scrolling:touch}.study-tabs button{flex:0 0 auto}.study-actions button{flex:1 1 140px;min-width:0}.study-map{padding:9px}.study-map svg{display:block;height:auto}.study-meta{grid-template-columns:1fr 1fr}}.pilot-study-intro{padding:14px;margin-bottom:12px;border:1px solid #d9e3dc;border-radius:16px;background:#f5f8f5}.pilot-study-intro h3{margin:8px 0}.pilot-study-intro p,.pilot-study-book>header p{line-height:1.8;color:#64736a}.pilot-study-filter{display:grid;gap:6px;margin:12px 0;font-size:12px;font-weight:700}.pilot-study-filter select{width:100%;min-height:44px;padding:9px;border:1px solid #cfd9d2;border-radius:11px;background:#fff;color:#243b30}.pilot-study-layer-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.pilot-study-layer-tabs button{flex:0 0 auto;max-width:100%;border:1px solid #d7e1da;border-radius:999px;background:#f7faf8;color:#315748;padding:8px 11px;font-size:12px}.pilot-study-layer-tabs button.active{background:#263b35;border-color:#263b35;color:#fff}.pilot-study-layer-panels{min-width:0}.pilot-study-layer-panels section{padding:10px 0}.pilot-study-layer-panels section[hidden]{display:none}.pilot-study-source-list{display:grid;gap:9px}.pilot-study-source-list article{padding:10px;border:1px solid #e0e7e2;border-radius:12px;background:#f8faf8}.pilot-study-source-list article p{margin:5px 0;overflow-wrap:anywhere}.pilot-study-source-list a{color:#315748;text-decoration:underline}.pilot-study-layer-panels section>p{white-space:pre-line}.pilot-study-book{margin:18px 0}.pilot-study-book>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pilot-study-book>header h3{margin:4px 0}.pilot-study-units{display:grid;gap:9px}.pilot-study-unit{padding:13px!important}.pilot-study-unit summary{cursor:pointer;list-style:none}.pilot-study-unit summary::-webkit-details-marker{display:none}.pilot-study-unit summary h3{margin:7px 0}.pilot-study-unit summary small{color:#6c7b72}.pilot-study-unit section{padding-top:8px}.pilot-study-unit section h4{margin:0 0 5px;color:#315748;font-size:13px}.pilot-study-unit section p{margin:0;line-height:1.85;font-size:13px}.pilot-study-sources{overflow-wrap:anywhere}.pilot-study-sources a{color:#315748;text-decoration:underline}.pilot-study-note,.pilot-study-footnote{font-size:11px;line-height:1.7;color:#7b6a4d;margin-top:10px}.pilot-study-footnote{padding:10px;border:1px dashed #d8c9a8;border-radius:12px}.study-list{display:grid;gap:8px}.study-stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5e9e7}.study-progress{height:8px;background:#e7ece9;border-radius:99px;overflow:hidden}.study-progress i{display:block;height:100%;background:#315748}.study-empty{text-align:center;padding:18px;border:1px dashed #c9d4ce;border-radius:14px}.study-ref{font-weight:700}.study-chip{display:inline-block;background:#eef4f0;border-radius:999px;padding:4px 8px;font-size:12px}.study-select{width:100%;margin-bottom:10px}
 #study{padding-bottom:22px}
@@ -2735,27 +2735,64 @@ function showPatriarchHistory(){
  load();
 }
 
-function openPatternReferenceDialog(reference){
- const value=String(reference||'').trim();
- const compact=value.replace(/^([12])\s+(?=[أ-ي])/,'$1');
- const match=compact.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);
- const bookCode=match&&refs[match[1]],chapter=Number(match?.[2]),verse=match?.[3]?Number(match[3]):null;
- if(!bookCode||!Number.isInteger(chapter)||chapter<1||chapter>Number(chapters[bookCode]||0))return false;
+function openPatternReferenceDialog(reference,label='الشاهد الكتابي',contextBookCode=null){
+ const value=String(reference||'').trim();if(!value)return false;
+ const normalizeDigits=text=>String(text||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+ const raw=normalizeDigits(value).replace(/[–—−]/g,'-');
+ let parts=[];
+ if(contextBookCode){
+  const m=raw.match(/^(\d+)(?::(\d+)(?:\s*-\s*(\d+))?)?$/);
+  if(m)parts=[{bookCode:contextBookCode,book:books.find(item=>item.id===contextBookCode)?.name||contextBookCode,chapter:Number(m[1]),startVerse:m[2]?Number(m[2]):null,endVerse:m[3]?Number(m[3]):null,endChapter:null,endChapterVerse:null,display:value}];
+ }else if(typeof readingReferenceParts==='function'&&typeof parseReadingReferencePart==='function'){
+  parts=readingReferenceParts(raw).map(parseReadingReferencePart).filter(Boolean);
+ }
+ if(!parts.length&&!contextBookCode){
+  let currentBook='';
+  raw.split(/\s*(?:;|؛|،|&|\band\b)\s*/i).filter(Boolean).forEach(token=>{
+   const m=token.match(/^(.+?)\s+(\d+)(?::\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
+   const chapterOnly=token.match(/^(\d+)(?::\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
+   if(m)currentBook=m[1].trim();
+   const chapter=m?Number(m[2]):chapterOnly?Number(chapterOnly[1]):0;
+   const book=currentBook;
+   const parsed=book&&typeof parseChapterReference==='function'?parseChapterReference(book+' '+chapter):null;
+   const bookCode=(m&&refs[book])||parsed?.bookCode;
+   const start=m?.[3]||chapterOnly?.[2],last=m?.[4]||chapterOnly?.[3];
+   if(bookCode&&chapter)parts.push({bookCode,book,chapter,startVerse:start?Number(start):null,endVerse:last?Number(last):null,endChapter:null,endChapterVerse:null,display:token});
+  });
+ }
+ parts=parts.filter(part=>part&&part.bookCode&&Number(part.chapter)>=1&&Number(part.chapter)<=Number(chapters[part.bookCode]||0));
+ if(!parts.length)return false;
  let dialog=document.getElementById('rehlaPatternReferenceDialog');
- if(!dialog){dialog=document.createElement('dialog');dialog.id='rehlaPatternReferenceDialog';dialog.style.cssText='width:min(620px,calc(100% - 24px));max-width:620px;max-height:85dvh;padding:0;border:1px solid #d7e2d8;border-radius:18px;background:#fbfcfa;color:#244333;box-shadow:0 20px 70px #10271955;overflow:auto';document.body.appendChild(dialog);}
- dialog.innerHTML='<div style="padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><span class="study-section-kicker">الأنماط والنبوات · نص الشاهد</span><h3 style="margin:5px 0">'+esc(value)+'</h3></div><button type="button" data-pattern-dialog-close class="secondary" aria-label="إغلاق">إغلاق</button></div><div data-pattern-dialog-text class="study-card" style="margin-top:12px"><p class="note">جاري تحميل نص الشاهد من المكتبة المحلية…</p></div></div>';
+ if(!dialog){dialog=document.createElement('dialog');dialog.id='rehlaPatternReferenceDialog';dialog.style.cssText='width:min(620px,calc(100% - 24px));max-width:620px;max-height:85dvh;padding:0;border:1px solid #d7e2d8;border-radius:18px;background:#fbfcfa;color:#244333;box-shadow:0 20px 70px #10271955;overflow:auto';document.body.appendChild(dialog);dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});}
+ dialog.innerHTML='<div style="padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><span class="study-section-kicker">رِحلة · نص الشاهد</span><h3 style="margin:5px 0">'+esc(label)+' · '+esc(value)+'</h3></div><button type="button" data-pattern-dialog-close class="secondary" aria-label="إغلاق">إغلاق</button></div><div data-pattern-dialog-text class="study-card" style="margin-top:12px"><p class="note">جاري تحميل نص الشاهد من المكتبة المحلية…</p></div></div>';
  dialog.querySelector('[data-pattern-dialog-close]').addEventListener('click',()=>dialog.close());
  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
  const box=dialog.querySelector('[data-pattern-dialog-text]');
  if(typeof window.rehlaGetStudyChapterTexts!=='function'){box.innerHTML='<p class="note">خدمة النص المحلي غير متاحة حاليًا.</p>';return true;}
- window.rehlaGetStudyChapterTexts(bookCode,chapter).then(verses=>{
-  if(!dialog.open||!box.isConnected)return;
-  const selected=verse===null?verses:verses.filter(row=>Number(row.verse)===verse);
-  const languages=[['arabic','العربية','rtl'],['hebrew','العبرية','rtl'],['greek','اليونانية','ltr'],['coptic','القبطية البحيرية','ltr']];
-  box.innerHTML=selected.length?selected.map(row=>'<article style="padding:10px 0;border-bottom:1px solid #e4ebe4"><strong>الآية '+esc(row.verse)+'</strong>'+languages.filter(([key])=>row[key]).map(([key,label,dir])=>'<div style="margin-top:8px"><b style="font-size:11px;color:#687b6d">'+label+'</b><p dir="'+dir+'" style="margin:4px 0;line-height:1.9;overflow-wrap:anywhere">'+esc(row[key])+'</p></div>').join('')+'</article>').join(''):'<p class="note">لا يتوفر نص هذا الشاهد في المخزون المحلي.</p>';
- }).catch(()=>{if(box.isConnected)box.innerHTML='<p class="note">تعذر تحميل نص الشاهد من المكتبة المحلية.</p>';});
+ const languages=[['arabic','العربية','rtl'],['hebrew','العبرية','rtl'],['greek','اليونانية','ltr'],['coptic','القبطية البحيرية','ltr']];
+ (async()=>{
+  try{
+   const output=[];
+   for(const part of parts){
+    const lastChapter=Number(part.endChapter||part.chapter);
+    for(let chapter=Number(part.chapter);chapter<=lastChapter;chapter++){
+     const verses=await window.rehlaGetStudyChapterTexts(part.bookCode,chapter);
+     const selected=(Array.isArray(verses)?verses:[]).filter(row=>{
+      const number=Number(row.verse);
+      if(chapter===Number(part.chapter)&&part.startVerse!=null&&number<Number(part.startVerse))return false;
+      if(part.endChapter&&chapter===lastChapter&&part.endChapterVerse!=null&&number>Number(part.endChapterVerse))return false;
+      if(!part.endChapter&&chapter===Number(part.chapter)&&part.endVerse!=null&&number>Number(part.endVerse))return false;
+      return true;
+     });
+     output.push('<section><div class="study-section-kicker">'+esc(part.book||part.bookCode)+' · '+esc(part.display||String(chapter))+'</div>'+selected.map(row=>'<article style="padding:10px 0;border-bottom:1px solid #e4ebe4"><strong>الآية '+esc(row.verse)+'</strong>'+languages.filter(([key])=>row[key]).map(([key,name,dir])=>'<div style="margin-top:8px"><b style="font-size:11px;color:#687b6d">'+name+'</b><p dir="'+dir+'" style="margin:4px 0;line-height:1.9;overflow-wrap:anywhere">'+esc(row[key])+'</p></div>').join('')+'</article>').join('')+'</section>');
+    }
+   }
+   if(dialog.open&&box.isConnected)box.innerHTML=output.join('')||'<p class="note">لا يتوفر نص هذا الشاهد في المخزون المحلي.</p>';
+  }catch(error){if(box.isConnected)box.innerHTML='<p class="note">تعذر تحميل نص الشاهد من المخزون المحلي.</p>';}
+ })();
  return true;
 }
+window.openRehlaReferenceDialog=openPatternReferenceDialog;
 function showPatternsAndProphecies(){
  const p=document.getElementById('studyPanel');if(!p)return;
  p.innerHTML='<section class="study-card"><span class="study-section-kicker">مكتبة رِحلة · دراسة الكتاب</span><h2>الأنماط والنبوات</h2><p>جاري تحميل مواد الدراسة…</p></section>';
