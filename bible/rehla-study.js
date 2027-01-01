@@ -2734,6 +2734,28 @@ function showPatriarchHistory(){
  };
  load();
 }
+
+function openPatternReferenceDialog(reference){
+ const value=String(reference||'').trim();
+ const compact=value.replace(/^([12])\s+(?=[أ-ي])/,'$1');
+ const match=compact.match(/^([أ-ي0-9]+)\s+(\d+)(?::(\d+))?$/);
+ const bookCode=match&&refs[match[1]],chapter=Number(match?.[2]),verse=match?.[3]?Number(match[3]):null;
+ if(!bookCode||!Number.isInteger(chapter)||chapter<1||chapter>Number(chapters[bookCode]||0))return false;
+ let dialog=document.getElementById('rehlaPatternReferenceDialog');
+ if(!dialog){dialog=document.createElement('dialog');dialog.id='rehlaPatternReferenceDialog';dialog.style.cssText='width:min(620px,calc(100% - 24px));max-width:620px;max-height:85dvh;padding:0;border:1px solid #d7e2d8;border-radius:18px;background:#fbfcfa;color:#244333;box-shadow:0 20px 70px #10271955;overflow:auto';document.body.appendChild(dialog);}
+ dialog.innerHTML='<div style="padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><span class="study-section-kicker">الأنماط والنبوات · نص الشاهد</span><h3 style="margin:5px 0">'+esc(value)+'</h3></div><button type="button" data-pattern-dialog-close class="secondary" aria-label="إغلاق">إغلاق</button></div><div data-pattern-dialog-text class="study-card" style="margin-top:12px"><p class="note">جاري تحميل نص الشاهد من المكتبة المحلية…</p></div></div>';
+ dialog.querySelector('[data-pattern-dialog-close]').addEventListener('click',()=>dialog.close());
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+ const box=dialog.querySelector('[data-pattern-dialog-text]');
+ if(typeof window.rehlaGetStudyChapterTexts!=='function'){box.innerHTML='<p class="note">خدمة النص المحلي غير متاحة حاليًا.</p>';return true;}
+ window.rehlaGetStudyChapterTexts(bookCode,chapter).then(verses=>{
+  if(!dialog.open||!box.isConnected)return;
+  const selected=verse===null?verses:verses.filter(row=>Number(row.verse)===verse);
+  const languages=[['arabic','العربية','rtl'],['hebrew','العبرية','rtl'],['greek','اليونانية','ltr'],['coptic','القبطية البحيرية','ltr']];
+  box.innerHTML=selected.length?selected.map(row=>'<article style="padding:10px 0;border-bottom:1px solid #e4ebe4"><strong>الآية '+esc(row.verse)+'</strong>'+languages.filter(([key])=>row[key]).map(([key,label,dir])=>'<div style="margin-top:8px"><b style="font-size:11px;color:#687b6d">'+label+'</b><p dir="'+dir+'" style="margin:4px 0;line-height:1.9;overflow-wrap:anywhere">'+esc(row[key])+'</p></div>').join('')+'</article>').join(''):'<p class="note">لا يتوفر نص هذا الشاهد في المخزون المحلي.</p>';
+ }).catch(()=>{if(box.isConnected)box.innerHTML='<p class="note">تعذر تحميل نص الشاهد من المكتبة المحلية.</p>';});
+ return true;
+}
 function showPatternsAndProphecies(){
  const p=document.getElementById('studyPanel');if(!p)return;
  p.innerHTML='<section class="study-card"><span class="study-section-kicker">مكتبة رِحلة · دراسة الكتاب</span><h2>الأنماط والنبوات</h2><p>جاري تحميل مواد الدراسة…</p></section>';
@@ -2761,7 +2783,7 @@ function showPatternsAndProphecies(){
     }).join('')||'<div class="study-empty">لا توجد نتيجة مطابقة.</div>';
     const count=host.querySelector('#patternCount');if(count)count.textContent='عرض '+filtered.length+' من '+items.length+' مادة';
     host.querySelectorAll('[data-pattern-filter]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.patternFilter===selected?'true':'false'));
-    host.querySelectorAll('[data-pattern-ref]').forEach(button=>button.addEventListener('click',()=>openRef(button.dataset.patternRef)));
+    host.querySelectorAll('[data-pattern-ref]').forEach(button=>button.addEventListener('click',()=>openPatternReferenceDialog(button.dataset.patternRef)));
    };
    host.querySelectorAll('[data-pattern-filter]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.patternFilter;render()}));
    host.querySelector('#patternSearch')?.addEventListener('input',render);
