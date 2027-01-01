@@ -43,6 +43,34 @@ const menuIds = {
 };
 
 
+test('product management opens its category hub and raw materials page without hidden parents', async ({ page }) => {
+  await page.goto(new URL('index.html', baseURL).toString());
+  await page.waitForFunction(() => typeof window.openSection === 'function' && typeof window.openProductCategory === 'function');
+  const state = await page.evaluate(() => {
+    document.getElementById('menuProducts')?.classList.remove('hidden');
+    document.getElementById('data')?.classList.remove('hidden');
+    document.getElementById('dataDashboard')?.classList.remove('hidden');
+    document.getElementById('dataCategoryHome')?.classList.remove('hidden');
+    const original = window.openSection;
+    let calls = 0;
+    window.openSection = function(...args) { calls++; return original.apply(this, args); };
+    document.getElementById('dataCategoryCardproducts')?.click();
+    const target = document.getElementById('sectionProducts');
+    window.openSection = original;
+    return {calls,targetId:target?.id,targetClass:target?.className,parentId:target?.parentElement?.id};
+  });
+  expect(state.calls).toBe(1);
+  expect(state.targetId).toBe('sectionProducts');
+  expect(state.parentId).toBe('data');
+  expect(state.targetClass).not.toContain('hidden');
+  await expect(page.locator('#sectionProducts')).toBeVisible();
+  await expect(page.locator('#productCategoryHub')).toBeVisible();
+  await page.locator('#productCategoryHub .data-category-card').first().evaluate(el => el.click());
+  await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
+  await page.locator('#productCategoryPageRaw .product-category-back').evaluate(el => el.click());
+  await expect(page.locator('#productCategoryHub')).toBeVisible();
+});
+
 test('Regular stock transfer selectors exclude vehicle locations and show location codes', () => {
   const start = qaHtml.indexOf('function fillStockTransferSelects(){');
   const end = qaHtml.indexOf('function fillPartnerSelect(){', start);
@@ -392,6 +420,26 @@ test('MeatManagement read-only navigation, permissions and session smoke test', 
   await page.locator('.navbtn[data-page="data"]').click();
   await expect(page.locator('#data')).toBeVisible();
   await page.screenshot({ path: 'test-results/data.png', fullPage: true });
+  const canOpenProducts = await page.evaluate(() => {
+    const menu = document.getElementById('menuProducts');
+    return (typeof isSystemAdmin !== 'undefined' && isSystemAdmin) || (!!menu && !menu.classList.contains('hidden'));
+  });
+  if (canOpenProducts && await page.locator('#dataCategoryCardproducts').isVisible()) {
+    currentSection = 'products-entry-card';
+    await page.locator('#dataCategoryCardproducts').click();
+    await expect(page.locator('#sectionProducts')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#productCategoryHub')).toBeVisible();
+    await page.locator('#productCategoryHub .data-category-card').first().click();
+    await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
+    await page.locator('#productCategoryPageRaw .dash-item').first().click();
+    await expect(page.locator('#productListModal')).toHaveClass(/active/);
+    await page.locator('#productListModal .close-btn').click();
+    await expect(page.locator('#productListModal')).not.toHaveClass(/active/);
+    await page.locator('#productCategoryPageRaw .product-category-back').click();
+    await expect(page.locator('#productCategoryHub')).toBeVisible();
+    await page.locator('#sectionProducts > .btn').click();
+    await expect(page.locator('#dataCategoryHome')).toBeVisible();
+  }
 
   currentSection = 'permissions';
   await expect(page.locator('#ptType option[value="CAPITAL_OUT"]')).toHaveJSProperty('disabled', true);
@@ -459,6 +507,7 @@ test('MeatManagement read-only navigation, permissions and session smoke test', 
       }
     }
     if (section === 'products') {
+      await expect(page.locator('#productCategoryHub')).toBeVisible();
       const productCards = page.locator('#products > .product');
       if (await productCards.count()) {
         await expect(productCards.first()).toContainText('الوحدات:');

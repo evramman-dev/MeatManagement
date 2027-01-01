@@ -4096,10 +4096,15 @@ window.openSection = function(name) {
   if($("dataCategoryHome")) $("dataCategoryHome").classList.add("hidden");
   document.querySelectorAll(".data-group-page").forEach(el=>el.classList.add("hidden"));
   document.querySelectorAll(".sub-section").forEach(el => el.classList.add("hidden"));
-  if(name==="products" && window.closeProductCategory)window.closeProductCategory();
-  
   let target = $(`section${name.charAt(0).toUpperCase() + name.slice(1)}`);
   if(target) {
+      if(target.id==="sectionProducts"){
+        if(window.closeProductCategory)window.closeProductCategory();
+        const data=$("data");
+        if(data&&target.parentElement!==data)data.appendChild(target);
+        const hub=$("productCategoryHub");
+        if(hub)hub.classList.remove("hidden");
+      }
       target.classList.remove("hidden");
       if(name!=="hr") target.querySelectorAll('.card.hidden').forEach(c => c.classList.remove('hidden'));
   }
