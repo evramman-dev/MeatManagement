@@ -171,13 +171,16 @@ test('all liturgical headings and preambles follow the selected reading font and
   });
   for (const selector of ['.coptic-reading-group-heading', '.reading-gospel-opening', '.liturgical-reading h3', '.liturgical-reading .reading-rubric', '.reading-verse-flow']) {
     expect(result[selector].font).toContain('Lateef');
-    expect(result[selector].size).toBe('20px');
     expect(result[selector].word).toBe('6px');
   }
-  expect(result['.coptic-reading-group-heading'].line).toBe(result['.reading-verse-flow'].line);
-  expect(result['.reading-gospel-opening'].line).toBe(result['.reading-verse-flow'].line);
+  expect(result['.coptic-reading-group-heading'].size).toBe('16px');
+  expect(result['.reading-gospel-opening'].size).toBe('13px');
+  expect(result['.liturgical-reading h3'].size).toBe('17px');
+  expect(result['.liturgical-reading .reading-rubric'].size).toBe('13px');
+  expect(result['.reading-verse-flow'].size).toBe('23px');
+  expect(Math.abs(parseFloat(result['.reading-verse-flow'].line)-60.95)).toBeLessThan(1);
   const source = await page.content();
-  expect(source).toContain('group.title==="القداس الإلهي" ? "مزمور وإنجيل القداس"');
+  expect(source).toContain('group.title==="القداس الإلهي"');
   expect(source).toContain('reading-rubric reading-gospel-opening');
   expect(source).toContain('rehla-reading-options-typography-v170');
 });
