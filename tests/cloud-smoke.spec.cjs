@@ -47,9 +47,7 @@ test('product management opens its category hub and raw materials page without h
   await page.goto(new URL('index.html', baseURL).toString());
   await page.waitForFunction(() => typeof window.openSection === 'function' && typeof window.openProductCategory === 'function');
   await page.evaluate(() => {
-    if (typeof isSystemAdmin !== 'undefined') isSystemAdmin = true;
-    else window.isSystemAdmin = true;
-    if (typeof isPartner !== 'undefined') isPartner = false;
+    document.getElementById('menuProducts')?.classList.remove('hidden');
     document.getElementById('data')?.classList.remove('hidden');
     document.getElementById('dataDashboard')?.classList.remove('hidden');
     document.getElementById('dataCategoryHome')?.classList.remove('hidden');
