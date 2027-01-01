@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v212');
+  await expect(page.locator('.version')).toContainText('v213');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=467")');
   expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
@@ -373,7 +373,7 @@ test('liturgical readings and Synaxarium stay continuous and fullscreen follows 
   expect(settings.font).toContain('Amiri');
   expect(settings.size).toBe('20px');
   expect(Math.abs(parseFloat(settings.line)-47)).toBeLessThan(1);
-  expect(settings.word).toBe('3px');
+  expect(settings.word).toBe('2px');
   await page.locator('#copticReadingTextSections [data-liturgical-fullscreen]').click();
   await expect(page.locator('#copticReadingTextSections')).toHaveClass(/reader-fullscreen/);
   await expect(page.locator('#copticReadingTextSections .liturgical-view-toolbar')).toBeHidden();
