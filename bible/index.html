@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v213 · الشواهد والقراءات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v214 · المزامير والقراءات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1387,6 +1387,23 @@ function formatReadingReference(reference){
 function readingBookForParser(book){
  return normalizeBibleBookName(book);
 }
+function readingSlotValue(readings,key){
+ const sources=[readings?.reference,readings?.readings?.reference,readings?.readings,readings];
+ for(const source of sources){
+  if(!source||typeof source!=="object"||Array.isArray(source))continue;
+  if(source[key]!=null&&source[key]!=="")return source[key];
+  const match=Object.keys(source).find(name=>name.toLowerCase()===String(key).toLowerCase());
+  if(match&&source[match]!=null&&source[match]!=="")return source[match];
+ }
+ return null;
+}
+function hasPsalmReadingReferences(readings){
+ return ["VPsalm","MPsalm","LPsalm","EPPsalm"].some(key=>{
+  const slot=readingSlotValue(readings,key);
+  return typeof slot==="string"?!!slot.trim():!!detailedReadingReference(slot);
+ });
+}
+window.rehlaHasPsalmReadingReferences=hasPsalmReadingReferences;
 const readingGroups=[
  {id:"vespers",title:"عشية",keys:[["VPsalm","مزمور"],["VGospel","إنجيل"]],icon:"ع"},
  {id:"matins",title:"باكر",keys:[["Prophecies","نبوات"],["MPsalm","مزمور"],["MGospel","إنجيل"]],icon:"ب"},
@@ -1408,10 +1425,10 @@ function detailedReadingReference(slot){
  }).filter(Boolean).join("; ");
 }
 function getReadingReferences(readings){
- const refs=readings&&readings.reference&&typeof readings.reference==="object"?readings.reference:{};
  const result=[];
  readingGroups.forEach(group=>group.keys.forEach(([key,label])=>{
-  const raw=refs[key]||detailedReadingReference(readings?.[key]);
+  const slot=readingSlotValue(readings,key);
+  const raw=typeof slot==="string"?slot:detailedReadingReference(slot);
   if(raw)result.push({key,label,raw:String(raw),text:formatReadingReference(raw),group:group.title,icon:group.icon});
  }));
  return result;
@@ -1586,7 +1603,7 @@ async function renderCopticReadingText(readings,dateKey=localDateKey(new Date())
    const isGospel=item.key.endsWith("Gospel");
    if(isGospel&&groupPreamble)sections.push(groupPreamble);
    const middleIntro=isGospel?"<div class='reading-rubric reading-gospel-opening'>"+escapeHtml(copticGospelTextIntro())+"</div>":"<div class='reading-rubric'>"+escapeHtml(copticReadingIntro(item.key,firstPart))+"</div>";
-   sections.push("<article class='liturgical-reading' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
+   sections.push("<article class='liturgical-reading"+(item.key.endsWith("Psalm")?" psalm-reading":"") +"' id='lit-"+escapeHtml(item.key)+"'><div class='liturgical-reading-head'><h3>"+escapeHtml(title)+"</h3><button class='secondary reading-back-button' type='button' data-reading-back='copticReadingRows'>العودة إلى كارت القراءات</button></div><div class='reading-ref-line'>"+escapeHtml(String(item.text).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]))+"</div>"+middleIntro+(verseHtml||"<p class='note'>لا يوجد نص متاح لهذا الشاهد.</p>")+"<div class='reading-ending'>"+escapeHtml(copticReadingEnding(item.key))+"</div></article>");
   }
  }
  const reflectionPanel="<section class='reading-reflection' aria-labelledby='copticReadingReflectionTitle'><div class='reading-reflection-head'><span class='reading-reflection-mark' aria-hidden='true'>✎</span><div><h3 id='copticReadingReflectionTitle'>ماذا احتفظت من قراءة اليوم؟</h3><p>اكتب فكرة أو صلاة أو خطوة تريد أن تعيش بها. ستُحفظ في مذكّراتي على هذا الجهاز.</p></div></div><label class='sr-only' for='copticReadingReflection'>تأملك أو خطوتك العملية</label><textarea id='copticReadingReflection' rows='3' maxlength='3000' placeholder='الكلمة التي توقفت عندها، وما تريد أن تطبقه اليوم...'></textarea><div class='reading-reflection-actions'><button type='button' id='saveCopticReadingReflection'>احفظ التأمل في مذكّراتي</button><p id='copticReadingReflectionStatus' class='reading-reflection-status' role='status' aria-live='polite'></p></div></section>";
@@ -1613,6 +1630,7 @@ async function loadCopticReadings(){
  const cachedReadings=safeLocalStorageGet(readingCacheKey),cachedCalendar=safeLocalStorageGet(calendarCacheKey);let readings=null,calendar=null;
  try{if(cachedReadings)readings=JSON.parse(cachedReadings)}catch(e){}
  try{if(cachedCalendar)calendar=JSON.parse(cachedCalendar)}catch(e){}
+ if(readings&&!hasPsalmReadingReferences(readings))readings=null;
  const paint=async()=>{
   document.getElementById("homeReadingsCard").classList.remove("hidden");
   const c=calendar&&calendar.coptic?calendar.coptic:copticDateFallback(targetDate);
@@ -3233,7 +3251,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=468").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=469").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3274,7 +3292,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20261225-safe-cache-v172"></script>
+<script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20270102-psalm-cache-v214"></script>
 
 <style id="rehla-reading-options-typography-v170">
 /* Reading options control the verse text; headings and preambles use a compact hierarchy. */
@@ -3430,5 +3448,15 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 #copticReadingTextSections .liturgical-reading .reading-ending{font-size:13px;line-height:1.8;margin:7px 3px}
 #copticReadingTextSections .liturgical-reading-head .reading-back-button{font-size:10px;padding:4px 7px}
 @media(max-width:520px){#copticReadings .reading-top{padding:10px 11px}#copticReadingTextSections .reading-route-strip{top:4px}}
+</style><style id="rehla-readings-spacing-v214">
+#copticReadings .coptic-reference-card{margin:7px 0 9px;padding:10px 12px}
+#copticReadings .coptic-reading-group-heading{margin:12px 0 6px;padding:7px 10px}
+#copticReadings .liturgical-reading{margin:6px 0 10px;padding:12px 12px 13px}
+#copticReadings .liturgical-reading-head{margin-bottom:5px}
+#copticReadings .reading-ref-line{margin-bottom:6px}
+#copticReadings .liturgical-reading .reading-rubric,#copticReadings .reading-gospel-opening{margin:6px 0 8px;padding:8px 10px}
+#copticReadings .liturgical-reading .reading-ending{margin:6px 3px}
+#copticReadingTextSections .reading-route-strip{margin:2px 0 8px}
+#copticReadingTextSections .psalm-reading{border-inline-start:3px solid #b58b4b;padding-inline-start:12px}
 </style></body>
 </html>

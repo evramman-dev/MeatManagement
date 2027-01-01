@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 const qaHtml = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+const bibleHtml = fs.readFileSync(path.resolve(__dirname, '..', 'bible', 'index.html'), 'utf8');
 const returnInspectionMigrationSql = fs.readFileSync(path.resolve(__dirname, '..', 'supabase', 'migrations', '20261116065753_sales_return_joint_inspection_rework.sql'), 'utf8');
 const packagingRecoveryMigrationSql = fs.readFileSync(path.resolve(__dirname, '..', 'supabase', 'migrations', '20261116065754_support_packaging_recovery_and_partial_rework.sql'), 'utf8');
 
@@ -43,32 +44,60 @@ const menuIds = {
 };
 
 
-test('product management opens its category hub and raw materials page without hidden parents', async ({ page }) => {
+test('product management opens all three category lists in a visible modal', async ({ page }) => {
   await page.goto(new URL('index.html', baseURL).toString());
-  await page.waitForFunction(() => typeof window.openSection === 'function' && typeof window.openProductCategory === 'function');
+  await page.waitForFunction(() => typeof window.openSection === 'function' && typeof window.openProductCategory === 'function' && typeof window.openProductList === 'function');
   const state = await page.evaluate(() => {
     document.getElementById('menuProducts')?.classList.remove('hidden');
     document.getElementById('data')?.classList.remove('hidden');
     document.getElementById('dataDashboard')?.classList.remove('hidden');
     document.getElementById('dataCategoryHome')?.classList.remove('hidden');
-    const original = window.openSection;
-    let calls = 0;
-    window.openSection = function(...args) { calls++; return original.apply(this, args); };
     document.getElementById('dataCategoryCardproducts')?.click();
-    const target = document.getElementById('sectionProducts');
-    window.openSection = original;
-    return {calls,targetId:target?.id,targetClass:target?.className,parentId:target?.parentElement?.id};
+    return {
+      sectionParent: document.getElementById('sectionProducts')?.parentElement?.id,
+      modalParent: document.getElementById('productListModal')?.parentElement?.id
+    };
   });
-  expect(state.calls).toBe(1);
-  expect(state.targetId).toBe('sectionProducts');
-  expect(state.parentId).toBe('data');
-  expect(state.targetClass).not.toContain('hidden');
+  expect(state.sectionParent).toBe('data');
+  expect(state.modalParent).toBe('data');
   await expect(page.locator('#sectionProducts')).toBeVisible();
   await expect(page.locator('#productCategoryHub')).toBeVisible();
-  await page.locator('#productCategoryHub .data-category-card').first().evaluate(el => el.click());
-  await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
-  await page.locator('#productCategoryPageRaw .product-category-back').evaluate(el => el.click());
-  await expect(page.locator('#productCategoryHub')).toBeVisible();
+
+  const categories = [
+    { key: 'raw', page: '#productCategoryPageRaw', title: 'اللحوم' },
+    { key: 'finished', page: '#productCategoryPageFinished', title: 'منتجات المخللات' },
+    { key: 'components', page: '#productCategoryPageComponents', title: 'توابل ومكونات الوصفات' }
+  ];
+  for (const [index, category] of categories.entries()) {
+    await page.locator('#productCategoryHub .data-category-card').nth(index).evaluate(el => el.click());
+    await expect(page.locator(category.page)).toBeVisible();
+    await page.locator(category.page + ' .dash-item').first().evaluate(el => el.click());
+    await expect(page.locator('#productListModal')).toBeVisible();
+    await expect(page.locator('#productListTitle')).toHaveText(category.title);
+    await expect(page.locator('#products')).toBeVisible();
+    await page.locator('#productListModal .close-btn').evaluate(el => el.click());
+    await expect(page.locator('#productListModal')).not.toBeVisible();
+    await page.locator(category.page + ' .product-category-back').evaluate(el => el.click());
+  }
+});
+
+test('Rehla daily readings keep Psalm references visible and discard stale caches without Psalms', () => {
+  expect(bibleHtml).toContain('function readingSlotValue(readings,key)');
+  expect(bibleHtml).toContain('function hasPsalmReadingReferences(readings)');
+  expect(bibleHtml).toContain('["VPsalm","مزمور"]');
+  expect(bibleHtml).toContain('["MPsalm","مزمور"]');
+  expect(bibleHtml).toContain('["LPsalm","المزمور"]');
+  expect(bibleHtml).toContain('if(readings&&!hasPsalmReadingReferences(readings))readings=null;');
+  expect(bibleHtml).toContain('rehla-liturgical.js?v=20270102-psalm-cache-v214');
+  expect(bibleHtml).toContain('psalm-reading');
+});
+
+test('Rehla reading layout reduces vertical gaps without changing page side margins', () => {
+  expect(bibleHtml).toContain('id="rehla-readings-spacing-v214"');
+  expect(bibleHtml).toContain('#copticReadings .coptic-reading-group-heading{margin:12px 0 6px');
+  expect(bibleHtml).toContain('#copticReadings .liturgical-reading{margin:6px 0 10px');
+  expect(bibleHtml).not.toContain('#copticReadings{padding-left:');
+  expect(bibleHtml).not.toContain('#copticReadings{padding-right:');
 });
 
 test('Regular stock transfer selectors exclude vehicle locations and show location codes', () => {

@@ -53,23 +53,23 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v213');
+  await expect(page.locator('.version')).toContainText('v214');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=468")');
-  expect(html).toContain('./rehla-liturgical.js?v=20261225-safe-cache-v172');
+  expect(html).toContain('register("./sw.js?v=469")');
+  expect(html).toContain('./rehla-liturgical.js?v=20270102-psalm-cache-v214');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v468"');
+  expect(worker).toContain('const CACHE="rehla-v469"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
   expect(worker).toContain('"./data/research/messianic-patterns-and-prophecy-seeds-20261220.json"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20261225-safe-cache-v172"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20270102-psalm-cache-v214"');
   expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-1.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
@@ -2995,7 +2995,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v213', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v214', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
