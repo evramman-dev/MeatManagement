@@ -53,7 +53,7 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v213');
+  await expect(page.locator('.version')).toContainText('v214');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=469")');
   expect(html).toContain('./rehla-liturgical.js?v=20270102-psalm-cache-v214');
@@ -2995,7 +2995,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v213', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v214', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
