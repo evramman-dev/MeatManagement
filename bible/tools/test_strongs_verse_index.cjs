@@ -57,7 +57,9 @@ assert.match(studyJs, /DecompressionStream/);
 assert.match(studyJs, /source-native WLC reference/);
 assert.match(studyJs, /openDictionaryWitness\(button\.dataset\.dictWitnessBook/);
 assert.match(studyJs, /rehlaGetStudyVerseTexts/);
-assert.match(studyJs, /dictWitnessDialog/);
+assert.match(studyJs, /rehlaPatternReferenceDialog/);
+assert.match(studyJs, /window\.openRehlaReferenceDialog/);
+assert.doesNotMatch(studyJs, /dictWitnessDialog/);
 assert.doesNotMatch(studyJs, /openBook\(code,Number\(chapter\),String\(verse\)\)/);
 // Source-level Old Testament sample checks: WLC carries explicit Hebrew Strong IDs;
 // LXX does not, so its Strong references remain a unique-lemma crosswalk only.
