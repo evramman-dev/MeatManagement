@@ -1313,6 +1313,16 @@ export const REHLA_SOURCE_REGISTRY = [
     reuse: "citation-and-original-synthesis"
   },
 
+  {
+    id: "user-comprehensive-bible-research-seed-20261220",
+    name: "بحث شامل للكتاب المقدس — مادة تأسيسية مقدمة من المستخدم",
+    type: "user-provided-research-seed",
+    language: "ar",
+    path: "bible/data/research/messianic-patterns-and-prophecy-seeds-20261220.json",
+    scope: "Twenty initial study entries: ten biblical patterns and ten messianic themes. Claims remain preliminary and require contextual and source review.",
+    access: "project-local",
+    reuse: "internal-research-only"
+  },
 ];
 
 export function getRehlaSource(id) {
