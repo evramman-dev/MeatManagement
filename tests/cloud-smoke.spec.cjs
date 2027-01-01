@@ -401,6 +401,14 @@ test('MeatManagement read-only navigation, permissions and session smoke test', 
     await page.locator('#dataCategoryCardproducts').click();
     await expect(page.locator('#sectionProducts')).toBeVisible({ timeout: 15000 });
     await expect(page.locator('#productCategoryHub')).toBeVisible();
+    await page.locator('#productCategoryHub .data-category-card').first().click();
+    await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
+    await page.locator('#productCategoryPageRaw .dash-item').first().click();
+    await expect(page.locator('#productListModal')).toHaveClass(/active/);
+    await page.locator('#productListModal .close-btn').click();
+    await expect(page.locator('#productListModal')).not.toHaveClass(/active/);
+    await page.locator('#productCategoryPageRaw .product-category-back').click();
+    await expect(page.locator('#productCategoryHub')).toBeVisible();
     await page.locator('#sectionProducts > .btn').click();
     await expect(page.locator('#dataCategoryHome')).toBeVisible();
   }
@@ -471,14 +479,6 @@ test('MeatManagement read-only navigation, permissions and session smoke test', 
       }
     }
     if (section === 'products') {
-      await expect(page.locator('#productCategoryHub')).toBeVisible();
-      await page.locator('#productCategoryHub .data-category-card').first().click();
-      await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
-      await page.locator('#productCategoryPageRaw .dash-item').first().click();
-      await expect(page.locator('#productListModal')).toHaveClass(/active/);
-      await page.locator('#productListModal .close-btn').click();
-      await expect(page.locator('#productListModal')).not.toHaveClass(/active/);
-      await page.locator('#productCategoryPageRaw .product-category-back').click();
       await expect(page.locator('#productCategoryHub')).toBeVisible();
       const productCards = page.locator('#products > .product');
       if (await productCards.count()) {
