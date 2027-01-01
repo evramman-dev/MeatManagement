@@ -1,5 +1,5 @@
 // Rehla Service Worker v465: caches the complete local original-language word-study corpus
-const CACHE="rehla-v465";
+const CACHE="rehla-v466";
 const DATA_CACHE="rehla-data-v2";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -9,7 +9,7 @@ const ORIGINAL_LANGUAGE_FONT_URLS=[COPTIC_FONT_URL,NEW_ATHENA_FONT_URL,SBL_GREEK
 const CORE_ASSETS=[
   "./",
   "./index.html",
-  "./rehla-study.js?v=619",
+  "./rehla-study.js?v=620",
   "./rehla-liturgical.js?v=20261225-safe-cache-v172",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
@@ -93,6 +93,7 @@ const HEAVY_DATA_ASSETS=[
   "./data/research/coptic-patriarch-profiles-seed-081-100-20261220.json",
   "./data/research/coptic-patriarch-profiles-seed-101-118-20261220.json",
   "./data/research/coptic-patriarch-synaxarium-crosswalk-20261222.json",
+  "./data/research/messianic-patterns-and-prophecy-seeds-20261220.json",
   "./data/research/user-misc-studies-curated-20261222.json"
 ];
 const isHeavyDataRequest=pathname=>/\/data\/|\/fonts\/|\/lib\//.test(pathname);
