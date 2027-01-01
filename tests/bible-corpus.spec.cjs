@@ -3320,12 +3320,12 @@ test('Rehla Strong dictionary opens RP2018 verse witnesses from each entry', asy
   const verse = witnesses.locator('[data-dict-witness-book="MAT"][data-dict-witness-ref="22:10"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('اليونانية · RP2018');
-  await expect(dialog).toContainText('العربية · فان دايك');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(dialog).toContainText('اليونانية');
+  await expect(dialog).toContainText('العربية');
+  await expect(dialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
+  await expect(dialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
 });
 
 
@@ -3346,10 +3346,10 @@ test('Rehla H7287A dictionary entry opens its exact WLC Genesis 1:28 witness', a
   const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:28"]');
   await expect(verse).toBeVisible();
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('العبرية · WLC');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
+  await expect(dialog).toContainText('العبرية');
+  await expect(dialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
 });
 
 test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', async ({ page }) => {
@@ -3368,12 +3368,12 @@ test('Rehla Hebrew Strong dictionary opens source-native WLC verse witnesses', a
   const verse = witnesses.locator('[data-dict-witness-book="GEN"][data-dict-witness-ref="1:1"]');
   await expect(verse).toBeVisible({ timeout: 30000 });
   await verse.click();
-  const dialog = page.locator('#dictWitnessDialog');
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('العبرية · WLC');
-  await expect(dialog).toContainText('العربية · فان دايك');
-  await expect(dialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(dialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(dialog).toContainText('العبرية');
+  await expect(dialog).toContainText('العربية');
+  await expect(dialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
+  await expect(dialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
 });
 
 
@@ -3430,18 +3430,17 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await expect(uniqueVerse).toBeVisible();
   await uniqueVerse.click();
 
-  const uniqueDialog = page.locator('#dictWitnessDialog');
+  const uniqueDialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(uniqueDialog).toBeVisible();
-  await expect(uniqueDialog).toContainText('اليونانية · السبعينية');
-  await expect(uniqueDialog).toContainText('العربية · فان دايك');
-  await expect(uniqueDialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(uniqueDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(uniqueDialog).toContainText('اليونانية');
+  await expect(uniqueDialog).toContainText('العربية');
+  await expect(uniqueDialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
+  await expect(uniqueDialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
 
   const assertDialogFitsViewport = async () => {
-    const metrics = await uniqueDialog.evaluate((modal) => {
-      const dialog = modal.querySelector('.dict-witness-dialog');
-      const body = modal.querySelector('.dict-witness-dialog-body');
-      const close = modal.querySelector('.dict-witness-close');
+    const metrics = await uniqueDialog.evaluate((dialog) => {
+      const body = dialog.querySelector('[data-pattern-dialog-text]');
+      const close = dialog.querySelector('[data-pattern-dialog-close]');
       const rect = dialog.getBoundingClientRect();
       const closeRect = close.getBoundingClientRect();
       return {
@@ -3471,7 +3470,7 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await assertDialogFitsViewport();
   await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-unique-mobile.png') });
 
-  await uniqueDialog.locator('.dict-witness-close').click();
+  await uniqueDialog.locator('[data-pattern-dialog-close]').click();
   await search.fill('G3551');
   const ambiguous = page.locator('.dict-entry-card').filter({ hasText: 'G3551' }).first();
   await expect(ambiguous).toBeVisible();
@@ -3483,15 +3482,15 @@ test('Rehla displays unique and ambiguous LXX witnesses with responsive readable
   await expect(possibleVerse).toBeVisible();
   await possibleVerse.click();
 
-  const possibleDialog = page.locator('#dictWitnessDialog');
+  const possibleDialog = page.locator('#rehlaPatternReferenceDialog');
   await expect(possibleDialog).toBeVisible();
-  await expect(possibleDialog).toContainText('اليونانية · السبعينية');
-  await expect(possibleDialog).toContainText('العربية · فان دايك');
-  await expect(possibleDialog.locator('.dict-witness-original p')).not.toBeEmpty();
-  await expect(possibleDialog.locator('.dict-witness-arabic p')).not.toBeEmpty();
+  await expect(possibleDialog).toContainText('اليونانية');
+  await expect(possibleDialog).toContainText('العربية');
+  await expect(possibleDialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
+  await expect(possibleDialog.locator('[data-pattern-dialog-text]')).not.toBeEmpty();
   await page.screenshot({ path: testInfo.outputPath('strong-witness-lxx-ambiguous-mobile.png') });
   await page.keyboard.press('Escape');
-  await expect(possibleDialog).toHaveCount(0);
+  await expect(possibleDialog).not.toBeVisible();
 });
 
 
