@@ -43,6 +43,26 @@ const menuIds = {
 };
 
 
+test('product management opens its category hub and raw materials page without hidden parents', async ({ page }) => {
+  await page.goto(new URL('index.html', baseURL).toString());
+  await page.waitForFunction(() => typeof window.openSection === 'function' && typeof window.openProductCategory === 'function');
+  await page.evaluate(() => {
+    if (typeof isSystemAdmin !== 'undefined') isSystemAdmin = true;
+    else window.isSystemAdmin = true;
+    if (typeof isPartner !== 'undefined') isPartner = false;
+    document.getElementById('data')?.classList.remove('hidden');
+    document.getElementById('dataDashboard')?.classList.remove('hidden');
+    document.getElementById('dataCategoryHome')?.classList.remove('hidden');
+    window.openSection('products');
+  });
+  await expect(page.locator('#sectionProducts')).toBeVisible();
+  await expect(page.locator('#productCategoryHub')).toBeVisible();
+  await page.locator('#productCategoryHub .data-category-card').first().click();
+  await expect(page.locator('#productCategoryPageRaw')).toBeVisible();
+  await page.locator('#productCategoryPageRaw .product-category-back').click();
+  await expect(page.locator('#productCategoryHub')).toBeVisible();
+});
+
 test('Regular stock transfer selectors exclude vehicle locations and show location codes', () => {
   const start = qaHtml.indexOf('function fillStockTransferSelects(){');
   const end = qaHtml.indexOf('function fillPartnerSelect(){', start);
