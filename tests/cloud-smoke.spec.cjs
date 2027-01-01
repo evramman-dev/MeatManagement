@@ -56,17 +56,11 @@ test('product management opens its category hub and raw materials page without h
     window.openSection = function(...args) { calls++; return original.apply(this, args); };
     document.getElementById('dataCategoryCardproducts')?.click();
     const target = document.getElementById('sectionProducts');
-    return {
-      calls, openName:window.__openSectionName, productDebug:window.__productOpenDebug||null,
-      targetClass:target?.className, parentId:target?.parentElement?.id,
-      parentClass:target?.parentElement?.className,
-      dashboardClass:document.getElementById('dataDashboard')?.className,
-      menuClass:document.getElementById('menuProducts')?.className,
-      toast:document.querySelector('.toast')?.textContent||''
-    };
+    window.openSection = original;
+    return {calls,targetId:target?.id,targetClass:target?.className,parentId:target?.parentElement?.id};
   });
-  console.log('PRODUCT_OPEN_DEBUG', JSON.stringify(state));
   expect(state.calls).toBe(1);
+  expect(state.targetId).toBe('sectionProducts');
   expect(state.parentId).toBe('data');
   expect(state.targetClass).not.toContain('hidden');
   await expect(page.locator('#sectionProducts')).toBeVisible();
