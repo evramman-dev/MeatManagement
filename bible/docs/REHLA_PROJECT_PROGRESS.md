@@ -547,3 +547,10 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - الإصدار v211، ملف الدراسة `rehla-study.js?v=620`، وService Worker `rehla-v466`.
 - نجحت اختبارات ما بعد الدمج الخمسة: JavaScript، المتصفح السحابي، تدقيق الدراسة والسبعينية، تدقيق متصفح الكتاب المقدس، ونشر الأسفار القبطية.
 - لا يزال ظهور الإصدار على GitHub Pages بحاجة إلى تحقق مباشر مستقل.
+
+
+## 2027-01-01 — نافذة الشواهد وإصدار v212
+- دُمج PR #1246 بالـcommit `a3a5cb7417ee9c3a2d58d2b1131cb5f83460f729`.
+- شواهد صفحة «الأنماط والنبوات» تفتح الآن في نافذة داخل الصفحة، وتعرض نصوصًا محلية بالعربية والعبرية واليونانية والقبطية البحيرية بحسب توفر النص، دون الانتقال إلى قارئ الكتاب.
+- نجحت فحوصات ما قبل الدمج الثلاثة: Validate MeatManagement inline JavaScript، وMeatManagement cloud browser tests، وRehla Bible corpus browser QA.
+- الإصدار v212، وملف الدراسة `rehla-study.js?v=621`، وService Worker `rehla-v467`.
