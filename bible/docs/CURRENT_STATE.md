@@ -556,3 +556,14 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - الإصدار الظاهر v214، ملف القراءات `rehla-liturgical.js?v=20270102-psalm-cache-v214`، وService Worker `sw.js?v=469` / `rehla-v469`.
 - نجحت فحوصات ما قبل الدمج الثلاثة: MeatManagement cloud browser tests، وRehla Bible corpus browser QA، وinline JavaScript syntax. تم التحقق من اجتياز اختبار المتصفح للأقسام الثلاثة في إدارة المنتجات.
 - لم تُغيّر بيانات المنتجات أو معاملات النظام أو نصوص الكتاب المقدس. لم تُضف أي خدمة مدفوعة.
+
+
+## 2027-01-02 · v216 · Psalm witnesses and readings redesign
+
+- Fixed Psalm reference resolution by mapping Arabic Psalm aliases and English Psalms names directly to the canonical local book code `PSA`. This avoids depending on a display-name lookup that can differ between Arabic corpus catalogs.
+- Supported aliases include `مز`, `مزمور`, `المزمور`, `مزامير`, `المزامير`, `سفر المزامير`, and `Psalms`, including paired Masoretic/Septuagint chapter notation.
+- Reading-reference links now fall back to the local witness dialog when the in-page reading target has not rendered.
+- Redesigned the readings page with narrower outer gutters, a compact date area, clearer reading groups, less repetitive card framing, and a responsive reference layout.
+- App release: `v216`; study script: `v623`; liturgical script: `20270102-psalm-witnesses-v216`; Service Worker cache: `rehla-v471`.
+- Browser QA: 104 tests passed, including Arabic Psalm aliases, Septuagint-numbered Psalm references, English Psalm references, reading-link fallback, and readings layout checks. Inline JavaScript validation and cloud browser tests also passed.
+- Pull request: [#1253](https://github.com/evramman-dev/MeatManagement/pull/1253). Fix commit: `4a60938da75f7f0f2fea638330c3920e7425f82c`.
