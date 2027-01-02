@@ -546,7 +546,7 @@ The first browser/corpus run exposed a stale service-worker registration in `bib
 - شواهد الدراسة والقاموس والأنماط والنبوات تظل على مسار نافذة النص المحلي، ولا يتغير سلوكها.
 - يختفي شريط الدخول عند ملء الشاشة، ويبقى زر الخروج أسفل اليسار. تقل الحواف والمسافات في وضع ملء الشاشة مع الحفاظ على إعدادات الخط والتباعد.
 - أضيف اختبار متصفح لتوجيه رابط القراءة إلى النص المطابق وعدم فتح نافذة الشاهد.
-- الإصدار المستهدف v215، وملف القراءات rehla-liturgical.js?v=20270102-reading-routing-v215، وService Worker rehla-v470. ينتظر الإصدار فحوص CI والنشر والتحقق من GitHub Pages.
+- دُمج PR #1252 بالـcommit `6acea1537876544b9242efee0a0259682496d1c1` بعد نجاح فحوص JavaScript والمتصفح السحابي وRehla Bible corpus browser QA على commit `b57bbb64d32ce025f1a5e0c08fbb38cabbe6ada8`. الإصدار v215، وملف القراءات `rehla-liturgical.js?v=20270102-reading-routing-v215`، وService Worker `rehla-v470`. تم التحقق من وجود هذه النسخ في main. لم يتوفر تأكيد مستقل لاكتمال نشر GitHub Pages بعد الدمج.
 
 ## 2027-01-02 — إصلاح قوائم إدارة المنتجات وقراءات المزامير وإصدار v214
 - دُمج PR #1250 بالـcommit `d5b0957a60ceb7933dd95de0a702378f5992aa33`.
