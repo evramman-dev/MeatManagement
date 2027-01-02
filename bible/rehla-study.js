@@ -2730,10 +2730,10 @@ function openPatternReferenceDialog(reference,label='الشاهد الكتابي
  const raw=typeof normalizePsalmReferenceNotation==='function'?normalizePsalmReferenceNotation(normalized):normalized.replace(/(?:سفر\s+)?(?:المزامير|مزامير|المزمور|مزمور|مز)\s+(\d+)\s*\(\s*\d+\s*\)/g,'Psalms $1');
  const requestedBookCode=String(contextBookCode||'').toUpperCase();
  const resolvedContextBookCode=['PS','PSA','PSALMS','PSALTER'].includes(requestedBookCode)?'PSA':requestedBookCode;
- const psalmReferenceMatch=raw.match(/^(?:Psalms?)\\s+(\\d+)(?::\\s*(\\d+)(?:\\s*-\\s*(\\d+))?)?$/i);
+ const psalmReferenceMatch=raw.match(/^(?:Psalms?)\s+(\d+)(?::\s*(\d+)(?:\s*-\s*(\d+))?)?$/i);
  let parts=[];
  if(resolvedContextBookCode){
-  const m=raw.match(/^(\\d+)(?::(\\d+)(?:\\s*-\\s*(\\d+))?)?$/);
+  const m=raw.match(/^(\d+)(?::(\d+)(?:\s*-\s*(\d+))?)?$/);
   if(m)parts=[{bookCode:resolvedContextBookCode,book:books.find(item=>item.id===resolvedContextBookCode)?.name||resolvedContextBookCode,chapter:Number(m[1]),startVerse:m[2]?Number(m[2]):null,endVerse:m[3]?Number(m[3]):null,endChapter:null,endChapterVerse:null,display:value}];
  }else if(psalmReferenceMatch){
   parts=[{bookCode:'PSA',book:books.find(item=>item.id==='PSA')?.name||'مزامير',chapter:Number(psalmReferenceMatch[1]),startVerse:psalmReferenceMatch[2]?Number(psalmReferenceMatch[2]):null,endVerse:psalmReferenceMatch[3]?Number(psalmReferenceMatch[3]):null,endChapter:null,endChapterVerse:null,display:value}];
