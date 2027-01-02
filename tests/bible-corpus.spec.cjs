@@ -346,6 +346,20 @@ test('home church-day panel opens the suggested Agpeya hour', async ({ page }) =
   await expect(page.locator('#agpeyaReaderHost')).toContainText('صلاة');
 });
 
+test('reading reference buttons navigate to their matching in-page reading instead of opening a witness dialog', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    const host = document.getElementById('copticReadingTextSections');
+    host.innerHTML = "<button type='button' data-reading-ref='مزمور 23:1-6' data-reading-key='VPsalm'>مزمور عشية</button><article id='lit-VPsalm' class='liturgical-reading'>نص المزمور</article>";
+    window.__readingReferenceScrollObserved = false;
+    document.getElementById('lit-VPsalm').scrollIntoView = () => { window.__readingReferenceScrollObserved = true; };
+  });
+  await page.locator('#copticReadingTextSections [data-reading-ref]').click();
+  await expect.poll(() => page.evaluate(() => window.__readingReferenceScrollObserved)).toBe(true);
+  await expect(page.locator('#rehlaPatternReferenceDialog')).toHaveCount(0);
+  await expect(page.locator('#readingTextModal')).toHaveClass(/hidden/);
+});
+
 test('liturgical readings and Synaxarium stay continuous and fullscreen follows reading display settings', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
   await page.waitForLoadState('networkidle');
