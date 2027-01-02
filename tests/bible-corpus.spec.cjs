@@ -56,7 +56,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await expect(page.locator('.version')).toContainText('v215');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=470")');
-  expect(html).toContain('./rehla-liturgical.js?v=20270102-psalm-cache-v215');
+  expect(html).toContain('./rehla-liturgical.js?v=20270102-reading-routing-v215');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
@@ -69,7 +69,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./data/research/messianic-patterns-and-prophecy-seeds-20261220.json"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20270102-psalm-cache-v215"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20270102-reading-routing-v215"');
   expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-1.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
