@@ -88,7 +88,7 @@ test('Rehla daily readings keep Psalm references visible and discard stale cache
   expect(bibleHtml).toContain('["MPsalm","مزمور"]');
   expect(bibleHtml).toContain('["LPsalm","المزمور"]');
   expect(bibleHtml).toContain('if(readings&&!hasPsalmReadingReferences(readings))readings=null;');
-  expect(bibleHtml).toContain('rehla-liturgical.js?v=20270102-psalm-cache-v214');
+  expect(bibleHtml).toContain('rehla-liturgical.js?v=20270102-reading-routing-v215');
   expect(bibleHtml).toContain('psalm-reading');
 });
 
