@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v215 · توجيه الشواهد وتجربة القراءة</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v216 · شواهد المزامير وتجربة القراءات</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1325,12 +1325,15 @@ const copticMonths=["توت","بابه","هاتور","كيهك","طوبة","أم
 const COPTIC_READINGS_API="https://api.coptic.io/api/readings";
 const COPTIC_CALENDAR_API="https://api.coptic.io/api/calendar";
 const COPTIC_CACHE_PREFIX="rehla.copticReadings.";
-const arabicReadingBooks={"1 Thessalonians":"تسالونيكي الأولى","2 Thessalonians":"تسالونيكي الثانية","1 Corinthians":"كورنثوس الأولى","2 Corinthians":"كورنثوس الثانية","1 Timothy":"تيموثاوس الأولى","2 Timothy":"تيموثاوس الثانية","1 Peter":"بطرس الأولى","2 Peter":"بطرس الثانية","1 John":"يوحنا الأولى","2 John":"يوحنا الثانية","3 John":"يوحنا الثالثة","1 Samuel":"صموئيل الأول","2 Samuel":"صموئيل الثاني","1 Kings":"الملوك الأول","2 Kings":"الملوك الثاني","1 Chronicles":"أخبار الأيام الأول","2 Chronicles":"أخبار الأيام الثاني","Psalms":"مزمور","Proverbs":"الأمثال","Ecclesiastes":"الجامعة","Song of Solomon":"نشيد الأنشاد","Matthew":"متى","Mark":"مرقس","Luke":"لوقا","John":"يوحنا","Acts":"أعمال الرسل","Romans":"رومية","Galatians":"غلاطية","Ephesians":"أفسس","Philippians":"فيلبي","Colossians":"كولوسي","Hebrews":"العبرانيين","James":"يعقوب","Jude":"يهوذا","Isaiah":"إشعياء","Jeremiah":"إرميا","Ezekiel":"حزقيال","Daniel":"دانيال","Genesis":"التكوين","Exodus":"الخروج","Leviticus":"اللاويين","Numbers":"العدد","Deuteronomy":"التثنية","Joshua":"يشوع","Judges":"القضاة","Ruth":"راعوث","Ezra":"عزرا","Nehemiah":"نحميا","Esther":"أستير","Job":"أيوب"};
+const arabicReadingBooks={"1 Thessalonians":"تسالونيكي الأولى","2 Thessalonians":"تسالونيكي الثانية","1 Corinthians":"كورنثوس الأولى","2 Corinthians":"كورنثوس الثانية","1 Timothy":"تيموثاوس الأولى","2 Timothy":"تيموثاوس الثانية","1 Peter":"بطرس الأولى","2 Peter":"بطرس الثانية","1 John":"يوحنا الأولى","2 John":"يوحنا الثانية","3 John":"يوحنا الثالثة","1 Samuel":"صموئيل الأول","2 Samuel":"صموئيل الثاني","1 Kings":"الملوك الأول","2 Kings":"الملوك الثاني","1 Chronicles":"أخبار الأيام الأول","2 Chronicles":"أخبار الأيام الثاني","Psalms":"مزمور","مزمور":"مزامير","المزمور":"مزامير","مزامير":"مزامير","المزامير":"مزامير","مز":"مزامير","سفر المزامير":"مزامير","مزامير داود":"مزامير","Proverbs":"الأمثال","Ecclesiastes":"الجامعة","Song of Solomon":"نشيد الأنشاد","Matthew":"متى","Mark":"مرقس","Luke":"لوقا","John":"يوحنا","Acts":"أعمال الرسل","Romans":"رومية","Galatians":"غلاطية","Ephesians":"أفسس","Philippians":"فيلبي","Colossians":"كولوسي","Hebrews":"العبرانيين","James":"يعقوب","Jude":"يهوذا","Isaiah":"إشعياء","Jeremiah":"إرميا","Ezekiel":"حزقيال","Daniel":"دانيال","Genesis":"التكوين","Exodus":"الخروج","Leviticus":"اللاويين","Numbers":"العدد","Deuteronomy":"التثنية","Joshua":"يشوع","Judges":"القضاة","Ruth":"راعوث","Ezra":"عزرا","Nehemiah":"نحميا","Esther":"أستير","Job":"أيوب"};
 function normalizeReadingDigits(value){
  return String(value||"").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
 }
+function normalizePsalmReferenceNotation(value){
+ return normalizeReadingDigits(String(value||"")).replace(/[–—−]/g,"-").replace(/(?:سفر\s+)?(?:المزامير|مزامير|المزمور|مزمور|مز|Psalms?)\s+(\d+)\s*\(\s*\d+\s*\)/gi,"Psalms $1");
+}
 function readingReferenceParts(reference){
- let raw=normalizeReadingDigits(String(reference||"")).replace(/[–—−]/g,"-").replace(/[؛]/g,";").replace(/\s+/g," ").trim();
+ let raw=normalizePsalmReferenceNotation(reference).replace(/[؛]/g,";").replace(/\s+/g," ").trim();
  const repeatedBookNames=Object.keys(arabicReadingBooks).sort((a,b)=>b.length-a.length).map(name=>name.replace(/[.*+?^${}()|[\\]\\]/g,"\\$&"));
  if(repeatedBookNames.length){
   const repeatedBooks=new RegExp("\\b("+repeatedBookNames.join("|")+ ")\\s+(\\d+)\\s*:\\s*(\\d+(?:\\s*-\\s*\\d+)?)\\s*:\\s*\\1\\s+(\\d+)\\s*:\\s*(\\d+(?:\\s*-\\s*\\d+)?)","gi");
@@ -1512,7 +1515,7 @@ async function openReadingReference(raw,label){
  content.innerHTML=blocks.join("")||"<p class='note'>لا يوجد نص متاح.</p>";
 }
 window.openReadingReference=openReadingReference;
-document.addEventListener("click",event=>{const button=event.target.closest("[data-reading-ref]");if(!button)return;event.preventDefault();const key=String(button.dataset.readingKey||"").trim();const target=key?document.getElementById("lit-"+key):null;if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.classList.add("reading-reference-target");window.setTimeout(()=>target.classList.remove("reading-reference-target"),1400);return;}const status=document.getElementById("copticReadingsStatus");if(key){const status=document.getElementById("copticReadingsStatus");if(status)status.textContent="لم يتم العثور على موضع النص داخل قراءات اليوم.";return;}openReadingReference(button.dataset.readingRef,button.textContent.trim());});
+document.addEventListener("click",event=>{const button=event.target.closest("[data-reading-ref]");if(!button)return;event.preventDefault();const key=String(button.dataset.readingKey||"").trim();const target=key?document.getElementById("lit-"+key):null;if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.classList.add("reading-reference-target");window.setTimeout(()=>target.classList.remove("reading-reference-target"),1400);return;}if(key){openReadingReference(button.dataset.readingRef,button.textContent.trim()||"شاهد القراءة");return;}openReadingReference(button.dataset.readingRef,button.textContent.trim());});
 function formatCopticSeason(season){const names={"Nativity Fast":"صوم الميلاد","Great Lent":"الصوم الكبير","Jonah's Fast":"صوم يونان","Apostles' Fast":"صوم الرسل","St. Mary Fast":"صوم السيدة العذراء","No Fast":"لا يوجد صوم","Advent Fast":"صوم الميلاد"};return names[season]||season}
 function copticDateFallback(date){const y=date.getUTCFullYear(),m=date.getUTCMonth(),day=date.getUTCDate();let cy=m>8||(m===8&&day>=11)?y-283:y-284;let sy=cy+283,sd=(cy-1)%4===3?12:11,start=Date.UTC(sy,8,sd);if(Date.UTC(y,m,day)<start){cy--;sy=cy+283;sd=(cy-1)%4===3?12:11;start=Date.UTC(sy,8,sd)}const doy=Math.floor((Date.UTC(y,m,day)-start)/86400000);return {year:cy,month:copticMonths[Math.floor(doy/30)]||"النسيء",day:doy%30+1}}
 
@@ -1938,7 +1941,7 @@ const SVD_BOOKS={"تكوين":1,"خروج":2,"لاويين":3,"عدد":4,"تثن
 function normalizeBibleBookName(value){
  const raw=String(value||"").replace(/[ًٌٍَُِّْـٰ]/g,"").replace(/\s+/g," ").trim();
  const key=raw.toLowerCase();
- const aliases={"مزامير":"مزامير","المزامير":"مزامير","مزمور":"مزامير","المزمور":"مزامير","psalm":"مزامير","psalms":"مزامير"};
+ const aliases={"مزامير":"مزامير","المزامير":"مزامير","مزمور":"مزامير","المزمور":"مزامير","مز":"مزامير","سفر المزامير":"مزامير","سفر مزامير":"مزامير","مزامير داود":"مزامير","psalm":"مزامير","psalms":"مزامير"};
  return aliases[key]||raw;
 }
 function parseChapterReference(value){
@@ -3292,7 +3295,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20270102-reading-routing-v215"></script>
+<script src="./rehla-study.js?v=623"></script><script src="./rehla-liturgical.js?v=20270102-psalm-witnesses-v216"></script>
 
 <style id="rehla-reading-options-typography-v170">
 /* Reading options control the verse text; headings and preambles use a compact hierarchy. */
@@ -3465,6 +3468,86 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 .liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{padding:calc(12px + env(safe-area-inset-top)) 12px calc(68px + env(safe-area-inset-bottom))!important}
 .liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,.liturgical-fullscreen-host:fullscreen .liturgical-reading{margin:0 auto 12px!important;padding:12px 10px!important}
 .liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{margin:12px 0 7px!important;padding:7px 9px!important}
+</style>
+
+<style id="rehla-reading-editorial-redesign-v216">
+#copticReadings{padding:6px 8px 76px!important}
+#copticReadings>.card.coptic-reading-page{width:100%;max-width:none;margin:0!important;padding:0 2px 30px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#copticReadings .reading-top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 12px!important;padding:17px 15px!important;min-height:104px;border-radius:0 0 20px 20px;background:linear-gradient(118deg,#173c2c 0%,#244f3b 62%,#315e47 100%)!important;box-shadow:0 8px 22px rgba(23,60,44,.13)}
+#copticReadings .reading-top:after{content:"";position:absolute;z-index:-1;inset:auto -32px -82px auto;width:190px;height:190px;border:1px solid rgba(232,207,157,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(232,207,157,.035),0 0 0 38px rgba(232,207,157,.025)}
+#copticReadings .reading-date-icon{width:42px;height:42px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(255,255,255,.1);color:#e3c68f}
+#copticReadings .reading-top .eyebrow{font-size:10px;letter-spacing:.04em;color:#d6e2d9}
+#copticReadings .reading-top h2{font-size:25px!important;line-height:1.25;margin:3px 0!important}
+#copticReadings .reading-date-main{font-size:13px;color:#fff}
+#copticReadings .reading-date-sub{font-size:11px;color:#d1ded5}
+#copticReadings .reading-season,#copticReadings #copticReadingDayNotice{margin:7px 0;padding:8px 11px;border-radius:10px;font-size:11px;line-height:1.7}
+#copticReadings .coptic-reading-display-toolbar{justify-content:flex-start;margin:8px 0 5px}
+#copticReadings .coptic-reading-options-button{min-height:34px;padding:6px 10px;border-radius:9px;background:#f3f6f1;border-color:#dce6dc}
+#copticReadings .reading-section-nav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:7px 0 10px;padding:4px 0 7px;border-bottom:1px solid #e4e9e3}
+#copticReadings .reading-section-nav::-webkit-scrollbar{display:none}
+#copticReadings .reading-section-nav a{flex:0 0 auto;padding:7px 10px;border:1px solid #e0e7e0;border-radius:9px;background:#fff;color:#385844;font-size:11px}
+#copticReadings .reading-source{margin:7px 0 12px;padding:7px 10px;border:0;border-inline-start:3px solid #b58b4b;border-radius:0;background:#f4f6f1;color:#52665a;font-size:10px}
+#copticReadings .reading-date-gateway{margin:9px 0 13px!important;padding:12px!important;border:1px solid #dce5dc!important;border-radius:13px!important;background:#fbfcfa!important;box-shadow:none!important}
+#copticReadings .reading-date-gateway-head{gap:9px;margin-bottom:9px}
+#copticReadings .reading-date-gateway-mark{width:31px;height:31px;border-radius:9px}
+#copticReadings .reading-date-gateway-copy h3{font-size:14px;margin:0}
+#copticReadings .reading-date-gateway-copy p{font-size:10px;line-height:1.6;margin:3px 0 0}
+#copticReadings .reading-date-mode{gap:5px;margin:7px 0}
+#copticReadings .reading-date-mode button{min-height:34px;padding:6px 9px;font-size:11px}
+#copticReadings .reading-date-fields{gap:8px}
+#copticReadings .reading-date-field-group label{font-size:10px;margin-bottom:4px}
+#copticReadings .reading-date-input-row input,#copticReadings .reading-date-coptic-row input,#copticReadings .reading-date-coptic-row select{min-height:38px;padding:7px 9px}
+#copticReadings .reading-date-actions{margin-top:8px}
+#copticReadings .reading-date-calendar-link{margin-top:8px;padding-top:8px}
+#copticReadings .reading-content-section{margin:15px 0 18px!important;padding:0!important;border:0!important;background:transparent!important}
+#copticReadings .reading-content-heading{align-items:center;gap:10px;margin:0 0 9px!important;padding:0 0 8px!important;border-bottom:1px solid #dce5dc}
+#copticReadings .reading-content-heading-copy>span{font-size:9px;letter-spacing:.08em;color:#a17b43}
+#copticReadings .reading-content-heading-copy .coptic-reading-heading{font-size:19px!important;line-height:1.35;color:#173c2c}
+#copticReadings .reading-content-heading-copy p{font-size:10px;line-height:1.5;margin:3px 0 0}
+#copticReadings .reading-content-index{width:31px;height:31px;border:0;border-radius:9px;background:#eaf0e9;color:#315747;font-size:12px}
+#copticReadings #copticReadingRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#copticReadings .coptic-reference-card{min-width:0;margin:0!important;padding:10px 11px!important;border:1px solid #e1e8e0!important;border-inline-start:3px solid #b58b4b!important;border-radius:11px!important;background:#fff!important;box-shadow:none!important}
+#copticReadings .coptic-reference-group{gap:6px;margin:0 0 3px!important;padding:0 0 6px!important;border-bottom:1px solid #edf0eb;color:#244b37;font-size:12px}
+#copticReadings .coptic-reference-group:before{width:3px;height:13px;background:#b58b4b}
+#copticReadings .coptic-reference-link{min-height:35px;gap:7px;padding:6px 1px!important;border-bottom:1px solid #f0f2ee!important;font-size:11px;line-height:1.55;color:#344b3e}
+#copticReadings .coptic-reference-link:before{width:19px;height:19px;border-radius:6px;font-size:9px}
+#copticReadings .coptic-reference-link strong{font-size:10px}
+#copticReadings .coptic-reference-link:last-child{border-bottom:0!important}
+#copticReadings .reading-text-section{margin-top:19px!important}
+#copticReadingTextSections{width:100%;max-width:none;margin:0;padding:0}
+#copticReadingTextSections .reading-route-strip{position:sticky;top:4px;z-index:6;gap:5px;margin:0 0 9px;padding:6px;border:1px solid #dfe7df;border-radius:10px;background:rgba(250,252,249,.97);box-shadow:0 3px 10px rgba(23,60,44,.05);backdrop-filter:blur(10px)}
+#copticReadingTextSections .reading-route-strip button{padding:6px 9px;border-color:#e0e7e0;border-radius:8px;background:#fff;color:#315747;font-size:10px}
+#copticReadingTextSections .reading-route-strip button span{width:17px;height:17px;background:#edf2ec;color:#315747}
+#copticReadingTextSections .coptic-reading-group-heading{display:flex;align-items:center;gap:8px;margin:13px 0 4px!important;padding:7px 9px!important;border:0;border-inline-start:3px solid #b58b4b;border-radius:0 8px 8px 0;background:#f0f4ef;color:#234b38;font-size:13px!important;line-height:1.4!important}
+#copticReadingTextSections .coptic-reading-group-heading:before{display:none}
+#copticReadingTextSections .liturgical-reading{width:100%;max-width:none!important;margin:0 0 8px!important;padding:11px 10px 12px!important;border:0!important;border-bottom:1px solid #e6ebe5!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#copticReadingTextSections .liturgical-reading.psalm-reading{border-inline-start:2px solid #d5bd8c!important;padding-inline-start:12px!important;background:linear-gradient(90deg,rgba(246,243,234,.5),transparent 55%)!important}
+#copticReadingTextSections .liturgical-reading-head{align-items:center;gap:8px;margin:0 0 4px!important}
+#copticReadingTextSections .liturgical-reading-head h3{font-size:15px!important;line-height:1.45!important;color:#244b37}
+#copticReadingTextSections .reading-back-button{min-height:28px!important;padding:4px 7px!important;border:0!important;background:#f1f4f0!important;color:#526b59!important;font-size:9px!important}
+#copticReadingTextSections .reading-ref-line{margin:0 0 7px!important;padding:2px 7px!important;border-radius:5px!important;background:#f2f4ef!important;color:#718074!important;font-size:9px!important}
+#copticReadingTextSections .reading-rubric,#copticReadingTextSections .reading-gospel-opening{margin:5px 0 8px!important;padding:7px 9px!important;border:0!important;border-inline-start:2px solid #c9b27f!important;border-radius:0 7px 7px 0!important;background:#f8f6ef!important;color:#6d624d!important;font-size:10px!important;line-height:1.7!important;text-align:right!important}
+#copticReadingTextSections .reading-verse-flow{max-width:none!important;margin:4px 0!important;padding:0!important;font-size:var(--reader-size,18px)!important;line-height:var(--reader-line,1.95)!important;text-align:justify}
+#copticReadingTextSections .reading-ending{margin:8px 0 0!important;padding:6px 0 0!important;border-top:1px solid #eef0eb!important;color:#927746!important;font-size:10px!important}
+#copticReadingTextSections .reading-reflection{margin:14px 0 0!important;padding:12px!important;border:1px solid #dfe7df!important;border-radius:12px!important;background:#f8faf7!important}
+#copticReadingTextSections .reading-reflection textarea{min-height:75px}
+@media(max-width:520px){
+ #copticReadings{padding:4px 6px 76px!important}
+ #copticReadings>.card.coptic-reading-page{padding-inline:0!important}
+ #copticReadings .reading-top{margin-inline:-6px!important;padding:15px 13px!important;border-radius:0 0 16px 16px}
+ #copticReadings .reading-content-section{margin:12px 0 15px!important}
+ #copticReadings #copticReadingRows{grid-template-columns:minmax(0,1fr);gap:7px}
+ #copticReadings .coptic-reference-card{padding:9px 10px!important}
+ #copticReadingTextSections .liturgical-reading{padding:10px 5px 11px!important}
+ #copticReadingTextSections .liturgical-reading.psalm-reading{padding-inline-start:9px!important}
+ #copticReadingTextSections .liturgical-reading-head h3{font-size:14px!important}
+ #copticReadingTextSections .reading-route-strip{margin-inline:-1px}
+}
+@media(min-width:700px){
+ #copticReadings{padding-inline:12px!important}
+ #copticReadings>.card.coptic-reading-page{max-width:920px;margin-inline:auto!important}
+ #copticReadingTextSections .liturgical-reading{padding-inline:18px!important}
+}
 </style>
 </body>
 </html>
