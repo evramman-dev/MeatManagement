@@ -88,14 +88,14 @@ test('Rehla daily readings keep Psalm references visible and discard stale cache
   expect(bibleHtml).toContain('["MPsalm","مزمور"]');
   expect(bibleHtml).toContain('["LPsalm","المزمور"]');
   expect(bibleHtml).toContain('if(readings&&!hasPsalmReadingReferences(readings))readings=null;');
-  expect(bibleHtml).toContain('rehla-liturgical.js?v=20270102-reading-routing-v215');
+  expect(bibleHtml).toContain('rehla-liturgical.js?v=20270102-psalm-witnesses-v216');
   expect(bibleHtml).toContain('psalm-reading');
 });
 
-test('Rehla reading layout reduces vertical gaps without changing page side margins', () => {
-  expect(bibleHtml).toContain('id="rehla-readings-spacing-v214"');
-  expect(bibleHtml).toContain('#copticReadings .coptic-reading-group-heading{margin:12px 0 6px');
-  expect(bibleHtml).toContain('#copticReadings .liturgical-reading{margin:6px 0 10px');
+test('Rehla reading layout uses the compact editorial redesign', () => {
+  expect(bibleHtml).toContain('id="rehla-reading-editorial-redesign-v216"');
+  expect(bibleHtml).toContain('#copticReadings #copticReadingRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))');
+  expect(bibleHtml).toContain('#copticReadingTextSections .liturgical-reading{width:100%;max-width:none!important;margin:0 0 8px!important');
   expect(bibleHtml).not.toContain('#copticReadings{padding-left:');
   expect(bibleHtml).not.toContain('#copticReadings{padding-right:');
 });
