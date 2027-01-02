@@ -2726,15 +2726,18 @@ function showPatriarchHistory(){
 function openPatternReferenceDialog(reference,label='الشاهد الكتابي',contextBookCode=null){
  const value=String(reference||'').trim();if(!value)return false;
  const normalizeDigits=text=>String(text||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
- const raw=normalizeDigits(value).replace(/[–—−]/g,'-');
+ const normalized=normalizeDigits(value).replace(/[–—−]/g,'-');
+ const raw=typeof normalizePsalmReferenceNotation==='function'?normalizePsalmReferenceNotation(normalized):normalized.replace(/(?:سفر\s+)?(?:المزامير|مزامير|المزمور|مزمور|مز)\s+(\d+)\s*\(\s*\d+\s*\)/g,'Psalms $1');
+ const requestedBookCode=String(contextBookCode||'').toUpperCase();
+ const resolvedContextBookCode=['PS','PSA','PSALMS','PSALTER'].includes(requestedBookCode)?'PSA':requestedBookCode;
  let parts=[];
- if(contextBookCode){
+ if(resolvedContextBookCode){
   const m=raw.match(/^(\d+)(?::(\d+)(?:\s*-\s*(\d+))?)?$/);
-  if(m)parts=[{bookCode:contextBookCode,book:books.find(item=>item.id===contextBookCode)?.name||contextBookCode,chapter:Number(m[1]),startVerse:m[2]?Number(m[2]):null,endVerse:m[3]?Number(m[3]):null,endChapter:null,endChapterVerse:null,display:value}];
+  if(m)parts=[{bookCode:resolvedContextBookCode,book:books.find(item=>item.id===resolvedContextBookCode)?.name||resolvedContextBookCode,chapter:Number(m[1]),startVerse:m[2]?Number(m[2]):null,endVerse:m[3]?Number(m[3]):null,endChapter:null,endChapterVerse:null,display:value}];
  }else if(typeof readingReferenceParts==='function'&&typeof parseReadingReferencePart==='function'){
   parts=readingReferenceParts(raw).map(parseReadingReferencePart).filter(Boolean);
  }
- if(!parts.length&&!contextBookCode){
+ if(!parts.length&&!resolvedContextBookCode){
   let currentBook='';
   raw.split(/\s*(?:;|؛|،|&|\band\b)\s*/i).filter(Boolean).forEach(token=>{
    const m=token.match(/^(.+?)\s+(\d+)(?::\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
@@ -2743,7 +2746,9 @@ function openPatternReferenceDialog(reference,label='الشاهد الكتابي
    const chapter=m?Number(m[2]):chapterOnly?Number(chapterOnly[1]):0;
    const book=currentBook;
    const parsed=book&&typeof parseChapterReference==='function'?parseChapterReference(book+' '+chapter):null;
-   const bookCode=(m&&refs[book])||parsed?.bookCode;
+   const normalizedBook=String(book||'').replace(/^سفر\s+/,'').trim();
+   const psalmBook=/^(?:مز|مزمور|المزمور|مزامير|المزامير|سفر المزامير|Psalms?)$/i.test(normalizedBook);
+   const bookCode=(psalmBook?'PSA':null)||(m&&refs[book])||parsed?.bookCode;
    const start=m?.[3]||chapterOnly?.[2],last=m?.[4]||chapterOnly?.[3];
    if(bookCode&&chapter)parts.push({bookCode,book,chapter,startVerse:start?Number(start):null,endVerse:last?Number(last):null,endChapter:null,endChapterVerse:null,display:token});
   });
