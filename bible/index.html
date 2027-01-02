@@ -1463,9 +1463,10 @@ function parseReadingReferencePart(raw){
  const part=raw&&typeof raw==="object"?raw:readingReferenceParts(raw)[0];
  if(!part)return null;
  const sourceName=String(part.sourceBook||part.book||"").trim();
+ const isPsalm=/^(?:سفر\\s+)?(?:المزامير|مزامير|المزمور|مزمور|مز|Psalms?)$/i.test(sourceName);
  const arabicName=readingBookForParser(arabicReadingBooks[sourceName]||sourceName);
- let p=parseChapterReference(arabicName+" "+part.chapter);
- if(!p&&/^ال/.test(arabicName))p=parseChapterReference(arabicName.slice(2)+" "+part.chapter);
+ let p=isPsalm?{bookCode:"PSA"}:parseChapterReference(arabicName+" "+part.chapter);
+ if(!p&&!isPsalm&&/^ال/.test(arabicName))p=parseChapterReference(arabicName.slice(2)+" "+part.chapter);
  if(!p)return null;
  return {
   book:part.book,
