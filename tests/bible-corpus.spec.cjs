@@ -55,7 +55,7 @@ test('PWA cache and liturgical script versions match the current Today release',
   await page.goto(new URL('bible/', baseURL).toString());
   await expect(page.locator('.version')).toContainText('v216');
   const html = await page.content();
-  expect(html).toContain('register("./sw.js?v=470")');
+  expect(html).toContain('register("./sw.js?v=471")');
   expect(html).toContain('./rehla-liturgical.js?v=20270102-psalm-witnesses-v216');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
@@ -69,14 +69,14 @@ test('PWA cache and liturgical script versions match the current Today release',
   expect(worker).toContain('"./data/research/messianic-patterns-and-prophecy-seeds-20261220.json"');
   expect(worker).toContain('Promise.allSettled');
   expect(worker).toContain('if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}');
-  expect(worker).toContain('"./rehla-liturgical.js?v=20270102-reading-routing-v215"');
+  expect(worker).toContain('"./rehla-liturgical.js?v=20270102-psalm-witnesses-v216"');
   expect(worker).toContain('"./study/content/chapters/genesis-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-1.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-2.js"');
   expect(worker).toContain('"./study/content/chapters/matthew-3.js"');
   expect(worker).toContain('"./study/sources.js"');
   expect(worker).toContain('"./study/psalm23-experience.js?v=1"');
-  expect(worker).toContain('"./rehla-study.js?v=622"');
+  expect(worker).toContain('"./rehla-study.js?v=623"');
   for (const asset of [
     '"./data/word-study/wlc/GEN.jsonl.gz"',
     '"./data/word-study/wlc/PSA.jsonl.gz"',
