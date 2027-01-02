@@ -528,3 +528,14 @@ Added `bible/tools/audit_original_language_strong_sources.py` and wired it into 
 - لا تُضاف ترجمات شبكية أو مصادر مدفوعة، ولا يتغير نص الكتاب أو ترقيمه.
 
 - دُمج PR #1252 بالـcommit `6acea1537876544b9242efee0a0259682496d1c1` بعد نجاح فحوص JavaScript والمتصفح السحابي وRehla Bible corpus browser QA. تم التحقق من تطابق مفاتيح روابط القراءات مع معرفات النص الفعلية في مولد القراءات. `main` يحمل v215 وService Worker v470؛ لم يتوفر تأكيد مستقل لاكتمال نشر GitHub Pages.
+
+
+## 2027-01-02 · v216 · Psalm witnesses and readings redesign
+
+- Fixed Psalm reference resolution by mapping Arabic Psalm aliases and English Psalms names directly to the canonical local book code `PSA`. This avoids depending on a display-name lookup that can differ between Arabic corpus catalogs.
+- Supported aliases include `مز`, `مزمور`, `المزمور`, `مزامير`, `المزامير`, `سفر المزامير`, and `Psalms`, including paired Masoretic/Septuagint chapter notation.
+- Reading-reference links now fall back to the local witness dialog when the in-page reading target has not rendered.
+- Redesigned the readings page with narrower outer gutters, a compact date area, clearer reading groups, less repetitive card framing, and a responsive reference layout.
+- App release: `v216`; study script: `v623`; liturgical script: `20270102-psalm-witnesses-v216`; Service Worker cache: `rehla-v471`.
+- Browser QA: 104 tests passed, including Arabic Psalm aliases, Septuagint-numbered Psalm references, English Psalm references, reading-link fallback, and readings layout checks. Inline JavaScript validation and cloud browser tests also passed.
+- Pull request: [#1253](https://github.com/evramman-dev/MeatManagement/pull/1253). Fix commit: `4a60938da75f7f0f2fea638330c3920e7425f82c`.
