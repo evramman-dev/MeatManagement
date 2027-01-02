@@ -1,5 +1,5 @@
 // Rehla Service Worker v469: refreshes liturgical readings and local original-language study assets
-const CACHE="rehla-v469";
+const CACHE="rehla-v470";
 const DATA_CACHE="rehla-data-v2";
 const COPTIC_FONT_URL="https://cdn.jsdelivr.net/gh/CopticScriptorium/coptic-nlp@30e02f9e2d6a64386eaf788ec5d6ccb467daca4b/antinoou-webfont.woff";
 const NEW_ATHENA_FONT_URL="https://cdn.jsdelivr.net/gh/SteelWagstaff/new-athena-unicode@cfaa30b98bc55298c3de4202f977e98d9c037fd0/newathu5_5.woff";
@@ -10,7 +10,7 @@ const CORE_ASSETS=[
   "./",
   "./index.html",
   "./rehla-study.js?v=622",
-  "./rehla-liturgical.js?v=20270102-psalm-cache-v214",
+  "./rehla-liturgical.js?v=20270102-reading-routing-v215",
   "./manifest.json",
   "./coptic-font-matrix.js?v=1",
   "./coptic-legacy-fonts.js?v=1",

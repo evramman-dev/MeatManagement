@@ -855,7 +855,7 @@ body:has(#home.active){background:#f3f2eb}
 <body>
 <div class="app">
 <header>
-  <div class="brand">رِحلة</div><div class="version">الإصدار v214 · المزامير والقراءات</div>
+  <div class="brand">رِحلة</div><div class="version">الإصدار v215 · توجيه الشواهد وتجربة القراءة</div>
   <h1 id="title" class="home-title">مساحتك مع كلمة الله</h1>
   <p id="subtitle" class="home-title">تابع قراءتك ودراستك من حيث توقفت.</p>
 </header>
@@ -1442,14 +1442,14 @@ function readingRowsHtml(readings){
    const ordered=[];
    items.forEach(x=>{
     if(x.key==="LPsalm")ordered.push(synax);
-    ordered.push("<button class='coptic-reference-link' type='button' data-reading-ref='"+escapeHtml(x.raw)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(toArabicDigits(x.text))+"</button>");
+    ordered.push("<button class='coptic-reference-link' type='button' data-reading-ref='"+escapeHtml(x.raw)+"' data-reading-key='"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(toArabicDigits(x.text))+"</button>");
    });
    if(!items.some(x=>x.key==="LPsalm"))ordered.push(synax);
    return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+ordered.join("")+"</div>";
   }
   if(!items.length)return "";
   return "<div class='coptic-reference-card'><div class='coptic-reference-group'>"+group.title+"</div>"+
-   items.map(x=>"<button class='coptic-reference-link' type='button' data-reading-ref='"+escapeHtml(x.raw)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(toArabicDigits(x.text))+"</button>").join("")+
+   items.map(x=>"<button class='coptic-reference-link' type='button' data-reading-ref='"+escapeHtml(x.raw)+"' data-reading-key='"+escapeHtml(x.key)+"'><strong>"+escapeHtml(x.label)+":</strong> "+escapeHtml(toArabicDigits(x.text))+"</button>").join("")+
    "</div>";
  }).join("")||"<p class='note'>لا توجد مراجع متاحة لهذا اليوم.</p>";
 }
@@ -1512,7 +1512,7 @@ async function openReadingReference(raw,label){
  content.innerHTML=blocks.join("")||"<p class='note'>لا يوجد نص متاح.</p>";
 }
 window.openReadingReference=openReadingReference;
-document.addEventListener("click",event=>{const button=event.target.closest("[data-reading-ref]");if(!button)return;event.preventDefault();openReadingReference(button.dataset.readingRef,button.textContent.trim());});
+document.addEventListener("click",event=>{const button=event.target.closest("[data-reading-ref]");if(!button)return;event.preventDefault();const key=String(button.dataset.readingKey||"").trim();const target=key?document.getElementById("lit-"+key):null;if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.classList.add("reading-reference-target");window.setTimeout(()=>target.classList.remove("reading-reference-target"),1400);return;}const status=document.getElementById("copticReadingsStatus");if(key){const status=document.getElementById("copticReadingsStatus");if(status)status.textContent="لم يتم العثور على موضع النص داخل قراءات اليوم.";return;}openReadingReference(button.dataset.readingRef,button.textContent.trim());});
 function formatCopticSeason(season){const names={"Nativity Fast":"صوم الميلاد","Great Lent":"الصوم الكبير","Jonah's Fast":"صوم يونان","Apostles' Fast":"صوم الرسل","St. Mary Fast":"صوم السيدة العذراء","No Fast":"لا يوجد صوم","Advent Fast":"صوم الميلاد"};return names[season]||season}
 function copticDateFallback(date){const y=date.getUTCFullYear(),m=date.getUTCMonth(),day=date.getUTCDate();let cy=m>8||(m===8&&day>=11)?y-283:y-284;let sy=cy+283,sd=(cy-1)%4===3?12:11,start=Date.UTC(sy,8,sd);if(Date.UTC(y,m,day)<start){cy--;sy=cy+283;sd=(cy-1)%4===3?12:11;start=Date.UTC(sy,8,sd)}const doy=Math.floor((Date.UTC(y,m,day)-start)/86400000);return {year:cy,month:copticMonths[Math.floor(doy/30)]||"النسيء",day:doy%30+1}}
 
@@ -3251,7 +3251,7 @@ renderVerses();
 renderHomeSummary();
 normalizeReaderState();
 loadCopticReadings();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=469").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=470").catch(()=>{}));}
 </script>
 <script>
 (function(){
@@ -3292,7 +3292,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  }
 })();;
 </script>
-<script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20270102-psalm-cache-v214"></script>
+<script src="./rehla-study.js?v=622"></script><script src="./rehla-liturgical.js?v=20270102-reading-routing-v215"></script>
 
 <style id="rehla-reading-options-typography-v170">
 /* Reading options control the verse text; headings and preambles use a compact hierarchy. */
@@ -3458,5 +3458,13 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 #copticReadings .liturgical-reading .reading-ending{margin:6px 3px}
 #copticReadingTextSections .reading-route-strip{margin:2px 0 8px}
 #copticReadingTextSections .psalm-reading{border-inline-start:3px solid #b58b4b;padding-inline-start:12px}
-</style></body>
+</style>
+<style id="rehla-reading-routing-fullscreen-v215">
+#copticReadingTextSections .reading-reference-target{outline:2px solid #b58b4b;outline-offset:5px;border-radius:12px}
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-view-toolbar,.liturgical-fullscreen-host:fullscreen .liturgical-view-toolbar{display:none!important}
+.liturgical-fullscreen-host.liturgical-fullscreen,.liturgical-fullscreen-host:fullscreen{padding:calc(12px + env(safe-area-inset-top)) 12px calc(68px + env(safe-area-inset-bottom))!important}
+.liturgical-fullscreen-host.reader-fullscreen .liturgical-reading,.liturgical-fullscreen-host:fullscreen .liturgical-reading{margin:0 auto 12px!important;padding:12px 10px!important}
+.liturgical-fullscreen-host.reader-fullscreen .coptic-reading-group-heading,.liturgical-fullscreen-host:fullscreen .coptic-reading-group-heading{margin:12px 0 7px!important;padding:7px 9px!important}
+</style>
+</body>
 </html>

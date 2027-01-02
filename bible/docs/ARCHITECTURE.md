@@ -1,6 +1,6 @@
 # خريطة المعمارية والكود في «رِحلة» (ARCHITECTURE)
 
-> **حالة التشغيل بعد PR #1244 — 2027-01-01:** الإصدار v211؛ `rehla-study.js?v=620`؛ Service Worker `rehla-v466`. آخر commit وظيفي: `66a9be1594563477c770d7222e251fba6f670714` (PR #1244). نجحت اختبارات JavaScript والمتصفح والتدقيق والنشر القبطي بعد الدمج. لم يتأكد بعد ظهور الإصدار على GitHub Pages.
+> **حالة التشغيل بعد PR #1244 — 2027-01-01:** الإصدار المستهدف v215؛ `rehla-study.js?v=622`؛ `rehla-liturgical.js?v=20270102-reading-routing-v215`؛ Service Worker `rehla-v470`. نجحت اختبارات JavaScript والمتصفح والتدقيق والنشر القبطي بعد الدمج. لم يتأكد بعد ظهور الإصدار على GitHub Pages.
 
 > **آخر تحديث:** 2027-01-01  
 > **النسخة التاريخية الكاملة السابقة محفوظة في:** `bible/docs/archive/BIBLE_APP_REFERENCE_2026-12-27.md`
