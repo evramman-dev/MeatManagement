@@ -53,16 +53,16 @@ async function openReaderBookOptions(page, { translation, covenant, section }) {
 
 test('PWA cache and liturgical script versions match the current Today release', async ({ page }) => {
   await page.goto(new URL('bible/', baseURL).toString());
-  await expect(page.locator('.version')).toContainText('v215');
+  await expect(page.locator('.version')).toContainText('v216');
   const html = await page.content();
   expect(html).toContain('register("./sw.js?v=470")');
-  expect(html).toContain('./rehla-liturgical.js?v=20270102-reading-routing-v215');
+  expect(html).toContain('./rehla-liturgical.js?v=20270102-psalm-witnesses-v216');
   const worker = await page.evaluate(async () => {
     const response = await fetch('./sw.js');
     if (!response.ok) throw new Error('Service worker source unavailable');
     return response.text();
   });
-  expect(worker).toContain('const CACHE="rehla-v470"');
+  expect(worker).toContain('const CACHE="rehla-v471"');
   expect(worker).toContain('const DATA_CACHE="rehla-data-v2"');
   expect(worker).toContain('"./data/strongs-ar.json?v=35"');
   expect(worker).toContain('"./data/greek-strongs-card-index.json?v=4"');
@@ -485,6 +485,56 @@ test('reading and study references open the shared dialog without switching to t
   await expect(page.locator('#read')).not.toHaveClass(/active/);
   await page.locator('#rehlaPatternReferenceDialog [data-pattern-dialog-close]').click();
   await expect(page.locator('#rehlaPatternReferenceDialog')).not.toBeVisible();
+});
+
+test('Psalm witnesses open from Hebrew-numbered, Septuagint-numbered and abbreviated references', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const references = ['مز 23:1-2', 'المزمور 23 (22):1-2', 'Psalms 23:1-2'];
+  for (const reference of references) {
+    await page.evaluate(ref => window.openRehlaReferenceDialog(ref, 'شاهد المزمور'), reference);
+    const dialog = page.locator('#rehlaPatternReferenceDialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-pattern-dialog-text]')).toContainText('الآية 1', { timeout: 30000 });
+    await expect(dialog.locator('[data-pattern-dialog-text]')).toContainText('الآية 2', { timeout: 30000 });
+    await expect(dialog.locator('[data-pattern-dialog-text]')).not.toContainText('لم نتمكن من تحديد موضع');
+    await dialog.locator('[data-pattern-dialog-close]').click();
+  }
+});
+
+test('reading Psalm reference opens a local witness when the in-page text target is not ready', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  await page.evaluate(() => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.readingRef = 'Psalms 23:1-2';
+    button.dataset.readingKey = 'VPsalm';
+    button.textContent = 'مزمور عشية';
+    document.body.appendChild(button);
+    button.click();
+  });
+  const dialog = page.locator('#rehlaPatternReferenceDialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-pattern-dialog-text]')).toContainText('الآية 1', { timeout: 30000 });
+  await expect(dialog.locator('[data-pattern-dialog-text]')).toContainText('الآية 2', { timeout: 30000 });
+});
+
+test('reading page uses the compact editorial layout without wide outer gutters', async ({ page }) => {
+  await page.goto(new URL('bible/', baseURL).toString());
+  const metrics = await page.locator('#copticReadings').evaluate(host => {
+    const page = host.querySelector('.coptic-reading-page');
+    const rows = host.querySelector('#copticReadingRows');
+    const top = host.querySelector('.reading-top');
+    return {
+      pagePaddingLeft: parseFloat(getComputedStyle(page).paddingLeft),
+      pagePaddingRight: parseFloat(getComputedStyle(page).paddingRight),
+      rowsColumns: getComputedStyle(rows).gridTemplateColumns,
+      topRadius: getComputedStyle(top).borderBottomLeftRadius
+    };
+  });
+  expect(metrics.pagePaddingLeft).toBeLessThanOrEqual(8);
+  expect(metrics.pagePaddingRight).toBeLessThanOrEqual(8);
+  expect(metrics.rowsColumns).not.toBe('none');
+  expect(metrics.topRadius).not.toBe('0px');
 });
 
 test('Synaxarium ignores stale saved dates and stays continuous', async ({ page }) => {
@@ -3009,7 +3059,7 @@ test.describe('Rehla PWA offline recovery', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.version')).toContainText('v215', { timeout: 30000 });
+    await expect(page.locator('.version')).toContainText('v216', { timeout: 30000 });
     await page.locator('.nav button[data-view="read"]').click();
     await expect(page.locator('#chapterContent .reader-verse-text').first()).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#chapterContent')).toContainText('ٱلْبَدْءِ');
